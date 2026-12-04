@@ -1,0 +1,33 @@
+{
+  "name": "Mr Mans",
+  "short_name": "Mr Mans",
+  "description": "أ. منصور عاطف - دراسات اجتماعية لجميع المراحل",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#150826",
+  "theme_color": "#150826",
+  "icons": [
+    {
+      "src": "icon-180.png?v=2",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
