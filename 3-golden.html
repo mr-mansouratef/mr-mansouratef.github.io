@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang='ar' dir='rtl'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>الطلاب الأوائل — Golden Student | Mr: MansourAtef Social Studies</title>
+<link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap' rel='stylesheet'>
+<link rel='stylesheet' href='style.css'>
+<style>
+.gs-wrap{max-width:860px;margin:0 auto}
+.gs-head{text-align:center;margin:6px 0 26px}
+.gs-head img{width:230px;max-width:72vw;border-radius:20px;box-shadow:0 10px 34px rgba(0,0,0,.45);display:block;margin:0 auto 14px}
+.gs-head h1{font-size:1.5rem;color:var(--gold);margin:0 0 6px}
+.gs-head p{color:var(--muted);line-height:1.9;margin:0}
+.gs-list{list-style:none;padding:0;margin:0}
+.gs-item{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid rgba(217,180,91,.28);border-radius:16px;padding:14px 16px;margin:10px 0}
+.gs-item.top{border-color:rgba(217,180,91,.65);background:linear-gradient(180deg,rgba(217,180,91,.12),rgba(36,16,64,.9))}
+.gs-rank{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;color:#150826;background:linear-gradient(160deg,#e8cf8f,#d9b45b);box-shadow:0 4px 14px rgba(217,180,91,.35)}
+.gs-rank.plain{background:rgba(255,255,255,.08);color:var(--gold);box-shadow:none;border:1px solid rgba(217,180,91,.35)}
+.gs-name{flex:1;font-weight:800;font-size:1.08rem;line-height:1.6}
+.gs-grade{display:inline-block;margin-top:3px;font-size:.86rem;font-weight:600;color:var(--gold-soft);background:rgba(217,180,91,.12);border:1px solid rgba(217,180,91,.3);border-radius:999px;padding:2px 10px}
+.gs-empty{text-align:center;color:var(--muted);background:var(--panel);border:1px dashed rgba(255,255,255,.18);border-radius:16px;padding:34px 18px;line-height:1.9}
+.gs-note{text-align:center;color:var(--muted);font-size:.88rem;margin-top:22px;line-height:1.9}
+</style>
+</head>
+<body>
+<div class='geo-bg'></div>
+<header>
+  <div class='nav'>
+    <a class='brand' href='index.html'>
+      <span class='logo'>🏛️</span>
+      <span>
+        <span class='name' dir='ltr'>Mr: MansourAtef Social Studies</span><br>
+        <span class='sub'>دراسات اجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا)</span>
+      </span>
+    </a>
+    <nav class='links'>
+      <a href='index.html'>الرئيسية</a>
+      <a href='exams.html'>الامتحانات</a>
+      <a href='reviews.html'>المراجعات</a>
+      <a href='golden.html' class='active'>الطلاب الأوائل</a>
+      <a href='student.html'>أرشيفي</a>
+      <a href='login.html'>تسجيل الدخول</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class='gs-wrap'>
+    <div class='gs-head'>
+      <img src='6-d2_dark-510f6ee6.png' alt='Golden Student'>
+      <h1>الطلاب الأوائل</h1>
+      <p>أسماء الطلاب المتفوقين في امتحانات المنصة، بالترتيب. كل واحد فينا يقدر يشوف مين الأوائل، والمنافسة تفضل شغالة.</p>
+    </div>
+    <ul class='gs-list' id='list'><li class='gs-empty'>بيتحمّل…</li></ul>
+    <p class='gs-note'>الترتيب بيحدث على حسب نتائج الامتحانات. بالتوفيق للجميع 🤍</p>
+  </div>
+</main>
+<footer>
+  <span class='foot-brand'>Mr: MansourAtef Social Studies</span> — الدراسات الاجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا)
+</footer>
+<script>
+var SB='https://hsgwpcoybwtwktkxkvgq.supabase.co';
+var AK='sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr';
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+fetch(SB+'/rest/v1/rpc/golden_list',{method:'POST',headers:{'apikey':AK,'Authorization':'Bearer '+AK,'Content-Type':'application/json'},body:'{}'})
+ .then(function(r){return r.json();})
+ .then(function(rows){
+   var el=document.getElementById('list');
+   if(!Array.isArray(rows)||!rows.length){el.innerHTML="<li class='gs-empty'>القائمة لسه فاضية. أول ما تتنشر أسماء الأوائل هتلاقيها هنا.</li>";return;}
+   rows.sort(function(a,b){var A=(a.rank==null?9999:Number(a.rank)),B=(b.rank==null?9999:Number(b.rank));if(A!==B)return A-B;return (Number(a.position)||0)-(Number(b.position)||0);});
+   var h='';
+   rows.forEach(function(r,i){
+     var rk=(r.rank==null?i+1:Number(r.rank));
+     var top=rk<=3;
+     h+="<li class='gs-item"+(top?' top':'')+"'><div class='gs-rank"+(top?'':' plain')+"'>"+rk+"</div><div class='gs-name'>"+esc(r.name)+"<div class='gs-grade'>"+esc(r.grade)+"</div></div></li>";
+   });
+   el.innerHTML=h;
+ }).catch(function(){document.getElementById('list').innerHTML="<li class='gs-empty'>مش قادرين نحمّل القائمة دلوقتي، جرب تحدّث الصفحة.</li>";});
+</script>
+</body>
+</html>
