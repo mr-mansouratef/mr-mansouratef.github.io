@@ -1,0 +1,209 @@
+// ===== PWA: installable app (manifest, icons, service worker). App name lives in manifest.webmanifest only. =====
+(function () {
+  try {
+    var h = document.head, add = function (tag, attrs) { var e = document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); h.appendChild(e); };
+    add('link', { rel: 'manifest', href: '/manifest.webmanifest' });
+    add('meta', { name: 'theme-color', content: '#150826' });
+    add('link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' });
+    add('link', { rel: 'icon', type: 'image/png', href: '/favicon.png' });
+    add('meta', { name: 'mobile-web-app-capable', content: 'yes' });
+    add('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' });
+    add('meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' });
+    if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js'); });
+  } catch (e) {}
+})();
+// ===== Site-wide gate: one code for the whole platform. Set SITE_GATE_ON = false to open the site to everyone. =====
+var SITE_GATE_ON = true;
+var SITE_CODE = 'M0202';
+// ===== Class codes (change them here, one place). Students type the code before opening an exam. =====
+// Gate switch: false = exams open directly (gate disabled). Set true to bring the class-code gate back.
+var GATE_ON = true;
+var CODES = {
+  p4: 'P4-4821', p5: 'P5-5173', p6: 'P6-6390',   // الرابع / الخامس / السادس الابتدائي
+  m1: 'M1010', m2: 'M2020', m3: 'M3030',   // الأول / الثاني / الثالث الإعدادي
+  s1: 'B1-1285', s2: 'B2-2437', s3: 'B3-3862'    // الأول / الثاني / الثالث بكالوريا
+};
+// To add a grade later: add one line to the right stage below.
+// To add an exam to a grade: add  exams: [ { title: '...', url: '...' } ]  to that grade.
+// PDF files per grade (file must exist in the repo root). Add a line to attach more.
+var PDFS = {
+  m1: [{ t: 'امتحان الدرس الأول - الوحدة الأولى: قارتنا إفريقيا (الأسئلة + الإجابات)', f: 'امتحان-الدرس-الأول-الوحدة-الأولى-أولى-إعدادي.pdf' }],
+  m2: [{ t: 'امتحان الدرس الأول - الوحدة الرابعة (الأسئلة + الإجابات)', f: 'ثانية-إعدادي-امتحان-الدرس-الأول-الوحدة-الرابعة.pdf' }],
+  m3: [{ t: 'امتحان الدرس الأول - الوحدة الثالثة (الأسئلة + الإجابات)', f: 'امتحان-الدرس-الأول-الوحدة-الثالثة.pdf' },
+       { t: 'امتحان الدرس الأول - الوحدة الرابعة (الأسئلة + الإجابات)', f: 'امتحان-الدرس-الأول-الوحدة-الرابعة.pdf' },
+       { t: 'امتحان الدرس الثاني - الوحدة الرابعة (الأسئلة + الإجابات)', f: 'امتحان-الدرس-الثاني-الوحدة-الرابعة.pdf' },
+       { t: 'امتحان الدرس الثاني - الوحدة الرابعة - نموذج ٢ (الأسئلة)', f: 'امتحان-الدرس-الثاني-الوحدة-الرابعة-نموذج-٢.pdf' },
+       { t: 'نموذج إجابة امتحان الدرس الثاني - الوحدة الرابعة - نموذج ٢', f: 'إجابات-امتحان-الدرس-الثاني-الوحدة-الرابعة-نموذج-٢.pdf' }]
+};
+function onlineList(g) {
+  var h = '';
+  (g.exams || []).forEach(function (e, i) {
+    if (e.online) h += '<li><a class="exam-link" href="#" data-g="' + g.id + '" data-i="' + i + '" data-online="1" data-ex="' + e.ex + '"><span class="exam-ico">📝</span><span>' + e.title + '</span><em>ابدأ الامتحان ←</em></a></li>';
+  });
+  return h ? '<ul class="exam-list">' + h + '</ul>' : '';
+}
+function pdfLinks(id, cls) {
+  var a = PDFS[id] || [], h = '';
+  a.forEach(function (p) { h += '<a class="' + cls + '" href="' + encodeURI(p.f) + '" download target="_blank" rel="noopener">📄 ' + p.t + '</a>'; });
+  return h;
+}
+var STAGES = [
+  { id: 'primary', name: 'المرحلة الابتدائية', icon: '🎒', grades: [
+    { id: 'p4', name: 'الصف الرابع الابتدائي' },
+    { id: 'p5', name: 'الصف الخامس الابتدائي' },
+    { id: 'p6', name: 'الصف السادس الابتدائي' } ] },
+  { id: 'prep', name: 'المرحلة الإعدادية', icon: '📘', grades: [
+    { id: 'm1', name: 'الصف الأول الإعدادي', exams: [
+      { title: 'امتحان أونلاين — الدرس الأول - الوحدة الأولى (قارتنا إفريقيا)', url: 'exam.html', online: true, ex: 'p1-u1l1' } ] },
+    { id: 'm2', name: 'الصف الثاني الإعدادي', exams: [
+      { title: 'امتحان إلكتروني: الدرس الأول - حضارة بلاد اليونان ومصر تحت حكم الإسكندر الأكبر - الوحدة الرابعة', url: 'https://docs.google.com/forms/d/e/1FAIpQLSeQmlaCCThG7Z6J52MLL5EAHWE9FGl7YghUl1OtsEtC6YbdEw/viewform' } ] },
+    { id: 'm3', name: 'الصف الثالث الإعدادي', exams: [
+      { title: 'امتحان إلكتروني: الدرس الأول - نظم الغابات والحشائش في قارات العالم الجديد - الوحدة الثالثة', url: 'https://docs.google.com/forms/d/e/1FAIpQLSfQ21i6he_3cn2rrsX_SzvdB501OqxaFLb8tr5Fl0TIrgjoyA/viewform' },
+      { title: 'امتحان أونلاين — الدرس الثاني - الوحدة الرابعة (نموذج ٢)', url: 'exam.html', online: true, ex: 'p3-u4l2-m2' } ] } ] },
+  { id: 'sec', name: 'مرحلة البكالوريا', icon: '🎓', grades: [
+    { id: 's1', name: 'الصف الأول بكالوريا' },
+    { id: 's2', name: 'الصف الثاني بكالوريا' },
+    { id: 's3', name: 'الصف الثالث بكالوريا' } ] }
+];
+(function () {
+  var el = document.getElementById('grades');
+  if (!el) return;
+  var kind = el.getAttribute('data-kind'); // 'home', 'exams' or 'reviews'
+  var html = '';
+  STAGES.forEach(function (s) {
+    html += '<h3 class="stage-title"><span>' + s.icon + '</span> ' + s.name + '</h3><div class="grade-grid">';
+    s.grades.forEach(function (g) {
+      if (kind === 'home') {
+        html += '<div class="grade-box" id="home-' + g.id + '"><h4>' + g.name + '</h4>' +
+          '<div class="grade-links"><a href="exams.html#' + g.id + '">الامتحانات</a><a href="reviews.html#' + g.id + '">المراجعات</a></div>' +
+          (PDFS[g.id] ? '<div class="pdf-links">' + pdfLinks(g.id, 'pdf-link') + '</div>' : '') + onlineList(g) + '</div>';
+      } else {
+        var what = kind === 'exams' ? 'امتحانات' : 'مراجعات';
+        var items = kind === 'exams' ? (g.exams || []) : [];
+        if (items.length) {
+          html += '<div class="grade-box" id="' + g.id + '"><h4>' + g.name + '</h4><ul class="exam-list">';
+          items.forEach(function (e, i) {
+            html += '<li><a class="exam-link" href="#" data-g="' + g.id + '" data-i="' + i + '"' + (e.online ? ' data-online="1" data-ex="' + e.ex + '"' : '') + '><span class="exam-ico">📝</span><span>' + e.title + '</span><em>ابدأ الامتحان ←</em></a></li>';
+          });
+          html += '</ul>' + (kind === 'exams' && PDFS[g.id] ? '<div class="pdf-links"><h5>ملفات PDF (الأسئلة والإجابات)</h5>' + pdfLinks(g.id, 'pdf-link') + '</div>' : '') + '</div>';
+        } else {
+          html += '<div class="grade-box" id="' + g.id + '"><h4>' + g.name + '</h4>' +
+            '<span class="soon-tag">قريباً</span><p>' + what + ' ' + g.name + ' ستضاف هنا قريباً.</p></div>';
+        }
+      }
+    });
+    html += '</div>';
+  });
+  el.innerHTML = html;
+})();
+
+// ===== Class-code gate =====
+function normCode(v) {
+  return String(v || '').replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; })
+    .replace(/[\s\-_]/g, '').toUpperCase();
+}
+function findGrade(id) {
+  for (var a = 0; a < STAGES.length; a++) for (var b = 0; b < STAGES[a].grades.length; b++)
+    if (STAGES[a].grades[b].id === id) return STAGES[a].grades[b];
+}
+function openExam(url) {
+  var w = window.open(url, '_blank');
+  if (!w) window.location.href = url;
+}
+function askCode(g, exam) {
+  var ov = document.createElement('div');
+  ov.className = 'gate-overlay';
+  ov.innerHTML = '<div class="gate-box" role="dialog" aria-modal="true">' +
+    '<div class="gate-ico">🔐</div><h3>كود ' + g.name + '</h3>' +
+    '<p>اكتب كود صفك لفتح الامتحان. هتلاقي الكود عند مستر منصور.</p>' +
+    '<form><input type="text" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="مثال: M3-0000" aria-label="كود الصف">' +
+    '<div class="gate-err" aria-live="polite"></div>' +
+    '<div class="gate-btns"><button type="submit" class="btn btn-gold">فتح الامتحان</button><button type="button" class="btn btn-ghost gate-cancel">إلغاء</button></div></form></div>';
+  document.body.appendChild(ov);
+  var input = ov.querySelector('input'), err = ov.querySelector('.gate-err');
+  input.focus();
+  function close() { document.body.removeChild(ov); }
+  ov.querySelector('.gate-cancel').onclick = close;
+  ov.addEventListener('click', function (ev) { if (ev.target === ov) close(); });
+  ov.querySelector('form').onsubmit = function (ev) {
+    ev.preventDefault();
+    if (normCode(input.value) && normCode(input.value) === normCode(CODES[g.id])) {
+      try { sessionStorage.setItem('ok-' + g.id, '1'); } catch (x) {}
+      close(); openExam(exam.url);
+    } else {
+      err.textContent = 'الكود ده مش صح. اتأكد إنه كود ' + g.name + ' وجرّب تاني، أو اسأل مستر منصور عن الكود الصحيح.';
+      input.select();
+    }
+  };
+}
+document.addEventListener('click', function (ev) {
+  var a = ev.target.closest && ev.target.closest('a.exam-link');
+  if (!a) return;
+  ev.preventDefault();
+  var g = findGrade(a.getAttribute('data-g')), exam = g.exams[+a.getAttribute('data-i')];
+  var ok = false; try { ok = sessionStorage.getItem('ok-' + g.id) === '1'; } catch (x) {}
+  if (exam.online) { try { localStorage.setItem('exam-code', CODES[g.id]); } catch (x) {} }
+  if (!GATE_ON || ok) openExam(exam.url); else askCode(g, exam);
+});
+
+// ===== Site-wide gate logic =====
+(function () {
+  if (!SITE_GATE_ON) return;
+  function norm(v) {
+    return String(v || '').replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; })
+      .replace(/[\s\-_]/g, '').toUpperCase();
+  }
+  var want = norm(SITE_CODE), key = 'site-ok';
+  try { if (localStorage.getItem(key) === want) return; } catch (x) {}
+  var st = document.createElement('style');
+  st.textContent = 'body.site-locked > *:not(.site-gate){display:none !important}' +
+    '.site-gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#1c1208;padding:16px;font-family:Cairo,sans-serif;direction:rtl}' +
+    '.site-gate .gate-box{background:#fffaf0;border:2px solid #c9a24a;border-radius:18px;padding:28px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.5)}' +
+    '.site-gate h3{margin:8px 0;color:#5a3a12}.site-gate p{margin:6px 0 14px;color:#6b5a3a}' +
+    '.site-gate input{width:100%;box-sizing:border-box;padding:12px;font-size:18px;text-align:center;border:2px solid #c9a24a;border-radius:10px;margin-bottom:8px}' +
+    '.site-gate button{width:100%;padding:12px;font-size:17px;font-weight:700;border:0;border-radius:10px;background:#c9a24a;color:#2b1a05;cursor:pointer;font-family:inherit}' +
+    '.site-gate .gate-err{color:#b3261e;min-height:20px;font-size:14px;margin-bottom:8px}';
+  document.head.appendChild(st);
+  document.body.classList.add('site-locked');
+  var ov = document.createElement('div');
+  ov.className = 'site-gate';
+  ov.innerHTML = '<div class="gate-box" role="dialog" aria-modal="true"><div style="font-size:40px">🔐</div>' +
+    '<h3>Mr: MansourAtef Social Studies</h3><p>اكتب كود الدخول للمنصة. هتلاقي الكود عند مستر منصور.</p>' +
+    '<form><input type="text" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="الكود" aria-label="كود الدخول">' +
+    '<div class="gate-err" aria-live="polite"></div><button type="submit">دخول</button></form></div>';
+  document.body.appendChild(ov);
+  var input = ov.querySelector('input'), err = ov.querySelector('.gate-err');
+  input.focus();
+  ov.querySelector('form').onsubmit = function (ev) {
+    ev.preventDefault();
+    if (norm(input.value) && norm(input.value) === want) {
+      try { localStorage.setItem(key, want); } catch (x) {}
+      document.body.classList.remove('site-locked');
+      document.body.removeChild(ov);
+    } else {
+      err.textContent = 'الكود ده مش صح، جرّب تاني أو اسأل مستر منصور.';
+      input.select();
+    }
+  };
+})();
+
+// ===== Online exam status labels (open / opens at / closed) =====
+(function () {
+  var links = document.querySelectorAll('a.exam-link[data-online]');
+  if (!links.length || typeof fetch === 'undefined') return;
+  var seen = {};
+  function t(x) { return new Date(x).toLocaleTimeString('ar-EG', { timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit' }); }
+  Array.prototype.forEach.call(links, function (a) {
+    var gid = a.getAttribute('data-g'), id = a.getAttribute('data-ex');
+    if (!seen[gid]) seen[gid] = fetch('https://hsgwpcoybwtwktkxkvgq.supabase.co/rest/v1/rpc/exam_info', {
+      method: 'POST', headers: { 'apikey': 'sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr', 'Authorization': 'Bearer sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_code: CODES[gid] }) }).then(function (r) { return r.json(); }).catch(function () { return null; });
+    seen[gid].then(function (d) {
+      var x = d && d.exams && d.exams.filter(function (e) { return e.id === id; })[0];
+      var em = a.querySelector('em'); if (!x || !em) return;
+      if (x.state === 'open') em.textContent = 'مفتوح الآن، ابدأ ←';
+      else if (x.state === 'upcoming') em.textContent = 'بيفتح الساعة ' + t(x.opens_at) + ' (لسه مقفول)';
+      else em.textContent = 'اتقفل (انتهى وقته)';
+    });
+  });
+})();
