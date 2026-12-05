@@ -19,7 +19,7 @@ var SITE_CODE = 'M0202';
 // Gate switch: false = exams open directly (gate disabled). Set true to bring the class-code gate back.
 var GATE_ON = true;
 // أكواد قديمة لسه مقبولة (مش أساسية): بتشتغل زي الكود الأساسي بالظبط.
-var CODE_ALIASES = { p6: ['M6020'] };   // كود سادسة القديم اللي اتقال للطلبة لسه شغال
+var CODE_ALIASES = {};
 function codeOk(gid, v) {
   var n = normCode(v);
   if (!n) return false;
