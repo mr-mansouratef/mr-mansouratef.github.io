@@ -19,7 +19,7 @@ var SITE_CODE = 'M0202';
 // Gate switch: false = exams open directly (gate disabled). Set true to bring the class-code gate back.
 var GATE_ON = true;
 // أكواد قديمة لسه مقبولة (مش أساسية): بتشتغل زي الكود الأساسي بالظبط.
-var CODE_ALIASES = {};
+var CODE_ALIASES = { p6: ['M6020'] };   // كود سادسة القديم اللي اتقال للطلبة لسه شغال
 function codeOk(gid, v) {
   var n = normCode(v);
   if (!n) return false;
@@ -73,7 +73,8 @@ function pdfLinks(id, cls) {
 var STAGES = [
   { id: 'primary', name: 'المرحلة الابتدائية', icon: '🎒', grades: [
     { id: 'p4', name: 'الصف الرابع الابتدائي' },
-    { id: 'p5', name: 'الصف الخامس الابتدائي' },
+    { id: 'p5', name: 'الصف الخامس الابتدائي', exams: [
+      { title: 'امتحان أونلاين — الدرس الرابع - الوحدة الأولى (النباتات الطبيعية والحيوانات البرية)', url: 'exam.html', online: true, ex: 'p5-u1l4' } ] },
     { id: 'p6', name: 'الصف السادس الابتدائي', exams: [
       { title: 'امتحان أونلاين — الدرس الثالث - الوحدة الثالثة (وطننا العربي: المناخ والنبات الطبيعي)', url: 'exam.html', online: true, ex: 'p6-u3l3' } ] } ] },
   { id: 'prep', name: 'المرحلة الإعدادية', icon: '📘', grades: [
