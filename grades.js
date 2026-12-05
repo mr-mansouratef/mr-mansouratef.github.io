@@ -99,36 +99,70 @@ var STAGES = [
     }
   }catch(e){}
 })();
+
+// ===== Home grade cards: counts + Arabic wording =====
+function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function arCount(n, w) {
+  if (n === 1) return w.one;
+  if (n === 2) return w.two;
+  if (n >= 3 && n <= 10) return arNum(n) + ' ' + w.few;
+  return arNum(n) + ' ' + w.many;
+}
+var CW = {
+  lessons: { one: 'فيديو واحد', two: 'فيديوهين', few: 'فيديوهات', many: 'فيديو' },
+  exams: { one: 'امتحان واحد', two: 'امتحانين', few: 'امتحانات', many: 'امتحان' },
+  reviews: { one: 'مراجعة واحدة', two: 'مراجعتين', few: 'مراجعات', many: 'مراجعة' }
+};
+function gcBtn(kind, gid, n, ico, label) {
+  if (!n) return '<span class="gc-btn gc-off"><span class="gc-ico">' + ico + '</span><span class="gc-lbl">' + label + '</span><span class="gc-count">قريب</span></span>';
+  return '<a class="gc-btn gc-' + kind + '" href="' + kind + '.html?g=' + gid + '">' +
+    '<span class="gc-ico">' + ico + '</span><span class="gc-lbl">' + label + '</span>' +
+    '<span class="gc-count">' + arCount(n, CW[kind]) + '</span></a>';
+}
+function gradeCard(stageName, g) {
+  var nv = (LESSONS[g.id] || []).length, ne = (g.exams || []).length, np = (PDFS[g.id] || []).length;
+  return '<div class="gc" id="home-' + g.id + '">' +
+    '<div class="gc-head"><h4>' + g.name + '</h4><span class="gc-stage">' + stageName + '</span></div>' +
+    '<div class="gc-actions">' +
+    gcBtn('lessons', g.id, nv, '🎬', 'الشرح') +
+    gcBtn('exams', g.id, ne, '📝', 'الامتحانات') +
+    gcBtn('reviews', g.id, np, '📄', 'المراجعات') +
+    '</div></div>';
+}
+function onlyGrade() {
+  try { return new URLSearchParams(location.search).get('g'); } catch (e) { return null; }
+}
 (function () {
   var el = document.getElementById('grades');
   if (!el) return;
   var kind = el.getAttribute('data-kind'); // 'home', 'exams' or 'reviews'
   var html = '';
+  var only = onlyGrade();
+  if (only) html += '<p class="filter-note">بتشوف <strong>' + ((findGrade(only) || {}).name || only) + '</strong> بس — <a href="' + location.pathname + '">عرض كل الصفوف</a></p>';
   STAGES.forEach(function (s) {
-    html += '<h3 class="stage-title"><span>' + s.icon + '</span> ' + s.name + '</h3><div class="grade-grid">';
+    var stageHtml = '';
     s.grades.forEach(function (g) {
+      if (only && g.id !== only) return;
       if (kind === 'home') {
-        html += '<div class="grade-box" id="home-' + g.id + '"><h4>' + g.name + '</h4>' +
-          '<div class="grade-links"><a href="exams.html#' + g.id + '">الامتحانات</a><a href="reviews.html#' + g.id + '">المراجعات</a></div>' +
-          (PDFS[g.id] ? '<div class="pdf-links">' + pdfLinks(g.id, 'pdf-link') + '</div>' : '') + onlineList(g) + '</div>';
+        stageHtml += gradeCard(s.name, g);
       } else {
         var what = kind === 'exams' ? 'امتحانات' : 'مراجعات';
         var items = kind === 'exams' ? (g.exams || []) : [];
         if (items.length) {
-          html += '<div class="grade-box" id="' + g.id + '"><h4>' + g.name + '</h4>' +
+          stageHtml += '<div class="grade-box" id="' + g.id + '"><h4>' + g.name + '</h4>' +
             (VIDEOS[g.id] ? '<div class="pdf-links"><h5>شرح الدرس</h5>' + videoList(g.id) + '</div>' : '') +
             '<ul class="exam-list">';
           items.forEach(function (e, i) {
-            html += '<li><a class="exam-link" href="#" data-g="' + g.id + '" data-i="' + i + '"' + (e.online ? ' data-online="1" data-ex="' + e.ex + '"' : '') + '><span class="exam-ico">📝</span><span>' + e.title + '</span><em>ابدأ الامتحان ←</em></a></li>';
+            stageHtml += '<li><a class="exam-link" href="#" data-g="' + g.id + '" data-i="' + i + '"' + (e.online ? ' data-online="1" data-ex="' + e.ex + '"' : '') + '><span class="exam-ico">📝</span><span>' + e.title + '</span><em>ابدأ الامتحان ←</em></a></li>';
           });
-          html += '</ul>' + (kind === 'exams' && PDFS[g.id] ? '<div class="pdf-links"><h5>ملفات PDF (الأسئلة والإجابات)</h5>' + pdfLinks(g.id, 'pdf-link') + '</div>' : '') + '</div>';
+          stageHtml += '</ul>' + (kind === 'exams' && PDFS[g.id] ? '<div class="pdf-links"><h5>ملفات PDF (الأسئلة والإجابات)</h5>' + pdfLinks(g.id, 'pdf-link') + '</div>' : '') + '</div>';
         } else {
-          html += '<div class="grade-box" id="' + g.id + '"><h4>' + g.name + '</h4>' +
+          stageHtml += '<div class="grade-box" id="' + g.id + '"><h4>' + g.name + '</h4>' +
             '<span class="soon-tag">قريباً</span><p>' + what + ' ' + g.name + ' ستضاف هنا قريباً.</p></div>';
         }
       }
     });
-    html += '</div>';
+    if (stageHtml) html += '<h3 class="stage-title"><span>' + s.icon + '</span> ' + s.name + '</h3><div class="grade-grid">' + stageHtml + '</div>';
   });
   el.innerHTML = html;
 })();
@@ -271,9 +305,13 @@ document.addEventListener('click', function (ev) {
   var host = document.getElementById('lessons');
   if (!host) return;
   var html = '';
+  var onlyL = onlyGrade();
+  var lead = '';
+  if (onlyL) lead = '<p class="filter-note">بتشوف <strong>' + ((findGrade(onlyL) || {}).name || onlyL) + '</strong> بس — <a href="' + location.pathname + '">عرض كل الصفوف</a></p>';
   STAGES.forEach(function (st) {
     var gradesHtml = '';
     st.grades.forEach(function (g) {
+      if (onlyL && g.id !== onlyL) return;
       var list = LESSONS[g.id] || [];
       if (!list.length) return;
       gradesHtml += '<div class="lesson-grade" id="lessons-' + g.id + '"><h4>' + g.name + '</h4><div class="lesson-grid">';
@@ -291,5 +329,5 @@ document.addEventListener('click', function (ev) {
     });
     if (gradesHtml) html += '<h3 class="stage-title"><span>' + st.icon + '</span> ' + st.name + '</h3>' + gradesHtml;
   });
-  host.innerHTML = html || '<p class="section-desc">الدروس هتتضاف هنا قريباً.</p>';
+  host.innerHTML = lead + (html || '<p class="section-desc">الدروس هتتضاف هنا قريباً.</p>');
 })();
