@@ -82,9 +82,9 @@ $('go').onclick=function(){
     S.code=c;S.name=n;msg('');
     var open=d.exams.filter(function(x){return x.state==='open'});
     if(open.length===1){begin(open[0].id,'');return;}
-    if(!open.length){var x=d.exams[0];
+    if(!open.length){var x=d.exams.filter(function(e){return e.state==='upcoming'})[0]||d.exams[0];
       if(x.state==='closed'){msg('جارٍ عرض نتيجتك...');findResult(c,n,d.exams,0);return;}
-      msg('الامتحان لسه ما بدأش. بيفتح الساعة '+cairo(x.opens_at)+' ويقفل الساعة '+cairo(x.closes_at)+' (بتوقيت القاهرة).');return;}
+      msg('لسه يا عم، مستعجل ليه؟ الامتحان بيفتح الساعة '+cairo(x.opens_at)+' (بتوقيت القاهرة).');return;}
     open.forEach(function(x){var b=el('button','btn btn-gold',x.title);b.style.marginTop='10px';b.onclick=function(){begin(x.id,'')};$('list').appendChild(b);});
   }).catch(function(){msg('حصلت مشكلة في الاتصال، حاولي تاني.');});
 };
@@ -95,7 +95,7 @@ function begin(id,tok){
   msg('جارٍ فتح الامتحان...');
   rpc('exam_start',{p_code:S.code,p_exam:id,p_name:S.name,p_token:tok||''}).then(function(d){
     if(!d||d.error||!d.ok){
-      if(d&&d.error==='not_open'){msg('الامتحان لسه ما بدأش. بيفتح الساعة '+cairo(d.opens_at)+' بتوقيت القاهرة.');return;}
+      if(d&&d.error==='not_open'){msg('لسه يا عم، مستعجل ليه؟ الامتحان بيفتح الساعة '+cairo(d.opens_at)+' (بتوقيت القاهرة).');return;}
       if(d&&d.error==='taken'){msg('جارٍ عرض نتيجتك...');findResult(S.code,S.name,[{id:id}],0);return;}
       msg((d&&ERR[d.error])||'حصلت مشكلة، حاولي تاني.');return;}
     S.token=d.token;S.qs=d.questions;S.closes=new Date(d.closes_at).getTime();S.off=new Date(d.now).getTime()-Date.now();S.name=d.name||S.name;
