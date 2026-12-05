@@ -38,6 +38,11 @@ var PDFS = {
 var VIDEOS = {
   m3: [{ t: 'شرح الدرس بالفيديو — الثورة العرابية وبداية الاحتلال البريطاني لمصر (الوحدة الرابعة، الدرس الأول)', u: 'lesson-orabi.html' }]
 };
+var LESSONS = {
+  m3: [
+    { title: 'الثورة العرابية وبداية الاحتلال البريطاني لمصر', unit: 'الوحدة الرابعة — الدرس الأول', img: '1-lesson-orabi-poster.jpg', url: 'lesson-orabi.html', note: 'شرح الدرس كامل بالفيديو — 9 دقائق، جودة عالية.' }
+  ]
+};
 function videoList(id) {
   var a = VIDEOS[id] || [], h = '';
   a.forEach(function (v) { h += '<a class="pdf-link" href="' + v.u + '">🎬 ' + v.t + '</a>'; });
@@ -80,6 +85,11 @@ var STAGES = [
       var a=document.createElement('a'); a.href='golden.html'; a.textContent='الطلاب الأوائل';
       var last=nav.querySelector('a[href="student.html"]');
       if(last&&last.nextSibling) nav.insertBefore(a,last.nextSibling); else nav.appendChild(a);
+    }
+    if(nav&&!nav.querySelector('a[href="lessons.html"]')){
+      var l=document.createElement('a'); l.href='lessons.html'; l.textContent='شرح الدروس';
+      var after=nav.querySelector('a[href="exams.html"]');
+      if(after&&after.nextSibling) nav.insertBefore(l,after.nextSibling); else nav.appendChild(l);
     }
     var cards=document.querySelector('.cards');
     if(cards&&!cards.querySelector('a[href="golden.html"]')){
@@ -254,4 +264,32 @@ document.addEventListener('click', function (ev) {
       brand.innerHTML = '<img class="brand-img" src="logo-mans.jpg" alt="Mr: MansourAtef Social Studies" style="display:block;height:clamp(42px,6.5vw,58px);width:clamp(42px,6.5vw,58px);border-radius:14px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,.35)">';
     }
   } catch (e) {}
+})();
+
+// ===== Lessons page (lessons.html): data-driven lesson cards per grade =====
+(function () {
+  var host = document.getElementById('lessons');
+  if (!host) return;
+  var html = '';
+  STAGES.forEach(function (st) {
+    var gradesHtml = '';
+    st.grades.forEach(function (g) {
+      var list = LESSONS[g.id] || [];
+      if (!list.length) return;
+      gradesHtml += '<div class="lesson-grade" id="lessons-' + g.id + '"><h4>' + g.name + '</h4><div class="lesson-grid">';
+      list.forEach(function (v) {
+        gradesHtml += '<article class="lesson-card">' +
+          '<a class="lesson-thumb" href="' + v.url + '"><img src="' + v.img + '" alt="' + v.title + '" loading="lazy"></a>' +
+          '<div class="lesson-body">' +
+          '<span class="lesson-unit">' + v.unit + '</span>' +
+          '<h5>' + v.title + '</h5>' +
+          '<p>' + v.note + '</p>' +
+          '<a class="lesson-btn" href="' + v.url + '">▶ اتفرج على الشرح</a>' +
+          '</div></article>';
+      });
+      gradesHtml += '</div></div>';
+    });
+    if (gradesHtml) html += '<h3 class="stage-title"><span>' + st.icon + '</span> ' + st.name + '</h3>' + gradesHtml;
+  });
+  host.innerHTML = html || '<p class="section-desc">الدروس هتتضاف هنا قريباً.</p>';
 })();
