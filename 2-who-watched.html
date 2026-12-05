@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>مين شاف الدروس | Mr: MansourAtef Social Studies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.ww-wrap{max-width:1100px;margin:0 auto}
+.ww-sub{color:var(--muted);line-height:1.9;margin:0 0 18px}
+.ww-gate{max-width:460px;margin:0 auto 20px;background:var(--panel);border:1px solid rgba(217,180,91,.35);border-radius:16px;padding:18px}
+.ww-gate label{display:block;color:var(--muted);font-size:.9rem;margin-bottom:8px}
+.ww-gate input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(217,180,91,.35);border-radius:10px;padding:10px 12px;color:#f4e7c3;font:inherit;direction:ltr;text-align:center}
+.ww-gate button{margin-top:12px;width:100%;background:linear-gradient(180deg,#e2c168,#c9a445);color:#231038;border:0;border-radius:10px;padding:10px;font:inherit;font-weight:800;cursor:pointer}
+.ww-msg{color:#ff9b9b;margin:10px 0 0;font-size:.9rem;text-align:center}
+.ww-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.ww-bar select,.ww-bar input{background:rgba(255,255,255,.06);border:1px solid rgba(217,180,91,.3);border-radius:10px;padding:8px 12px;color:#f4e7c3;font:inherit}
+.ww-bar .sp{flex:1}
+.ww-b{background:transparent;border:1px solid rgba(217,180,91,.5);color:var(--gold-soft);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+.ww-b:hover{background:rgba(217,180,91,.15)}
+.ww-b.gold{background:linear-gradient(180deg,#e2c168,#c9a445);color:#231038;border:0;font-weight:800}
+.ww-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.ww-tile{background:var(--panel);border:1px solid rgba(217,180,91,.25);border-radius:14px;padding:14px;text-align:center}
+.ww-tile .n{display:block;font-size:1.7rem;font-weight:900;color:var(--gold)}
+.ww-tile .l{color:var(--muted);font-size:.86rem}
+.ww-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.ww-table th,.ww-table td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.1);text-align:right;white-space:nowrap}
+.ww-table th{color:var(--muted);font-weight:700;font-size:.86rem;background:rgba(255,255,255,.03)}
+.ww-table td.nm{white-space:normal;font-weight:700}
+.ww-pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
+.ww-done{background:rgba(76,175,120,.18);color:#7ee2a8;border:1px solid rgba(76,175,120,.4)}
+.ww-part{background:rgba(217,180,91,.15);color:var(--gold-soft);border:1px solid rgba(217,180,91,.4)}
+.ww-scroll{overflow-x:auto;background:var(--panel);border:1px solid rgba(217,180,91,.22);border-radius:14px}
+.ww-h{color:var(--gold);font-size:1.05rem;margin:24px 0 10px}
+.ww-empty{color:var(--muted);padding:18px;text-align:center}
+@media(max-width:640px){.ww-sum{grid-template-columns:repeat(2,1fr)}}
+@media print{
+  header,footer,.ww-gate,.ww-bar,.no-print{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .ww-wrap{max-width:100%}
+  .ww-table th,.ww-table td{border-color:#999!important;color:#000!important;background:#fff!important}
+  .ww-tile{border-color:#999!important;background:#fff!important}
+  .ww-tile .n,.ww-h{color:#000!important}
+  .ww-scroll{border:0}
+  .ww-pill{border:1px solid #666!important;color:#000!important;background:#fff!important}
+  .ww-h{page-break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="geo-bg"></div>
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html"><img class="brand-img" src="logo-mans.jpg" alt="Mr: MansourAtef Social Studies" style="display:block;height:clamp(42px,6.5vw,58px);width:clamp(42px,6.5vw,58px);border-radius:14px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,.35)"></a>
+    <nav class="links">
+      <a href="index.html">الرئيسية</a>
+      <a href="exams.html">الامتحانات</a>
+      <a href="lessons.html">شرح الدروس</a>
+      <a href="reviews.html">المراجعات</a>
+      <a href="results.html">النتائج</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="ww-wrap">
+    <h1 class="section-title">مين شاف الدروس</h1>
+    <p class="ww-sub">الصفحة دي للأستاذ بس. اكتب كود المدرس عشان تشوف مين فتح الدرس، مين خلّصه، ومين فتحه وماكملش.</p>
+
+    <div class="ww-gate" id="gate">
+      <label for="code">كود المدرس</label>
+      <input id="code" type="password" autocomplete="off" placeholder="••••••••">
+      <button id="go">عرض المشاهدات</button>
+      <p class="ww-msg" id="msg"></p>
+    </div>
+
+    <div id="body" style="display:none">
+      <div class="ww-bar no-print">
+        <select id="flesson"><option value="">كل الدروس</option></select>
+        <select id="fday"><option value="">كل الأيام</option></select>
+        <input id="fname" placeholder="دوّر باسم طالب" autocomplete="off">
+        <span class="sp"></span>
+        <button class="ww-b" id="csv">تصدير CSV</button>
+        <button class="ww-b gold" id="pdf">طباعة / حفظ PDF</button>
+        <button class="ww-b" id="reload">تحديث</button>
+      </div>
+
+      <div class="ww-sum" id="sum"></div>
+
+      <h2 class="ww-h">الطلاب</h2>
+      <div class="ww-scroll">
+        <table class="ww-table" id="tbl">
+          <thead><tr><th>#</th><th>الاسم</th><th>الصف</th><th>الدرس</th><th>التاريخ</th><th>فتح الساعة</th><th>التقدم</th><th>الحالة</th></tr></thead>
+          <tbody id="rows"><tr><td colspan="8" class="ww-empty">مفيش مشاهدات لسه.</td></tr></tbody>
+        </table>
+      </div>
+
+      <h2 class="ww-h">مشاهدات من غير اسم</h2>
+      <div class="ww-scroll">
+        <table class="ww-table" id="tbl2">
+          <thead><tr><th>الدرس</th><th>التاريخ</th><th>عدد المشاهدات</th></tr></thead>
+          <tbody id="arows"><tr><td colspan="3" class="ww-empty">مفيش.</td></tr></tbody>
+        </table>
+      </div>
+      <p class="ww-sub" style="margin-top:14px;font-size:.85rem">المشاهدة بتتسجل مرة واحدة للطالب في اليوم لكل درس، مهما عمل تحديث للصفحة. الدرس بيتحسب «خلّصه» لما يتفرج على ٩٠٪ منه على الأقل.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <span class="foot-brand">Mr: MansourAtef Social Studies</span> — الدراسات الاجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا)
+</footer>
+<script>
+var URL_='https://hsgwpcoybwtwktkxkvgq.supabase.co',KEY='sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr';
+var LESSONS={'orabi-1':'الثورة العرابية — الوحدة الرابعة، الدرس الأول'};
+var GRADES={'m1':'أولى إعدادي','m2':'ثانية إعدادي','m3':'ثالثة إعدادي'};
+var code='',DATA={rows:[],anon:[]};
+
+function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML;}
+function api(fn,body){
+  return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json();});
+}
+function lessonName(id){return LESSONS[id]||id;}
+
+function load(){
+  var m=document.getElementById('msg');
+  m.textContent='جارٍ التحميل...';
+  api('views_report',{p_code:code,p_lesson:null}).then(function(d){
+    if(!d||d.error){m.textContent=(d&&d.error==='bad_code')?'الكود غلط.':'مش قادر أجيب البيانات، جرب تاني.';return;}
+    m.textContent='';
+    DATA.rows=d.rows||[];DATA.anon=d.anon||[];
+    document.getElementById('gate').style.display='none';
+    document.getElementById('body').style.display='block';
+    fillFilters();
+    paint();
+  }).catch(function(){m.textContent='حدث خطأ، جرب تاني.';});
+}
+
+function fillFilters(){
+  var ls=document.getElementById('flesson'),ds=document.getElementById('fday');
+  var lids={},days={};
+  DATA.rows.forEach(function(r){lids[r.lesson]=1;days[r.date]=1;});
+  DATA.anon.forEach(function(a){lids[a.lesson]=1;days[a.date]=1;});
+  var keepL=ls.value,keepD=ds.value;
+  ls.innerHTML='<option value="">كل الدروس</option>';
+  Object.keys(lids).forEach(function(id){ls.innerHTML+='<option value="'+esc(id)+'">'+esc(lessonName(id))+'</option>';});
+  ds.innerHTML='<option value="">كل الأيام</option>';
+  Object.keys(days).sort().reverse().forEach(function(d){ds.innerHTML+='<option value="'+esc(d)+'">'+esc(d)+'</option>';});
+  ls.value=keepL;ds.value=keepD;
+}
+
+function filtered(){
+  var L=document.getElementById('flesson').value,D=document.getElementById('fday').value,N=document.getElementById('fname').value.trim().toLowerCase();
+  return DATA.rows.filter(function(r){
+    if(L&&r.lesson!==L)return false;
+    if(D&&r.date!==D)return false;
+    if(N&&String(r.name).toLowerCase().indexOf(N)<0)return false;
+    return true;
+  });
+}
+function anonFiltered(){
+  var L=document.getElementById('flesson').value,D=document.getElementById('fday').value;
+  return DATA.anon.filter(function(a){return (!L||a.lesson===L)&&(!D||a.date===D);});
+}
+
+function paint(){
+  var rows=filtered(),anon=anonFiltered();
+  var done=rows.filter(function(r){return r.completed;}).length;
+  var anonTotal=anon.reduce(function(s,a){return s+(a.views||0);},0);
+  document.getElementById('sum').innerHTML=
+    '<div class="ww-tile"><span class="n">'+rows.length+'</span><span class="l">فتحوا الدرس</span></div>'+
+    '<div class="ww-tile"><span class="n">'+done+'</span><span class="l">خلّصوه</span></div>'+
+    '<div class="ww-tile"><span class="n">'+(rows.length-done)+'</span><span class="l">فتحوه وماكملوش</span></div>'+
+    '<div class="ww-tile"><span class="n">'+anonTotal+'</span><span class="l">مشاهدات من غير اسم</span></div>';
+
+  var tb=document.getElementById('rows');
+  if(!rows.length){tb.innerHTML='<tr><td colspan="8" class="ww-empty">مفيش مشاهدات مطابقة.</td></tr>';}
+  else{
+    tb.innerHTML=rows.map(function(r,i){
+      return '<tr><td>'+(i+1)+'</td><td class="nm">'+esc(r.name)+'</td><td>'+esc(GRADES[r.grade]||r.grade||'')+'</td>'+
+        '<td>'+esc(lessonName(r.lesson))+'</td><td>'+esc(r.date)+'</td><td>'+esc((r.opened||'').split(' ')[1]||'')+'</td>'+
+        '<td>'+esc(r.progress)+'%</td>'+
+        '<td>'+(r.completed?'<span class="ww-pill ww-done">خلّصه</span>':'<span class="ww-pill ww-part">ماكملش</span>')+'</td></tr>';
+    }).join('');
+  }
+  var ab=document.getElementById('arows');
+  if(!anon.length){ab.innerHTML='<tr><td colspan="3" class="ww-empty">مفيش.</td></tr>';}
+  else{ab.innerHTML=anon.map(function(a){
+    return '<tr><td>'+esc(lessonName(a.lesson))+'</td><td>'+esc(a.date)+'</td><td>'+esc(a.views)+'</td></tr>';
+  }).join('');}
+}
+
+function csv(){
+  var rows=filtered(),anon=anonFiltered();
+  var out=[['الاسم','الصف','الدرس','التاريخ','فتح الساعة','التقدم %','الحالة']];
+  rows.forEach(function(r){
+    out.push([r.name,GRADES[r.grade]||r.grade||'',lessonName(r.lesson),r.date,(r.opened||'').split(' ')[1]||'',r.progress,r.completed?'خلّصه':'ماكملش']);
+  });
+  out.push([]);
+  out.push(['مشاهدات من غير اسم']);
+  out.push(['الدرس','التاريخ','العدد']);
+  anon.forEach(function(a){out.push([lessonName(a.lesson),a.date,a.views]);});
+  var s='\ufeff'+out.map(function(r){return r.map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"';}).join(',');}).join('\r\n');
+  var b=new Blob([s],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(b);
+  a.download='مين-شاف-'+new Date().toISOString().slice(0,10)+'.csv';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+
+document.getElementById('go').onclick=function(){
+  code=document.getElementById('code').value.trim();
+  if(!code){document.getElementById('msg').textContent='اكتب الكود.';return;}
+  try{localStorage.setItem('teacher-code',code);}catch(e){}
+  load();
+};
+document.getElementById('flesson').onchange=paint;
+document.getElementById('fday').onchange=paint;
+document.getElementById('fname').oninput=paint;
+document.getElementById('csv').onclick=csv;
+document.getElementById('pdf').onclick=function(){window.print();};
+document.getElementById('reload').onclick=load;
+(function(){var s='';try{s=localStorage.getItem('teacher-code')||'';}catch(e){}
+  if(s){code=s;document.getElementById('code').value=s;load();}
+})();
+</script>
+</body>
+</html>
