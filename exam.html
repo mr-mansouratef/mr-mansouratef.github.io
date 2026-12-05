@@ -114,7 +114,7 @@ function render(title){
     var c=el('div','ex-q');
     if(q.img&&q.img!==lastImg){var im=el('img','ex-img');im.src=q.img;im.alt='خريطة';c.appendChild(im);}
     lastImg=q.img||'';
-    var t=el('div','qt');t.appendChild(el('span','qn',q.n+' -'));t.appendChild(document.createTextNode(q.q));c.appendChild(t);
+    var t=el('div','qt');t.appendChild(el('span','qn',(q.d||q.n)+' -'));t.appendChild(document.createTextNode(q.q));c.appendChild(t);
     if(q.u){c.appendChild(el('div','ex-note','صححي ما تحته خط: '+q.u));}
     var saved=S.ans[q.n];
     if(q.o){
@@ -162,7 +162,7 @@ function showResult(d){
   dn.appendChild(el('div','ex-big',d.auto+' من '+d.auto_total));
   var wr=(d.wrong||[]);
   if(wr.length){
-    dn.appendChild(el('div','ex-note','الأسئلة اللي غلطت فيها ('+wr.length+'): '+wr.join(' ، ')));
+    dn.appendChild(el('div','ex-note','الأسئلة اللي غلطت فيها ('+wr.length+'): '+wr.map(function(w){return w.g?(w.g+' — '+w.d):('سؤال '+w.d);}).join(' ، ')));
   }else{
     dn.appendChild(el('div','ex-note','كل الإجابات صح 👏'));
   }
@@ -170,7 +170,7 @@ function showResult(d){
     dn.appendChild(el('h3',null,'الإجابات الصحيحة'));
     d.correct.forEach(function(c){
       var b=el('div','ex-q');
-      b.appendChild(el('div','qt','سؤال '+c.n+': '+(c.q||'')));
+      b.appendChild(el('div','qt',(c.g?c.g+' — '+c.d:('سؤال '+c.d))+': '+(c.q||'')));
       b.appendChild(el('div','ex-note','الإجابة الصحيحة: '+(c.a||'')));
       dn.appendChild(b);
     });
