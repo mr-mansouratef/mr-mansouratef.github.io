@@ -35,6 +35,14 @@ var PDFS = {
        { t: 'امتحان الدرس الثاني - الوحدة الرابعة - نموذج ٢ (الأسئلة)', f: 'امتحان-الدرس-الثاني-الوحدة-الرابعة-نموذج-٢.pdf' },
        { t: 'نموذج إجابة امتحان الدرس الثاني - الوحدة الرابعة - نموذج ٢', f: 'إجابات-امتحان-الدرس-الثاني-الوحدة-الرابعة-نموذج-٢.pdf' }]
 };
+var VIDEOS = {
+  m3: [{ t: 'شرح الدرس بالفيديو — الثورة العرابية وبداية الاحتلال البريطاني لمصر (الوحدة الرابعة، الدرس الأول)', u: 'lesson-orabi.html' }]
+};
+function videoList(id) {
+  var a = VIDEOS[id] || [], h = '';
+  a.forEach(function (v) { h += '<a class="pdf-link" href="' + v.u + '">🎬 ' + v.t + '</a>'; });
+  return h;
+}
 function onlineList(g) {
   var h = '';
   (g.exams || []).forEach(function (e, i) {
@@ -97,7 +105,9 @@ var STAGES = [
         var what = kind === 'exams' ? 'امتحانات' : 'مراجعات';
         var items = kind === 'exams' ? (g.exams || []) : [];
         if (items.length) {
-          html += '<div class="grade-box" id="' + g.id + '"><h4>' + g.name + '</h4><ul class="exam-list">';
+          html += '<div class="grade-box" id="' + g.id + '"><h4>' + g.name + '</h4>' +
+            (VIDEOS[g.id] ? '<div class="pdf-links"><h5>شرح الدرس</h5>' + videoList(g.id) + '</div>' : '') +
+            '<ul class="exam-list">';
           items.forEach(function (e, i) {
             html += '<li><a class="exam-link" href="#" data-g="' + g.id + '" data-i="' + i + '"' + (e.online ? ' data-online="1" data-ex="' + e.ex + '"' : '') + '><span class="exam-ico">📝</span><span>' + e.title + '</span><em>ابدأ الامتحان ←</em></a></li>';
           });
