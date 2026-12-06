@@ -286,11 +286,14 @@ if (!seen[gid]) seen[gid] = cached(gid, function () { return fetch('https://hsgw
 method: 'POST', headers: { 'apikey': 'sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr', 'Authorization': 'Bearer sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr', 'Content-Type': 'application/json' },
 body: JSON.stringify({ p_code: CODES[gid] }) }); }).then(function (r) { return r.json(); }).then(function (d) { csave(gid, d); return d; }).catch(function () { return null; });
 seen[gid].then(function (d) {
+var apply = function () {
 var x = d && d.exams && d.exams.filter(function (e) { return e.id === id; })[0];
 var em = a.querySelector('em'); if (!x || !em) return;
 if (x.state === 'open') em.textContent = 'مفتوح الآن، ابدأ ←';
 else if (x.state === 'upcoming') em.textContent = 'بيفتح الساعة ' + t(x.opens_at) + ' (لسه مقفول)';
 else em.textContent = 'اتقفل (انتهى وقته)';
+};
+apply(); setTimeout(apply, 300); setTimeout(apply, 1200);
 });
 });
 })();
