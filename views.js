@@ -9,7 +9,7 @@
   var CFG = window.LESSON_VIEW || {};
   var LESSON = CFG.id || 'orabi-1';
   var GRADE = CFG.grade || 'm3';
-  var maxPos = 0, lastPost = 0;
+  var maxPos = 0, lastPost = 0, lastPct = -1;
 
   function rpc(fn, body, keep) {
     try {
@@ -56,6 +56,7 @@
     tick();
     var nm = ls('lw-name').trim();
     var progress = pct();
+    if (!keep && progress === lastPct && Date.now() - lastPost < 60000) return;
     var body = {
       p_name: nm, p_grade: GRADE, p_lesson: LESSON,
       p_progress: progress, p_seconds: Math.round(maxPos), p_completed: progress >= 90
@@ -67,6 +68,7 @@
       lss(k, '1');
     }
     lastPost = Date.now();
+    lastPct = progress;
     rpc('log_lesson_view', body, keep);
   }
 
@@ -131,11 +133,11 @@
 
     setInterval(function () {
       tick();
-      if (Date.now() - lastPost < 25000) return;
+      if (Date.now() - lastPost < 60000) return;
       var v = document.querySelector('video.layer.on') || document.querySelector('video');
       if (v && v.paused) return;
       send(false);
-    }, 5000);
+    }, 15000);
 
     Array.prototype.forEach.call(document.querySelectorAll('video'), function (v) {
       v.addEventListener('pause', function () { send(false); });
