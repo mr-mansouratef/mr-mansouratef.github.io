@@ -44,9 +44,10 @@
   <div class='ex-wrap'>
     <h1 class='section-title'>الامتحان الإلكتروني</h1>
     <div id='login' class='card' style='max-width:520px;margin:0 auto 24px;'>
-      <p class='ex-note' style='margin-bottom:12px'>اكتب كود صفك واسمك الكامل زي ما هو متسجل عند أ. منصور. معاك محاولة واحدة بس، ومش هتقدر تدخل الامتحان تاني بعد التسليم.</p>
-      <div class='field'><input id='code' type='text' dir='ltr' placeholder='كود الصف' autocomplete='off' autocapitalize='characters'></div>
-      <div class='field' style='margin-top:10px;'><input id='nm' type='text' placeholder='الاسم (اسمك الأول والثاني على الأقل)' autocomplete='off'></div>
+      <p class='ex-note' style='margin-bottom:12px'>اكتب كودك اللي معاك من أ. منصور. لو لسه مفيش كود ليك، اكتب كود صفك واسمك الكامل زي ما هو متسجل عند أ. منصور. معاك محاولة واحدة بس، ومش هتقدر تدخل الامتحان تاني بعد التسليم.</p>
+      <div class='field'><input id='code' type='text' dir='ltr' placeholder='كودك' autocomplete='off' autocapitalize='characters'></div>
+      <p id='stu' class='ex-note' style='display:none;margin-top:8px'></p>
+      <div class='field' id='nmw' style='margin-top:10px;'><input id='nm' type='text' placeholder='الاسم (اسمك الأول والثاني على الأقل)' autocomplete='off'></div>
       <button class='btn btn-gold' id='go' style='margin-top:12px;'>دخول الامتحان</button>
       <p id='msg' class='ex-err'></p>
       <div id='list'></div>
@@ -61,7 +62,7 @@
 <script>
 var URL_='https://hsgwpcoybwtwktkxkvgq.supabase.co',KEY='sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr';
 var $=function(i){return document.getElementById(i)};
-var S={code:'',name:'',examId:'',token:'',qs:[],ans:{},closes:0,off:0,timer:null,submitting:false,finished:false};
+var S={code:'',name:'',examId:'',token:'',qs:[],ans:{},closes:0,off:0,timer:null,submitting:false,finished:false,stu:null};
 function rpc(fn,body){return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()});}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 function cairo(t){return new Date(t).toLocaleTimeString('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit'});}
@@ -72,20 +73,65 @@ try{var _c=localStorage.getItem('exam-code');if(_c)document.getElementById('code
 function msg(t){$('msg').textContent=t||'';}
 function save(){try{localStorage.setItem('exam-'+S.examId,JSON.stringify({code:S.code,name:S.name,token:S.token,ans:S.ans}));}catch(e){}}
 
+function showStu(n,g){var st=$('stu');if(!st)return;st.textContent='هتدخل باسم: '+n+' — '+g;st.style.display='block';}
+function hideStu(){var st=$('stu');if(st)st.style.display='none';}
+var _rc=0,_rt=null;
+function tryCode(){
+  var c=$('code').value.trim();
+  if(_rt)clearTimeout(_rt);
+  if(c.length<4){S.stu=null;$('nmw').style.display='';hideStu();return;}
+  _rt=setTimeout(function(){
+    var my=++_rc;
+    rpc('exam_info_student',{p_code:c}).then(function(d){
+      if(my!==_rc)return;
+      if(d&&d.ok&&d.name){S.stu={name:d.name,grade:d.grade,exams:d.exams||[]};$('nm').value=d.name;$('nmw').style.display='none';showStu(d.name,d.grade);}
+      else{S.stu=null;$('nmw').style.display='';hideStu();}
+    }).catch(function(){});
+  },450);
+}
+$('code').addEventListener('input',tryCode);
+$('code').addEventListener('change',tryCode);
+function pick(x){S.code=x.grade_code||S.code;begin(x.id,'');}
+function findResultAny(exs,name,i){
+  if(i>=exs.length){msg('مفيش نتيجة متسجلة بالكود ده.');return;}
+  rpc('exam_result',{p_code:exs[i].grade_code||S.code,p_exam:exs[i].id,p_name:name}).then(function(r){
+    if(r&&r.ok){msg('');showResult(r);return;}
+    findResultAny(exs,name,i+1);
+  }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
+}
+function showExams(c,n,d){
+  var exs=(d.exams||[]).map(function(x){x.grade_code=x.grade_code||c;return x;});
+  S.name=n;msg('');
+  var open=exs.filter(function(x){return x.state==='open'});
+  if(open.length===1){pick(open[0]);return;}
+  if(!open.length){
+    var up=exs.filter(function(x){return x.state==='upcoming'})[0];
+    var cl=exs.filter(function(x){return x.state==='closed'})[0];
+    if(up){msg('لسه يا عم، مستعجل ليه؟ الامتحان بيفتح الساعة '+cairo(up.opens_at)+' (بتوقيت القاهرة).');return;}
+    if(cl){msg('جارٍ عرض نتيجتك...');findResultAny(exs,n,0);return;}
+    msg('مفيش امتحانات متاحة دلوقتي.');return;
+  }
+  open.forEach(function(x){var b=el('button','btn btn-gold',x.title);b.style.marginTop='10px';b.onclick=function(){pick(x)};$('list').appendChild(b);});
+}
 $('go').onclick=function(){
   var c=$('code').value.trim(),n=$('nm').value.trim().replace(/\s+/g,' ');
-  if(!c){msg('اكتب كود الصف');return;} if(n.length<6||n.indexOf(' ')<0){msg(ERR.bad_name);return;}
+  if(!c){msg('اكتب كودك');return;}
   msg('جارٍ التحميل...');$('list').innerHTML='';
-  rpc('exam_info',{p_code:c}).then(function(d){
-    if(d&&d.locked){msg(ERR.locked);return;}
-    if(!d||!d.exams){msg(ERR.bad_code);return;}
-    S.code=c;S.name=n;msg('');
-    var open=d.exams.filter(function(x){return x.state==='open'});
-    if(open.length===1){begin(open[0].id,'');return;}
-    if(!open.length){var x=d.exams.filter(function(e){return e.state==='upcoming'})[0]||d.exams[0];
-      if(x.state==='closed'){msg('جارٍ عرض نتيجتك...');findResult(c,n,d.exams,0);return;}
-      msg('لسه يا عم، مستعجل ليه؟ الامتحان بيفتح الساعة '+cairo(x.opens_at)+' (بتوقيت القاهرة).');return;}
-    open.forEach(function(x){var b=el('button','btn btn-gold',x.title);b.style.marginTop='10px';b.onclick=function(){begin(x.id,'')};$('list').appendChild(b);});
+  if(S.stu&&S.stu.exams){showExams(null,n||S.stu.name,S.stu);return;}
+  rpc('exam_info_student',{p_code:c}).then(function(sd){
+    if(sd&&sd.locked){msg(ERR.locked);return;}
+    if(sd&&sd.ok&&sd.name){
+      S.stu={name:sd.name,grade:sd.grade,exams:sd.exams||[]};
+      $('nm').value=sd.name;$('nmw').style.display='none';showStu(sd.name,sd.grade);
+      showExams(null,sd.name,S.stu);return;
+    }
+    if(n.length<6||n.indexOf(' ')<0){msg('الكود مش صح، راجع الكود مع مدرسك');return;}
+    S.stu=null;
+    rpc('exam_info',{p_code:c}).then(function(d){
+      if(d&&d.locked){msg(ERR.locked);return;}
+      if(!d||!d.exams){msg(ERR.bad_code);return;}
+      showExams(c,n,d);
+    }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
   }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
 };
 function begin(id,tok){
