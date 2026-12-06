@@ -130,7 +130,7 @@ fetch(SB+'/rest/v1/rpc/golden_auto',{method:'POST',headers:{'apikey':AK,'Authori
      }
      rows.forEach(function(r){
        var sc=Number(r.score);
-       if(cur===null || sc!==prev){ no++; flush(); cur=no; names=[]; mark=scoreTxt(G.grade,sc); prev=sc; }
+       if(cur===null || sc!==prev){ no++; if(no>3) return; flush(); cur=no; names=[]; mark=scoreTxt(G.grade,sc); prev=sc; }
        names.push(r.name);
      });
      flush();
