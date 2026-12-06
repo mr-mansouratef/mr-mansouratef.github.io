@@ -107,13 +107,19 @@ function render(d){
   document.getElementById('sum').innerHTML=
     box(tot,'طالب دخل الامتحان')+box(sub,'سلّم وخلّص')+box(tot-sub,'لسه جوه الامتحان');
   var h='';
-  d.exams.forEach(function(e){
+  var exs=d.exams.slice().sort(function(a,b){
+    var A=a.closes_at?Date.parse(a.closes_at):0,B=b.closes_at?Date.parse(b.closes_at):0;
+    if(A!==B)return B-A;
+    return String(a.grade||'').localeCompare(String(b.grade||''),'ar');
+  });
+  exs.forEach(function(e){
     var rows=by[e.id]||[];
     if(!rows.length)return;
     var s=rows.filter(function(a){return a.submitted;});
     var inside=rows.filter(function(a){return !a.submitted;});
     h+="<div class='rs-ex'>"+esc(e.grade)+' — '+esc(e.title)+"</div>";
-    h+="<div class='rs-sub'>دخل "+rows.length+' · سلّم '+s.length+' · لسه جوه '+inside.length+'</div>';
+    var dt=fmtDate(e.closes_at);
+    h+="<div class='rs-sub'>"+(dt?dt+' · ':'')+"دخل "+rows.length+' · سلّم '+s.length+' · لسه جوه '+inside.length+'</div>';
     h+="<table class='rs-t'><thead><tr><th>#</th><th>الاسم</th><th>الحالة</th><th>الآلي</th><th>المقالي</th><th>الإجمالي</th><th></th></tr></thead><tbody>";
     var i=0,rank=0,prevTot=null;
     function totOf(x){return (x.auto||0)+(x.manual==null?0:Number(x.manual));}
@@ -137,6 +143,15 @@ function render(d){
   Array.prototype.forEach.call(document.querySelectorAll('.rs-b'),function(b){
     b.addEventListener('click',function(){openAnswers(b.getAttribute('data-a'));});
   });
+}
+function fmtDate(s){
+  if(!s)return '';
+  var d=new Date(s); if(isNaN(d.getTime()))return '';
+  try{
+    var x=d.toLocaleDateString('ar-EG',{timeZone:'Africa/Cairo',day:'numeric',month:'long',year:'numeric'});
+    if(x)return x;
+  }catch(e){}
+  return d.toISOString().slice(0,10);
 }
 function box(n,l){return "<div class='rs-box'><b>"+n+'</b><span>'+l+'</span></div>';}
 function openAnswers(id){
