@@ -100,28 +100,24 @@ Object.keys(BOYS).forEach(function(k){BOYS_N[gnorm(k)]=1;});
 function isGirl(n){ var k=gnorm(n); if(GIRLS_N[k]) return true; if(BOYS_N[k]) return false; return false; }
 
 function rname(r){ return r===1?'الأول':(r===2?'التاني':(r===3?'التالت':String(r))); }
-fetch(SB+'/rest/v1/rpc/golden_list',{method:'POST',headers:{'apikey':AK,'Authorization':'Bearer '+AK,'Content-Type':'application/json'},body:'{}'})
+fetch(SB+'/rest/v1/rpc/golden_auto',{method:'POST',headers:{'apikey':AK,'Authorization':'Bearer '+AK,'Content-Type':'application/json'},body:'{}'})
  .then(function(r){return r.json();})
- .then(function(rows){
+ .then(function(grades){
    var el=document.getElementById('list');
-   if(!Array.isArray(rows)||!rows.length){el.innerHTML="<li class='gs-empty'>القائمة لسه فاضية. أول ما تتنشر أسماء الأوائل هتلاقيها هنا.</li>";return;}
-   var by={};
-   rows.forEach(function(r){ (by[r.grade]=by[r.grade]||[]).push(r); });
-   var grades=Object.keys(by).sort(function(a,b){
-     var ia=ORDER.indexOf(a), ib=ORDER.indexOf(b);
+   if(!Array.isArray(grades)||!grades.length){el.innerHTML="<li class='gs-empty'>القائمة لسه فاضية. أول ما تتنشر أسماء الأوائل هتلاقيها هنا.</li>";return;}
+   var ord=grades.slice().sort(function(a,b){
+     var ia=ORDER.indexOf(a.grade), ib=ORDER.indexOf(b.grade);
      if(ia<0) ia=98; if(ib<0) ib=98;
      if(ia!==ib) return ia-ib;
-     return String(a).localeCompare(String(b),'ar');
+     return String(a.grade).localeCompare(String(b.grade),'ar');
    });
    var h='';
-   grades.forEach(function(g){
-     var list=by[g].slice().sort(function(a,b){
-       var A=(a.rank==null?9999:Number(a.rank)),B=(b.rank==null?9999:Number(b.rank));
-       if(A!==B) return A-B;
-       return (Number(a.position)||0)-(Number(b.position)||0);
-     });
-     h+="<li class='gs-sec'><div class='gs-sec-h'>"+esc(g)+"</div><ul class='gs-sub'>";
-     var cur=null, names=[], mark=null;
+   ord.forEach(function(G){
+     var rows=(G.rows||[]).slice();
+     h+="<li class='gs-sec'><div class='gs-sec-h'>"+esc(G.grade)+"</div>";
+     h+="<div class='gs-ex' style='font-size:.85rem;opacity:.8;margin:-6px 0 10px'>آخر امتحان: "+esc(G.title||G.exam||'')+"</div>";
+     h+="<ul class='gs-sub'>";
+     var cur=null, names=[], mark=null, prev=null, no=0;
      function flush(){
        if(cur===null) return;
        var gs=[], bs=[];
@@ -132,9 +128,9 @@ fetch(SB+'/rest/v1/rpc/golden_list',{method:'POST',headers:{'apikey':AK,'Authori
        if(bs.length) inner+="<div class='gs-grp'><div class='gs-gl'>الأولاد</div><div class='gs-nl'>"+line(bs)+"</div></div>";
        h+="<li class='gs-r r"+cur+"'><div class='gs-b'>"+cur+"</div><div><div class='gs-sc'>المركز "+rname(cur)+(mark?' — '+mark:'')+"</div><div class='gs-nm'>"+inner+"</div></div></li>";
      }
-     list.forEach(function(r){
-       var rk=(r.rank==null?0:Number(r.rank));
-       if(rk!==cur){ flush(); cur=rk; names=[]; mark=scoreTxt(g,r.mark); }
+     rows.forEach(function(r){
+       var sc=Number(r.score);
+       if(cur===null || sc!==prev){ no++; flush(); cur=no; names=[]; mark=scoreTxt(G.grade,sc); prev=sc; }
        names.push(r.name);
      });
      flush();
