@@ -47,7 +47,7 @@
       <p class='ex-note' style='margin-bottom:12px'>اكتب كودك اللي معاك من أ. منصور. لو لسه مفيش كود ليك، اكتب كود صفك واسمك الكامل زي ما هو متسجل عند أ. منصور. معاك محاولة واحدة بس، ومش هتقدر تدخل الامتحان تاني بعد التسليم.</p>
       <div class='field'><input id='code' type='text' dir='ltr' placeholder='كودك' autocomplete='off' autocapitalize='characters'></div>
       <p id='stu' class='ex-note' style='display:none;margin-top:8px'></p>
-      <div class='field' id='nmw' style='margin-top:10px;'><input id='nm' type='text' placeholder='الاسم (اسمك الأول والثاني على الأقل)' autocomplete='off'></div>
+      <div class='field' id='nmw' style='margin-top:10px;display:none;'><input id='nm' type='text' placeholder='الاسم (اسمك الأول والثاني على الأقل)' autocomplete='off'></div>
       <button class='btn btn-gold' id='go' style='margin-top:12px;'>دخول الامتحان</button>
       <p id='msg' class='ex-err'></p>
       <div id='list'></div>
@@ -79,13 +79,13 @@ var _rc=0,_rt=null;
 function tryCode(){
   var c=$('code').value.trim();
   if(_rt)clearTimeout(_rt);
-  if(c.length<4){S.stu=null;$('nmw').style.display='';hideStu();return;}
+  if(c.length<8){S.stu=null;$('nmw').style.display=S.nameMode?'':'none';hideStu();return;}
   _rt=setTimeout(function(){
     var my=++_rc;
     rpc('exam_info_student',{p_code:c}).then(function(d){
       if(my!==_rc)return;
       if(d&&d.ok&&d.name){S.stu={name:d.name,grade:d.grade,exams:d.exams||[]};$('nm').value=d.name;$('nmw').style.display='none';showStu(d.name,d.grade);}
-      else{S.stu=null;$('nmw').style.display='';hideStu();}
+      else{S.stu=null;$('nmw').style.display=S.nameMode?'':'none';hideStu();}
     }).catch(function(){});
   },450);
 }
@@ -125,11 +125,11 @@ $('go').onclick=function(){
       $('nm').value=sd.name;$('nmw').style.display='none';showStu(sd.name,sd.grade);
       showExams(null,sd.name,S.stu);return;
     }
-    if(n.length<6||n.indexOf(' ')<0){msg('الكود مش صح، راجع الكود مع مدرسك');return;}
     S.stu=null;
     rpc('exam_info',{p_code:c}).then(function(d){
       if(d&&d.locked){msg(ERR.locked);return;}
-      if(!d||!d.exams){msg(ERR.bad_code);return;}
+      if(!d||!d.exams){S.nameMode=false;$('nmw').style.display='none';msg('الكود مش صح، راجع الكود مع مدرسك');return;}
+      if(!S.nameMode||n.length<6||n.indexOf(' ')<0){S.nameMode=true;$('nmw').style.display='';msg(n?'اكتب اسمك كامل (كلمتين على الأقل) وادخل تاني.':'اكتب اسمك كامل وادخل تاني.');return;}
       showExams(c,n,d);
     }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
   }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
