@@ -281,21 +281,37 @@ document.addEventListener('click', function (ev) {
 (function () {
   var links = document.querySelectorAll('a.exam-link[data-online]');
   if (!links.length || typeof fetch === 'undefined') return;
-  var seen = {};
-  function t(x) { return new Date(x).toLocaleTimeString('ar-EG', { timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit' }); }
+  var byG = {}, order = [];
   Array.prototype.forEach.call(links, function (a) {
-    var gid = a.getAttribute('data-g'), id = a.getAttribute('data-ex');
-    if (!seen[gid]) seen[gid] = fetch('https://hsgwpcoybwtwktkxkvgq.supabase.co/rest/v1/rpc/exam_info', {
-      method: 'POST', headers: { 'apikey': 'sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr', 'Authorization': 'Bearer sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr', 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_code: CODES[gid] }) }).then(function (r) { return r.json(); }).catch(function () { return null; });
-    seen[gid].then(function (d) {
-      var x = d && d.exams && d.exams.filter(function (e) { return e.id === id; })[0];
-      var em = a.querySelector('em'); if (!x || !em) return;
-      if (x.state === 'open') em.textContent = 'مفتوح الآن، ابدأ ←';
-      else if (x.state === 'upcoming') em.textContent = 'بيفتح الساعة ' + t(x.opens_at) + ' (لسه مقفول)';
-      else em.textContent = 'اتقفل (انتهى وقته)';
-    });
+    var g = a.getAttribute('data-g');
+    if (!byG[g]) { byG[g] = []; order.push(g); }
+    byG[g].push(a);
   });
+  var codes = {};
+  order.forEach(function (g) { codes[g] = CODES[g]; });
+  function t(x) { return new Date(x).toLocaleTimeString('ar-EG', { timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit' }); }
+  function applyAll(grades) {
+    order.forEach(function (g) {
+      var d = grades[g] || {}, list = d.exams || [];
+      byG[g].forEach(function (a) {
+        var id = a.getAttribute('data-ex');
+        var x = null;
+        for (var i = 0; i < list.length; i++) { if (list[i].id === id) { x = list[i]; break; } }
+        var em = a.querySelector('em'); if (!x || !em) return;
+        if (x.state === 'open') em.textContent = 'مفتوح الآن، ابدأ ←';
+        else if (x.state === 'upcoming') em.textContent = 'بيفتح الساعة ' + t(x.opens_at) + ' (لسه مقفول)';
+        else em.textContent = 'اتقفل (انتهى وقته)';
+      });
+    });
+  }
+  // طلب واحد لكل الصفوف بدل طلب لكل صف
+  fetch('https://hsgwpcoybwtwktkxkvgq.supabase.co/rest/v1/rpc/exam_status_all', {
+    method: 'POST', headers: { 'apikey': 'sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr', 'Authorization': 'Bearer sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_codes: codes }) }).then(function (r) { return r.json(); }).then(function (res) {
+      var grades = (res && res.grades) || {};
+      applyAll(grades);
+      if (document.readyState !== 'complete') window.addEventListener('load', function () { applyAll(grades); });
+    }).catch(function () {});
 })();
 
 // ===== Site branding: header logo + page icons =====
