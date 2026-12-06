@@ -290,18 +290,67 @@ document.addEventListener('click', function (ev) {
   var codes = {};
   order.forEach(function (g) { codes[g] = CODES[g]; });
   function t(x) { return new Date(x).toLocaleTimeString('ar-EG', { timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit' }); }
+  // قسمين جوه كل صف: امتحانات جديدة (شغال/جاي) وامتحانات سابقة (مقفول)
+  function exHost(box) {
+    var h = null, k;
+    for (k = 0; k < box.children.length; k++) {
+      if (box.children[k].className && (' ' + box.children[k].className + ' ').indexOf(' ex-sections ') >= 0) { h = box.children[k]; break; }
+    }
+    if (h) return h;
+    var ul = box.querySelector('ul.exam-list');
+    if (!ul) return null;
+    h = document.createElement('div');
+    h.className = 'ex-sections';
+    box.insertBefore(h, ul);
+    h.appendChild(ul);
+    return h;
+  }
+  function splitBox(box) {
+    var h = exHost(box);
+    if (!h) return;
+    var lis = [].slice.call(h.querySelectorAll('li'));
+    if (!lis.length) return;
+    var fresh = [], old = [];
+    lis.forEach(function (li) {
+      var a = li.querySelector('a.exam-link');
+      if (!a) return;
+      var st = a.getAttribute('data-state');
+      if (st === 'open' || st === 'upcoming') fresh.push(li);
+      else if (st === 'closed') old.push(li);
+      else if (a.getAttribute('data-closed') === '1') old.push(li);
+      else fresh.push(li);
+    });
+    h.innerHTML = '';
+    function mk(title, arr) {
+      if (!arr.length) return;
+      var w = document.createElement('div'); w.className = 'ex-sec';
+      var tt = document.createElement('h5'); tt.className = 'ex-sec-h'; tt.textContent = title;
+      var u = document.createElement('ul'); u.className = 'exam-list';
+      arr.forEach(function (li) { u.appendChild(li); });
+      w.appendChild(tt); w.appendChild(u);
+      h.appendChild(w);
+    }
+    mk('امتحانات جديدة', fresh);
+    mk('امتحانات سابقة', old);
+  }
+  try { window.__examSplit = splitBox; } catch (e) {}
   function applyAll(grades) {
     order.forEach(function (g) {
       var d = grades[g] || {}, list = d.exams || [];
+      var boxes = [];
       byG[g].forEach(function (a) {
         var id = a.getAttribute('data-ex');
         var x = null;
         for (var i = 0; i < list.length; i++) { if (list[i].id === id) { x = list[i]; break; } }
+        if (x) a.setAttribute('data-state', x.state);
+        var b = a.closest ? a.closest('.grade-box') : null;
+        if (b && boxes.indexOf(b) < 0) boxes.push(b);
         var em = a.querySelector('em'); if (!x || !em) return;
         if (x.state === 'open') em.textContent = 'مفتوح الآن، ابدأ ←';
         else if (x.state === 'upcoming') em.textContent = 'بيفتح الساعة ' + t(x.opens_at) + ' (لسه مقفول)';
         else em.textContent = 'اتقفل (انتهى وقته)';
       });
+      boxes.forEach(splitBox);
     });
   }
   // طلب واحد لكل الصفوف بدل طلب لكل صف
