@@ -115,6 +115,10 @@
   <section class="mcard hidden" id="modCard">
     <h2>لوحة المشرف</h2>
     <p class="who-line">انت داخل كـ <b>أ. منصور</b> — مشرف على شاتات كل الأقسام.</p>
+    <div class="mod-head" style="margin-top:8px">
+      <b style="font-size:.9rem">إعدادات الكود</b>
+      <button class="btn btn-ghost" type="button" id="chgBtn">غيّر كود المعلم</button>
+    </div>
     <div class="chips" id="secList"></div>
     <div id="modBody" class="hidden">
       <div class="mod-head">
@@ -257,6 +261,8 @@
       api("verify", { code: code }).then(function(v){
         $("go").disabled = false;
         if (v && v.ok){ mod.code = code; showMod(); return; }
+        if (v && v.error === "not_setup"){ notice("كود المعلم لسه متظبطش. أ. منصور هيظبطه."); return; }
+        if (v && v.error === "rate_limited"){ notice("محاولات كتير غلط. استنى ٥ دقايق وجرّب تاني."); return; }
         notice((d && d.message) ? d.message : "الكود مش صح.");
       }).catch(function(){
         $("go").disabled = false;
@@ -431,6 +437,20 @@
       box.appendChild(row);
     });
   }
+
+  $("chgBtn").addEventListener("click", function(){
+    var a = prompt("اكتب كود المعلم الجديد (٦ حروف أو أرقام على الأقل):");
+    if (a === null) return;
+    a = a.trim();
+    if (a.length < 6){ notice("الكود لازم ٦ حروف أو أرقام على الأقل."); return; }
+    var b = prompt("اكتب الكود الجديد تاني للتأكيد:");
+    if (b === null) return;
+    if (a !== String(b).trim()){ notice("الكودين مش زي بعض."); return; }
+    tApi("tchat_change_code", { new_code: a }).then(function(r){
+      if (r && r.ok){ mod.code = a; alert("تم. كود المعلم اتغيّر — استخدم الكود الجديد من دلوقتي."); }
+      else notice((r && r.message) ? r.message : "الكود متغيّرش.");
+    }).catch(function(){ notice("مش قادر أوصل للسيرفر."); });
+  });
 
   $("mSend").addEventListener("submit", function(e){
     e.preventDefault();
