@@ -86,7 +86,8 @@ var STAGES = [
     { id: 'p5', name: 'الصف الخامس الابتدائي', exams: [
       { title: 'امتحان أونلاين — الدرس الرابع - الوحدة الأولى (النباتات الطبيعية والحيوانات البرية)', url: 'exam.html', online: true, ex: 'p5-u1l4' } ] },
     { id: 'p6', name: 'الصف السادس الابتدائي', exams: [
-      { title: 'امتحان أونلاين — الدرس الثالث - الوحدة الثالثة (وطننا العربي: المناخ والنبات الطبيعي)', url: 'exam.html', online: true, ex: 'p6-u3l3' } ] } ] },
+      { title: 'امتحان أونلاين — الدرس الثالث - الوحدة الثالثة (وطننا العربي: المناخ والنبات الطبيعي)', url: 'exam.html', online: true, ex: 'p6-u3l3' },
+      { title: 'امتحان أونلاين — الدرس الرابع - الوحدة الأولى (التحديات البيئية في وطننا العربي) — ٣٠ سؤال اختيار من متعدد', url: 'exam.html', online: true, ex: 'p6-u1l4v31' } ] } ] },
   { id: 'prep', name: 'المرحلة الإعدادية', icon: '📘', grades: [
     { id: 'm1', name: 'الصف الأول الإعدادي', exams: [
       { title: 'امتحان أونلاين — الدرس الأول - الوحدة الأولى (قارتنا إفريقيا)', url: 'exam.html', online: true, ex: 'p1-u1l1' },
@@ -424,5 +425,20 @@ document.addEventListener('click', function (ev) {
   host.innerHTML = lead + (html || '<p class="section-desc">الدروس هتتضاف هنا قريباً.</p>');
 })();
 
-
-
+// ===== إشعار امتحانات بكرة (٨ ديسمبر ٦-١٠ م). بيختفي أوتوماتيك بعد ما الامتحانات تقفل =====
+(function () {
+  try {
+    var CLOSE = new Date('2026-12-08T22:00:00+02:00').getTime();
+    if (Date.now() >= CLOSE) return;
+    var host = document.querySelector('main') || document.body;
+    var box = document.createElement('div');
+    box.className = 'exam-notice';
+    box.setAttribute('role', 'status');
+    box.textContent = "إعلان هام — امتحان النهاردة اتلغى، وهيتعاد بكرة الثلاثاء ٨ ديسمبر من ٦ لـ ١٠ بالليل: السادس الابتدائي (الدرس الرابع: التحديات البيئية في وطننا العربي، ٣٠ سؤال)، الأول الإعدادي (الدرس الثالث، الوحدة الأولى، ٥٠ سؤال)، الثاني الإعدادي (الدرس الأول: حضارة بلاد اليونان، ٥٠ سؤال). كله اختياري، والتصحيح فوري، والدخول مرة واحدة بكود صفك. أ. منصور عاطف";
+    var st = document.createElement('style');
+    st.textContent = '.exam-notice{margin:18px auto;max-width:980px;background:linear-gradient(135deg,#2a1240,#1b0c2b);border:2px solid #c9a24a;border-radius:18px;padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:Cairo,sans-serif;direction:rtl;color:#f3ecff;font-size:1.05rem;line-height:2;text-align:right}' +
+      '.exam-notice::before{content:"📣";display:block;font-size:1.5rem;margin-bottom:6px}';
+    document.head.appendChild(st);
+    host.insertBefore(box, host.firstChild);
+  } catch (e) {}
+})();
