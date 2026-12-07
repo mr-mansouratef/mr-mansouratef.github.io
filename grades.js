@@ -434,10 +434,24 @@ document.addEventListener('click', function (ev) {
     var box = document.createElement('div');
     box.className = 'exam-notice';
     box.setAttribute('role', 'status');
-    box.textContent = "إعلان هام — امتحان النهاردة اتلغى، وهيتعاد بكرة الثلاثاء ٨ ديسمبر من ٦ لـ ١٠ بالليل: السادس الابتدائي (الدرس الرابع: التحديات البيئية في وطننا العربي، ٣٠ سؤال)، الأول الإعدادي (الوحدة الأولى، الدرس الثالث: نهر النيل، ٥٠ سؤال)، الثاني الإعدادي (الوحدة الثالثة، الدرس الأول: نُظم الغابات، ٥٠ سؤال). كله اختياري، والتصحيح فوري، والدخول مرة واحدة بكود صفك. أ. منصور عاطف";
+    box.innerHTML =
+      '<div class="en-title">إعلان هام</div>' +
+      '<div class="en-sub">امتحان النهاردة اتلغى، وهيتعاد بكرة الثلاثاء ٨ ديسمبر من ٦ لـ ١٠ بالليل</div>' +
+      '<div class="en-list">' +
+        '<div class="en-item"><span class="en-grade">السادس الابتدائي</span><span class="en-txt">الدرس الرابع: التحديات البيئية في وطننا العربي — ٣٠ سؤال</span></div>' +
+        '<div class="en-item"><span class="en-grade">الأول الإعدادي</span><span class="en-txt">الوحدة الأولى، الدرس الثالث: نهر النيل — ٥٠ سؤال</span></div>' +
+        '<div class="en-item"><span class="en-grade">الثاني الإعدادي</span><span class="en-txt">الوحدة الثالثة، الدرس الأول: نُظم الغابات — ٥٠ سؤال</span></div>' +
+      '</div>' +
+      '<div class="en-foot">كله اختياري، والتصحيح فوري، والدخول مرة واحدة بكود صفك — أ. منصور عاطف</div>';
     var st = document.createElement('style');
-    st.textContent = '.exam-notice{margin:18px auto;max-width:980px;background:linear-gradient(135deg,#2a1240,#1b0c2b);border:2px solid #c9a24a;border-radius:18px;padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:Cairo,sans-serif;direction:rtl;color:#f3ecff;font-size:1.05rem;line-height:2;text-align:right}' +
-      '.exam-notice::before{content:"📣";display:block;font-size:1.5rem;margin-bottom:6px}';
+    st.textContent =
+      '.exam-notice{margin:16px auto;max-width:900px;background:#1d0f2e;border:2px solid #d8b25c;border-radius:16px;padding:20px 18px;box-shadow:0 12px 34px rgba(0,0,0,.45);font-family:Cairo,sans-serif;direction:rtl;text-align:right;line-height:1.9}' +
+      '.exam-notice .en-title{color:#f0c96b;font-weight:900;font-size:clamp(1.6rem,6vw,2.2rem);letter-spacing:.5px;margin-bottom:6px}' +
+      '.exam-notice .en-sub{color:#ffffff;font-weight:700;font-size:clamp(1.05rem,3.8vw,1.35rem);margin-bottom:14px}' +
+      '.exam-notice .en-item{background:#2a1740;border-right:5px solid #f0c96b;border-radius:10px;padding:10px 12px;margin:10px 0;display:block}' +
+      '.exam-notice .en-grade{display:block;color:#f0c96b;font-weight:900;font-size:clamp(1.15rem,4.4vw,1.5rem)}' +
+      '.exam-notice .en-txt{display:block;color:#ffffff;font-weight:600;font-size:clamp(1rem,3.6vw,1.2rem)}' +
+      '.exam-notice .en-foot{color:#f0c96b;font-weight:800;font-size:clamp(.95rem,3.2vw,1.1rem);margin-top:12px;border-top:1px solid rgba(240,201,107,.4);padding-top:10px}';
     document.head.appendChild(st);
     host.insertBefore(box, host.firstChild);
   } catch (e) {}
