@@ -35,6 +35,26 @@
   .muted-note{color:var(--muted);font-size:.85rem}
   .mini{display:inline-block;margin-top:10px;font-size:.83rem;font-weight:800;color:var(--gold-soft);text-decoration:underline}
   .hidden{display:none !important}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(157,107,255,.35);
+        background:rgba(21,8,38,.6);color:var(--text);font-family:inherit;font-size:.9rem;font-weight:800;cursor:pointer}
+  .chip.on{border-color:rgba(217,180,91,.75);background:rgba(217,180,91,.16);color:var(--gold-soft)}
+  .chip .cnt{font-size:.75rem;font-weight:900;color:var(--muted)}
+  .mod-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 6px}
+  .mod-head b{font-size:.98rem;font-weight:900;color:var(--gold-soft)}
+  .mod-head .btn{padding:9px 18px;font-size:.86rem}
+  .m.gone{opacity:.45}
+  .mini-btn{margin-top:8px;padding:5px 12px;border-radius:999px;border:1px solid rgba(157,107,255,.45);background:transparent;
+            color:var(--purple-soft);font-family:inherit;font-size:.76rem;font-weight:800;cursor:pointer;margin-inline-end:6px}
+  .mini-btn:hover{background:rgba(157,107,255,.18)}
+  .mini-note{display:inline-block;margin-top:6px;font-size:.75rem;font-weight:800;color:var(--muted)}
+  .mod-h{font-size:.95rem;font-weight:900;color:var(--gold-soft);margin:18px 0 8px}
+  .srow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed rgba(157,107,255,.18);font-size:.9rem}
+  .srow .nm{flex:1 1 auto;min-width:0;font-weight:700}
+  .srow .acts{display:flex;gap:4px;flex-wrap:wrap}
+  .srow .mini-btn{margin-top:0}
+  .pill{font-size:.72rem;font-weight:900;border-radius:999px;padding:3px 10px;border:1px solid rgba(217,180,91,.4);color:var(--gold-soft)}
+  .pill.closed{background:rgba(255,120,120,.1);border-color:rgba(255,120,120,.4);color:#ffc0c0}
 </style>
 </head>
 <body>
@@ -89,6 +109,26 @@
     </form>
     <div class="muted-note" id="cnt" dir="ltr" style="margin-top:6px;text-align:left">0 / 300</div>
     <a class="mini" href="me.html">درجاتي وامتحاناتي في صفحتي</a>
+  </section>
+
+  <!-- ٣) لوحة المشرف (كود المعلم) -->
+  <section class="mcard hidden" id="modCard">
+    <h2>لوحة المشرف</h2>
+    <p class="who-line">انت داخل كـ <b>أ. منصور</b> — مشرف على شاتات كل الأقسام.</p>
+    <div class="chips" id="secList"></div>
+    <div id="modBody" class="hidden">
+      <div class="mod-head">
+        <b id="secTitle"></b>
+        <button class="btn btn-ghost" type="button" id="lockBtn">قفل الشات</button>
+      </div>
+      <div class="feed" id="mFeed"></div>
+      <form class="composer" id="mSend">
+        <textarea id="mInp" rows="1" maxlength="300" placeholder="اكتب باسم أ. منصور…"></textarea>
+        <button class="btn btn-primary" type="submit">إرسال</button>
+      </form>
+      <h3 class="mod-h">الطلبة في القسم</h3>
+      <div id="mStudents"></div>
+    </div>
   </section>
 </main>
 
@@ -172,7 +212,10 @@
     state.token = ""; state.lastId = 0; state.locked = false;
     try { localStorage.removeItem(LS); } catch(e){}
     $("chatCard").classList.add("hidden");
+    $("modCard").classList.add("hidden");
     $("loginCard").classList.remove("hidden");
+    mod.code = ""; mod.classKey = "";
+    if (mod.timer){ clearInterval(mod.timer); mod.timer = null; }
     $("out").classList.add("hidden");
     $("feed").innerHTML = "";
     $("inp").value = ""; $("cnt").textContent = "0 / 300";
@@ -210,8 +253,15 @@
     clearNotice();
     api("stu_login", { code: code }).then(function(d){
       $("go").disabled = false;
-      if (!d || d.error){ notice((d && d.message) ? d.message : "الكود مش صح."); return; }
-      enterWith(d);
+      if (d && d.ok){ enterWith(d); return; }
+      api("verify", { code: code }).then(function(v){
+        $("go").disabled = false;
+        if (v && v.ok){ mod.code = code; showMod(); return; }
+        notice((d && d.message) ? d.message : "الكود مش صح.");
+      }).catch(function(){
+        $("go").disabled = false;
+        notice("مش قادر أوصل للسيرفر. اتأكد من النت.");
+      });
     }).catch(function(){
       $("go").disabled = false;
       notice("مش قادر أوصل للسيرفر. اتأكد من النت.");
@@ -241,6 +291,155 @@
   $("out").addEventListener("click", function(e){
     e.preventDefault();
     if (confirm("تخرج من الدردشة؟")) showLogin();
+  });
+
+  // ---- وضع المشرف: كود المعلم ----
+  var mod = { code: "", classKey: "", timer: null, sections: [] };
+
+  function tApi(action, body){
+    var p = { action: action, code: mod.code };
+    for (var k in body) if (Object.prototype.hasOwnProperty.call(body, k)) p[k] = body[k];
+    return fetch(FN, {
+      method: "POST",
+      headers: { "apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(p)
+    }).then(function(r){ return r.json().catch(function(){ return {}; }); });
+  }
+
+  function showMod(){
+    stopPoll();
+    state.token = "";
+    try { localStorage.removeItem(LS); } catch(e){}
+    $("loginCard").classList.add("hidden");
+    $("chatCard").classList.add("hidden");
+    $("modCard").classList.remove("hidden");
+    $("out").classList.remove("hidden");
+    loadSections();
+  }
+
+  function loadSections(){
+    tApi("tchat_list", {}).then(function(d){
+      if (!d || !d.ok){ notice((d && d.message) ? d.message : "مش قادر أجيب الأقسام."); return; }
+      mod.sections = d.sections || [];
+      renderSections();
+      if (!mod.classKey && mod.sections.length) openSection(mod.sections[0].class_key);
+    }).catch(function(){ notice("مش قادر أوصل للسيرفر."); });
+  }
+
+  function renderSections(){
+    var box = $("secList");
+    box.innerHTML = "";
+    mod.sections.forEach(function(sec){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (sec.class_key === mod.classKey ? " on" : "");
+      b.innerHTML = esc(sec.section_label || sec.class_key) + (sec.is_locked ? " \ud83d\udd12" : "") +
+                    '<span class="cnt">' + (sec.live_messages || 0) + "</span>";
+      b.onclick = function(){ openSection(sec.class_key); };
+      box.appendChild(b);
+    });
+  }
+
+  function openSection(k){
+    mod.classKey = k;
+    renderSections();
+    $("modBody").classList.remove("hidden");
+    pullMod();
+    if (mod.timer) clearInterval(mod.timer);
+    mod.timer = setInterval(pullMod, 6000);
+  }
+
+  function pullMod(){
+    if (!mod.classKey || !mod.code) return;
+    tApi("tchat_list", { class_key: mod.classKey }).then(function(d){
+      if (!d || !d.ok) return;
+      renderMod(d);
+    }).catch(function(){});
+  }
+
+  function renderMod(d){
+    var sec = (d.sections || []).filter(function(x){ return x.class_key === mod.classKey; })[0] || {};
+    $("secTitle").textContent = (sec.section_label || mod.classKey) + (sec.grade_label ? " · " + sec.grade_label : "");
+    var lb = $("lockBtn");
+    lb.textContent = d.locked ? "فتح الشات" : "قفل الشات";
+    lb.onclick = function(){
+      tApi("tchat_lock", { class_key: mod.classKey, locked: !d.locked }).then(function(r){
+        if (r && r.ok) { pullMod(); loadSections(); } else notice("القفل متمش.");
+      });
+    };
+
+    var feed = $("mFeed");
+    feed.innerHTML = "";
+    var list = (d.messages || []).slice().reverse();
+    if (!list.length) feed.innerHTML = '<div class="empty-feed">مفيش رسايل في القسم ده.</div>';
+    list.forEach(function(m){
+      var el = document.createElement("div");
+      el.className = "m" + (m.deleted_at ? " gone" : "");
+      el.innerHTML = '<div class="who">' + esc(m.author_name) +
+                     '<span class="when">' + esc(when(m.created_at)) + "</span></div>" +
+                     '<div class="body">' + esc(m.body) + "</div>";
+      if (m.deleted_at){
+        var g = document.createElement("span");
+        g.className = "mini-note";
+        g.textContent = "اتمسحت";
+        el.appendChild(g);
+      } else {
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "mini-btn";
+        del.textContent = "امسح الرسالة";
+        del.onclick = function(){
+          if (!confirm("تمسح الرسالة دي؟")) return;
+          tApi("tchat_delete", { id: m.id }).then(function(r){
+            if (r && r.ok) { pullMod(); loadSections(); } else notice("الرسالة متمسحتش.");
+          });
+        };
+        el.appendChild(del);
+      }
+      feed.appendChild(el);
+    });
+    feed.scrollTop = feed.scrollHeight;
+
+    var st = {};
+    (d.states || []).forEach(function(x){ st[Number(x.student_id)] = x; });
+    var now = Date.now();
+    var box = $("mStudents");
+    box.innerHTML = "";
+    (d.students || []).forEach(function(stu){
+      var row = document.createElement("div");
+      row.className = "srow";
+      var state = st[Number(stu.id)] || {};
+      var badge = "";
+      if (state.banned_until && new Date(state.banned_until).getTime() > now) badge = '<span class="pill closed">ممنوع</span>';
+      else if (state.muted_until && new Date(state.muted_until).getTime() > now) badge = '<span class="pill">مكتوم</span>';
+      row.innerHTML = '<span class="nm">' + esc(stu.name) + "</span>" + badge;
+      var acts = document.createElement("span");
+      acts.className = "acts";
+      [["mute", "كتم ساعة"], ["ban", "منع يوم"], ["clear", "رفع"]].forEach(function(pair){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "mini-btn";
+        b.textContent = pair[1];
+        b.onclick = function(){
+          tApi("tchat_mod", { class_key: mod.classKey, student_id: stu.id, mode: pair[0] }).then(function(r){
+            if (r && r.ok) pullMod(); else notice("الإجراء متمش.");
+          });
+        };
+        acts.appendChild(b);
+      });
+      row.appendChild(acts);
+      box.appendChild(row);
+    });
+  }
+
+  $("mSend").addEventListener("submit", function(e){
+    e.preventDefault();
+    var body = $("mInp").value.trim();
+    if (!body || !mod.classKey) return;
+    tApi("tchat_send", { class_key: mod.classKey, body: body }).then(function(d){
+      if (d && d.ok){ $("mInp").value = ""; pullMod(); loadSections(); }
+      else notice((d && d.message) ? d.message : "الرسالة مبعتتش.");
+    }).catch(function(){ notice("مش قادر أوصل للسيرفر."); });
   });
 
   // ---- لو داخل قبل كده: افتح الشات على طول ----
