@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحديد كود المعلم — منص</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{ --purple:#4b2e83; --purple-2:#6b46b8; --gold:#c9a227; --bg:#f6f4fb; --ink:#241b3a; --line:#e4ddf3; }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:'Cairo',system-ui,sans-serif;background:
+    radial-gradient(1000px 520px at 90% -10%, #efe7ff 0%, transparent 60%),
+    radial-gradient(800px 420px at -10% 110%, #fdf6df 0%, transparent 60%), var(--bg);
+    color:var(--ink);display:flex;align-items:center;justify-content:center;padding:22px}
+  .card{width:100%;max-width:460px;background:#fff;border:1px solid var(--line);border-radius:22px;
+    box-shadow:0 18px 44px rgba(75,46,131,.14);padding:26px 22px 22px}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(140deg,var(--purple),var(--purple-2));
+    color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+  h1{font-size:20px;margin:0;font-weight:800}
+  .sub{font-size:13px;color:#6b6480;margin:2px 0 18px;line-height:1.7}
+  label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+  input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:13px;font-family:inherit;
+    font-size:16px;background:#fbfaff;color:var(--ink)}
+  input:focus{outline:none;border-color:var(--purple-2);box-shadow:0 0 0 3px rgba(107,70,184,.14)}
+  button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:14px;font-family:inherit;font-size:16px;
+    font-weight:800;color:#fff;background:linear-gradient(140deg,var(--purple),var(--purple-2));cursor:pointer}
+  button:disabled{opacity:.6;cursor:default}
+  .msg{margin-top:14px;font-size:13.5px;line-height:1.8;padding:11px 13px;border-radius:12px;display:none}
+  .msg.err{display:block;background:#fdecec;color:#9b1c1c;border:1px solid #f6c9c9}
+  .msg.ok{display:block;background:#eaf7ee;color:#1c6b34;border:1px solid #bfe6cb}
+  .hint{margin-top:16px;font-size:12px;color:#8a829c;text-align:center;line-height:1.8}
+  .foot{margin-top:18px;text-align:center;font-size:12px;color:#a29ab4}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand"><div class="logo">م</div><div><h1>تحديد كود المعلم</h1></div></div>
+  <p class="sub">اكتب الكود اللي هتدخل بيه لوحة المشرف. اللينك ده شغّال مرة واحدة بس وبيخلص بعد ٣٠ دقيقة.</p>
+
+  <label for="c1">الكود الجديد</label>
+  <input id="c1" type="password" inputmode="numeric" autocomplete="new-password" placeholder="٦ حروف أو أرقام على الأقل">
+
+  <label for="c2">اكتبه تاني للتأكيد</label>
+  <input id="c2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="نفس الكود">
+
+  <button id="go">تمام، ثبّت الكود</button>
+  <div class="msg" id="msg"></div>
+  <div class="hint">الكود بيتخزن مشفّر، ومحدش يقدر يشوفه بعد كده — لا أنا ولا أي حد. لو نسيته، اطلب لينك جديد.</div>
+  <div class="foot">منص — أ. منصور عاطف</div>
+</div>
+
+<script>
+const API = "https://hsgwpcoybwtwktkxkvgq.supabase.co/functions/v1/ai-chat";
+const KEY = "sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr";
+const qs = new URLSearchParams(location.search);
+const TOKEN = (qs.get("t") || "").trim();
+const msg = document.getElementById("msg");
+const btn = document.getElementById("go");
+const c1 = document.getElementById("c1");
+const c2 = document.getElementById("c2");
+
+function say(text, kind){ msg.textContent = text; msg.className = "msg " + kind; }
+
+if (!TOKEN) {
+  say("اللينك ناقص. اطلب من أ. منصور يبعتلك اللينك كامل من جديد.", "err");
+  btn.disabled = true;
+}
+
+btn.addEventListener("click", async () => {
+  const a = c1.value.trim(), b = c2.value.trim();
+  if (a.length < 6) return say("الكود لازم ٦ حروف أو أرقام على الأقل.", "err");
+  if (a !== b) return say("الكودين مش زي بعض.", "err");
+  btn.disabled = true;
+  const old = btn.textContent;
+  btn.textContent = "بثبّت...";
+  try {
+    const r = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY },
+      body: JSON.stringify({ action: "tsetup", token: TOKEN, new_code: a })
+    });
+    const v = await r.json().catch(() => ({}));
+    if (r.ok && v.ok) {
+      say("تمام ✅ الكود اتثبّت. اقفل الصفحة وادخل من صفحة الدردشة بكودك الجديد.", "ok");
+      c1.value = ""; c2.value = "";
+      btn.textContent = "تم";
+      return;
+    }
+    const map = {
+      bad_token: "اللينك مش صالح.",
+      used_token: "اللينك ده اتستخدم قبل كده. اطلب لينك جديد.",
+      expired_token: "اللينك انتهت صلاحيته (٣٠ دقيقة). اطلب لينك جديد.",
+      weak_code: "الكود قصير — ٦ حروف أو أرقام على الأقل.",
+      long_code: "الكود طويل أوي — ٣٢ حرف كحد أقصى."
+    };
+    say(map[v.error] || "حصلت مشكلة. جرّب تاني أو اطلب لينك جديد.", "err");
+  } catch (e) {
+    say("مش قادر أوصل للسيرفر. اتأكد من النت وجرّب تاني.", "err");
+  }
+  btn.disabled = false;
+  btn.textContent = old;
+});
+</script>
+</body>
+</html>
