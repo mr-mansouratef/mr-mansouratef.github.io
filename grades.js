@@ -13,11 +13,11 @@
   } catch (e) {}
 })();
 // ===== Site-wide gate: one code for the whole platform. Set SITE_GATE_ON = false to open the site to everyone. =====
-var SITE_GATE_ON = false; // مفتوح للجميع لحد ١١ بالليل (٧ ديسمبر) — رجّعها true بعد كده
+var SITE_GATE_ON = true; // رجعت مقفولة ٧ ديسمبر ٨:١٥م — منص طلب يفتح الامتحانات بس مش المنصة كلها
 var SITE_CODE = 'M0202';
 // ===== Class codes (change them here, one place). Students type the code before opening an exam. =====
 // Gate switch: false = exams open directly (gate disabled). Set true to bring the class-code gate back.
-var GATE_ON = false; // مفتوح للجميع لحد ١١ بالليل (٧ ديسمبر) — رجّعها true بعد كده
+var GATE_ON = true; // بوابة كروت الصفوف رجعت شغالة ٧ ديسمبر ٨:١٥م
 // أكواد قديمة لسه مقبولة (مش أساسية): بتشتغل زي الكود الأساسي بالظبط.
 var CODE_ALIASES = {};
 function codeOk(gid, v) {
