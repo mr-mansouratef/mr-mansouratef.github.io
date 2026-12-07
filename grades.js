@@ -31,6 +31,7 @@ function codeOk(gid, v) {
 var CODES = {
   p4: 'M4040', p5: 'M5050', p6: 'M6060',   // الرابع / الخامس / السادس الابتدائي
   m1: 'M1010', m2: 'M2020', m3: 'M3030',   // الأول / الثاني / الثالث الإعدادي
+  m3g: 'M3G', m3b: 'M3B',                  // الثالث الإعدادي: طالبات / طلاب
   s1: 'B1-1285', s2: 'B2-2437', s3: 'B3-3862'    // الأول / الثاني / الثالث بكالوريا
 };
 // To add a grade later: add one line to the right stage below.
@@ -74,6 +75,9 @@ function pdfLinks(id, cls) {
   a.forEach(function (p) { h += '<a class="' + cls + '" href="' + encodeURI(p.f) + '" download target="_blank" rel="noopener">📄 ' + p.t + '</a>'; });
   return h;
 }
+// القسمين بياخدوا نفس المذكرات والدروس
+PDFS.m3g = PDFS.m3; PDFS.m3b = PDFS.m3;
+if (LESSONS.m3) { LESSONS.m3g = LESSONS.m3; LESSONS.m3b = LESSONS.m3; }
 var STAGES = [
   { id: 'primary', name: 'المرحلة الابتدائية', icon: '🎒', grades: [
     { id: 'p4', name: 'الصف الرابع الابتدائي' },
@@ -88,10 +92,11 @@ var STAGES = [
     { id: 'm2', name: 'الصف الثاني الإعدادي', exams: [
       { title: 'امتحان إلكتروني: الدرس الأول - حضارة بلاد اليونان ومصر تحت حكم الإسكندر الأكبر - الوحدة الرابعة', url: 'https://docs.google.com/forms/d/e/1FAIpQLSeQmlaCCThG7Z6J52MLL5EAHWE9FGl7YghUl1OtsEtC6YbdEw/viewform', closed: true },
       { title: 'امتحان أونلاين — الدرس الثاني - الوحدة الرابعة (الحضارة الرومانية)', url: 'exam.html', online: true, ex: 'm2-u4l2-rome' } ] },
-    { id: 'm3', name: 'الصف الثالث الإعدادي', exams: [
+    { id: 'm3g', name: 'الصف الثالث الإعدادي — طالبات', exams: [
       { title: 'امتحان إلكتروني: الدرس الأول - نظم الغابات والحشائش في قارات العالم الجديد - الوحدة الثالثة', url: 'https://docs.google.com/forms/d/e/1FAIpQLSfQ21i6he_3cn2rrsX_SzvdB501OqxaFLb8tr5Fl0TIrgjoyA/viewform', closed: true },
       { title: 'امتحان أونلاين — الدرس الثاني - الوحدة الرابعة (نموذج ٢)', url: 'exam.html', online: true, ex: 'p3-u4l2-m2' },
-      { title: 'امتحان أونلاين — الدرس الثاني - النظم البيئية الصحراوية والمائية - الوحدة الثالثة', url: 'exam.html', online: true, ex: 'm3-u3l2' } ] } ] },
+      { title: 'امتحان أونلاين — الدرس الثاني - النظم البيئية الصحراوية والمائية - الوحدة الثالثة', url: 'exam.html', online: true, ex: 'm3-u3l2' } ] },
+    { id: 'm3b', name: 'الصف الثالث الإعدادي — طلاب', exams: [] } ] },
   { id: 'sec', name: 'مرحلة البكالوريا', icon: '🎓', grades: [
     { id: 's1', name: 'الصف الأول بكالوريا' },
     { id: 's2', name: 'الصف الثاني بكالوريا' },
