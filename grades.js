@@ -86,11 +86,11 @@ var STAGES = [
     { id: 'p5', name: 'الصف الخامس الابتدائي', exams: [
       { title: 'امتحان أونلاين — الدرس الرابع - الوحدة الأولى (النباتات الطبيعية والحيوانات البرية)', url: 'exam.html', online: true, ex: 'p5-u1l4' } ] },
     { id: 'p6', name: 'الصف السادس الابتدائي', exams: [
-      { title: 'امتحان أونلاين — الدرس الثالث - الوحدة الثالثة (وطننا العربي: المناخ والنبات الطبيعي)', url: 'exam.html', online: true, ex: 'p6-u3l3' },
+      { title: 'امتحان أونلاين — الدرس الثالث - الوحدة الثالثة (وطننا العربي: المناخ والنبات الطبيعي)', url: 'exam.html', online: true, ex: 'p6-u3l3' } ] } ] },
   { id: 'prep', name: 'المرحلة الإعدادية', icon: '📘', grades: [
     { id: 'm1', name: 'الصف الأول الإعدادي', exams: [
       { title: 'امتحان أونلاين — الدرس الأول - الوحدة الأولى (قارتنا إفريقيا)', url: 'exam.html', online: true, ex: 'p1-u1l1' },
-      { title: 'امتحان أونلاين — الدرس الثاني - الوحدة الأولى (مظاهر سطح قارة إفريقيا)', url: 'exam.html', online: true, ex: 'm1-u1l2-surface' },
+      { title: 'امتحان أونلاين — الدرس الثاني - الوحدة الأولى (مظاهر سطح قارة إفريقيا)', url: 'exam.html', online: true, ex: 'm1-u1l2-surface' } ] },
     { id: 'm2', name: 'الصف الثاني الإعدادي', exams: [
       { title: 'امتحان إلكتروني: الدرس الأول - حضارة بلاد اليونان ومصر تحت حكم الإسكندر الأكبر - الوحدة الرابعة', url: 'https://docs.google.com/forms/d/e/1FAIpQLSeQmlaCCThG7Z6J52MLL5EAHWE9FGl7YghUl1OtsEtC6YbdEw/viewform', closed: true },
       { title: 'امتحان أونلاين — الدرس الثاني - الوحدة الرابعة (الحضارة الرومانية)', url: 'exam.html', online: true, ex: 'm2-u4l2-rome' } ] },
