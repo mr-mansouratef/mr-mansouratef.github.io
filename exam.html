@@ -92,7 +92,7 @@ function tryCode(){
 }
 $('code').addEventListener('input',tryCode);
 $('code').addEventListener('change',tryCode);
-function pick(x){S.code=x.grade_code||S.code;begin(x.id,'');}
+function pick(x){begin(x.id,'');}
 function findResultAny(exs,name,i){
   if(i>=exs.length){msg('مفيش نتيجة متسجلة بالكود ده.');return;}
   rpc('exam_result',{p_code:exs[i].grade_code||S.code,p_exam:exs[i].id,p_name:name}).then(function(r){
