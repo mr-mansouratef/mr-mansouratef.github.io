@@ -92,13 +92,6 @@ var TOT={'خامسة ابتدائي':30,'سادسة ابتدائي':30};
 function scoreTxt(g,m){ if(m==null) return ''; var tot=TOT[g]||50; return Number(m)+'/'+tot; }
 
 var CROWN="<svg class='gs-cr' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M2.6 7.2l4.6 3.1L12 3.6l4.8 6.7 4.6-3.1-1.9 11.2H4.5L2.6 7.2z' fill='#ffd479'/></svg>";
-var GIRLS={'سولينا ساويرس إسحاق':1,'مارينا ملاك':1,'ماكرينا بشاي':1,'Mariam Millad':1,'ايلاريا مرزق':1,'مارلين ساويرس إسحاق':1,'ميرنا صلاح':1,'ريموندا صموئيل حنا':1,'ساندي ميلاد':1,'يوستينا محفوظ خلف':1,'كارن سعد صليب':1,'مايڤن مدحت حنا':1,'مريم شنودة ابراهيم':1,'Maryam mena':1,'كيرمينا كرم':1,'ريموندا تاوضروس':1,'ريموندا عزيز مكرم':1,'مهرائيل رضا':1,'مارينا تادرس':1,'ايريني تادرس':1,'مهرائيل مسعد':1,'مهرائيل اشرف':1,'مارڤي مرقص':1,'ساره ملاك':1,'يوستينا يوسف':1,'لوجي وليم':1,'جونير بيشوى':1,'جونير اشرف':1,'سنوسنه ميلاد':1};
-var BOYS={'مينا سعد صليب':1,'توماس ملاك':1,'انطون ارميا فؤاد':1,'شنوده عاطف':1,'يوسف هاني':1,'شنودة مينا':1,'بولا عاطف (poula ATef)':1,'بيشوي اسامه':1,'كاراس نسيم':1,'بيتر مينا':1,'اشعياء ورد':1,'كيرلس رضا':1,'شنودة ملاك':1,'Tadres Reda':1,'عبد المسيح مينا':1,'مينا باسم':1,'البرتو رضا':1,'مينا مينا':1,'Alberto Reda':1,'محمد رضا شعيب':1,'تونى نسيم':1,'جورج غطاس':1,'كيرلس تادرس':1,'مروان احمد معاذ':1,'بولا شنوده':1};
-function gnorm(n){ return String(n==null?'':n).trim().replace(/\s+/g,' ').toLowerCase(); }
-var GIRLS_N={},BOYS_N={};
-Object.keys(GIRLS).forEach(function(k){GIRLS_N[gnorm(k)]=1;});
-Object.keys(BOYS).forEach(function(k){BOYS_N[gnorm(k)]=1;});
-function isGirl(n){ var k=gnorm(n); if(GIRLS_N[k]) return true; if(BOYS_N[k]) return false; return false; }
 
 function rname(r){ return r===1?'الأول':(r===2?'التاني':(r===3?'التالت':String(r))); }
 fetch(SB+'/rest/v1/rpc/golden_auto',{method:'POST',headers:{'apikey':AK,'Authorization':'Bearer '+AK,'Content-Type':'application/json'},body:'{}'})
@@ -106,27 +99,27 @@ fetch(SB+'/rest/v1/rpc/golden_auto',{method:'POST',headers:{'apikey':AK,'Authori
  .then(function(grades){
    var el=document.getElementById('list');
    if(!Array.isArray(grades)||!grades.length){el.innerHTML="<li class='gs-empty'>القائمة لسه فاضية. أول ما تتنشر أسماء الأوائل هتلاقيها هنا.</li>";return;}
+   function secRank(x){ return x==='M3G'?0:(x==='M3B'?1:2); }
    var ord=grades.slice().sort(function(a,b){
      var ia=ORDER.indexOf(a.grade), ib=ORDER.indexOf(b.grade);
      if(ia<0) ia=98; if(ib<0) ib=98;
      if(ia!==ib) return ia-ib;
-     return String(a.grade).localeCompare(String(b.grade),'ar');
+     var ga=String(a.grade), gb=String(b.grade);
+     if(ga!==gb) return ga.localeCompare(gb,'ar');
+     return secRank(a.section)-secRank(b.section);
    });
    var h='';
    ord.forEach(function(G){
      var rows=(G.rows||[]).slice();
-     h+="<li class='gs-sec'><div class='gs-sec-h'>"+esc(G.grade)+"</div>";
+     var lbl=esc(G.grade)+(G.section_label?(' — '+esc(G.section_label)):'');
+     h+="<li class='gs-sec'><div class='gs-sec-h'>"+lbl+"</div>";
      h+="<div class='gs-ex' style='font-size:.85rem;opacity:.8;margin:-6px 0 10px'>آخر امتحان: "+esc(G.title||G.exam||'')+"</div>";
      h+="<ul class='gs-sub'>";
      var cur=null, names=[], mark=null, prev=null, no=0;
      function flush(){
        if(cur===null) return;
-       var gs=[], bs=[];
-       names.forEach(function(n){ (isGirl(n)?gs:bs).push(n); });
        function line(arr){ return arr.map(function(n){ return esc(n)+CROWN; }).join('، '); }
-       var inner='';
-       if(gs.length) inner+="<div class='gs-grp'><div class='gs-gl'>البنات</div><div class='gs-nl'>"+line(gs)+"</div></div>";
-       if(bs.length) inner+="<div class='gs-grp'><div class='gs-gl'>الأولاد</div><div class='gs-nl'>"+line(bs)+"</div></div>";
+       var inner = names.length ? ("<div class='gs-grp'><div class='gs-nl'>"+line(names)+"</div></div>") : '';
        h+="<li class='gs-r r"+cur+"'><div class='gs-b'>"+cur+"</div><div><div class='gs-sc'>المركز "+rname(cur)+(mark?' — '+mark:'')+"</div><div class='gs-nm'>"+inner+"</div></div></li>";
      }
      rows.forEach(function(r){
@@ -142,5 +135,6 @@ fetch(SB+'/rest/v1/rpc/golden_auto',{method:'POST',headers:{'apikey':AK,'Authori
 </script>
 </body>
 </html>
+
 
 
