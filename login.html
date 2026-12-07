@@ -191,11 +191,13 @@
     state.timer = setInterval(poll, 5000);
   }
 
-  function enterWith(d, code){
-    state.token = d.token;
-    state.name = d.name || "";
-    try { localStorage.setItem(LS, JSON.stringify({ token: d.token, name: state.name })); } catch(e){}
-    showChat(d);
+  function enterWith(d){
+    if (d && d.token) state.token = d.token;
+    state.name = (d && d.name) || state.name || "";
+    if (state.token){
+      try { localStorage.setItem(LS, JSON.stringify({ token: state.token, name: state.name })); } catch(e){}
+    }
+    showChat(d || {});
   }
 
   // ---- دخول بالكود ----
@@ -208,7 +210,7 @@
     api("stu_login", { code: code }).then(function(d){
       $("go").disabled = false;
       if (!d || d.error){ notice((d && d.message) ? d.message : "الكود مش صح."); return; }
-      enterWith(d, code);
+      enterWith(d);
     }).catch(function(){
       $("go").disabled = false;
       notice("مش قادر أوصل للسيرفر. اتأكد من النت.");
@@ -248,7 +250,7 @@
     state.token = saved.token;
     api("stu_home", { token: saved.token }).then(function(d){
       if (!d || !d.ok){ showLogin(); return; }
-      enterWith(d);
+      enterWith(Object.assign({}, d, { token: saved.token }));
     }).catch(function(){ showLogin(); });
   })();
 })();
