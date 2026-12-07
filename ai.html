@@ -92,6 +92,21 @@
 .att-menu button{background:rgba(123,47,247,.18);border:1px solid rgba(157,107,255,.45);color:var(--text);border-radius:12px;padding:9px 14px;font-family:inherit;font-weight:800;font-size:.85rem;cursor:pointer}
 .msg .imgs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .msg .imgs img{width:112px;height:112px;object-fit:cover;border-radius:10px;border:1px solid rgba(157,107,255,.35)}
+.exam-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mini{background:rgba(217,180,91,.12);border:1px solid rgba(217,180,91,.45);color:var(--gold-soft);border-radius:10px;padding:6px 12px;font-family:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
+.mini:hover{background:rgba(217,180,91,.24)}
+.mini:disabled{opacity:.55;cursor:default}
+.draft-card{align-self:flex-end;max-width:min(680px,94%);background:rgba(21,8,38,.92);border:1px solid rgba(217,180,91,.45);border-radius:16px;padding:14px 16px;font-size:.9rem;line-height:1.8;white-space:normal}
+.draft-card .dc-head{font-weight:900;color:var(--gold-soft);margin-bottom:8px}
+.draft-card .dc-head.dc-ok{color:#9ef0b4}
+.draft-card .dc-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(157,107,255,.22);padding:5px 0}
+.draft-card .dc-row span{color:var(--muted)}
+.draft-card .dc-row b{font-weight:800;text-align:left}
+.draft-card .dc-warn{margin-top:8px;color:var(--gold-soft);font-weight:700;font-size:.82rem}
+.draft-card .dc-q{margin-top:8px;max-height:190px;overflow:auto;padding:8px 10px;border-radius:10px;background:rgba(123,47,247,.1);font-size:.82rem;line-height:1.85;white-space:pre-wrap}
+.draft-card .dc-note{margin-top:10px;font-size:.78rem;color:var(--muted);line-height:1.8}
+.draft-card .dc-note a{color:var(--gold-soft);font-weight:800}
+.draft-card .dc-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -355,6 +370,7 @@
       var d = document.createElement("div");
       d.className = "msg " + (m.role === "user" ? "user" : "bot");
       d.innerHTML = fmt(m.content);
+      if (m.role !== "user") attachExamBtn(d, m.content);
       msgs.appendChild(d);
     });
     msgs.scrollTop = msgs.scrollHeight;
@@ -380,10 +396,105 @@
       }).join("") + '</div>' + html;
     }
     d.innerHTML = html;
+    if (role !== "user") attachExamBtn(d, text);
     msgs.appendChild(d);
     msgs.scrollTop = msgs.scrollHeight;
     return d;
   }
+
+  /* ---------- مسودة الامتحان ---------- */
+  function attachExamBtn(d, text){
+    if (String(text || "").length < 200) return;
+    d.__txt = text;
+    var bar = document.createElement("div");
+    bar.className = "exam-actions";
+    bar.innerHTML = '<button type="button" class="mini" data-exam="1">🧾 حوّله لمسودة امتحان</button>';
+    d.appendChild(bar);
+  }
+
+  function parseExam(text, btn){
+    clearNotice();
+    api("exam_parse", { text: text }).then(function(d){
+      if (d && d.exam){
+        showDraftCard(d.exam);
+        if (btn) btn.remove();
+      } else {
+        if (btn){ btn.disabled = false; btn.textContent = "🧾 حوّله لمسودة امتحان"; }
+        showNotice("err", (d && d.message) ? d.message : errText(d));
+      }
+      if (d && d.usage){ state.usage = d.usage; usageEl.textContent = "اليوم: " + d.usage.requests + " / " + d.usage.limit; }
+    }).catch(function(){
+      if (btn){ btn.disabled = false; btn.textContent = "🧾 حوّله لمسودة امتحان"; }
+      showNotice("err", "مش قادر أوصل للسيرفر. جرّب تاني.");
+    });
+  }
+
+  function showDraftCard(exam){
+    var qs = exam.questions || [], marks = 0, missing = 0;
+    qs.forEach(function(q){ marks += Number(q.m) || 0; if (!q.i) missing++; });
+    var d = document.createElement("div");
+    d.className = "draft-card";
+    d.__exam = exam;
+    var preview = qs.slice(0, 6).map(function(q){
+      var ans = q.i ? ("الإجابة: " + (q.o[q.i - 1] || "؟")) : "مفيش مفتاح";
+      return q.n + ") " + q.q + "\n   ↳ " + ans + "   [" + q.m + " درجة]";
+    }).join("\n\n");
+    d.innerHTML =
+      '<div class="dc-head">🧾 معاينة المسودة — لسه مترفعتش</div>' +
+      '<div class="dc-row"><span>الصف</span><b>' + esc(exam.grade_label) + '</b></div>' +
+      '<div class="dc-row"><span>العنوان</span><b>' + esc(exam.title) + '</b></div>' +
+      '<div class="dc-row"><span>عدد الأسئلة</span><b>' + qs.length + '</b></div>' +
+      '<div class="dc-row"><span>مجموع الدرجات</span><b>' + marks + '</b></div>' +
+      (missing ? '<div class="dc-warn">⚠️ مفتاح الإجابة ناقص في ' + missing + ' سؤال</div>' : '') +
+      '<div class="dc-q">' + esc(preview) + (qs.length > 6 ? "\n\n… و" + (qs.length - 6) + " سؤال كمان" : "") + '</div>' +
+      '<p class="dc-note">لو دُست «ارفع كمسودة» الامتحان هيتخزن <b>مسودة مخفية</b>: مش هيظهر في صفحة الامتحانات ولا لأي طالب، ومش هيتفتح لحد ما تقرر تنشره بنفسك.</p>' +
+      '<div class="dc-btns"><button type="button" class="btn btn-primary" data-upload>ارفع كمسودة</button>' +
+      '<button type="button" class="btn btn-ghost" data-cancel>إلغاء</button></div>';
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function uploadDraft(card){
+    var btns = card.querySelectorAll(".dc-btns button");
+    Array.prototype.forEach.call(btns, function(b){ b.disabled = true; });
+    var head = card.querySelector(".dc-head");
+    if (head) head.textContent = "⏳ برفع المسودة…";
+    api("exam_draft", { exam: card.__exam }).then(function(d){
+      if (d && d.ok){
+        card.innerHTML =
+          '<div class="dc-head dc-ok">✅ اترفعت كمسودة — مخفية عن الطلبة</div>' +
+          '<div class="dc-row"><span>رقم الامتحان</span><b dir="ltr">' + esc(d.exam_id) + '</b></div>' +
+          '<div class="dc-row"><span>العنوان</span><b>' + esc(d.title) + '</b></div>' +
+          '<div class="dc-row"><span>الأسئلة / الدرجات</span><b>' + d.questions + ' / ' + d.marks_total + '</b></div>' +
+          (d.missing_key ? '<div class="dc-warn">⚠️ مفتاح الإجابة ناقص في ' + d.missing_key + ' سؤال</div>' : '') +
+          '<p class="dc-note">مش هيظهر في صفحة الامتحانات (' +
+            '<a href="exams.html" target="_blank" rel="noopener">افتح صفحة الامتحانات</a>) ولا في قايمة امتحانات أي طالب، لحد ما تنشره بنفسك.</p>';
+      } else {
+        Array.prototype.forEach.call(btns, function(b){ b.disabled = false; });
+        if (head) head.textContent = "🧾 معاينة المسودة — لسه مترفعتش";
+        showNotice("err", (d && d.message) ? d.message : errText(d));
+      }
+    }).catch(function(){
+      Array.prototype.forEach.call(btns, function(b){ b.disabled = false; });
+      if (head) head.textContent = "🧾 معاينة المسودة — لسه مترفعتش";
+      showNotice("err", "مش قادر أوصل للسيرفر. جرّب تاني.");
+    });
+  }
+
+  msgs.addEventListener("click", function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var b = t.closest("[data-exam]");
+    if (b){
+      var m = b.closest(".msg");
+      if (m && m.__txt){ b.disabled = true; b.textContent = "⏳ بحوّله…"; parseExam(m.__txt, b); }
+      return;
+    }
+    var up = t.closest("[data-upload]");
+    if (up){ var card = up.closest(".draft-card"); if (card && card.__exam) uploadDraft(card); return; }
+    var cc = t.closest("[data-cancel]");
+    if (cc){ var c2 = cc.closest(".draft-card"); if (c2) c2.remove(); return; }
+  });
   function showTyping(){
     var t = document.createElement("div");
     t.className = "typing"; t.id = "typing";
@@ -466,6 +577,7 @@
         if (d && d.reply){
           if (!state.convId && d.conversation_id) state.convId = d.conversation_id;
           pushBubble("bot", d.reply);
+          if (d.image_unclear) showNotice("warn", "الصورة مش واضحة — جرّب صورة أوضح (إضاءة أحسن، قريبة من الصفحة).");
           if (d.usage){ state.usage = d.usage; usageEl.textContent = "اليوم: " + d.usage.requests + " / " + d.usage.limit; }
           loadConvs();
         } else {
