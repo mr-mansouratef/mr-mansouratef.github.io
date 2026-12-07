@@ -4,10 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>تسجيل الدخول | Mr: MansourAtef Social Studies</title>
+<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="icon-180.png?v=2">
+<style>
+  .pk-btn{width:100%;margin-top:10px;display:none;align-items:center;justify-content:center;gap:10px}
+  .pk-btn.show{display:flex}
+  .pk-sep{display:none;align-items:center;gap:10px;color:var(--muted);font-size:.85rem;font-weight:700;margin:14px 0 2px}
+  .pk-sep.show{display:flex}
+  .pk-sep i{flex:1;height:1px;background:rgba(157,107,255,.25);display:block}
+  .ask{display:none;margin-top:14px;padding:14px;border-radius:14px;border:1px dashed rgba(217,180,91,.45);background:rgba(217,180,91,.07)}
+  .ask.show{display:block}
+  .ask p{font-size:.92rem;font-weight:700;color:var(--gold-soft);margin-bottom:10px;line-height:1.7}
+  .ask .row{display:flex;flex-direction:column;gap:8px}
+  .ask .row .btn{width:100%;white-space:nowrap}
+</style>
 </head>
 <body>
 <div class="geo-bg"></div>
@@ -24,9 +38,7 @@
     <nav class="links">
       <a href="index.html">الرئيسية</a>
       <a href="exams.html">الامتحانات</a>
-      <a href="reviews.html">المراجعات</a>
       <a href="student.html">أرشيفي</a>
-      <a href="vip.html" aria-label="VIP" style="display:inline-flex;align-items:center;padding:8px 10px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 26" width="86" height="34" role="img" aria-hidden="true" style="display:block"><defs><linearGradient id="vipg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfa2"/><stop offset=".55" stop-color="#d9b45b"/><stop offset="1" stop-color="#b8903a"/></linearGradient></defs><rect x="1" y="1" width="64" height="24" rx="12" fill="rgba(217,180,91,.14)" stroke="url(#vipg)" stroke-width="1.5"/><path d="M11 18.5 12.4 9.5 17 13.2 20.5 7.8 24 13.2 28.6 9.5 30 18.5Z" fill="url(#vipg)"/><rect x="11" y="19.6" width="19" height="1.8" rx=".9" fill="url(#vipg)"/><text x="48" y="18.4" text-anchor="middle" font-family="Cairo,Segoe UI,Tahoma,sans-serif" font-weight="900" font-size="13" letter-spacing=".5" fill="url(#vipg)">VIP</text></svg></a>
       <a href="login.html" class="active">تسجيل الدخول</a>
     </nav>
   </div>
@@ -35,32 +47,209 @@
 <main>
   <div class="auth-wrap">
     <h1>تسجيل الدخول</h1>
-    <p class="hint">ادخل بحسابك لمتابعة الامتحانات والمراجعات</p>
+    <p class="hint">اكتب كودك الشخصي اللي خدته من أ. منصور. مفيش إيميل ولا كلمة سر.</p>
     <form id="login-form">
       <div class="field">
-        <label for="email">البريد الإلكتروني</label>
-        <input type="email" id="email" name="email" placeholder="example@mail.com" dir="ltr" required>
+        <label for="code">كودك</label>
+        <input type="text" id="code" name="code" placeholder="كودك" dir="ltr" autocomplete="off" autocapitalize="characters" required>
       </div>
-      <div class="field">
-        <label for="password">كلمة المرور</label>
-        <input type="password" id="password" name="password" placeholder="••••••••" dir="ltr" required>
-      </div>
-      <button class="btn btn-primary" type="submit">دخول</button>
+      <button class="btn btn-primary" type="submit" id="go">دخول</button>
     </form>
-    <div class="auth-msg" id="auth-msg">تسجيل الدخول بالحسابات سيتفعل قريباً. تابع المنصة!</div>
+
+    <div class="pk-sep" id="pkSep"><i></i><span>أو</span><i></i></div>
+    <button class="btn btn-gold pk-btn" type="button" id="pkLogin">
+      <span style="font-size:1.15rem">🔒</span> دخول بالبصمة / الوش
+    </button>
+
+    <div class="ask" id="ask">
+      <p>تحب تسجّل بصمة الوش/الإصبع على الجهاز ده؟ المرة الجاية تدخل من غير ما تكتب الكود.</p>
+      <div class="row">
+        <button class="btn btn-gold" type="button" id="pkYes">سجّل البصمة</button>
+        <button class="btn btn-ghost" type="button" id="pkNo">مش دلوقتي</button>
+      </div>
+    </div>
+
+    <div class="auth-msg" id="auth-msg"></div>
+    <p class="hint" style="margin-top:14px">اكتب كودك الشخصي — هتحتاجه كمان جوه الامتحان وجوه الأرشيف.</p>
   </div>
 </main>
 
 <footer>
-  <span class="foot-brand">Mr: MansourAtef Social Studies</span> — الدراسات الاجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا)
+  <span class="foot-brand">Mr: MansourAtef Social Studies</span> — الدراسات الاجتماعية لجميع المراحل
 </footer>
 
-<script src="grades.js?v=3"></script>
 <script>
-document.getElementById('login-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  document.getElementById('auth-msg').style.display = 'block';
-});
+(function(){
+  "use strict";
+  var FN = "https://hsgwpcoybwtwktkxkvgq.supabase.co/functions/v1/ai-chat";
+  var KEY = "sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr";
+  var LS = "student-session";
+  var PK_FLAG = "student-passkey";
+  var $ = function(id){ return document.getElementById(id); };
+  var lastCode = "";
+
+  function api(action, body){
+    var p = { action: action };
+    for (var k in body) if (Object.prototype.hasOwnProperty.call(body, k)) p[k] = body[k];
+    return fetch(FN, {
+      method: "POST",
+      headers: { "apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(p)
+    }).then(function(r){ return r.json().catch(function(){ return {}; }); });
+  }
+
+  function say(t){ var m = $("auth-msg"); m.style.display = "block"; m.textContent = t; }
+  function clearSay(){ var m = $("auth-msg"); m.style.display = "none"; m.textContent = ""; }
+
+  function dec(s){
+    var t = String(s || "").replace(/-/g, "+").replace(/_/g, "/");
+    var pad = t.length % 4 ? "=".repeat(4 - (t.length % 4)) : "";
+    return Uint8Array.from(atob(t + pad), function(c){ return c.charCodeAt(0); });
+  }
+  function enc(b){
+    return btoa(String.fromCharCode.apply(null, new Uint8Array(b)))
+      .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function saveSession(d){
+    try { localStorage.setItem(LS, JSON.stringify({ token: d.token, code: lastCode || "", name: d.name })); } catch(e){}
+  }
+
+  // ---- البصمة: متاحة بس لو المتصفح بيدعمها ----
+  var pkSupported = !!(window.PublicKeyCredential && navigator.credentials);
+  var hasPasskey = false;
+  try { hasPasskey = localStorage.getItem(PK_FLAG) === "1"; } catch(e){}
+  if (pkSupported && hasPasskey){
+    $("pkSep").className = "pk-sep show";
+    $("pkLogin").className = "btn btn-gold pk-btn show";
+  }
+
+  // لو داخل قبل كده، روح على طول
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(LS) || "null"); } catch(e){ saved = null; }
+  if (saved && saved.token){
+    api("stu_home", { token: saved.token }).then(function(d){
+      if (d && d.ok) location.replace("me.html");
+      else { try { localStorage.removeItem(LS); } catch(e){} }
+    }).catch(function(){});
+  }
+
+  // ---- دخول بالكود ----
+  $("login-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var code = $("code").value.trim();
+    if (!code){ say("اكتب كودك."); return; }
+    $("go").disabled = true;
+    clearSay();
+    say("بنتأكد…");
+    api("stu_login", { code: code }).then(function(d){
+      $("go").disabled = false;
+      if (!d || d.error){ say((d && d.message) ? d.message : "الكود مش صح."); return; }
+      lastCode = code;
+      saveSession(d);
+      if (pkSupported && !hasPasskey){ clearSay(); $("ask").className = "ask show"; }
+      else location.replace("me.html");
+    }).catch(function(){
+      $("go").disabled = false;
+      say("مش قادر أوصل للسيرفر. اتأكد من النت.");
+    });
+  });
+
+  $("pkNo").addEventListener("click", function(){ location.replace("me.html"); });
+
+  $("pkYes").addEventListener("click", function(){
+    if (!lastCode){ say("ادخل بكودك الأول."); return; }
+    $("pkYes").disabled = true;
+    say("بنسجّل البصمة…");
+    api("pk_register_begin", { code: lastCode }).then(function(b){
+      if (!b || !b.ok || !b.options){
+        $("pkYes").disabled = false;
+        say((b && b.message) ? b.message : "مش قادر أبدأ تسجيل البصمة.");
+        return;
+      }
+      var o = b.options;
+      return navigator.credentials.create({ publicKey: {
+        challenge: dec(o.challenge),
+        rp: { id: o.rp.id, name: o.rp.name },
+        user: { id: dec(o.user.id), name: o.user.name, displayName: o.user.displayName },
+        pubKeyCredParams: o.pubKeyCredParams,
+        timeout: o.timeout,
+        attestation: o.attestation,
+        authenticatorSelection: o.authenticatorSelection,
+        excludeCredentials: []
+      }}).then(function(cred){
+        var res = {
+          clientDataJSON: enc(cred.response.clientDataJSON),
+          attestationObject: enc(cred.response.attestationObject),
+          transports: cred.response.getTransports ? cred.response.getTransports() : []
+        };
+        return api("pk_register_finish", { code: lastCode, challenge: o.challenge, response: res, device_label: navigator.platform || "" });
+      }).then(function(f){
+        $("pkYes").disabled = false;
+        if (f && f.ok){
+          try { localStorage.setItem(PK_FLAG, "1"); } catch(e){}
+          say("تم تسجيل البصمة. جارٍ الدخول…");
+          location.replace("me.html");
+        } else {
+          say((f && f.message) ? f.message : "التسجيل مكتملش. تقدر تدخل بالكود عادي.");
+        }
+      });
+    }).catch(function(){
+      $("pkYes").disabled = false;
+      say("مش قادر أسجّل البصمة على الجهاز ده. تقدر تدخل بالكود عادي.");
+    });
+  });
+
+  // ---- دخول بالبصمة ----
+  $("pkLogin").addEventListener("click", function(){
+    clearSay();
+    say("بنسأل البصمة…");
+    api("pk_login_begin", {}).then(function(b){
+      if (!b || !b.ok || !b.options){ say("مش قادر أبدأ الدخول بالبصمة."); return; }
+      var o = b.options;
+      return navigator.credentials.get({ publicKey: {
+        challenge: dec(o.challenge),
+        rpId: o.rpId,
+        timeout: o.timeout,
+        userVerification: o.userVerification,
+        allowCredentials: []
+      }}).then(function(cred){
+        var res = {
+          id: cred.id,
+          clientDataJSON: enc(cred.response.clientDataJSON),
+          authenticatorData: enc(cred.response.authenticatorData),
+          signature: enc(cred.response.signature)
+        };
+        return api("pk_login_finish", { challenge: o.challenge, response: res });
+      }).then(function(f){
+        if (f && f.ok){
+          lastCode = "";
+          saveSession(f);
+          location.replace("me.html");
+        } else {
+          say((f && f.message) ? f.message : "البصمة مش مطابقة. ادخل بكودك.");
+        }
+      });
+    }).catch(function(){
+      say("البصمة مامشيتش على الجهاز ده. ادخل بكودك.");
+    });
+  });
+})();
+</script>
+<script>
+/* تحديث ذاتي: أول ما يفتح التطبيق المثبّت يسأل عن نسخة جديدة، ولو نزلت يعيد التحميل مرة واحدة */
+(function(){
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('/sw.js').then(function(reg){ try { reg.update(); } catch(e){} }).catch(function(){});
+  });
+  var once = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function(){
+    if (once) return;
+    once = true;
+    location.reload();
+  });
+})();
 </script>
 </body>
 </html>
