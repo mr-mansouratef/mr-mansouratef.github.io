@@ -107,6 +107,10 @@
 .draft-card .dc-note{margin-top:10px;font-size:.78rem;color:var(--muted);line-height:1.8}
 .draft-card .dc-note a{color:var(--gold-soft);font-weight:800}
 .draft-card .dc-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.draft-card.dc-pub{border-color:rgba(157,107,255,.5)}
+.dc-sel{background:rgba(21,8,38,.9);border:1px solid rgba(157,107,255,.4);color:var(--text);border-radius:8px;padding:4px 8px;font-family:inherit;font-size:.82rem;font-weight:700;max-width:100%}
+.dc-code{margin:10px 0 0;padding:10px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid rgba(157,107,255,.25);color:#d7c9ff;font-family:ui-monospace,Consolas,monospace;font-size:.76rem;line-height:1.7;white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left}
+.dc-confirm{margin-top:10px;padding:9px 11px;border-radius:10px;background:rgba(217,180,91,.14);border:1px solid rgba(217,180,91,.45);color:var(--gold-soft);font-weight:800;font-size:.82rem;line-height:1.7}
 </style>
 </head>
 <body>
@@ -468,7 +472,9 @@
           '<div class="dc-row"><span>الأسئلة / الدرجات</span><b>' + d.questions + ' / ' + d.marks_total + '</b></div>' +
           (d.missing_key ? '<div class="dc-warn">⚠️ مفتاح الإجابة ناقص في ' + d.missing_key + ' سؤال</div>' : '') +
           '<p class="dc-note">مش هيظهر في صفحة الامتحانات (' +
-            '<a href="exams.html" target="_blank" rel="noopener">افتح صفحة الامتحانات</a>) ولا في قايمة امتحانات أي طالب، لحد ما تنشره بنفسك.</p>';
+            '<a href="exams.html" target="_blank" rel="noopener">افتح صفحة الامتحانات</a>) ولا في قايمة امتحانات أي طالب، لحد ما تنشره بنفسك.</p>' +
+          '<div class="dc-btns"><button type="button" class="btn btn-gold" data-prepare>📄 جهّز النشر على المنصة</button></div>';
+        card.__examId = d.exam_id;
       } else {
         Array.prototype.forEach.call(btns, function(b){ b.disabled = false; });
         if (head) head.textContent = "🧾 معاينة المسودة — لسه مترفعتش";
@@ -477,6 +483,85 @@
     }).catch(function(){
       Array.prototype.forEach.call(btns, function(b){ b.disabled = false; });
       if (head) head.textContent = "🧾 معاينة المسودة — لسه مترفعتش";
+      showNotice("err", "مش قادر أوصل للسيرفر. جرّب تاني.");
+    });
+  }
+
+  /* ---------- النشر على المنصة ---------- */
+  function preparePublish(card){
+    var btn = card.querySelector("[data-prepare]");
+    if (btn){ btn.disabled = true; btn.textContent = "⏳ بجهّز السطر…"; }
+    api("exam_prepare", { exam_id: card.__examId }).then(function(d){
+      if (d && d.line){ renderPublishPanel(card, d); return; }
+      if (btn){ btn.disabled = false; btn.textContent = "📄 جهّز النشر على المنصة"; }
+      showNotice("err", (d && d.message) ? d.message : errText(d));
+    }).catch(function(){
+      if (btn){ btn.disabled = false; btn.textContent = "📄 جهّز النشر على المنصة"; }
+      showNotice("err", "مش قادر أوصل للسيرفر. جرّب تاني.");
+    });
+  }
+
+  function renderPublishPanel(card, d){
+    var opts = (d.grades || []).map(function(g){
+      return '<option value="' + esc(g.gid) + '"' + (g.has_exams ? '' : ' disabled') + '>' +
+        esc(g.name) + (g.has_exams ? '' : ' — مفيش قايمة امتحانات') + '</option>';
+    }).join("");
+    var panel = document.createElement("div");
+    panel.className = "draft-card dc-pub";
+    panel.__pub = d;
+    panel.innerHTML =
+      '<div class="dc-head">📄 سطر grades.js — معاينة (لسه منشورش)</div>' +
+      '<div class="dc-row"><span>الصف</span><b><select class="dc-sel" data-gid>' + opts + '</select></b></div>' +
+      '<div class="dc-row"><span>وقت الفتح</span><b><input class="dc-sel" type="datetime-local" data-open></b></div>' +
+      '<pre class="dc-code">' + esc(d.line) + '</pre>' +
+      '<p class="dc-note">سطر واحد بس هيتضاف جوه قايمة امتحانات الصف، من غير أي تعديل على الأسطر الموجودة. لو grades.js اتغير بعد المعاينة، النشر هيوقف ويبلّغ.</p>' +
+      (d.has_token ? '' : '<div class="dc-warn">⚠️ مفيش توكن GitHub في secrets الدالة — النشر مش هيشتغل لحد ما يتحط.</div>') +
+      '<div class="dc-btns"><button type="button" class="btn btn-gold" data-pub1>انشر على المنصة</button>' +
+      '<button type="button" class="btn btn-ghost" data-cancel2>إلغاء</button></div>';
+    card.parentNode.insertBefore(panel, card.nextSibling);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function confirmPublish(panel){
+    var sel = panel.querySelector("[data-gid]");
+    var openEl = panel.querySelector("[data-open]");
+    panel.__gid = sel.value;
+    panel.__gname = sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent : sel.value;
+    panel.__open = openEl.value || "";
+    var btns = panel.querySelector(".dc-btns");
+    if (!panel.querySelector(".dc-confirm")){
+      var w = document.createElement("div");
+      w.className = "dc-confirm";
+      w.textContent = panel.__open
+        ? "متأكد؟ السطر هيتضاف لصفحة الامتحانات والامتحان هيفتح للطلبة من الوقت اللي انت محدده."
+        : "متأكد؟ السطر هيتضاف لصفحة الامتحانات. من غير وقت فتح، الامتحان هيظهر «قادم» ومش هيفتح لحد ما تحدد وقته.";
+      btns.parentNode.insertBefore(w, btns);
+    }
+    btns.innerHTML = '<button type="button" class="btn btn-gold" data-pub2>أيوه، انشر</button>' +
+      '<button type="button" class="btn btn-ghost" data-pubcancel>رجوع</button>';
+  }
+
+  function doPublish(panel){
+    var d0 = panel.__pub;
+    var btns = panel.querySelector(".dc-btns");
+    btns.innerHTML = '<span class="mini">⏳ بنشر…</span>';
+    api("exam_publish", {
+      exam_id: d0.exam_id, gid: panel.__gid, sha: d0.sha, opens_at: panel.__open || ""
+    }).then(function(r){
+      if (r && r.ok){
+        var when = String(r.opens_at || "").indexOf("2099") === 0 ? "من غير وقت (قادم)" : esc(r.opens_at);
+        panel.innerHTML =
+          '<div class="dc-head dc-ok">✅ اتنشر على المنصة</div>' +
+          '<div class="dc-row"><span>الصف</span><b>' + esc(panel.__gname || panel.__gid) + '</b></div>' +
+          '<div class="dc-row"><span>وقت الفتح</span><b>' + when + '</b></div>' +
+          '<div class="dc-row"><span>الكوميت</span><b><a href="' + esc(r.commit_url) + '" target="_blank" rel="noopener">افتح الكوميت على GitHub</a></b></div>' +
+          '<p class="dc-note"><a href="exams.html" target="_blank" rel="noopener">افتح صفحة الامتحانات</a> — السطر بيظهر بعد دقيقة تقريبًا (بناء الصفحات).</p>';
+      } else {
+        btns.innerHTML = '<button type="button" class="btn btn-gold" data-pub1>حاول تاني</button>';
+        showNotice("err", (r && r.message) ? r.message : errText(r));
+      }
+    }).catch(function(){
+      btns.innerHTML = '<button type="button" class="btn btn-gold" data-pub1>حاول تاني</button>';
       showNotice("err", "مش قادر أوصل للسيرفر. جرّب تاني.");
     });
   }
@@ -494,6 +579,16 @@
     if (up){ var card = up.closest(".draft-card"); if (card && card.__exam) uploadDraft(card); return; }
     var cc = t.closest("[data-cancel]");
     if (cc){ var c2 = cc.closest(".draft-card"); if (c2) c2.remove(); return; }
+    var pr = t.closest("[data-prepare]");
+    if (pr){ var c3 = pr.closest(".draft-card"); if (c3 && c3.__examId) preparePublish(c3); return; }
+    var p1 = t.closest("[data-pub1]");
+    if (p1){ var pn = p1.closest(".dc-pub"); if (pn) confirmPublish(pn); return; }
+    var p2 = t.closest("[data-pub2]");
+    if (p2){ var pn2 = p2.closest(".dc-pub"); if (pn2) doPublish(pn2); return; }
+    var pc = t.closest("[data-pubcancel]");
+    if (pc){ var pn3 = pc.closest(".dc-pub"); if (pn3) pn3.remove(); return; }
+    var cx = t.closest("[data-cancel2]");
+    if (cx){ var pn4 = cx.closest(".dc-pub"); if (pn4) pn4.remove(); return; }
   });
   function showTyping(){
     var t = document.createElement("div");
