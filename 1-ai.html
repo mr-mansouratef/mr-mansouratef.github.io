@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mans — مساعد أ. منصور عاطف</title>
+<meta name="description" content="Mans المساعد الشخصي لأ. منصور عاطف — مذكرات وامتحانات وتلخيصات في الدراسات الاجتماعية.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#150826">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="icon-180.png?v=2">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<style>
+.app{max-width:1180px;margin:0 auto;padding:18px 16px 26px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start;min-height:calc(100vh - 92px)}
+.side{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid rgba(157,107,255,.18);border-radius:var(--radius);padding:14px;position:sticky;top:88px;max-height:calc(100vh - 110px);overflow:auto}
+.side h2{font-size:.95rem;font-weight:900;color:var(--gold-soft);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.new-btn{width:100%;margin-bottom:12px}
+.conv{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;cursor:pointer;border:1px solid transparent;color:var(--text);font-size:.92rem;font-weight:700;line-height:1.4;background:rgba(255,255,255,.03);margin-bottom:6px;transition:all .15s ease}
+.conv:hover{background:rgba(123,47,247,.16)}
+.conv.active{border-color:rgba(217,180,91,.55);background:rgba(123,47,247,.22)}
+.conv .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conv .x{opacity:.45;font-size:1rem;padding:0 2px}
+.conv .x:hover{opacity:1;color:#ffb3b3}
+.side .muted-note{color:var(--muted);font-size:.8rem;line-height:1.7;margin-top:10px}
+.chat{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid rgba(157,107,255,.18);border-radius:var(--radius);display:flex;flex-direction:column;min-height:calc(100vh - 150px);overflow:hidden}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(157,107,255,.16);flex-wrap:wrap}
+.chat-head .who{display:flex;align-items:center;gap:10px}
+.avatar{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),#4a1d96);box-shadow:0 6px 16px rgba(123,47,247,.35);font-weight:900;color:#fff;font-size:.95rem}
+.chat-head .who b{display:block;font-size:1rem;font-weight:900}
+.chat-head .who span{display:block;font-size:.76rem;color:var(--muted)}
+.usage{font-size:.78rem;font-weight:800;color:var(--gold-soft);background:rgba(217,180,91,.1);border:1px solid rgba(217,180,91,.3);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.msgs{flex:1;overflow:auto;padding:20px 18px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.msg{max-width:min(680px,92%);border-radius:16px;padding:12px 16px;font-size:.98rem;line-height:1.9;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere}
+.msg.user{align-self:flex-start;background:linear-gradient(135deg,var(--purple),#5b21b6);color:#fff;border-bottom-right-radius:6px}
+.msg.bot{align-self:flex-end;background:rgba(21,8,38,.66);border:1px solid rgba(157,107,255,.22);border-bottom-left-radius:6px}
+.msg.bot b,.msg.bot strong{color:var(--gold-soft)}
+.msg .meta{display:block;margin-top:6px;font-size:.7rem;opacity:.6;font-weight:700}
+.welcome{text-align:center;padding:40px 16px;color:var(--muted)}
+.welcome .big{font-size:2.4rem;margin-bottom:10px}
+.welcome h3{font-size:1.3rem;font-weight:900;color:var(--text);margin-bottom:8px}
+.welcome p{max-width:460px;margin:0 auto;font-size:.95rem}
+.typing{align-self:flex-end;display:flex;gap:5px;padding:14px 18px;background:rgba(21,8,38,.66);border:1px solid rgba(157,107,255,.22);border-radius:16px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--purple-soft);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.composer{border-top:1px solid rgba(157,107,255,.16);padding:12px 14px 14px;background:rgba(21,8,38,.35)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{background:rgba(217,180,91,.1);border:1px solid rgba(217,180,91,.35);color:var(--gold-soft);border-radius:999px;padding:7px 14px;font-family:inherit;font-size:.84rem;font-weight:800;cursor:pointer;transition:all .15s ease}
+.chip:hover{background:rgba(217,180,91,.22)}
+.chip.on{background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:#2a1a05;border-color:transparent}
+.composer form{display:flex;gap:10px;align-items:flex-end}
+.composer textarea{flex:1;resize:none;max-height:160px;padding:13px 16px;border-radius:14px;border:1.5px solid rgba(157,107,255,.3);background:rgba(21,8,38,.6);color:var(--text);font-family:inherit;font-size:1rem;line-height:1.7}
+.composer textarea:focus{outline:none;border-color:var(--purple-soft)}
+.composer .btn{padding:13px 26px;white-space:nowrap}
+.fine{margin-top:8px;font-size:.76rem;color:var(--muted)}
+.notice{margin:0 0 10px;padding:10px 14px;border-radius:12px;font-size:.88rem;font-weight:700;line-height:1.7;display:none}
+.notice.warn{display:block;background:rgba(217,180,91,.12);border:1px solid rgba(217,180,91,.4);color:var(--gold-soft)}
+.notice.err{display:block;background:rgba(255,90,90,.1);border:1px solid rgba(255,120,120,.4);color:#ffc0c0}
+.setup{max-width:460px;margin:0 auto;text-align:center}
+.setup .hint{color:var(--muted);font-size:.88rem;line-height:1.8;margin-bottom:14px}
+.mem-list{list-style:none;margin:0;padding:0}
+.mem-list li{font-size:.84rem;color:var(--muted);border-bottom:1px dashed rgba(157,107,255,.2);padding:7px 0;line-height:1.6}
+.mem-list li b{color:var(--gold-soft);display:block;font-size:.78rem}
+.side-toggle{display:none}
+@media(max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr);padding:12px 10px 18px}
+ .side{position:fixed;inset:0 auto 0 0;width:min(300px,84vw);z-index:60;border-radius:0;max-height:none;transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 0 60px rgba(0,0,0,.6)}
+ body.side-open .side{transform:none}
+ .side-toggle{display:inline-flex;align-items:center;gap:6px;background:rgba(123,47,247,.2);border:1px solid rgba(157,107,255,.4);color:var(--text);border-radius:12px;padding:8px 12px;font-family:inherit;font-weight:800;font-size:.85rem;cursor:pointer}
+ .chat{min-height:calc(100vh - 130px)}
+ .msgs{padding:14px 12px}
+ .msg{max-width:94%}
+ .composer{padding:10px 10px 12px}
+ .composer form{gap:8px}
+ .composer .btn{padding:12px 18px}
+ .usage{font-size:.72rem;padding:4px 10px}
+ .scrim{display:none;position:fixed;inset:0;background:rgba(6,2,14,.6);z-index:55}
+ body.side-open .scrim{display:block}
+}
+</style>
+</head>
+<body>
+<div class="geo-bg"></div>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html"><img class="brand-img" src="logo-mans.jpg" alt="Mr: MansourAtef Social Studies" style="display:block;height:clamp(42px,6.5vw,58px);width:clamp(42px,6.5vw,58px);border-radius:14px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,.35)"></a>
+    <nav class="links">
+      <a href="index.html">الرئيسية</a>
+      <a href="exams.html">الامتحانات</a>
+      <a href="lessons.html">شرح الدروس</a>
+      <a href="reviews.html">المراجعات</a>
+      <a href="student.html">أرشيفي</a>
+      <a href="golden.html">الطلاب الأوائل</a>
+      <a href="ai.html" class="active">Mans</a>
+    </nav>
+  </div>
+</header>
+
+<main class="app">
+  <aside class="side" id="side">
+    <button class="btn btn-primary new-btn" id="newChat" type="button">+ محادثة جديدة</button>
+    <h2>المحادثات</h2>
+    <div id="convList"><p class="muted-note">لسه مفيش محادثات.</p></div>
+    <h2 style="margin-top:16px">ذاكرة منص</h2>
+    <ul class="mem-list" id="memList"><li>بتتحمّل بعد الدخول…</li></ul>
+    <p class="muted-note">Mans بيحفظ الحقائق العامة بس — مفيش أسماء أو درجات طلبة.</p>
+  </aside>
+
+  <section class="chat">
+    <div class="chat-head">
+      <div class="who">
+        <button class="side-toggle" id="sideToggle" type="button">☰ المحادثات</button>
+        <div class="avatar">M</div>
+        <div><b><span dir="ltr">Mans</span></b><span>مساعد أ. منصور عاطف</span></div>
+      </div>
+      <span class="usage" id="usage">—</span>
+    </div>
+
+    <div class="msgs" id="msgs">
+      <div class="welcome" id="welcome">
+        <div class="big">✍️</div>
+        <h3>أهلاً يا منص</h3>
+        <p>اكتب طلبك أو اختار أمر من اللي تحت: مذكرة، امتحان اختيار من متعدد، أو تلخيص. ولو حبيت، ارفع نص الدرس في الرسالة وأنا أشتغل عليه.</p>
+      </div>
+    </div>
+
+    <div class="composer">
+      <div class="notice" id="notice"></div>
+      <div class="chips" id="chips"></div>
+      <form id="form">
+        <textarea id="input" rows="1" placeholder="اكتب لمـانس… (Enter يبعت، Shift+Enter سطر جديد)"></textarea>
+        <button class="btn btn-primary" type="submit" id="send">إرسال</button>
+      </form>
+      <p class="fine">⚠️ ممنوع تكتب أسماء أو درجات طلبة هنا — استخدم كود الطالب بدل الاسم.</p>
+    </div>
+  </section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="gate-overlay" id="gate">
+  <div class="gate-box" id="gateBox">
+    <div class="gate-ico">🔐</div>
+    <h3>Mans — مساعد أ. منصور</h3>
+    <p>الصفحة دي للمدرس بس. اكتب كود الدخول.</p>
+    <input id="codeInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••">
+    <div class="gate-err" id="gateErr"></div>
+    <div class="gate-btns">
+      <button class="btn btn-gold" id="gateBtn" type="button">دخول</button>
+      <a class="btn btn-ghost" href="index.html">رجوع</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var SB = "https://hsgwpcoybwtwktkxkvgq.supabase.co";
+  var SBKEY = "sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr";
+  var FN = SB + "/functions/v1/ai-chat";
+
+  var CODE = sessionStorage.getItem("mans_code") || "";
+  var state = { convs: [], convId: null, prompts: [], sending: false, slug: null, usage: null };
+
+  var el = function(id){ return document.getElementById(id); };
+  var msgs = el("msgs"), convList = el("convList"), memList = el("memList"),
+      chips = el("chips"), input = el("input"), sendBtn = el("send"),
+      notice = el("notice"), usageEl = el("usage"), gate = el("gate"),
+      gateErr = el("gateErr"), codeInput = el("codeInput"), gateBox = el("gateBox");
+
+  function esc(t){
+    return String(t == null ? "" : t)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function fmt(t){
+    var s = esc(t);
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+    s = s.replace(/^#{1,6}\s*(.+)$/gm, "<b>$1</b>");
+    return s;
+  }
+  function showNotice(kind, text){
+    notice.className = "notice " + kind;
+    notice.textContent = text;
+    notice.style.display = "block";
+  }
+  function clearNotice(){ notice.style.display = "none"; notice.textContent = ""; }
+
+  function api(action, payload){
+    var body = Object.assign({ action: action, code: CODE }, payload || {});
+    return fetch(FN, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": SBKEY, "Authorization": "Bearer " + SBKEY },
+      body: JSON.stringify(body)
+    }).then(function(r){
+      return r.text().then(function(t){
+        var d = {};
+        try { d = JSON.parse(t); } catch(e) { d = { error: "bad_response", detail: t.slice(0,200) }; }
+        if (!r.ok) { d.error = d.error || ("HTTP " + r.status); d.status = r.status; }
+        return d;
+      });
+    });
+  }
+
+  function errText(d){
+    var e = d && d.error;
+    if (e === "no_key") return "المفتاح لسه مش متظبط — الخدمة هتشتغل أول ما المفتاح يتحط في secrets الدالة.";
+    if (e === "quota") return "وصلنا للحد اليومي المجاني. جرّب تاني بعد ١٢ بالليل، أو كمّل شغل مهم في محادثة أقصر.";
+    if (e === "bad_code") return "الكود مش صح.";
+    if (e === "guard") return d.message || "الرسالة فيها بيانات طلبة. شيل الأسماء أو الدرجات واستخدم كود الطالب.";
+    if (e === "rate_limited") return "محاولات كتير. استنى شوية وحاول تاني.";
+    if (e === "model_error") return "الموديل رجّع خطأ. جرّب تاني بعد لحظة.";
+    if (e === "not_setup") return "لسه مفيش كود دخول متظبط.";
+    if (d && d.detail) return "حصل خطأ: " + d.detail;
+    return "حصل خطأ غير متوقع. جرّب تاني.";
+  }
+
+  /* ---------- gate ---------- */
+  function openGate(mode){
+    gate.style.display = "flex";
+    if (mode === "setup"){
+      gateBox.innerHTML =
+        '<div class="gate-ico">🔑</div>' +
+        '<h3>أول تشغيل — اختار كود الدخول</h3>' +
+        '<div class="setup"><p class="hint">الكود ده هيبقى مفتاحك للصفحة، وبيتخزن مشفّر على السيرفر. اختار ٦ أرقام أو أكتر، وبلاش تنساه.</p></div>' +
+        '<input id="codeInput" type="password" inputmode="numeric" placeholder="الكود الجديد">' +
+        '<input id="codeInput2" type="password" inputmode="numeric" placeholder="أكده تاني" style="margin-top:10px">' +
+        '<div class="gate-err" id="gateErr"></div>' +
+        '<div class="gate-btns"><button class="btn btn-gold" id="gateBtn" type="button">حفظ الكود</button></div>';
+      codeInput = el("codeInput"); gateErr = el("gateErr");
+      el("gateBtn").onclick = doSetup;
+      return;
+    }
+    gate.style.display = "flex";
+    codeInput = el("codeInput"); gateErr = el("gateErr");
+    el("gateBtn").onclick = doLogin;
+    codeInput.focus();
+  }
+
+  function doSetup(){
+    var a = el("codeInput").value.trim(), b = el("codeInput2").value.trim();
+    if (a.length < 6){ gateErr.textContent = "الكود لازم ٦ حروف/أرقام على الأقل."; return; }
+    if (a !== b){ gateErr.textContent = "الكودين مش زي بعض."; return; }
+    gateErr.textContent = "بيتحفظ…";
+    CODE = a;
+    api("setup_code", { new_code: a }).then(function(d){
+      if (d && d.ok){
+        sessionStorage.setItem("mans_code", CODE);
+        gate.style.display = "none";
+        boot();
+      } else if (d && d.error === "already_setup"){
+        gateErr.textContent = "الكود متظبط قبل كده. اكتبه في شاشة الدخول.";
+        setTimeout(function(){ location.reload(); }, 1200);
+      } else {
+        gateErr.textContent = errText(d);
+      }
+    }).catch(function(){ gateErr.textContent = "مش قادر أوصل للسيرفر."; });
+  }
+
+  function doLogin(){
+    var c = codeInput.value.trim();
+    if (!c){ gateErr.textContent = "اكتب الكود."; return; }
+    gateErr.textContent = "بنتأكد…";
+    CODE = c;
+    api("verify").then(function(d){
+      if (d && d.ok){
+        sessionStorage.setItem("mans_code", CODE);
+        gate.style.display = "none";
+        boot();
+      } else if (d && d.error === "not_setup"){
+        CODE = ""; sessionStorage.removeItem("mans_code");
+        gateErr.textContent = "";
+        openGate("setup");
+      } else {
+        gateErr.textContent = errText(d);
+      }
+    }).catch(function(){ gateErr.textContent = "مش قادر أوصل للسيرفر. اتأكد من النت."; });
+  }
+
+  /* ---------- data ---------- */
+  function loadConvs(){
+    return api("conversations").then(function(d){
+      state.convs = (d && d.conversations) || [];
+      renderConvs();
+    });
+  }
+  function renderConvs(){
+    if (!state.convs.length){ convList.innerHTML = '<p class="muted-note">لسه مفيش محادثات.</p>'; return; }
+    convList.innerHTML = state.convs.map(function(c){
+      return '<div class="conv' + (c.id === state.convId ? " active" : "") + '" data-id="' + esc(c.id) + '">' +
+        '<span class="t">' + esc(c.title || "محادثة") + '</span><span class="x" data-del="' + esc(c.id) + '">✕</span></div>';
+    }).join("");
+  }
+  function loadMemory(){
+    return api("memory").then(function(d){
+      var rows = (d && d.memory) || [];
+      memList.innerHTML = rows.length
+        ? rows.map(function(m){ return '<li><b>' + esc(m.key) + '</b>' + esc(m.value) + '</li>'; }).join("")
+        : '<li>مفيش حقائق محفوظة لسه.</li>';
+    }).catch(function(){ memList.innerHTML = '<li>تعذّر تحميل الذاكرة.</li>'; });
+  }
+  function loadPrompts(){
+    return api("prompts").then(function(d){
+      state.prompts = (d && d.prompts) || [];
+      chips.innerHTML = state.prompts.map(function(p){
+        return '<button type="button" class="chip" data-slug="' + esc(p.slug) + '">' + esc((p.icon || "✨") + " " + p.label) + '</button>';
+      }).join("");
+    }).catch(function(){});
+  }
+  function loadUsage(){
+    return api("usage").then(function(d){
+      if (d && d.usage){
+        state.usage = d.usage;
+        usageEl.textContent = "اليوم: " + d.usage.requests + " / " + d.usage.limit;
+        if (d.usage.remaining <= 5) usageEl.style.color = "#ffb3b3";
+      }
+    }).catch(function(){});
+  }
+
+  function renderMessages(rows){
+    msgs.innerHTML = "";
+    if (!rows.length){
+      msgs.innerHTML = '<div class="welcome"><div class="big">✍️</div><h3>أهلاً يا منص</h3>' +
+        '<p>اكتب طلبك أو اختار أمر من اللي تحت: مذكرة، امتحان اختيار من متعدد، أو تلخيص.</p></div>';
+      return;
+    }
+    rows.forEach(function(m){
+      var d = document.createElement("div");
+      d.className = "msg " + (m.role === "user" ? "user" : "bot");
+      d.innerHTML = fmt(m.content);
+      msgs.appendChild(d);
+    });
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function openConv(id){
+    state.convId = id;
+    renderConvs();
+    document.body.classList.remove("side-open");
+    return api("messages", { conversation_id: id }).then(function(d){
+      renderMessages((d && d.messages) || []);
+    }).catch(function(){ showNotice("err", "تعذّر تحميل المحادثة."); });
+  }
+
+  function pushBubble(role, text){
+    var w = el("welcome"); if (w) w.remove();
+    var d = document.createElement("div");
+    d.className = "msg " + (role === "user" ? "user" : "bot");
+    d.innerHTML = fmt(text);
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+    return d;
+  }
+  function showTyping(){
+    var t = document.createElement("div");
+    t.className = "typing"; t.id = "typing";
+    t.innerHTML = "<i></i><i></i><i></i>";
+    msgs.appendChild(t); msgs.scrollTop = msgs.scrollHeight;
+  }
+  function hideTyping(){ var t = el("typing"); if (t) t.remove(); }
+
+  function send(){
+    var text = input.value.trim();
+    if (!text || state.sending) return;
+    state.sending = true; sendBtn.disabled = true;
+    clearNotice();
+    pushBubble("user", text);
+    input.value = ""; input.style.height = "auto";
+    showTyping();
+
+    api("chat", { conversation_id: state.convId, message: text, prompt_slug: state.slug })
+      .then(function(d){
+        hideTyping();
+        if (d && d.reply){
+          if (!state.convId && d.conversation_id) state.convId = d.conversation_id;
+          pushBubble("bot", d.reply);
+          if (d.usage){ state.usage = d.usage; usageEl.textContent = "اليوم: " + d.usage.requests + " / " + d.usage.limit; }
+          loadConvs();
+        } else {
+          pushBubble("bot", "⚠️ " + errText(d));
+          if (d && (d.error === "no_key" || d.error === "quota")) showNotice("warn", errText(d));
+        }
+      })
+      .catch(function(){ hideTyping(); pushBubble("bot", "⚠️ مش قادر أوصل للسيرفر. جرّب تاني."); })
+      .then(function(){ state.sending = false; sendBtn.disabled = false; input.focus(); });
+  }
+
+  /* ---------- boot ---------- */
+  function boot(){
+    loadConvs(); loadMemory(); loadPrompts(); loadUsage();
+    if (state.convs.length) openConv(state.convs[0].id);
+  }
+
+  el("form").addEventListener("submit", function(e){ e.preventDefault(); send(); });
+  input.addEventListener("keydown", function(e){
+    if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); send(); }
+  });
+  input.addEventListener("input", function(){
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 160) + "px";
+  });
+  el("newChat").addEventListener("click", function(){
+    state.convId = null; state.slug = null;
+    renderConvs(); renderMessages([]); clearNotice();
+    document.body.classList.remove("side-open");
+    input.focus();
+  });
+  convList.addEventListener("click", function(e){
+    var del = e.target.getAttribute("data-del");
+    if (del){
+      e.stopPropagation();
+      if (!confirm("تحذف المحادثة دي؟")) return;
+      api("delete", { conversation_id: del }).then(function(){ if (state.convId === del){ state.convId = null; renderMessages([]); } loadConvs(); });
+      return;
+    }
+    var row = e.target.closest(".conv");
+    if (row) openConv(row.getAttribute("data-id"));
+  });
+  chips.addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if (!b) return;
+    var slug = b.getAttribute("data-slug");
+    state.slug = (state.slug === slug) ? null : slug;
+    Array.prototype.forEach.call(chips.children, function(c){ c.classList.toggle("on", c.getAttribute("data-slug") === state.slug); });
+    var p = state.prompts.filter(function(x){ return x.slug === state.slug; })[0];
+    if (p && !input.value.trim()) input.placeholder = p.label + "… اكتب التفاصيل (الصف، الدرس، عدد الأسئلة)";
+    else input.placeholder = "اكتب لمـانس… (Enter يبعت، Shift+Enter سطر جديد)";
+    input.focus();
+  });
+  el("sideToggle").addEventListener("click", function(){ document.body.classList.toggle("side-open"); });
+  el("scrim").addEventListener("click", function(){ document.body.classList.remove("side-open"); });
+  gate.style.display = "flex";
+  if (CODE) doLogin(); else api("verify").then(function(d){
+    if (d && d.error === "not_setup") openGate("setup");
+  }).catch(function(){ gateErr.textContent = "مش قادر أوصل للسيرفر. اتأكد من النت."; });
+  el("gateBtn").onclick = doLogin;
+})();
+</script>
+</body>
+</html>
