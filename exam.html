@@ -72,7 +72,9 @@ var ERR={bad_code:'كود الصف غير صحيح.',bad_name:'اكتب اسمك
  closed:'الامتحان اتقفل. وقته كان من ٦ المغرب لـ ١٠ بالليل.',not_started:'لازم تبدأ الامتحان الأول.',bad_answers:'حصلت مشكلة في الإجابات، حاول تاني.'};
 try{var _c=localStorage.getItem('exam-code');if(_c)document.getElementById('code').value=_c;}catch(e){}
 function msg(t){$('msg').textContent=t||'';}
-function save(){try{localStorage.setItem('exam-'+S.examId,JSON.stringify({code:S.code,name:S.name,token:S.token,ans:S.ans}));}catch(e){}}
+function save(){try{localStorage.setItem('exam-'+S.examId,JSON.stringify({code:S.code,name:S.name,token:S.token,ans:S.ans}));}catch(e){}autosave();}
+var _sv=0;
+function autosave(){try{if(!S.examId||!S.token)return;clearTimeout(_sv);_sv=setTimeout(function(){rpc('exam_save',{p_code:S.code,p_exam:S.examId,p_name:S.name,p_token:S.token,p_answers:S.ans}).catch(function(){});},1200);}catch(e){}}
 
 function showStu(n,g){var st=$('stu');if(!st)return;st.textContent='هتدخل باسم: '+n+' — '+g;st.style.display='block';}
 function hideStu(){var st=$('stu');if(st)st.style.display='none';}
@@ -145,7 +147,7 @@ function begin(id,tok){
       if(d&&d.error==='not_open'){msg('لسه يا عم، مستعجل ليه؟ الامتحان بيفتح الساعة '+cairo(d.opens_at)+' (بتوقيت القاهرة).');return;}
       if(d&&d.error==='taken'){msg('جارٍ عرض نتيجتك...');findResult(S.code,S.name,[{id:id}],0);return;}
       msg((d&&ERR[d.error])||'حصلت مشكلة، حاول تاني.');return;}
-    S.token=d.token;S.qs=d.questions;S.closes=new Date(d.closes_at).getTime();S.off=new Date(d.now).getTime()-Date.now();S.name=d.name||S.name;
+    S.token=d.token;S.qs=d.questions;if(d.answers){for(var _k in d.answers){if(!(_k in S.ans))S.ans[_k]=d.answers[_k];}}S.closes=new Date(d.closes_at).getTime();S.off=new Date(d.now).getTime()-Date.now();S.name=d.name||S.name;
     msg('');save();render(d.title);
   }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
 }
