@@ -90,9 +90,11 @@ var STAGES = [
       { title: 'امتحان أونلاين — الدرس الرابع - الوحدة الأولى (التحديات البيئية في وطننا العربي) — ٣٠ سؤال اختيار من متعدد', url: 'exam.html', online: true, ex: 'p6-u1l4v31' } ] } ] },
   { id: 'prep', name: 'المرحلة الإعدادية', icon: '📘', grades: [
     { id: 'm1', name: 'الصف الأول الإعدادي', exams: [
+      { title: 'امتحان أونلاين — الدرس الثالث - الوحدة الأولى (نهر النيل والحضارات القديمة في إفريقيا) — ٥٠ سؤال اختيار من متعدد', url: 'exam.html', online: true, ex: 'm1-u1l3v50' },
       { title: 'امتحان أونلاين — الدرس الأول - الوحدة الأولى (قارتنا إفريقيا)', url: 'exam.html', online: true, ex: 'p1-u1l1' },
       { title: 'امتحان أونلاين — الدرس الثاني - الوحدة الأولى (مظاهر سطح قارة إفريقيا)', url: 'exam.html', online: true, ex: 'm1-u1l2-surface' } ] },
     { id: 'm2', name: 'الصف الثاني الإعدادي', exams: [
+      { title: 'امتحان أونلاين — الدرس الأول - الوحدة الثالثة (نُظم الغابات) — ٥٠ سؤال اختيار من متعدد', url: 'exam.html', online: true, ex: 'm2-u3l1v50' },
       { title: 'امتحان إلكتروني: الدرس الأول - حضارة بلاد اليونان ومصر تحت حكم الإسكندر الأكبر - الوحدة الرابعة', url: 'https://docs.google.com/forms/d/e/1FAIpQLSeQmlaCCThG7Z6J52MLL5EAHWE9FGl7YghUl1OtsEtC6YbdEw/viewform', closed: true },
       { title: 'امتحان أونلاين — الدرس الثاني - الوحدة الرابعة (الحضارة الرومانية)', url: 'exam.html', online: true, ex: 'm2-u4l2-rome' } ] },
     { id: 'm3g', name: 'الصف الثالث الإعدادي — طالبات', exams: [
