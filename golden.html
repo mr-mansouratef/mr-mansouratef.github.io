@@ -98,7 +98,7 @@ fetch(SB+'/rest/v1/rpc/golden_auto',{method:'POST',headers:{'apikey':AK,'Authori
  .then(function(r){return r.json();})
  .then(function(grades){
    var el=document.getElementById('list');
-   if(!Array.isArray(grades)||!grades.length){el.innerHTML="<li class='gs-empty'>القائمة لسه فاضية. أول ما تتنشر أسماء الأوائل هتلاقيها هنا.</li>";return;}
+   if(!Array.isArray(grades)||!grades.length){el.innerHTML="<li class='gs-empty'><strong>تمهيد للأوائل الجدد</strong><br>القسم ده جاهز لأوائل امتحانات بكرة — الأسماء هتتنشر هنا أول ما تخلص الامتحانات وتتصحح.</li>";return;}
    function secRank(x){ return x==='M3G'?0:(x==='M3B'?1:2); }
    var ord=grades.slice().sort(function(a,b){
      var ia=ORDER.indexOf(a.grade), ib=ORDER.indexOf(b.grade);
