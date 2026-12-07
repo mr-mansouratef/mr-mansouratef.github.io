@@ -71,6 +71,7 @@
         <input id='gsn' placeholder='اسم الطالب' style='width:230px'>
         <input id='gsg' placeholder='الصف، مثال: أولى إعدادي' style='width:200px'>
         <input id='gsr' placeholder='الترتيب (مثال: 1)' style='width:120px'>
+        <select id='gss' style='width:160px'><option value=''>بدون قسم</option><option value='M3G'>تالتة إعدادي — طالبات</option><option value='M3B'>تالتة إعدادي — طلاب</option></select>
         <button class='rs-b' id='gsadd'>إضافة</button>
         <span id='gsmsg'></span>
       </div>
@@ -189,9 +190,10 @@ function loadGolden(){
   api('golden_list',{}).then(function(rows){
     var el=document.getElementById('gslist');if(!el)return;
     if(!Array.isArray(rows)||!rows.length){el.innerHTML="<p class='rs-sub'>القائمة فاضية. ضيف أول اسم من فوق.</p>";return;}
-    var h="<table class='rs-t'><thead><tr><th>#</th><th>الاسم</th><th>الصف</th><th>الترتيب</th><th></th></tr></thead><tbody>";
+    var h="<table class='rs-t'><thead><tr><th>#</th><th>الاسم</th><th>الصف</th><th>القسم</th><th>الترتيب</th><th></th></tr></thead><tbody>";
     rows.forEach(function(r,i){
-      h+="<tr><td>"+(i+1)+"</td><td>"+esc(r.name)+"</td><td>"+esc(r.grade)+"</td><td>"+(r.rank==null?'—':esc(r.rank))+"</td><td style='white-space:nowrap'>"+
+      var sl={M3G:'طالبات',M3B:'طلاب'};
+      h+="<tr><td>"+(i+1)+"</td><td>"+esc(r.name)+"</td><td>"+esc(r.grade)+"</td><td>"+(sl[r.section]||'—')+"</td><td>"+(r.rank==null?'—':esc(r.rank))+"</td><td style='white-space:nowrap'>"+
          "<button class='rs-b' data-up='"+r.id+"' "+(i===0?'disabled':'')+">▲</button> "+
          "<button class='rs-b' data-dn='"+r.id+"' "+(i===rows.length-1?'disabled':'')+">▼</button> "+
          "<button class='rs-b' data-ed='"+r.id+"'>تعديل</button> "+
@@ -206,8 +208,9 @@ function loadGolden(){
         else if(b.dataset.ed){
           var tr=b.closest('tr'),cur=tr.children;
           var n=prompt('الاسم',cur[1].innerText),g=prompt('الصف',cur[2].innerText);
-          var rk=prompt('الترتيب (رقم، وسيبه فاضي لو عايز الترتيب التلقائي)',cur[3].innerText==='—'?'':cur[3].innerText);
-          if(n&&g)act('golden_update',{p_code:code,p_id:+b.dataset.ed,p_name:n,p_grade:g,p_rank:(rk==null||String(rk).trim()==='')?null:Number(rk)});
+          var rk=prompt('الترتيب (رقم، وسيبه فاضي لو عايز الترتيب التلقائي)',cur[4].innerText==='—'?'':cur[4].innerText);
+          var sc=prompt('القسم: M3G للطالبات، M3B للطلاب، وسيبه فاضي لو بدون قسم',(cur[3].innerText==='طالبات'?'M3G':(cur[3].innerText==='طلاب'?'M3B':'')));
+          if(n&&g)act('golden_update',{p_code:code,p_id:+b.dataset.ed,p_name:n,p_grade:g,p_rank:(rk==null||String(rk).trim()==='')?null:Number(rk),p_section:(sc==null?'':String(sc).trim())});
         }
       };
     });
@@ -225,8 +228,9 @@ document.getElementById('gsadd').addEventListener('click',function(){
   var mv=document.getElementById('gsr').value.trim();
   var m=document.getElementById('gsmsg');
   if(n.length<2||g.length<1){m.className='rs-msg';m.textContent='اكتب الاسم والصف.';return;}
-  act('golden_add',{p_code:code,p_name:n,p_grade:g,p_rank:(mv===''?null:Number(mv))});
-  document.getElementById('gsn').value='';document.getElementById('gsg').value='';document.getElementById('gsr').value='';
+  var sec=(document.getElementById('gss')||{}).value||'';
+  act('golden_add',{p_code:code,p_name:n,p_grade:g,p_rank:(mv===''?null:Number(mv)),p_section:sec});
+  document.getElementById('gsn').value='';document.getElementById('gsg').value='';document.getElementById('gsr').value='';var se=document.getElementById('gss');if(se)se.value='';
 });
 
 document.getElementById('pr').addEventListener('click',function(){window.print();});
