@@ -434,7 +434,7 @@ document.addEventListener('click', function (ev) {
     var box = document.createElement('div');
     box.className = 'exam-notice';
     box.setAttribute('role', 'status');
-    box.textContent = "إعلان هام — امتحان النهاردة اتلغى، وهيتعاد بكرة الثلاثاء ٨ ديسمبر من ٦ لـ ١٠ بالليل: السادس الابتدائي (الدرس الرابع: التحديات البيئية في وطننا العربي، ٣٠ سؤال)، الأول الإعدادي (الدرس الثالث، الوحدة الأولى، ٥٠ سؤال)، الثاني الإعدادي (الدرس الأول: حضارة بلاد اليونان، ٥٠ سؤال). كله اختياري، والتصحيح فوري، والدخول مرة واحدة بكود صفك. أ. منصور عاطف";
+    box.textContent = "إعلان هام — امتحان النهاردة اتلغى، وهيتعاد بكرة الثلاثاء ٨ ديسمبر من ٦ لـ ١٠ بالليل: السادس الابتدائي (الدرس الرابع: التحديات البيئية في وطننا العربي، ٣٠ سؤال)، الأول الإعدادي (الدرس الثالث، الوحدة الأولى، ٥٠ سؤال)، الثاني الإعدادي (الدرس الأول: نظم الغابات في قارتي آسيا وأوروبا، ٥٠ سؤال). كله اختياري، والتصحيح فوري، والدخول مرة واحدة بكود صفك. أ. منصور عاطف";
     var st = document.createElement('style');
     st.textContent = '.exam-notice{margin:18px auto;max-width:980px;background:linear-gradient(135deg,#2a1240,#1b0c2b);border:2px solid #c9a24a;border-radius:18px;padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:Cairo,sans-serif;direction:rtl;color:#f3ecff;font-size:1.05rem;line-height:2;text-align:right}' +
       '.exam-notice::before{content:"📣";display:block;font-size:1.5rem;margin-bottom:6px}';
