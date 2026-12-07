@@ -13,8 +13,8 @@
 <link rel="icon" type="image/png" href="icon-180.png?v=2">
 <style>
   .chat-wrap{max-width:760px;margin:0 auto;padding:18px 14px 26px}
-  .card{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid rgba(157,107,255,.18);border-radius:var(--radius);padding:14px;margin-bottom:14px}
-  .card h2{font-size:1.05rem;font-weight:900;color:var(--gold-soft);margin-bottom:10px}
+  .mcard{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid rgba(157,107,255,.18);border-radius:var(--radius);padding:16px;margin-bottom:14px;overflow:visible;position:static}
+  .mcard h2{font-size:1.05rem;font-weight:900;color:var(--gold-soft);margin-bottom:10px}
   .who-line{font-size:.86rem;font-weight:800;color:var(--text);margin:0 0 10px;line-height:1.7}
   .who-line b{color:var(--gold-soft)}
   .feed{max-height:56vh;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:6px 4px}
@@ -62,7 +62,7 @@
   <div class="notice" id="msg"></div>
 
   <!-- ١) الدخول بالكود -->
-  <section class="card" id="loginCard">
+  <section class="mcard" id="loginCard">
     <h1 style="font-size:1.35rem;font-weight:900;margin-bottom:8px">تسجيل الدخول للدردشة</h1>
     <p class="hint" style="margin-bottom:14px">اكتب كودك الشخصي اللي خدته من أ. منصور. مفيش إيميل ولا كلمة سر.</p>
     <form id="login-form">
@@ -76,7 +76,7 @@
   </section>
 
   <!-- ٢) شات القسم في نفس الصفحة -->
-  <section class="card hidden" id="chatCard">
+  <section class="mcard hidden" id="chatCard">
     <h2>شات قسمي</h2>
     <p class="who-line" id="whoLine"></p>
     <div class="feed" id="feed"></div>
