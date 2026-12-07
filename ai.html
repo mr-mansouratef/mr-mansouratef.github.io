@@ -80,6 +80,18 @@
  .scrim{display:none;position:fixed;inset:0;background:rgba(6,2,14,.6);z-index:55}
  body.side-open .scrim{display:block}
 }
+.att-btn{padding:13px 16px;background:rgba(123,47,247,.18);border:1.5px solid rgba(157,107,255,.35);color:var(--text);font-size:1.05rem;line-height:1}
+.att-btn:hover{background:rgba(123,47,247,.3)}
+.att-wrap{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.att-wrap:empty{display:none}
+.thumb{position:relative;width:66px;height:66px;border-radius:12px;overflow:hidden;border:1px solid rgba(217,180,91,.45);background:rgba(21,8,38,.6)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(0,0,0,.72);color:#fff;font-size:13px;line-height:19px;text-align:center;cursor:pointer;padding:0}
+.att-menu{display:none;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.att-menu.on{display:flex}
+.att-menu button{background:rgba(123,47,247,.18);border:1px solid rgba(157,107,255,.45);color:var(--text);border-radius:12px;padding:9px 14px;font-family:inherit;font-weight:800;font-size:.85rem;cursor:pointer}
+.msg .imgs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.msg .imgs img{width:112px;height:112px;object-fit:cover;border-radius:10px;border:1px solid rgba(157,107,255,.35)}
 </style>
 </head>
 <body>
@@ -131,11 +143,19 @@
     <div class="composer">
       <div class="notice" id="notice"></div>
       <div class="chips" id="chips"></div>
+      <div class="att-wrap" id="attWrap"></div>
+      <div class="att-menu" id="attMenu">
+        <button type="button" id="camGo">📷 التقط صورة</button>
+        <button type="button" id="fileGo">🖼️ اختار من الجهاز</button>
+      </div>
       <form id="form">
         <textarea id="input" rows="1" placeholder="اكتب لمـانس… (Enter يبعت، Shift+Enter سطر جديد)"></textarea>
+        <button class="btn att-btn" type="button" id="attBtn" title="إرفاق صورة" aria-label="إرفاق صورة">📷</button>
         <button class="btn btn-primary" type="submit" id="send">إرسال</button>
       </form>
-      <p class="fine">⚠️ ممنوع تكتب أسماء أو درجات طلبة هنا — استخدم كود الطالب بدل الاسم.</p>
+      <input type="file" id="camPick" accept="image/*" capture="environment" hidden>
+      <input type="file" id="filePick" accept="image/*" multiple hidden>
+      <p class="fine">⚠️ ممنوع تكتب أسماء أو درجات طلبة هنا — استخدم كود الطالب بدل الاسم. ولو الصورة فيها أسماء أو درجات طلبة اغطيها قبل الرفع.</p>
     </div>
   </section>
 </main>
@@ -164,13 +184,16 @@
   var FN = SB + "/functions/v1/ai-chat";
 
   var CODE = sessionStorage.getItem("mans_code") || "";
-  var state = { convs: [], convId: null, prompts: [], sending: false, slug: null, usage: null };
+  var state = { convs: [], convId: null, prompts: [], sending: false, slug: null, usage: null, images: [] };
 
   var el = function(id){ return document.getElementById(id); };
   var msgs = el("msgs"), convList = el("convList"), memList = el("memList"),
       chips = el("chips"), input = el("input"), sendBtn = el("send"),
       notice = el("notice"), usageEl = el("usage"), gate = el("gate"),
-      gateErr = el("gateErr"), codeInput = el("codeInput"), gateBox = el("gateBox");
+      gateErr = el("gateErr"), codeInput = el("codeInput"), gateBox = el("gateBox"),
+      attBtn = el("attBtn"), attMenu = el("attMenu"), attWrap = el("attWrap"),
+      camPick = el("camPick"), filePick = el("filePick");
+  var MAX_IMGS = 4;
 
   function esc(t){
     return String(t == null ? "" : t)
@@ -346,11 +369,17 @@
     }).catch(function(){ showNotice("err", "تعذّر تحميل المحادثة."); });
   }
 
-  function pushBubble(role, text){
+  function pushBubble(role, text, imgs){
     var w = el("welcome"); if (w) w.remove();
     var d = document.createElement("div");
     d.className = "msg " + (role === "user" ? "user" : "bot");
-    d.innerHTML = fmt(text);
+    var html = fmt(text);
+    if (imgs && imgs.length){
+      html = '<div class="imgs">' + imgs.map(function(u){
+        return '<img src="' + esc(u) + '" alt="صورة مرفقة">';
+      }).join("") + '</div>' + html;
+    }
+    d.innerHTML = html;
     msgs.appendChild(d);
     msgs.scrollTop = msgs.scrollHeight;
     return d;
@@ -363,16 +392,75 @@
   }
   function hideTyping(){ var t = el("typing"); if (t) t.remove(); }
 
+  function renderAtts(){
+    if (!attWrap) return;
+    attWrap.innerHTML = state.images.map(function(im, i){
+      return '<div class="thumb"><img src="' + esc(im.url) + '" alt=""><button type="button" data-rm="' + i + '" aria-label="شيل الصورة">×</button></div>';
+    }).join("");
+  }
+  function compress(file){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        try {
+          var maxW = 1600, w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (!w || !h) throw new Error("bad size");
+          if (w > maxW){ h = Math.round(h * maxW / w); w = maxW; }
+          var c = document.createElement("canvas"); c.width = w; c.height = h;
+          var ctx = c.getContext("2d");
+          ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          var q = 0.82, dataUrl = c.toDataURL("image/jpeg", q), tries = 0;
+          while (dataUrl.length > 1200000 && tries < 4){
+            tries++;
+            q = Math.max(0.4, q - 0.15);
+            if (tries >= 3 && c.width > 900){
+              c.width = Math.round(c.width * 0.8); c.height = Math.round(c.height * 0.8);
+              ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+              ctx.drawImage(img, 0, 0, c.width, c.height);
+              q = 0.6;
+            }
+            dataUrl = c.toDataURL("image/jpeg", q);
+          }
+          URL.revokeObjectURL(url);
+          resolve({ mime: "image/jpeg", data: dataUrl.split(",")[1], url: dataUrl });
+        } catch(e){ URL.revokeObjectURL(url); reject(e); }
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("bad image")); };
+      img.src = url;
+    });
+  }
+  function addFiles(files){
+    var list = Array.prototype.slice.call(files || []);
+    if (!list.length) return;
+    var room = MAX_IMGS - state.images.length;
+    if (room <= 0){ showNotice("warn", "أقصى " + MAX_IMGS + " صور في الرسالة الواحدة."); return; }
+    if (list.length > room) showNotice("warn", "هنرفع " + room + " صور بس (الحد " + MAX_IMGS + ").");
+    Promise.all(list.slice(0, room).map(compress)).then(function(out){
+      out.forEach(function(im){ state.images.push(im); });
+      renderAtts();
+    }).catch(function(){
+      showNotice("err", "مش قادر أقرا الصورة دي. جرّب صورة JPG أو PNG.");
+    });
+  }
   function send(){
     var text = input.value.trim();
-    if (!text || state.sending) return;
+    var imgs = state.images.slice();
+    if ((!text && !imgs.length) || state.sending) return;
     state.sending = true; sendBtn.disabled = true;
     clearNotice();
-    pushBubble("user", text);
+    pushBubble("user", text || "شوف الصور دي", imgs.map(function(i){ return i.url; }));
     input.value = ""; input.style.height = "auto";
+    state.images = []; renderAtts();
     showTyping();
 
-    api("chat", { conversation_id: state.convId, message: text, prompt_slug: state.slug })
+    api("chat", {
+      conversation_id: state.convId,
+      message: text,
+      prompt_slug: state.slug,
+      images: imgs.map(function(i){ return { mime: i.mime, data: i.data }; })
+    })
       .then(function(d){
         hideTyping();
         if (d && d.reply){
@@ -430,6 +518,17 @@
     else input.placeholder = "اكتب لمـانس… (Enter يبعت، Shift+Enter سطر جديد)";
     input.focus();
   });
+  if (attBtn){
+    attBtn.addEventListener("click", function(){ attMenu.classList.toggle("on"); });
+    el("camGo").addEventListener("click", function(){ attMenu.classList.remove("on"); camPick.click(); });
+    el("fileGo").addEventListener("click", function(){ attMenu.classList.remove("on"); filePick.click(); });
+    camPick.addEventListener("change", function(){ addFiles(camPick.files); camPick.value = ""; });
+    filePick.addEventListener("change", function(){ addFiles(filePick.files); filePick.value = ""; });
+    attWrap.addEventListener("click", function(e){
+      var rm = e.target.getAttribute("data-rm");
+      if (rm != null){ state.images.splice(Number(rm), 1); renderAtts(); }
+    });
+  }
   el("sideToggle").addEventListener("click", function(){ document.body.classList.toggle("side-open"); });
   el("scrim").addEventListener("click", function(){ document.body.classList.remove("side-open"); });
   gate.style.display = "flex";
