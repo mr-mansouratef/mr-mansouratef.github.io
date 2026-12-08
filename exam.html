@@ -216,7 +216,7 @@ function showResult(d){
   $('login').style.display='none';$('exam').style.display='none';
   var dn=$('done');dn.style.display='block';dn.innerHTML='';
   dn.appendChild(el('h2',null,'تم تسليم الامتحان ✅'));
-  if(d.name)dn.appendChild(el('div','ex-note','الطالب: '+d.name));
+  if(d.name)dn.appendChild(el('div','ex-note','الاسم: '+d.name));
   dn.appendChild(el('div','ex-note','درجتك'));
   dn.appendChild(el('div','ex-big',d.auto+' من '+d.auto_total));
   var wr=(d.wrong||[]);
