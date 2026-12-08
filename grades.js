@@ -206,17 +206,34 @@ function findGrade(id) {
   for (var a = 0; a < STAGES.length; a++) for (var b = 0; b < STAGES[a].grades.length; b++)
     if (STAGES[a].grades[b].id === id) return STAGES[a].grades[b];
 }
-function openExam(url) {
+function openExam(url, gid) {
+  if (gid && PERSONAL_GATE[gid] && url === 'exam.html') url = 'exam.html?g=' + gid;
   var w = window.open(url, '_blank');
   if (!w) window.location.href = url;
+}
+var PERSONAL_GATE = { m2: 1, m3: 1, m3g: 1, m3b: 1 };
+var PERSONAL_NOTE = 'اكتب الكود الشخصي اللي معاك، ولو مش معاك هتلاقيه مع أ. منصور';
+var PERSONAL_GRADES = { m2: ['تانية إعدادي'], m3: ['تالتة إعدادي', 'الثالث الإعدادي'], m3g: ['تالتة إعدادي', 'الثالث الإعدادي'], m3b: ['تالتة إعدادي', 'الثالث الإعدادي'] };
+function personalCheck(gid, raw, cb) {
+  var c = String(raw || '').trim();
+  if (c.length < 4) { cb('bad'); return; }
+  try {
+    fetch('https://hsgwpcoybwtwktkxkvgq.supabase.co/rest/v1/rpc/exam_info_student', { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': 'sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr', 'Authorization': 'Bearer sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr' }, body: JSON.stringify({ p_code: c }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.locked) { cb('locked'); return; }
+        if (d && d.ok && d.name && (PERSONAL_GRADES[gid] || []).indexOf(d.grade) >= 0) { cb('ok', c); } else { cb('bad'); }
+      })
+      .catch(function () { cb('net'); });
+  } catch (e) { cb('net'); }
 }
 function askCode(g, exam) {
   var ov = document.createElement('div');
   ov.className = 'gate-overlay';
   ov.innerHTML = '<div class="gate-box" role="dialog" aria-modal="true">' +
     '<div class="gate-ico">🔐</div><h3>كود ' + g.name + '</h3>' +
-    '<p>اكتب كود صفك لفتح الامتحان. هتلاقي الكود عند مستر منصور.</p>' +
-    '<form><input type="text" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="مثال: M3-0000" aria-label="كود الصف">' +
+    '<p>' + (PERSONAL_GATE[g.id] ? PERSONAL_NOTE : 'اكتب كود صفك لفتح الامتحان. هتلاقي الكود عند مستر منصور.') + '</p>' +
+    '<form><input type="text" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="' + (PERSONAL_GATE[g.id] ? 'كودك' : 'مثال: M3-0000') + '" aria-label="كود الصف">' +
     '<div class="gate-err" aria-live="polite"></div>' +
     '<div class="gate-btns"><button type="submit" class="btn btn-gold">فتح الامتحان</button><button type="button" class="btn btn-ghost gate-cancel">إلغاء</button></div></form></div>';
   document.body.appendChild(ov);
@@ -229,7 +246,17 @@ function askCode(g, exam) {
     ev.preventDefault();
     if (codeOk(g.id, input.value)) {
       try { sessionStorage.setItem('ok-' + g.id, '1'); } catch (x) {}
-      close(); openExam(exam.url);
+      close(); openExam(exam.url, g.id);
+    } else if (PERSONAL_GATE[g.id]) {
+      err.textContent = 'بنراجع الكود...';
+      personalCheck(g.id, input.value, function (res, code) {
+        if (res === 'ok') {
+          try { sessionStorage.setItem('ok-' + g.id, '1'); localStorage.setItem('exam-code', code); } catch (x) {}
+          close(); openExam(exam.url, g.id);
+        } else if (res === 'locked') { err.textContent = 'محاولات كتير غلط. استنى 15 دقيقة وحاول تاني.'; }
+        else if (res === 'net') { err.textContent = 'حصلت مشكلة في الاتصال، حاول تاني.'; }
+        else { err.textContent = 'الكود ده مش صح. اتأكد منه وجرّب تاني، أو اسأل مستر منصور.'; input.select(); }
+      });
     } else {
       err.textContent = 'الكود ده مش صح. اتأكد إنه كود ' + g.name + ' وجرّب تاني، أو اسأل مستر منصور عن الكود الصحيح.';
       input.select();
@@ -244,7 +271,7 @@ document.addEventListener('click', function (ev) {
   if (exam.closed) { return; }
   var ok = false; try { ok = sessionStorage.getItem('ok-' + g.id) === '1'; } catch (x) {}
   if (exam.online) { try { localStorage.setItem('exam-code', CODES[g.id]); } catch (x) {} }
-  if (!GATE_ON || ok) openExam(exam.url); else askCode(g, exam);
+  if (!GATE_ON || ok) openExam(exam.url, g.id); else askCode(g, exam);
 });
 
 // ===== Site-wide gate logic =====
