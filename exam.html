@@ -125,7 +125,7 @@ $('go').onclick=function(){
   if(!c){msg(PG?PN:'اكتب كودك');return;}
   msg('جارٍ التحميل...');$('list').innerHTML='';
   rpc('exam_preview',{p_code:c}).then(function(pv){
-    if(pv&&pv.ok&&pv.exams){pvList(pv.exams);return;}
+    if(pv&&pv.ok&&pv.exams){PVCODE=c;pvList(pv.exams);return;}
     normalFlow(c,n);
   }).catch(function(){normalFlow(c,n);});
 };
@@ -256,7 +256,7 @@ function submit(auto){
         $('exam').style.display='none';
     rpc('exam_result',{p_code:S.code,p_exam:S.examId,p_name:S.name}).then(function(r){if(r&&r.ok){showResult(r);}else{legacyDone(d);}}).catch(function(){legacyDone(d);});}).catch(function(){S.submitting=false;if(b){b.disabled=false;b.textContent='تسليم الامتحان';}alert('مفيش اتصال بالإنترنت. إجاباتك محفوظة، جرب تاني.');});
 }
-var P={id:'',title:'',qs:[],key:{},ans:{}};
+var P={id:'',title:'',qs:[],key:{},ans:{}},PVCODE='';
 function pvNorm(t){
   if(t==null)return'';
   var s=String(t).toLowerCase(),map={'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ى':'ي','ة':'ه','ؤ':'و','ئ':'ي','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','،':'.','٫':'.','٪':'.','%':'.'};
@@ -282,7 +282,7 @@ function pvList(exs){
 }
 function pvOpen(id){
   msg('جارٍ فتح الامتحان...');
-  rpc('exam_preview_questions',{p_code:$('code').value.trim(),p_exam:id}).then(function(d){
+  rpc('exam_preview_questions',{p_code:PVCODE,p_exam:id}).then(function(d){
     if(!d||!d.ok){msg('حصلت مشكلة، حاول تاني.');return;}
     P.id=d.id;P.title=d.title;P.qs=d.questions||[];P.key=d.key||{};P.ans={};
     msg('');pvRender();
@@ -357,7 +357,7 @@ function pvFinish(){
   bk.onclick=function(){
     $('done').style.display='none';$('done').innerHTML='';$('exam').style.display='none';$('login').style.display='block';
     msg('جارٍ التحميل...');
-    rpc('exam_preview',{p_code:$('code').value.trim()}).then(function(d){if(d&&d.ok){pvList(d.exams||[]);}else{msg('حصلت مشكلة، حاول تاني.');}}).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
+    rpc('exam_preview',{p_code:PVCODE}).then(function(d){if(d&&d.ok){pvList(d.exams||[]);}else{msg('حصلت مشكلة، حاول تاني.');}}).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
   };
   dn.appendChild(bk);
   window.scrollTo(0,0);
