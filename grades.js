@@ -455,8 +455,8 @@ document.addEventListener('click', function (ev) {
   host.innerHTML = lead + (html || '<p class="section-desc">الدروس هتتضاف هنا قريباً.</p>');
 })();
 
-// ===== إشعار امتحانات بكرة (٨ ديسمبر ٦-١٠ م). بيختفي أوتوماتيك بعد ما الامتحانات تقفل =====
-(function () {
+// ===== البانر القديم (احتياطي): بيظهر بس لو مفيش إعلان منشور على السبورة =====
+function mnsOldBanner() {
   try {
     var CLOSE = new Date('2026-12-08T22:00:00+02:00').getTime();
     if (Date.now() >= CLOSE) return;
@@ -485,4 +485,31 @@ document.addEventListener('click', function (ev) {
     document.head.appendChild(st);
     host.insertBefore(box, host.firstChild);
   } catch (e) {}
+}
+
+// ===== السبورة — إعلانات أ. منصور عاطف: بتتقري من الداتابيز، ولو مفيش إعلان شغال بيظهر البانر القديم =====
+(function () {
+  var done = false;
+  function old() { if (done) return; done = true; mnsOldBanner(); }
+  try {
+    var SBU = 'https://hsgwpcoybwtwktkxkvgq.supabase.co';
+    fetch(SBU + '/rest/v1/rpc/ann_active', { method: 'POST', cache: 'no-store', headers: { 'apikey': 'sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr', 'Authorization': 'Bearer sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr', 'Content-Type': 'application/json' }, body: '{}' })
+      .then(function (r) { return r.json(); })
+      .then(function (items) {
+        if (!Array.isArray(items) || !items.length) { old(); return; }
+        var sc = document.createElement('script');
+        sc.src = 'board.js?v=1';
+        sc.onload = function () {
+          try {
+            var host = document.querySelector('main') || document.body;
+            var node = window.MNSBoard.render(items);
+            done = true;
+            host.insertBefore(node, host.firstChild);
+          } catch (e) { old(); }
+        };
+        sc.onerror = old;
+        document.head.appendChild(sc);
+      })
+      .catch(old);
+  } catch (e) { old(); }
 })();
