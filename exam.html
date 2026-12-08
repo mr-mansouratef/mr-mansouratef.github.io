@@ -215,8 +215,8 @@ function showResult(d){
   }else{
     dn.appendChild(el('div','ex-note','كل الإجابات صح 👏'));
   }
-  if(d.closed&&d.correct&&d.correct.length){
-    dn.appendChild(el('h3',null,'الإجابات الصحيحة'));
+  if(d.correct&&d.correct.length){
+    dn.appendChild(el('h3',null,'الإجابات الصحيحة للأسئلة اللي غلطت فيها'));
     d.correct.forEach(function(c){
       var b=el('div','ex-q');
       b.appendChild(el('div','qt',(c.g?c.g+' — '+c.d:('سؤال '+c.d))+': '+(c.q||'')));
