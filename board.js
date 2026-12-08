@@ -21,12 +21,12 @@
     '.ab-slate::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;' +
       'background:radial-gradient(ellipse 45% 14% at 30% 30%,rgba(255,255,255,.06),transparent 70%),radial-gradient(ellipse 38% 10% at 68% 62%,rgba(255,255,255,.05),transparent 70%),radial-gradient(ellipse 30% 9% at 45% 90%,rgba(255,255,255,.045),transparent 70%)}' +
     '.ab-slate>*{position:relative}' +
-    '.ab-title{color:#fff;font-family:ArefRuqaa,"Aref Ruqaa",Cairo,sans-serif;font-weight:700;font-size:clamp(1.6rem,6vw,2.2rem);letter-spacing:.4px;margin-bottom:6px;text-shadow:0 0 1px rgba(255,255,255,.8),0 0 2px rgba(255,255,255,.35)}' +
+    '.ab-title{color:#fff;font-family:ArefRuqaa,"Aref Ruqaa",Cairo,sans-serif;font-weight:900;font-size:clamp(2.2rem,7.8vw,2.95rem);letter-spacing:.4px;margin-bottom:6px}' +
     '.ab-item{background:rgba(255,255,255,.055);border-right:5px solid rgba(255,255,255,.7);border-radius:10px;padding:10px 12px;margin:10px 0;display:block}' +
-    '.ab-grade{display:block;color:#ffe9a8;font-family:ArefRuqaa,"Aref Ruqaa",Cairo,sans-serif;font-weight:700;font-size:clamp(1.15rem,4.4vw,1.5rem);letter-spacing:.3px;text-shadow:0 0 1px rgba(255,233,168,.5)}' +
-    '.ab-txt{display:block;color:#f6f3ea;font-family:ArefRuqaa,"Aref Ruqaa",Cairo,sans-serif;font-weight:700;font-size:clamp(1rem,3.6vw,1.2rem);letter-spacing:.2px;text-shadow:0 0 1px rgba(255,255,255,.55);white-space:pre-wrap;word-break:break-word}' +
-    '.ab-num{font-family:Cairo,"Segoe UI",Tahoma,sans-serif;font-weight:800;font-size:1.1em;letter-spacing:0;padding:0 1px;vertical-align:baseline}' +
-    '.ab-foot{margin-top:12px;border-top:1px dashed rgba(255,255,255,.4);padding-top:10px;color:#fff;font-family:ArefRuqaa,"Aref Ruqaa",Cairo,sans-serif;font-weight:700;letter-spacing:.3px;font-size:clamp(1.3rem,4.8vw,1.7rem)}' +
+    '.ab-grade{display:block;color:#ffe9a8;font-family:ArefRuqaa,"Aref Ruqaa",Cairo,sans-serif;font-weight:900;font-size:clamp(1.45rem,5.4vw,1.9rem);letter-spacing:.3px}' +
+    '.ab-txt{display:block;color:#fff;font-family:ArefRuqaa,"Aref Ruqaa",Cairo,sans-serif;font-weight:900;font-size:clamp(1.4rem,5vw,1.65rem);letter-spacing:.2px;white-space:pre-wrap;word-break:break-word}' +
+    '.ab-num{font-family:Cairo,"Segoe UI",Tahoma,sans-serif;font-weight:800;font-size:1.3em;letter-spacing:0;padding:0 1px;vertical-align:baseline}' +
+    '.ab-foot{margin-top:12px;border-top:1px dashed rgba(255,255,255,.4);padding-top:10px;color:#fff;font-family:ArefRuqaa,"Aref Ruqaa",Cairo,sans-serif;font-weight:900;letter-spacing:.3px;font-size:clamp(1.55rem,5.6vw,2rem)}' +
     '.ab-shelf{position:relative;height:14px;margin:0 8px;border-radius:0 0 8px 8px;background:linear-gradient(180deg,#b5834a,#7a4b21);box-shadow:0 8px 14px rgba(0,0,0,.45)}' +
     '.ab-chalk{position:absolute;top:-7px;height:8px;border-radius:3px;background:#f4f1e6;box-shadow:0 1px 1px rgba(0,0,0,.4)}' +
     '.ab-chalk.c1{right:22px;width:34px}.ab-chalk.c2{right:66px;width:24px;background:#ffe9a8;transform:rotate(-3deg)}.ab-chalk.c3{right:100px;width:16px}' +
