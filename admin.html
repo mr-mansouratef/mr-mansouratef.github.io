@@ -32,6 +32,9 @@
 .ac .ok{color:#5ee39a;font-weight:800;margin-top:12px;line-height:1.8}
 .ac .err{color:#ff8a8a;font-weight:800;margin-top:10px}
 .ac .hint{color:var(--muted);font-size:.85rem;line-height:1.7}
+.ac .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+@media (max-width:640px){.ac{padding:10px}.ac h1{font-size:1.3rem}.ac th,.ac td{padding:7px 5px;font-size:.8rem}.ac td.ttl{min-width:170px}.ac .btn-s{font-size:.75rem;padding:5px 8px}.ac .edit input{display:block;width:100%;margin:6px 0}}
+
 </style>
 </head>
 <body>
@@ -49,12 +52,14 @@
   <div id='panel' style='display:none'>
     <p class='hint'>الوقت كله بتوقيت القاهرة. أي تغيير بيتحفظ في قاعدة البيانات فورًا وبيظهر في صفحة الطالب على طول.</p>
     <p id='msg' class='ok'></p>
+    <div class="tw">
     <table>
       <thead><tr>
         <th>الامتحان</th><th>الصف</th><th>الكود</th><th>الأسئلة</th><th>الحالة</th><th>وقت الفتح</th><th>وقت القفل</th><th>إجراءات</th>
       </tr></thead>
       <tbody id='rows'></tbody>
     </table>
+    </div>
     <p style='margin-top:18px'><button id='refresh' class='btn btn-ghost'>تحديث</button></p>
   </div>
 </main>
