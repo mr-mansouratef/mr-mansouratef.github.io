@@ -101,7 +101,8 @@ var STAGES = [
       { title: 'امتحان إلكتروني: الدرس الأول - نظم الغابات والحشائش في قارات العالم الجديد - الوحدة الثالثة', url: 'https://docs.google.com/forms/d/e/1FAIpQLSfQ21i6he_3cn2rrsX_SzvdB501OqxaFLb8tr5Fl0TIrgjoyA/viewform', closed: true },
       { title: 'امتحان أونلاين — الدرس الثاني - الوحدة الرابعة (نموذج ٢)', url: 'exam.html', online: true, ex: 'p3-u4l2-m2' },
       { title: 'امتحان أونلاين — الدرس الثاني - النظم البيئية الصحراوية والمائية - الوحدة الثالثة', url: 'exam.html', online: true, ex: 'm3-u3l2' } ] },
-    { id: 'm3b', name: 'الصف الثالث الإعدادي — طلاب', exams: [] } ] },
+    { id: 'm3b', name: 'الصف الثالث الإعدادي — طلاب', exams: [
+      { title: 'امتحان أونلاين — الدرس الأول - نظم الغابات والحشائش في قارات العالم الجديد - الوحدة الثالثة', url: 'exam.html', online: true, ex: 'm3b-u3l1' } ] } ] },
   { id: 'sec', name: 'مرحلة البكالوريا', icon: '🎓', grades: [
     { id: 's1', name: 'الصف الأول بكالوريا' },
     { id: 's2', name: 'الصف الثاني بكالوريا' },
