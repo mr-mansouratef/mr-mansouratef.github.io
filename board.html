@@ -187,5 +187,6 @@ function refresh(){
 $('go').onclick=function(){code=$('code').value.trim();if(!code){$('lmsg').textContent='اكتب الكود.';return;}$('lmsg').textContent='';try{localStorage.setItem('teacher-code',code);}catch(e){}refresh();};
 (function(){var s='';try{s=localStorage.getItem('teacher-code')||'';}catch(e){}if(s){code=s;$('code').value=s;refresh();}})();
 </script>
+<script src="date-line.js?v=1" defer></script>
 </body>
 </html>
