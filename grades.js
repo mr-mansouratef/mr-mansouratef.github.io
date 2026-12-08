@@ -466,13 +466,13 @@ document.addEventListener('click', function (ev) {
     box.setAttribute('role', 'status');
     box.innerHTML =
       '<div class="en-title">إعلان هام</div>' +
-      '<div class="en-sub">امتحان النهاردة اتلغى، وهيتعاد بكرة الثلاثاء ٨ ديسمبر من ٦ لـ ١٠ بالليل</div>' +
       '<div class="en-list">' +
-        '<div class="en-item"><span class="en-grade">السادس الابتدائي</span><span class="en-txt">الدرس الرابع: التحديات البيئية في وطننا العربي — ٣٠ سؤال</span></div>' +
-        '<div class="en-item"><span class="en-grade">الأول الإعدادي</span><span class="en-txt">الوحدة الأولى، الدرس الثالث: نهر النيل — ٥٠ سؤال</span></div>' +
-        '<div class="en-item"><span class="en-grade">الثاني الإعدادي</span><span class="en-txt">الوحدة الثالثة، الدرس الأول: نُظم الغابات — ٥٠ سؤال</span></div>' +
+        '<div class="en-item"><span class="en-grade">سادسة ابتدائي</span></div>' +
+        '<div class="en-item"><span class="en-grade">أولى إعدادي</span></div>' +
+        '<div class="en-item"><span class="en-grade">تانية إعدادي</span></div>' +
+        '<div class="en-item"><span class="en-grade">الثالث الإعدادي — طلاب</span></div>' +
       '</div>' +
-      '<div class="en-foot">كله اختياري، والتصحيح فوري، والدخول مرة واحدة بكود صفك — أ. منصور عاطف</div>';
+      '<div class="en-sub" style="margin-top:16px;margin-bottom:0">الامتحان النهاردة<br>من ٦ لـ ١٠ مساءً</div>';
     var st = document.createElement('style');
     st.textContent =
       '.exam-notice{margin:16px auto;max-width:900px;background:#1d0f2e;border:2px solid #d8b25c;border-radius:16px;padding:20px 18px;box-shadow:0 12px 34px rgba(0,0,0,.45);font-family:Cairo,sans-serif;direction:rtl;text-align:right;line-height:1.9}' +
