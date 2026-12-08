@@ -94,7 +94,8 @@ var STAGES = [
       { title: 'امتحان أونلاين — الدرس الثاني - الوحدة الأولى (مظاهر سطح قارة إفريقيا)', url: 'exam.html', online: true, ex: 'm1-u1l2-surface' } ] },
     { id: 'm2', name: 'الصف الثاني الإعدادي', exams: [
       { title: 'امتحان إلكتروني: الدرس الأول - حضارة بلاد اليونان ومصر تحت حكم الإسكندر الأكبر - الوحدة الرابعة', url: 'https://docs.google.com/forms/d/e/1FAIpQLSeQmlaCCThG7Z6J52MLL5EAHWE9FGl7YghUl1OtsEtC6YbdEw/viewform', closed: true },
-      { title: 'امتحان أونلاين — الدرس الثاني - الوحدة الرابعة (الحضارة الرومانية)', url: 'exam.html', online: true, ex: 'm2-u4l2-rome' } ] },
+      { title: 'امتحان أونلاين — الدرس الثاني - الوحدة الرابعة (الحضارة الرومانية)', url: 'exam.html', online: true, ex: 'm2-u4l2-rome' },
+      { title: 'امتحان إلكتروني — الدرس الأول - الوحدة الثالثة (نظم الغابات في قارتي آسيا وأوروبا)', url: 'exam.html', online: true, ex: 'm2-u3l1-asia-europe' } ] },
     { id: 'm3g', name: 'الصف الثالث الإعدادي — طالبات', exams: [
       { title: 'امتحان إلكتروني: الدرس الأول - نظم الغابات والحشائش في قارات العالم الجديد - الوحدة الثالثة', url: 'https://docs.google.com/forms/d/e/1FAIpQLSfQ21i6he_3cn2rrsX_SzvdB501OqxaFLb8tr5Fl0TIrgjoyA/viewform', closed: true },
       { title: 'امتحان أونلاين — الدرس الثاني - الوحدة الرابعة (نموذج ٢)', url: 'exam.html', online: true, ex: 'p3-u4l2-m2' },
