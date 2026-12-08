@@ -27,7 +27,7 @@ function codeOk(gid, v) {
   var al = CODE_ALIASES[gid] || [];
   for (var i = 0; i < al.length; i++) { if (n === normCode(al[i])) return true; }
   // تانية إعدادي: الطلبة بيدخلوا بأكواد شخصية، فالكارت بيتفتح بأي كود، والتحقق الحقيقي جوه الامتحان نفسه
-  if (gid === 'm2' && n.length >= 6) return true;
+  // m2: الكود الشخصي بيتفحص في personalCheck (مش أي كود بقى)
   return false;
 }
 var CODES = {
