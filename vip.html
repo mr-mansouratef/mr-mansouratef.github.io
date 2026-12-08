@@ -17,6 +17,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+#pv .ex-q{background:var(--panel);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;margin:12px 0}
+#pv .qt{font-weight:700;line-height:1.8;margin-bottom:8px}
+#pv .qn{color:var(--gold);margin-left:6px}
+#pv .ex-sec{margin:22px 0 6px;color:var(--gold);font-weight:800;font-size:1.05rem}
+#pv .ex-opt{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:6px 0;border:1px solid rgba(255,255,255,.14);border-radius:10px;cursor:pointer;line-height:1.7}
+#pv .ex-opt input{width:18px;height:18px;flex:none}
+#pv .ex-opt.sel{border-color:var(--gold);background:rgba(217,180,91,.12)}
+#pv .ex-in,#pv .ex-ta{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font:inherit}
+#pv .ex-ta{min-height:90px;resize:vertical}
+#pv .ex-img{max-width:100%;border-radius:12px;display:block;margin:6px auto 10px;background:#fff}
+#pv .ex-note{color:var(--muted);line-height:1.8}
+#pv .ex-big{font-size:2.2rem;font-weight:900;color:var(--gold);margin:8px 0}
+</style>
+
 </head>
 <body>
 <div class="geo-bg"></div>
@@ -55,11 +70,15 @@
     <div class="card" style="max-width:720px;margin:0 auto 24px;">
       <div class="field"><input id="q" type="text" placeholder="ابحث باسم الطالب" autocomplete="off"></div>
       <p id="info" style="margin-top:12px;color:var(--muted)"></p>
-      <button class="btn" id="out_" style="margin-top:6px;">خروج</button>
-      <button class="btn btn-gold" id="admbtn" style="margin-top:6px;display:none;">إدارة الامتحانات</button>
+      <div id="vbtns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+        <button class="btn" id="out_">خروج</button>
+        <button class="btn btn-gold" id="admbtn" style="display:none;">إدارة الامتحانات</button>
+        <button class="btn btn-gold" id="qbtn" style="display:none;">معاينة الامتحانات</button>
+      </div>
     </div>
     <div id="res" style="max-width:720px;margin:0 auto;"></div>
     <div id="adm" style="display:none;"></div>
+    <div id="pv" style="display:none;max-width:720px;margin:0 auto;"></div>
   </div>
 </main>
 
@@ -78,7 +97,7 @@ function td(txt,cls,lab){var c=document.createElement('td');if(cls)c.className=c
 function fmtT(iso){if(!iso)return '—';return new Date(iso).toLocaleString('ar-EG',{timeZone:'Africa/Cairo',day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});}
 function stLab(st){return st==='open'?'مفتوح':(st==='closed'?'مقفول':'لسه ما فتحش');}
 function admView(){
-  $('res').style.display='none';$('adm').style.display='block';
+  $('res').style.display='none';$('pv').style.display='none';$('adm').style.display='block';
   $('info').textContent='إدارة الامتحانات';
   $('adm').innerHTML='<p style="color:var(--muted);font-size:.85rem;line-height:1.7;max-width:720px;margin:0 auto 10px">الوقت كله بتوقيت القاهرة. أي تغيير بيتحفظ في قاعدة البيانات فورًا وبيظهر في صفحة الطالب على طول.</p><p id="amsg" style="max-width:720px;margin:0 auto;color:#5ee39a;font-weight:800"></p><div id="atbl" style="max-width:900px;margin:0 auto"></div>';
   admLoad();
@@ -186,11 +205,11 @@ function enter(c,first){
   post('admin_exams',{p_code:c}).then(function(d){
     if(d&&d.ok){
       ADMIN=true;ACODE=c;try{sessionStorage.setItem(SK,c);}catch(e){}
-      $('admbtn').style.display='inline-block';
-      $('adm').style.display='none';$('res').style.display='';
+      $('admbtn').style.display='inline-block';$('qbtn').style.display='inline-block';
+      $('adm').style.display='none';$('pv').style.display='none';$('res').style.display='';
       load(c,'',first);
     }else{
-      ADMIN=false;ACODE='';$('admbtn').style.display='none';$('adm').style.display='none';$('res').style.display='';
+      ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('res').style.display='';
       load(c,'',first);
     }
   }).catch(function(){load(c,'',first);});
@@ -198,11 +217,141 @@ function enter(c,first){
 $('go').onclick=function(){var c=$('code').value.trim();if(!c){$('msg').textContent='اكتب الكود';return;}enter(c,true);};
 $('code').addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click();});
 $('q').addEventListener('input',function(){clearTimeout(_t);_t=setTimeout(function(){var c=null;try{c=sessionStorage.getItem(SK);}catch(e){}if(c)load(c,$('q').value.trim(),false);},350);});
-$('out_').onclick=function(){ADMIN=false;ACODE='';$('admbtn').style.display='none';$('adm').style.display='none';$('res').style.display='';lock();};
+$('out_').onclick=function(){ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('res').style.display='';lock();};
 $('admbtn').onclick=function(){
-  if($('adm').style.display==='none'){admView();$('admbtn').textContent='رجوع للنتايج';}
-  else{$('adm').style.display='none';$('res').style.display='';$('admbtn').textContent='إدارة الامتحانات';$('info').textContent='آخر النتائج';}
+  if($('adm').style.display==='none'){admView();$('admbtn').textContent='رجوع للنتايج';$('qbtn').textContent='معاينة الامتحانات';}
+  else{showPanel('res');}
 };
+
+var PV={qs:[],key:{},ans:{}};
+function showPanel(which){
+  $('res').style.display = which === 'res' ? '' : 'none';
+  $('adm').style.display = which === 'adm' ? 'block' : 'none';
+  $('pv').style.display = which === 'pv' ? 'block' : 'none';
+  $('admbtn').textContent = which === 'adm' ? 'رجوع للنتايج' : 'إدارة الامتحانات';
+  $('qbtn').textContent = which === 'pv' ? 'رجوع للنتايج' : 'معاينة الامتحانات';
+  if (which === 'res') { $('info').textContent = 'آخر النتائج'; }
+  if (which === 'adm') { $('info').textContent = 'إدارة الامتحانات'; }
+  if (which === 'pv') { $('info').textContent = 'معاينة الامتحانات'; }
+}
+function qList(){
+  showPanel('pv');
+  $('pv').innerHTML = '<p style="color:var(--muted);margin-bottom:10px">اختار الامتحان</p>';
+  post('exam_preview', { p_code: ACODE }).then(function (d) {
+    if (!d || !d.ok) { $('pv').innerHTML = '<div class="card"><p>حصلت مشكلة، حاول تاني.</p></div>'; return; }
+    (d.exams || []).forEach(function (x) {
+      var b = document.createElement('button');
+      b.className = 'btn btn-gold';
+      b.style.cssText = 'display:block;width:100%;text-align:right;margin:8px 0;padding:12px';
+      b.innerHTML = esc(x.title) + '<span style="display:block;font-weight:400;font-size:.82em;opacity:.85">' + esc(x.grade_label) + ' — ' + (x.state === 'open' ? 'مفتوح' : (x.state === 'closed' ? 'مقفول' : 'لسه ما فتحش')) + '</span>';
+      b.onclick = function () { qOpen(x.id); };
+      $('pv').appendChild(b);
+    });
+  }).catch(function () { $('pv').innerHTML = '<div class="card"><p>مشكلة في الاتصال، حاول تاني.</p></div>'; });
+}
+function qOpen(id){
+  $('pv').innerHTML = '<p style="color:var(--muted)">جارٍ فتح الامتحان...</p>';
+  post('exam_preview_questions', { p_code: ACODE, p_exam: id }).then(function (d) {
+    if (!d || !d.ok) { $('pv').innerHTML = '<div class="card"><p>حصلت مشكلة، حاول تاني.</p></div>'; return; }
+    PV.qs = d.questions || []; PV.key = d.key || {}; PV.ans = {};
+    qRender(d.title);
+  }).catch(function () { $('pv').innerHTML = '<div class="card"><p>مشكلة في الاتصال، حاول تاني.</p></div>'; });
+}
+function qCnt(){
+  var n = 0;
+  PV.qs.forEach(function (q) { var v = PV.ans[q.n]; if (v !== undefined && v !== null && v !== '') n++; });
+  var e = $('qcnt'); if (e) e.textContent = 'تم حل ' + n + ' من ' + PV.qs.length;
+}
+function qRender(title){
+  var box = $('pv'); box.innerHTML = '';
+  var bar = document.createElement('div'); bar.style.cssText = 'position:sticky;top:0;z-index:5;background:var(--bg2);border-bottom:1px solid rgba(255,255,255,.12);padding:10px 12px;border-radius:0 0 12px 12px;margin-bottom:10px';
+  bar.innerHTML = '<div style="font-weight:800;line-height:1.6">' + esc(title) + '</div><div class="ex-note" id="qcnt" style="margin-top:4px"></div>';
+  box.appendChild(bar);
+  var lastG = '', lastImg = '';
+  PV.qs.forEach(function (q) {
+    if (q.g !== lastG) { var s1 = document.createElement('div'); s1.className = 'ex-sec'; s1.textContent = q.g; box.appendChild(s1); lastG = q.g; }
+    var c = document.createElement('div'); c.className = 'ex-q';
+    if (q.img && q.img !== lastImg) { var im = document.createElement('img'); im.className = 'ex-img'; im.src = q.img; im.alt = 'خريطة'; c.appendChild(im); }
+    lastImg = q.img || '';
+    var t = document.createElement('div'); t.className = 'qt';
+    var qn = document.createElement('span'); qn.className = 'qn'; qn.textContent = (q.d || q.n) + ' -';
+    t.appendChild(qn); t.appendChild(document.createTextNode(q.q)); c.appendChild(t);
+    if (q.u) { var u = document.createElement('div'); u.className = 'ex-note'; u.textContent = 'صحح ما تحته خط: ' + q.u; c.appendChild(u); }
+    var saved = PV.ans[q.n];
+    if (q.o) {
+      var opts = [];
+      q.o.forEach(function (o, i) {
+        var lab = document.createElement('label'); lab.className = 'ex-opt';
+        var inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'v' + q.n;
+        if (saved === i) { inp.checked = true; lab.className += ' sel'; }
+        inp.onchange = function () { opts.forEach(function (x) { x.className = 'ex-opt'; }); lab.className = 'ex-opt sel'; PV.ans[q.n] = i; qCnt(); };
+        var sp = document.createElement('span'); sp.textContent = o;
+        lab.appendChild(inp); lab.appendChild(sp); c.appendChild(lab); opts.push(lab);
+      });
+    } else if (q.t === 'explain' || q.t === 'results' || q.t === 'prove' || q.t === 'essay') {
+      var ta = document.createElement('textarea'); ta.className = 'ex-ta'; ta.placeholder = 'اكتب إجابتك هنا'; ta.value = saved || '';
+      ta.oninput = function () { PV.ans[q.n] = ta.value; qCnt(); }; c.appendChild(ta);
+    } else {
+      var ip = document.createElement('input'); ip.className = 'ex-in'; ip.placeholder = 'اكتب إجابتك'; ip.value = saved || '';
+      ip.oninput = function () { PV.ans[q.n] = ip.value; qCnt(); }; c.appendChild(ip);
+    }
+    box.appendChild(c);
+  });
+  var sb = document.createElement('button'); sb.className = 'btn btn-gold'; sb.textContent = 'عرض النتيجة'; sb.style.margin = '18px 0 40px';
+  sb.onclick = qFinish; box.appendChild(sb);
+  var bk = document.createElement('button'); bk.className = 'btn'; bk.textContent = 'رجوع لقائمة الامتحانات'; bk.style.margin = '18px 8px 40px 0';
+  bk.onclick = qList; box.appendChild(bk);
+  qCnt();
+}
+function qFinish(){
+  var sc = 0, at = 0, mt = 0, rows = [];
+  PV.qs.forEach(function (q) {
+    var v = PV.key[q.n]; if (!v) return;
+    var m = Number(v.m || 1);
+    if (v.k === 'x') { mt += m; rows.push({ q: q, v: v, ok: null }); return; }
+    at += m;
+    var a = PV.ans[q.n], ok = false;
+    if (v.k === 'i') { ok = (a !== undefined && a !== null && a !== '' && Number(a) === Number(v.i)); }
+    else if (v.k === 't') { var nv = normQ(a); ok = !!nv && (v.a || []).some(function (x) { return normQ(x) === nv; }); }
+    if (ok) sc += m;
+    rows.push({ q: q, v: v, ok: ok });
+  });
+  var box = $('pv'); box.innerHTML = '';
+  var card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h2 style="margin-bottom:8px">النتيجة</h2><div class="ex-big">' + sc + ' من ' + at + '</div>' +
+    (mt > 0 ? '<div class="ex-note">وفيه ' + mt + ' درجة أسئلة مقالية مش داخلة في التصحيح التلقائي.</div>' : '') +
+    '<div class="ex-note" style="margin-top:6px">النتيجة دي للعرض بس وماتسجلتش في أي نتائج.</div>';
+  box.appendChild(card);
+  rows.forEach(function (r) {
+    var b = document.createElement('div'); b.className = 'ex-q';
+    var t = document.createElement('div'); t.className = 'qt'; t.textContent = (r.q.d || r.q.n) + ' - ' + r.q.q; b.appendChild(t);
+    var ansTxt = '';
+    if (r.v.k === 'i') { ansTxt = (r.q.o && r.q.o[Number(r.v.i)] != null) ? r.q.o[Number(r.v.i)] : ('اختيار ' + (Number(r.v.i) + 1)); }
+    else if (r.v.k === 't') { ansTxt = (r.v.a || []).join(' / '); }
+    else { ansTxt = 'مقالي — تصحيح يدوي'; }
+    var n1 = document.createElement('div'); n1.className = 'ex-note'; n1.textContent = 'الإجابة الصحيحة: ' + ansTxt; b.appendChild(n1);
+    if (r.ok === true) { var n2 = document.createElement('div'); n2.className = 'ex-note'; n2.textContent = 'إجابتك: صح ✓'; b.appendChild(n2); }
+    else if (r.ok === false) { var n3 = document.createElement('div'); n3.className = 'ex-note'; n3.textContent = 'إجابتك: غلط'; b.appendChild(n3); }
+    box.appendChild(b);
+  });
+  var bk = document.createElement('button'); bk.className = 'btn'; bk.textContent = 'رجوع لقائمة الامتحانات'; bk.style.margin = '6px 0 40px';
+  bk.onclick = qList; box.appendChild(bk);
+  window.scrollTo(0, $('pv').offsetTop - 60);
+}
+function normQ(t){
+  if (t == null) return '';
+  var s2 = String(t).toLowerCase(), map = { 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ة': 'ه', 'ؤ': 'و', 'ئ': 'ي', '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9', '،': '.', '٫': '.', '٪': '.', '%': '.' };
+  s2 = s2.replace(/[أإآٱىةؤئ٠-٩،٫٪%]/g, function (ch) { return map[ch] || ch; });
+  s2 = s2.replace(/[\u064B-\u065F\u0670\u0640]/g, '');
+  s2 = s2.replace(/(^|\s)ال/g, '$1');
+  s2 = s2.replace(/[\s\-_:؛؟?!"«»()\[\]]/g, '');
+  return s2;
+}
+$('qbtn').onclick = function () {
+  if ($('pv').style.display === 'none') { qList(); }
+  else { showPanel('res'); }
+};
+
 var sc=null;try{sc=sessionStorage.getItem(SK);}catch(e){}
 if(sc)enter(sc,false);
 </script>
