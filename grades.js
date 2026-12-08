@@ -498,7 +498,7 @@ function mnsOldBanner() {
       .then(function (items) {
         if (!Array.isArray(items) || !items.length) { old(); return; }
         var sc = document.createElement('script');
-        sc.src = 'board.js?v=1';
+        sc.src = 'board.js?v=2';
         sc.onload = function () {
           try {
             var host = document.querySelector('main') || document.body;
