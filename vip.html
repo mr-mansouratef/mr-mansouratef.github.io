@@ -239,11 +239,13 @@ function qList(){
   $('pv').innerHTML = '<p style="color:var(--muted);margin-bottom:10px">اختار الامتحان</p>';
   post('exam_preview', { p_code: ACODE }).then(function (d) {
     if (!d || !d.ok) { $('pv').innerHTML = '<div class="card"><p>حصلت مشكلة، حاول تاني.</p></div>'; return; }
-    (d.exams || []).forEach(function (x) {
+    var live = (d.exams || []).filter(function (x) { return x.state === 'open'; });
+    if (!live.length) { $('pv').innerHTML = '<div class="card"><p>مفيش امتحان شغال دلوقتي.</p></div>'; return; }
+    live.forEach(function (x) {
       var b = document.createElement('button');
       b.className = 'btn btn-gold';
       b.style.cssText = 'display:block;width:100%;text-align:right;margin:8px 0;padding:12px';
-      b.innerHTML = esc(x.title) + '<span style="display:block;font-weight:400;font-size:.82em;opacity:.85">' + esc(x.grade_label) + ' — ' + (x.state === 'open' ? 'مفتوح' : (x.state === 'closed' ? 'مقفول' : 'لسه ما فتحش')) + '</span>';
+      b.innerHTML = esc(x.title) + '<span style="display:block;font-weight:400;font-size:.85em;opacity:.9">' + esc(x.grade_label) + '</span>';
       b.onclick = function () { qOpen(x.id); };
       $('pv').appendChild(b);
     });
