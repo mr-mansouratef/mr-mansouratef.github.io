@@ -33,7 +33,7 @@
 .ac .err{color:#ff8a8a;font-weight:800;margin-top:10px}
 .ac .hint{color:var(--muted);font-size:.85rem;line-height:1.7}
 .ac .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
-@media (max-width:640px){.ac{padding:10px}.ac h1{font-size:1.3rem}.ac th,.ac td{padding:7px 5px;font-size:.8rem}.ac td.ttl{min-width:170px}.ac .btn-s{font-size:.75rem;padding:5px 8px}.ac .edit input{display:block;width:100%;margin:6px 0}}
+@media (max-width:640px){.ac{padding:10px}.ac h1{font-size:1.3rem}.ac .tw{overflow:visible}.ac table,.ac thead,.ac tbody,.ac tr,.ac td{display:block;width:100%}.ac thead{display:none}.ac tr{border:1px solid rgba(255,255,255,.14);border-radius:12px;margin:10px 0;padding:8px 10px;background:rgba(255,255,255,.03)}.ac td{border:none;padding:3px 0;font-size:.88rem;display:flex;justify-content:space-between;gap:10px;align-items:baseline}.ac td.ttl{display:block;font-weight:800;line-height:1.6;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:6px}.ac td::before{content:attr(data-l);color:var(--muted);font-size:.78rem;font-weight:700;flex:none}.ac td.ttl::before{content:'';display:none}.ac .btn-s{font-size:.8rem;padding:7px 10px;margin:6px 4px 0 0}.ac td:last-child{display:block;margin-top:4px}.ac .edit input{display:block;width:100%;margin:6px 0}}
 
 </style>
 </head>
@@ -68,7 +68,7 @@ var URL_='https://hsgwpcoybwtwktkxkvgq.supabase.co',KEY='sb_publishable_C3vwQ0ej
 var $=function(i){return document.getElementById(i)};
 var CODE='';
 function rpc(fn,body){return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()});}
-function td(txt,cls){var c=document.createElement('td');if(cls)c.className=cls;c.innerHTML=txt;return c;}
+function td(txt,cls,lab){var c=document.createElement('td');if(cls)c.className=cls;if(lab)c.setAttribute('data-l',lab);c.innerHTML=txt;return c;}
 function cairoOffsetMinutes(instant){
   try{
     var p=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',timeZoneName:'shortOffset'}).formatToParts(instant);
@@ -112,12 +112,12 @@ function render(exs){
   exs.forEach(function(x){
     var tr=document.createElement('tr');
     tr.appendChild(td(x.title,'ttl'));
-    tr.appendChild(td(x.grade_label));
-    tr.appendChild(td('<code dir="ltr" style="display:inline-block">'+x.grade_code+'</code>'));
-    tr.appendChild(td(String(x.qcount)));
-    tr.appendChild(td('<span class="badge '+x.state+'">'+label(x.state)+'</span>'));
-    tr.appendChild(td(fmt(x.opens_at)));
-    tr.appendChild(td(fmt(x.closes_at)));
+    tr.appendChild(td(x.grade_label,'','الصف'));
+    tr.appendChild(td('<code dir="ltr" style="display:inline-block">'+x.grade_code+'</code>','','الكود'));
+    tr.appendChild(td(String(x.qcount),'','الأسئلة'));
+    tr.appendChild(td('<span class="badge '+x.state+'">'+label(x.state)+'</span>','','الحالة'));
+    tr.appendChild(td(fmt(x.opens_at),'','الفتح'));
+    tr.appendChild(td(fmt(x.closes_at),'','القفل'));
     var a=document.createElement('td');
     a.appendChild(mkbtn('افتح دلوقتي',function(){actOpen(x);},'gold'));
     a.appendChild(mkbtn('اقفل دلوقتي',function(){actClose(x);}));
