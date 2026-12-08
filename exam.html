@@ -94,6 +94,8 @@ function tryCode(){
     }).catch(function(){});
   },450);
 }
+function normDig(v){return String(v||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632);}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776);});}
+$('code').addEventListener('input',function(){var v=this.value,n=normDig(v);if(n!==v){var q=this.selectionStart;this.value=n;try{this.setSelectionRange(q,q);}catch(e){}}});
 $('code').addEventListener('input',tryCode);
 $('code').addEventListener('change',tryCode);
 function pick(x){var _v=(document.getElementById('code')||{}).value||'';S.code=_v.trim()||S.code||x.grade_code;begin(x.id,'');}
@@ -272,7 +274,7 @@ function pvList(exs){
     var b=el('button','btn btn-gold',x.title);
     b.style.marginTop='10px';b.style.display='block';b.style.width='100%';b.style.textAlign='right';
     var st=(x.state==='open')?'مفتوح':((x.state==='upcoming')?'لسه ما فتحش':'مقفول');
-    var sp=el('span','ex-note',' — '+st);sp.style.display='block';sp.style.fontWeight='400';sp.style.fontSize='.85em';
+    var sp=el('span',null,' — '+st);sp.style.display='block';sp.style.fontWeight='700';sp.style.fontSize='.82em';sp.style.color='#5a4413';sp.style.opacity='.95';
     b.appendChild(sp);
     b.onclick=function(){pvOpen(x.id);};
     box.appendChild(b);

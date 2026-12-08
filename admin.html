@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang='ar' dir='rtl'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>إدارة الامتحانات | Mr: MansourAtef Social Studies</title>
+<meta name='robots' content='noindex, nofollow'>
+<link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap' rel='stylesheet'>
+<link rel='stylesheet' href='style.css'>
+<link rel='icon' href='icon-180.png' sizes='180x180' type='image/png'>
+<style>
+.ac{max-width:1180px;margin:0 auto;padding:16px}
+.ac h1{font-size:1.6rem;margin:10px 0 16px}
+.ac .gate{max-width:420px;margin:0 auto;padding:20px}
+.ac label{display:block;font-weight:700;margin-bottom:6px}
+.ac input[type=password]{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit;letter-spacing:2px;text-align:center}
+.ac table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.92rem}
+.ac th,.ac td{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.12);text-align:right;vertical-align:top}
+.ac th{color:var(--gold);font-weight:800;white-space:nowrap;font-size:.85rem}
+.ac td.ttl{min-width:230px;line-height:1.6}
+.ac .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:.78rem}
+.ac .badge.open{background:rgba(60,200,120,.18);color:#5ee39a;border:1px solid rgba(60,200,120,.5)}
+.ac .badge.closed{background:rgba(255,90,90,.16);color:#ff9a9a;border:1px solid rgba(255,90,90,.45)}
+.ac .badge.upcoming{background:rgba(217,180,91,.18);color:#e9c877;border:1px solid rgba(217,180,91,.5)}
+.ac .btn-s{font:inherit;font-size:.82rem;font-weight:800;padding:6px 10px;margin:0 0 4px 4px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;cursor:pointer}
+.ac .btn-s:hover{border-color:var(--gold)}
+.ac .btn-s.gold{background:var(--gold);color:#241a00;border-color:var(--gold)}
+.ac .edit td{background:rgba(255,255,255,.04)}
+.ac .edit input{font:inherit;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;margin-left:16px}
+.ac .ok{color:#5ee39a;font-weight:800;margin-top:12px;line-height:1.8}
+.ac .err{color:#ff8a8a;font-weight:800;margin-top:10px}
+.ac .hint{color:var(--muted);font-size:.85rem;line-height:1.7}
+</style>
+</head>
+<body>
+<div class='geo-bg'></div>
+<main class='ac'>
+  <h1>إدارة الامتحانات</h1>
+
+  <div id='gate' class='card gate'>
+    <label for='code'>كود الدخول</label>
+    <input id='code' type='password' autocomplete='off' inputmode='numeric'>
+    <button id='unlock' class='btn btn-gold' style='margin-top:14px;width:100%'>دخول</button>
+    <p id='gmsg' class='err'></p>
+  </div>
+
+  <div id='panel' style='display:none'>
+    <p class='hint'>الوقت كله بتوقيت القاهرة. أي تغيير بيتحفظ في قاعدة البيانات فورًا وبيظهر في صفحة الطالب على طول.</p>
+    <p id='msg' class='ok'></p>
+    <table>
+      <thead><tr>
+        <th>الامتحان</th><th>الصف</th><th>الكود</th><th>الأسئلة</th><th>الحالة</th><th>وقت الفتح</th><th>وقت القفل</th><th>إجراءات</th>
+      </tr></thead>
+      <tbody id='rows'></tbody>
+    </table>
+    <p style='margin-top:18px'><button id='refresh' class='btn btn-ghost'>تحديث</button></p>
+  </div>
+</main>
+<script>
+var URL_='https://hsgwpcoybwtwktkxkvgq.supabase.co',KEY='sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr';
+var $=function(i){return document.getElementById(i)};
+var CODE='';
+function rpc(fn,body){return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()});}
+function td(txt,cls){var c=document.createElement('td');if(cls)c.className=cls;c.innerHTML=txt;return c;}
+function cairoOffsetMinutes(instant){
+  try{
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',timeZoneName:'shortOffset'}).formatToParts(instant);
+    var tz=(p.filter(function(x){return x.type==='timeZoneName'})[0]||{}).value||'GMT+2';
+    var m=tz.match(/GMT([+-])(\d+)(?::(\d+))?/);
+    if(!m)return 0;
+    return (m[1]==='-'?-1:1)*(parseInt(m[2],10)*60+(m[3]?parseInt(m[3],10):0));
+  }catch(e){return 120;}
+}
+function fmt(iso){
+  if(!iso)return '—';
+  return new Date(iso).toLocaleString('ar-EG',{timeZone:'Africa/Cairo',day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+function localVal(iso){
+  var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date(iso));
+  var o={};p.forEach(function(x){o[x.type]=x.value;});
+  var h=(o.hour==='24'||o.hour==='00')?'00':o.hour;
+  return o.year+'-'+o.month+'-'+o.day+'T'+h+':'+o.minute;
+}
+function toISO(cairoLocal){
+  var asUTC=new Date(cairoLocal+':00Z');
+  if(isNaN(asUTC.getTime()))return null;
+  var off=cairoOffsetMinutes(asUTC);
+  return new Date(asUTC.getTime()-off*60000).toISOString();
+}
+function label(s){return s==='open'?'مفتوح':(s==='closed'?'مقفول':'لسه ما فتحش');}
+function say(t,ok){var m=$('msg');m.className=ok?'ok':'err';m.textContent=t;}
+function unlock(){
+  var c=$('code').value.trim();
+  if(!c){$('gmsg').textContent='اكتب كود الدخول.';return;}
+  $('gmsg').textContent='';
+  rpc('admin_exams',{p_code:c}).then(function(d){
+    if(!d||!d.ok){$('gmsg').textContent='الكود مش صح.';return;}
+    CODE=c;$('gate').style.display='none';$('panel').style.display='block';
+    render(d.exams||[]);
+  }).catch(function(){$('gmsg').textContent='مشكلة في الاتصال، حاول تاني.';});
+}
+function render(exs){
+  var tb=$('rows');tb.innerHTML='';
+  if(!exs.length){var tr=document.createElement('tr');var c=td('مفيش امتحانات.');c.colSpan=8;tr.appendChild(c);tb.appendChild(tr);return;}
+  exs.forEach(function(x){
+    var tr=document.createElement('tr');
+    tr.appendChild(td(x.title,'ttl'));
+    tr.appendChild(td(x.grade_label));
+    tr.appendChild(td('<code dir="ltr" style="display:inline-block">'+x.grade_code+'</code>'));
+    tr.appendChild(td(String(x.qcount)));
+    tr.appendChild(td('<span class="badge '+x.state+'">'+label(x.state)+'</span>'));
+    tr.appendChild(td(fmt(x.opens_at)));
+    tr.appendChild(td(fmt(x.closes_at)));
+    var a=document.createElement('td');
+    a.appendChild(mkbtn('افتح دلوقتي',function(){actOpen(x);},'gold'));
+    a.appendChild(mkbtn('اقفل دلوقتي',function(){actClose(x);}));
+    a.appendChild(mkbtn('تعديل المواعيد',function(ev){toggleEdit(x,tr,ev.currentTarget);}));
+    tr.appendChild(a);
+    tb.appendChild(tr);
+  });
+}
+function mkbtn(t,fn,cls){var b=document.createElement('button');b.className='btn-s'+(cls?' '+cls:'');b.textContent=t;b.onclick=fn;return b;}
+function actOpen(x){
+  if(!confirm('تفتح «'+x.title+'» دلوقتي؟\n\nلو وقت القفل عدّى، هيتحرّك ٢٤ ساعة لقدام.'))return;
+  rpc('admin_open_now',{p_code:CODE,p_exam:x.id}).then(function(d){
+    if(d&&d.ok){say('اتحفظ. «'+x.title+'» بقى مفتوح، ويقفل '+fmt(d.closes_at)+' بتوقيت القاهرة.',true);reload();}
+    else{say('التغيير ماتحفظش، حاول تاني.','');}
+  }).catch(function(){say('مشكلة في الاتصال، حاول تاني.','');});
+}
+function actClose(x){
+  if(!confirm('تقفل «'+x.title+'» دلوقتي؟\n\nالطلبة مش هيقدروا يبدأوا أو يكمّلوا الامتحان.'))return;
+  rpc('admin_close_now',{p_code:CODE,p_exam:x.id}).then(function(d){
+    if(d&&d.ok){say('اتحفظ. «'+x.title+'» بقى مقفول.',true);reload();}
+    else{say('التغيير ماتحفظش، حاول تاني.','');}
+  }).catch(function(){say('مشكلة في الاتصال، حاول تاني.','');});
+}
+function toggleEdit(x,tr){
+  var next=tr.nextSibling;
+  if(next&&next.className==='edit'){next.parentNode.removeChild(next);return;}
+  var er=document.createElement('tr');er.className='edit';
+  var c=document.createElement('td');c.colSpan=8;
+  var l1=document.createElement('label');l1.textContent='الفتح (بتوقيت القاهرة):';l1.style.display='inline-block';l1.style.marginLeft='6px';
+  var i1=document.createElement('input');i1.type='datetime-local';i1.value=localVal(x.opens_at);
+  var l2=document.createElement('label');l2.textContent='القفل (بتوقيت القاهرة):';l2.style.display='inline-block';l2.style.marginLeft='6px';
+  var i2=document.createElement('input');i2.type='datetime-local';i2.value=localVal(x.closes_at);
+  var s=document.createElement('button');s.className='btn-s gold';s.textContent='حفظ المواعيد';
+  var cancel=document.createElement('button');cancel.className='btn-s';cancel.textContent='إلغاء';
+  cancel.onclick=function(){er.parentNode.removeChild(er);};
+  s.onclick=function(){
+    var o=toISO(i1.value),cl=toISO(i2.value);
+    if(!o||!cl){say('اختار التاريخين.','');return;}
+    if(new Date(cl)<=new Date(o)){say('وقت القفل لازم يكون بعد وقت الفتح.','');return;}
+    if(!confirm('تحفظ المواعيد الجديدة لـ«'+x.title+'»؟\n\nالفتح: '+fmt(o)+'\nالقفل: '+fmt(cl)+'\n(بتوقيت القاهرة)'))return;
+    rpc('admin_set_window',{p_code:CODE,p_exam:x.id,p_opens:o,p_closes:cl}).then(function(d){
+      if(d&&d.ok){say('اتحفظ. «'+x.title+'» يفتح '+fmt(d.opens_at)+' ويقفل '+fmt(d.closes_at)+' بتوقيت القاهرة.',true);reload();}
+      else{say('التغيير ماتحفظش، حاول تاني.','');}
+    }).catch(function(){say('مشكلة في الاتصال، حاول تاني.','');});
+  };
+  c.appendChild(l1);c.appendChild(i1);c.appendChild(l2);c.appendChild(i2);c.appendChild(s);c.appendChild(cancel);
+  er.appendChild(c);
+  tr.parentNode.insertBefore(er,tr.nextSibling);
+}
+function reload(){
+  rpc('admin_exams',{p_code:CODE}).then(function(d){if(d&&d.ok){render(d.exams||[]);}}).catch(function(){});
+}
+$('unlock').onclick=unlock;
+function normDig(v){return String(v||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632);}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776);});}
+$('code').addEventListener('input',function(){var v=this.value,n=normDig(v);if(n!==v){var q=this.selectionStart;this.value=n;try{this.setSelectionRange(q,q);}catch(e){}}});
+$('code').addEventListener('keydown',function(e){if(e.key==='Enter')unlock();});
+$('refresh').onclick=function(){say('',true);reload();};
+</script>
+</body>
+</html>
