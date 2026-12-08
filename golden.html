@@ -89,7 +89,7 @@ var AK='sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 var ORDER=['رابعة ابتدائي','خامسة ابتدائي','سادسة ابتدائي','أولى إعدادي','تانية إعدادي','تالتة إعدادي'];
 var TOT={'خامسة ابتدائي':30,'سادسة ابتدائي':30};
-function scoreTxt(g,m){ if(m==null) return ''; var tot=TOT[g]||50; return Number(m)+'/'+tot; }
+function scoreTxt(g,m,t){ if(m==null) return ''; var tot=t||TOT[g]||50; return Number(m)+'/'+tot; }
 
 var CROWN="<svg class='gs-cr' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M2.6 7.2l4.6 3.1L12 3.6l4.8 6.7 4.6-3.1-1.9 11.2H4.5L2.6 7.2z' fill='#ffd479'/></svg>";
 
@@ -124,7 +124,7 @@ fetch(SB+'/rest/v1/rpc/golden_auto',{method:'POST',headers:{'apikey':AK,'Authori
      }
      rows.forEach(function(r){
        var sc=Number(r.score);
-       if(cur===null || sc!==prev){ no++; if(no>3) return; flush(); cur=no; names=[]; mark=scoreTxt(G.grade,sc); prev=sc; }
+       if(cur===null || sc!==prev){ no++; if(no>3) return; flush(); cur=no; names=[]; mark=scoreTxt(G.grade,sc,G.total); prev=sc; }
        names.push(r.name);
      });
      flush();
