@@ -44,13 +44,13 @@
   <div class='ex-wrap'>
     <h1 class='section-title'>الامتحان الإلكتروني</h1>
     <div id='login' class='card' style='max-width:520px;margin:0 auto 24px;'>
-      <p class='ex-note' style='margin-bottom:12px'>اكتب كودك اللي معاك من أ. منصور. معاك محاولة واحدة بس، ومش هتقدر تدخل الامتحان تاني بعد التسليم.</p>
+      <p id='cnote' class='ex-note' style='margin-bottom:12px'>اكتب كودك اللي معاك من أ. منصور. معاك محاولة واحدة بس، ومش هتقدر تدخل الامتحان تاني بعد التسليم.</p>
       <div class='field'><input id='code' type='text' dir='ltr' placeholder='كودك' autocomplete='off' autocapitalize='characters'></div>
       <p id='stu' class='ex-note' style='display:none;margin-top:8px'></p>
       <div class='field' id='nmw' style='margin-top:10px;display:none;'><input id='nm' type='text' placeholder='الاسم (اسمك الأول والثاني على الأقل)' autocomplete='off'></div>
       <button class='btn btn-gold' id='go' style='margin-top:12px;'>دخول الامتحان</button>
       <p id='msg' class='ex-err'></p>
-      <p style='margin-top:10px;font-size:.9em;color:var(--muted)'>لو مش معاك كود، هتلاقيه مع أ. منصور</p>
+      <p id='cnote2' style='margin-top:10px;font-size:.9em;color:var(--muted)'>لو مش معاك كود، هتلاقيه مع أ. منصور</p>
       <div id='list'></div>
     </div>
     <div id='exam' style='display:none'></div>
@@ -71,6 +71,8 @@ var ERR={bad_code:'كود الصف غير صحيح.',bad_name:'اكتب اسمك
  taken:'الاسم ده سلّم الامتحان قبل كده. لو في غلط في الاسم كلم أ. منصور.',started:'الاسم ده بدأ الامتحان قبل كده من جهاز تاني أو متصفح تاني. كلم أ. منصور.',
  closed:'الامتحان اتقفل. وقته كان من ٦ المغرب لـ ١٠ بالليل.',not_started:'لازم تبدأ الامتحان الأول.',bad_answers:'حصلت مشكلة في الإجابات، حاول تاني.'};
 try{var _c=localStorage.getItem('exam-code');if(_c)document.getElementById('code').value=_c;}catch(e){}
+var PN='اكتب الكود الشخصي اللي معاك، ولو مش معاك هتلاقيه مع أ. منصور';var PG=false;try{PG=/^(m2|m3|m3g|m3b)$/.test(new URLSearchParams(location.search).get('g')||'');}catch(e){}
+if(PG){var _n=document.getElementById('cnote'),_n2=document.getElementById('cnote2');if(_n)_n.textContent=_n.textContent.replace('اكتب كودك اللي معاك من أ. منصور.',PN+'.');if(_n2)_n2.style.display='none';}
 function msg(t){$('msg').textContent=t||'';}
 function save(){try{localStorage.setItem('exam-'+S.examId,JSON.stringify({code:S.code,name:S.name,token:S.token,ans:S.ans}));}catch(e){}autosave();}
 var _sv=0;
@@ -118,7 +120,7 @@ function showExams(c,n,d){
 }
 $('go').onclick=function(){
   var c=$('code').value.trim(),n=$('nm').value.trim().replace(/\s+/g,' ');
-  if(!c){msg('اكتب كودك');return;}
+  if(!c){msg(PG?PN:'اكتب كودك');return;}
   msg('جارٍ التحميل...');$('list').innerHTML='';
   if(S.stu&&S.stu.exams){showExams(null,n||S.stu.name,S.stu);return;}
   rpc('exam_info_student',{p_code:c}).then(function(sd){
