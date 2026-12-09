@@ -239,7 +239,7 @@ function abView(examId) {
     h += '<p style="color:var(--muted);margin:0 0 8px;font-size:.92em">اختار الامتحان</p>';
     h += '<select id="abex" style="width:100%;padding:12px;border-radius:12px;background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(217,180,91,.35);font-family:inherit;font-size:15px">';
     d.exams.forEach(function (x) {
-      h += '<option value="' + esc(x.id) + '"' + (x.id === d.exam.id ? ' selected' : '') + '>' + esc(x.grade_label) + ' — ' + esc(x.title) + ' — ' + esc(stt[x.state] || '') + ' (' + x.submitted + '/' + x.roster + ')</option>';
+      h += '<option value="' + esc(x.id) + '"' + (x.id === d.exam.id ? ' selected' : '') + '>' + esc(x.label) + ' — ' + esc(stt[x.state] || '') + ' (' + x.submitted + '/' + x.roster + ')</option>';
     });
     h += '</select>';
     h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">'

@@ -119,7 +119,7 @@ function render(exs){
     tr.appendChild(td(fmt(x.opens_at),'','الفتح'));
     tr.appendChild(td(fmt(x.closes_at),'','القفل'));
     var a=document.createElement('td');
-    a.appendChild(mkbtn('افتح دلوقتي',function(){actOpen(x);},'gold'));
+    a.appendChild(mkbtn('افتح دلوقتي',function(ev){actOpen(x,ev.currentTarget);},'gold'));
     a.appendChild(mkbtn('اقفل دلوقتي',function(){actClose(x);}));
     a.appendChild(mkbtn('تعديل المواعيد',function(ev){toggleEdit(x,tr,ev.currentTarget);}));
     tr.appendChild(a);
@@ -127,11 +127,20 @@ function render(exs){
   });
 }
 function mkbtn(t,fn,cls){var b=document.createElement('button');b.className='btn-s'+(cls?' '+cls:'');b.textContent=t;b.onclick=fn;return b;}
-function actOpen(x){
-  if(!confirm('تفتح «'+x.title+'» دلوقتي؟\n\nلو وقت القفل عدّى، هيتحرّك ٢٤ ساعة لقدام.'))return;
+function nextFivePm(){
+  var n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate(),17,0,0);
+  if(t<=n)t=new Date(t.getTime()+86400000);
+  return t.toISOString();
+}
+function actOpen(x,btn){
+  var tr=(btn&&btn.closest)?btn.closest('tr'):null;
+  var passed=new Date(x.closes_at)<=new Date();
+  if(!confirm('تفتح «'+x.title+'» دلوقتي؟'+(passed?'\n\nوقت القفل اللي حاطه عدّى — هتحدد وقت القفل الجديد تحت الأول.':'')))return;
+  if(passed){say('وقت القفل عدّى ('+fmt(x.closes_at)+'). حدد الوقت الجديد تحت واضغط «حفظ المواعيد».','');if(tr)toggleEdit(x,tr,nextFivePm());return;}
   rpc('admin_open_now',{p_code:CODE,p_exam:x.id}).then(function(d){
-    if(d&&d.ok){say('اتحفظ. «'+x.title+'» بقى مفتوح، ويقفل '+fmt(d.closes_at)+' بتوقيت القاهرة.',true);reload();}
-    else{say('التغيير ماتحفظش، حاول تاني.','');}
+    if(d&&d.ok){say('اتحفظ. «'+x.title+'» بقى مفتوح، ويقفل '+fmt(d.closes_at)+' بتوقيت القاهرة.',true);reload();return;}
+    if(d&&d.error==='closed_already'){say('وقت القفل عدّى ('+fmt(d.closes_at)+'). حدد الوقت الجديد تحت واضغط «حفظ المواعيد».','');if(tr)toggleEdit(x,tr,nextFivePm());return;}
+    say('التغيير ماتحفظش، حاول تاني.','');
   }).catch(function(){say('مشكلة في الاتصال، حاول تاني.','');});
 }
 function actClose(x){
@@ -141,7 +150,7 @@ function actClose(x){
     else{say('التغيير ماتحفظش، حاول تاني.','');}
   }).catch(function(){say('مشكلة في الاتصال، حاول تاني.','');});
 }
-function toggleEdit(x,tr){
+function toggleEdit(x,tr,defClose){
   var next=tr.nextSibling;
   if(next&&next.className==='edit'){next.parentNode.removeChild(next);return;}
   var er=document.createElement('tr');er.className='edit';
@@ -149,7 +158,7 @@ function toggleEdit(x,tr){
   var l1=document.createElement('label');l1.textContent='الفتح (بتوقيت القاهرة):';l1.style.display='inline-block';l1.style.marginLeft='6px';
   var i1=document.createElement('input');i1.type='datetime-local';i1.value=localVal(x.opens_at);
   var l2=document.createElement('label');l2.textContent='القفل (بتوقيت القاهرة):';l2.style.display='inline-block';l2.style.marginLeft='6px';
-  var i2=document.createElement('input');i2.type='datetime-local';i2.value=localVal(x.closes_at);
+  var i2=document.createElement('input');i2.type='datetime-local';i2.value=localVal(defClose||x.closes_at);
   var s=document.createElement('button');s.className='btn-s gold';s.textContent='حفظ المواعيد';
   var cancel=document.createElement('button');cancel.className='btn-s';cancel.textContent='إلغاء';
   cancel.onclick=function(){er.parentNode.removeChild(er);};
