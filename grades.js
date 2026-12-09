@@ -113,11 +113,6 @@ var STAGES = [
 (function(){
   try{
     var nav=document.querySelector('header .links');
-    if(nav&&!nav.querySelector('a[href="golden.html"]')){
-      var a=document.createElement('a'); a.href='golden.html'; a.textContent='الطلاب الأوائل';
-      var last=nav.querySelector('a[href="student.html"]');
-      if(last&&last.nextSibling) nav.insertBefore(a,last.nextSibling); else nav.appendChild(a);
-    }
     if(nav&&!nav.querySelector('a[href="lessons.html"]')){
       var l=document.createElement('a'); l.href='lessons.html'; l.textContent='شرح الدروس';
       var after=nav.querySelector('a[href="exams.html"]');
