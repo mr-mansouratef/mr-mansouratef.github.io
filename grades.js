@@ -118,12 +118,6 @@ var STAGES = [
       var after=nav.querySelector('a[href="exams.html"]');
       if(after&&after.nextSibling) nav.insertBefore(l,after.nextSibling); else nav.appendChild(l);
     }
-    var cards=document.querySelector('.cards');
-    if(cards&&!cards.querySelector('a[href="golden.html"]')){
-      var d=document.createElement('div'); d.className='card';
-      d.innerHTML='<div class="icon" style="padding:0"><img src="7-golden_icon_512-7c316582.png" alt="Golden Student" style="width:64px;height:64px;border-radius:14px;display:block;margin:0 auto"></div><h3>الطلاب الأوائل</h3><p>أسماء المتفوقين في امتحانات المنصة بالترتيب، وكل الطلاب يشوفوها.</p><a class="card-link" href="golden.html">شوف الأوائل ←</a>';
-      cards.appendChild(d);
-    }
   }catch(e){}
 })();
 
