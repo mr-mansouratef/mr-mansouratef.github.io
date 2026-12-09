@@ -182,7 +182,7 @@ function onlyGrade() {
         var items = kind === 'exams' ? (g.exams || []) : [];
         if (items.length) {
           stageHtml += '<div class="grade-box" id="' + g.id + '"><h4>' + g.name + '</h4>' +
-            (VIDEOS[g.id] ? '<div class="pdf-links"><h5>شرح الدرس</h5>' + videoList(g.id) + '</div>' : '') +
+            
             '<ul class="exam-list">';
           items.forEach(function (e, i) {
             stageHtml += '<li><a class="exam-link" href="#" data-g="' + g.id + '" data-i="' + i + '"' + (e.online ? ' data-online="1" data-ex="' + e.ex + '"' : '') + (e.closed ? ' data-closed="1"' : '') + '><span class="exam-ico">📝</span><span>' + e.title + '</span><em>' + (e.closed ? 'اتقفل (انتهى وقته)' : 'ابدأ الامتحان ←') + '</em></a></li>';
@@ -360,18 +360,36 @@ document.addEventListener('click', function (ev) {
       else if (a.getAttribute('data-closed') === '1') old.push(li);
       else fresh.push(li);
     });
+    var cur = h.getAttribute('data-tab') || (fresh.length || !old.length ? 'now' : 'old');
     h.innerHTML = '';
-    function mk(title, arr) {
-      if (!arr.length) return;
+    var bar = document.createElement('div');
+    bar.className = 'ex-tabs';
+    bar.style.cssText = 'display:flex;gap:8px;margin:0 0 10px';
+    var panels = {};
+    function show(k) {
+      h.setAttribute('data-tab', k);
+      ['now', 'old'].forEach(function (x) {
+        var on = x === k;
+        panels[x].p.style.display = on ? '' : 'none';
+        panels[x].b.setAttribute('aria-selected', on ? 'true' : 'false');
+        panels[x].b.style.cssText = 'flex:1;cursor:pointer;font:inherit;font-weight:800;padding:9px 6px;border-radius:12px;border:1px solid rgba(217,180,91,.55);' + (on ? 'background:linear-gradient(135deg,#f3dfa2,#d9b45b);color:#2a1650' : 'background:rgba(255,255,255,.05);color:#ffe9a8');
+      });
+    }
+    function mk(k, title, arr, emptyMsg) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = title; b.setAttribute('role', 'tab');
+      b.onclick = function () { show(k); };
+      bar.appendChild(b);
       var w = document.createElement('div'); w.className = 'ex-sec';
-      var tt = document.createElement('h5'); tt.className = 'ex-sec-h'; tt.textContent = title;
       var u = document.createElement('ul'); u.className = 'exam-list';
       arr.forEach(function (li) { u.appendChild(li); });
-      w.appendChild(tt); w.appendChild(u);
+      if (!arr.length) { var m = document.createElement('p'); m.className = 'soon-tag'; m.style.cssText = 'display:block;text-align:center;margin:8px 0'; m.textContent = emptyMsg; w.appendChild(m); } else { w.appendChild(u); }
       h.appendChild(w);
+      panels[k] = { b: b, p: w };
     }
-    mk('امتحانات جديدة', fresh);
-    mk('امتحانات سابقة', old);
+    mk('now', 'إمتحانات الان', fresh, 'مفيش إمتحانات شغالة دلوقتي.');
+    mk('old', 'إمتحانات سابقة', old, 'مفيش إمتحانات سابقة لسه.');
+    h.insertBefore(bar, h.firstChild);
+    show(cur);
   }
   try { window.__examSplit = splitBox; } catch (e) {}
   function applyAll(grades) {
