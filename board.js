@@ -46,10 +46,27 @@
     '.ab-item{background:rgba(255,255,255,.06)!important;border-right:0!important;border:1px solid rgba(217,180,91,.38);border-radius:14px!important;padding:12px 14px!important}' +
     '.ab-grade{display:inline-block!important;color:#2a1650!important;background:linear-gradient(135deg,#f3dfa2,#d9b45b);border-radius:999px;padding:1px 14px;font-size:clamp(1.1rem,4.2vw,1.4rem)!important;margin-bottom:6px;box-shadow:0 2px 8px rgba(0,0,0,.35)}' +
     '.ab-line{display:block;color:#fff;font-family:ArefRuqaa,"Aref Ruqaa",Cairo,sans-serif;font-weight:900;font-size:clamp(1.4rem,5vw,1.65rem);letter-spacing:.2px;word-break:break-word;padding:2px 0}' +
-    '.ab-sep{display:flex;align-items:center;gap:0;width:100%;height:22px;margin:2px 0 8px;line-height:0}.ab-sep svg{display:block;height:22px}.ab-sep .ln{flex:1 1 auto;width:100%}' +
+    '.ab-sep{display:flex;align-items:center;gap:0;width:100%;height:24px;margin:0 0 8px;line-height:0}.ab-sep svg{display:block;height:24px}.ab-sep .ln{flex:1 1 auto;width:100%}.ab-sep .orn{flex:0 0 28px;width:28px}' +
     '.ab-foot{border-top:0!important;position:relative;text-align:center;color:#ffe9a8!important;padding-top:14px!important}' +
     '.ab-foot::before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(217,180,91,.9),transparent)}';
-  var CHALKSVG = '<svg class="ln" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="abch" x="-5%" y="-50%" width="110%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs><g filter="url(#abch)" fill="none" stroke="#f4f1e6" stroke-linecap="round"><path d="M2 11 C50 9.5 120 12.5 198 11" stroke-width="2.2" vector-effect="non-scaling-stroke" opacity=".9"/><path d="M6 12.4 C60 11 130 13.2 196 12" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".55"/></g></svg>';
+  var CHALK_P = [
+    ['M2 16 C35 11 70 18 110 12 S170 9 198 6', 'M4 17.6 C40 13 75 19.5 115 14 S172 11 196 8', 'M6 14.6 C45 10 80 16.5 118 10.5 S175 8 197 5'],
+    ['M2 7 C40 12 75 6 112 12 S168 16 198 15', 'M4 8.6 C42 13.6 78 8 114 13.6 S170 17.4 196 16.6', 'M6 5.8 C46 10.6 80 4.6 116 10.4 S172 14.4 197 13.6'],
+    ['M2 14 C30 8 60 15 100 11 S160 17 198 9', 'M4 15.4 C34 10 64 17 104 12.6 S162 18.4 196 10.6', 'M6 12.6 C38 6.6 66 13.4 106 9.4 S164 15.6 197 7.6']
+  ];
+  var FILT = '<defs><filter id="abch" x="-8%" y="-60%" width="116%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter></defs>';
+  function chalkSvg(n) {
+    var p = CHALK_P[n % 3];
+    var curl = '<svg class="orn" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" aria-hidden="true">' + FILT + '<g filter="url(#abch)" fill="none" stroke-linecap="round"><path d="M27 15 C22 15 20 10 14 11 C8 12 8 19 13 18 C17 17 15 13 12 14" stroke="#f6dc86" stroke-width="2.2"/><path d="M20 8 C18 4 14 4 11 6 C14 8 17 9 20 8Z" stroke="#f0b7c4" stroke-width="1.6"/></g></svg>';
+    var leaf = '<svg class="orn" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 24" aria-hidden="true">' + FILT + '<g filter="url(#abch)" fill="none" stroke-linecap="round"><path d="M1 9 C8 9 12 12 16 11" stroke="#f6dc86" stroke-width="2.2"/><path d="M14 11 C16 5 22 4 26 6 C24 12 19 14 14 11Z" stroke="#f0b7c4" stroke-width="1.7"/><path d="M15 11 C19 9 22 8 25 7" stroke="#f4f1e6" stroke-width="1" opacity=".7"/></g></svg>';
+    var ln = '<svg class="ln" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true">' + FILT +
+      '<g filter="url(#abch)" fill="none" stroke-linecap="round">' +
+      '<path d="' + p[0] + '" stroke="#f6dc86" stroke-width="2.9" vector-effect="non-scaling-stroke" opacity=".95"/>' +
+      '<path d="' + p[1] + '" stroke="#f4f1e6" stroke-width="1.4" stroke-dasharray="70 8 95 12" vector-effect="non-scaling-stroke" opacity=".6"/>' +
+      '<path d="' + p[2] + '" stroke="#f0b7c4" stroke-width="1.1" stroke-dasharray="30 14 120" vector-effect="non-scaling-stroke" opacity=".6"/>' +
+      '</g></svg>';
+    return curl + ln + leaf;
+  }
   function ensureStyle() {
     if (document.getElementById('ab-style')) return;
     var st = document.createElement('style'); st.id = 'ab-style'; st.textContent = CSS + CSS2; document.head.appendChild(st);
@@ -72,7 +89,9 @@
     return D[d.getDay()] + ' ' + arNum(d.getDate()) + ' ' + M[d.getMonth()] + ' ' + arNum(d.getFullYear());
   }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  var sepN = 0;
   function render(items) {
+    sepN = 0;
     ensureStyle();
     var box = el('div', 'ab-board'); box.setAttribute('role', 'status');
     var fr = el('div', 'ab-frame'), sl = el('div', 'ab-slate');
@@ -84,7 +103,7 @@
       var lines = String(a.body == null ? '' : a.body).split(/\r?\n/).filter(function (x) { return x.trim() !== ''; });
       lines.forEach(function (ln, i) {
         var tx = el('span', 'ab-line'); chalk(tx, ln); it.appendChild(tx);
-        var sp = el('div', 'ab-sep'); sp.setAttribute('aria-hidden', 'true'); sp.innerHTML = CHALKSVG; it.appendChild(sp);
+        var sp = el('div', 'ab-sep'); sp.setAttribute('aria-hidden', 'true'); sp.innerHTML = chalkSvg(sepN++); it.appendChild(sp);
       });
       sl.appendChild(it);
     });
