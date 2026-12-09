@@ -72,6 +72,13 @@ function onlineList(g) {
   });
   return h ? '<ul class="exam-list">' + h + '</ul>' : '';
 }
+// ملفات المراجعات (بتتضاف بعد ما الامتحان يقفل): { 'id الصف': [ { t: 'عنوان', f: 'اسم-الملف.pdf' } ] }
+var REVIEWS = {};
+function rvPdfHtml(id) {
+  var a = REVIEWS[id] || [], h = '';
+  a.forEach(function (p) { h += '<a class="pdf-link" href="' + encodeURI(p.f) + '" download target="_blank" rel="noopener">📄 ' + p.t + '</a>'; });
+  return h ? '<div class="pdf-links">' + h + '</div>' : '';
+}
 function pdfLinks(id, cls) {
   var a = PDFS[id] || [], h = '';
   a.forEach(function (p) { h += '<a class="' + cls + '" href="' + encodeURI(p.f) + '" download target="_blank" rel="noopener">📄 ' + p.t + '</a>'; });
@@ -187,10 +194,11 @@ function onlyGrade() {
           items.forEach(function (e, i) {
             stageHtml += '<li><a class="exam-link" href="#" data-g="' + g.id + '" data-i="' + i + '"' + (e.online ? ' data-online="1" data-ex="' + e.ex + '"' : '') + (e.closed ? ' data-closed="1"' : '') + '><span class="exam-ico">📝</span><span>' + e.title + '</span><em>' + (e.closed ? 'اتقفل (انتهى وقته)' : 'ابدأ الامتحان ←') + '</em></a></li>';
           });
-          stageHtml += '</ul>' + (kind === 'exams' && PDFS[g.id] ? '<div class="pdf-links"><h5>ملفات PDF (الأسئلة والإجابات)</h5>' + pdfLinks(g.id, 'pdf-link') + '</div>' : '') + '</div>';
+          stageHtml += '</ul>' + (kind === 'exams' && PDFS[g.id] ? '<div class="pdf-links" style="display:none"><h5>ملفات PDF (الأسئلة والإجابات)</h5>' + pdfLinks(g.id, 'pdf-link') + '</div>' : '') + '</div>';
         } else {
-          stageHtml += '<div class="grade-box" id="' + g.id + '"><h4>' + g.name + '</h4>' +
-            '<span class="soon-tag">قريباً</span><p>' + what + ' ' + g.name + ' ستضاف هنا قريباً.</p></div>';
+          stageHtml += '<div class="grade-box" id="' + g.id + '"' + (kind === 'reviews' ? ' data-rv="1"' : '') + '><h4>' + g.name + '</h4>' +
+            '<div class="rv-body">' + (kind === 'reviews' ? rvPdfHtml(g.id) : '') + '</div>' +
+            '<div class="rv-empty"><span class="soon-tag">قريباً</span><p>' + what + ' ' + g.name + ' ستضاف هنا قريباً.</p></div></div>';
         }
       }
     });
@@ -360,6 +368,8 @@ document.addEventListener('click', function (ev) {
       else if (a.getAttribute('data-closed') === '1') old.push(li);
       else fresh.push(li);
     });
+    var pl = box.querySelector('.pdf-links');
+    if (pl && pl.parentNode) pl.parentNode.removeChild(pl);
     var cur = h.getAttribute('data-tab') || (fresh.length || !old.length ? 'now' : 'old');
     h.innerHTML = '';
     var bar = document.createElement('div');
@@ -388,6 +398,11 @@ document.addEventListener('click', function (ev) {
     }
     mk('now', 'إمتحانات الان', fresh, 'مفيش إمتحانات شغالة دلوقتي.');
     mk('old', 'إمتحانات سابقة', old, 'مفيش إمتحانات سابقة لسه.');
+    if (pl) {
+      pl.style.display = '';
+      panels.old.p.appendChild(pl);
+      var em = panels.old.p.querySelector('p.soon-tag'); if (em) em.style.display = 'none';
+    }
     h.insertBefore(bar, h.firstChild);
     show(cur);
   }
@@ -418,7 +433,35 @@ document.addEventListener('click', function (ev) {
       var grades = (res && res.grades) || {};
       applyAll(grades);
       if (document.readyState !== 'complete') window.addEventListener('load', function () { applyAll(grades); });
-    }).catch(function () {});
+    }).catch(function () { [].forEach.call(document.querySelectorAll('.pdf-links'), function (p) { p.style.display = ''; }); });
+})();
+
+// ===== Reviews page: closed / moved exams =====
+(function () {
+  var boxes = document.querySelectorAll('.grade-box[data-rv]');
+  if (boxes.length) { var sty = document.createElement('style'); sty.textContent = '.grade-box.rv-has .rv-empty{display:none}.rv-item{padding:8px 10px;border:1px solid rgba(217,180,91,.35);border-radius:10px;margin:6px 0;line-height:1.7}'; document.head.appendChild(sty); }
+  if (!boxes.length || typeof fetch === 'undefined') return;
+  var H = { 'apikey': 'sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr', 'Authorization': 'Bearer sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr', 'Content-Type': 'application/json' };
+  var base = 'https://hsgwpcoybwtwktkxkvgq.supabase.co/rest/v1/rpc/';
+  var codes = {}, any = false;
+  [].forEach.call(boxes, function (b) { var g = findGrade(b.id); if (g && (g.exams || []).some(function (e) { return e.online; }) && CODES[g.id]) { codes[g.id] = CODES[g.id]; any = true; } });
+  if (!any) { [].forEach.call(boxes, function (b) { if (b.querySelector('.pdf-links')) b.classList.add('rv-has'); }); return; }
+  Promise.all([
+    fetch(base + 'exam_status_all', { method: 'POST', headers: H, body: JSON.stringify({ p_codes: codes }) }).then(function (r) { return r.json(); }),
+    fetch(base + 'review_flags', { method: 'POST', headers: H, body: '{}' }).then(function (r) { return r.json(); })
+  ]).then(function (res) {
+    var st = (res[0] && res[0].grades) || {}, fl = res[1] || [];
+    [].forEach.call(boxes, function (b) {
+      var g = findGrade(b.id), d = st[b.id] || {}, list = d.exams || [], h = '';
+      (g.exams || []).forEach(function (e) {
+        if (!e.online) return;
+        var x = null; for (var i = 0; i < list.length; i++) if (list[i].id === e.ex) { x = list[i]; break; }
+        if ((x && x.state === 'closed') || fl.indexOf(e.ex) >= 0) h += '<li class="rv-item"><span class="exam-ico">📝</span> ' + e.title + '</li>';
+      });
+      if (h) { var body = b.querySelector('.rv-body'); body.insertAdjacentHTML('afterbegin', '<ul class="exam-list" style="list-style:none;padding:0;margin:0 0 8px">' + h + '</ul>'); }
+      if (h || b.querySelector('.pdf-links')) b.classList.add('rv-has');
+    });
+  }).catch(function () {});
 })();
 
 // ===== Site branding: header logo + page icons =====
