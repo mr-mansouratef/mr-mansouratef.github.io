@@ -55,7 +55,7 @@
     '.ab-chalk{height:10px!important;top:-8px!important;border-radius:5px!important;background:linear-gradient(180deg,#ffffff 0%,#ece9de 55%,#cdc8b8 100%)!important;box-shadow:0 2px 3px rgba(0,0,0,.45),inset 0 -1px 0 rgba(0,0,0,.12)!important}' +
     '.ab-chalk::after{content:"";position:absolute;top:1px;bottom:1px;left:1px;width:6px;border-radius:50%;background:rgba(0,0,0,.08)}' +
     '.ab-chalk.c1{right:24px!important;width:40px!important;transform:rotate(-1deg)}.ab-chalk.c2{right:74px!important;width:32px!important;background:linear-gradient(180deg,#fff6cf,#f3e2a0 55%,#d6c27a)!important;transform:rotate(2deg)}.ab-chalk.c3{right:116px!important;width:20px!important;transform:rotate(-3deg)}.ab-chalk.c4{right:146px!important;width:36px!important;transform:rotate(1deg)}' +
-    '.ab-sep{display:block;width:60%;height:8px;margin:4px 0 16px;transform:rotate(-0.5deg);transform-origin:right center;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2718%27 height=%278%27 viewBox=%270 0 18 8%27%3E%3Cpath d=%27M0 4 Q4.5 0.2 9 4 T18 4%27 fill=%27none%27 stroke=%27%23f4f1e6%27 stroke-opacity=%270.55%27 stroke-width=%271.2%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") repeat-x center';
+    '.ab-sep{display:block;max-width:100%;width:60%;height:8px;margin:4px 0 16px;transform:rotate(-0.5deg);transform-origin:right center;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2718%27 height=%278%27 viewBox=%270 0 18 8%27%3E%3Cpath d=%27M0 4 Q4.5 0.2 9 4 T18 4%27 fill=%27none%27 stroke=%27%23f4f1e6%27 stroke-opacity=%270.55%27 stroke-width=%271.2%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") repeat-x center';
   function ensureStyle() {
     if (document.getElementById('ab-style')) return;
     var st = document.createElement('style'); st.id = 'ab-style'; st.textContent = CSS + CSS2; document.head.appendChild(st);
@@ -100,6 +100,18 @@
     var sh = el('div', 'ab-shelf');
     sh.appendChild(el('i', 'ab-chalk c1')); sh.appendChild(el('i', 'ab-chalk c2')); sh.appendChild(el('i', 'ab-chalk c3')); sh.appendChild(el('i', 'ab-chalk c4')); sh.appendChild(el('i', 'ab-eraser'));
     box.appendChild(sh);
+    function fit() {
+      var ls = box.querySelectorAll('.ab-line');
+      for (var i = 0; i < ls.length; i++) {
+        var sp = ls[i].nextSibling; if (!sp || !sp.classList || !sp.classList.contains('ab-sep')) continue;
+        var r = document.createRange(); r.selectNodeContents(ls[i]);
+        var w = r.getBoundingClientRect().width;
+        if (w > 0) sp.style.width = Math.ceil(w) + 'px';
+      }
+    }
+    window.addEventListener('resize', fit);
+    setTimeout(fit, 0); setTimeout(fit, 400); setTimeout(fit, 1500);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     return box;
   }
   window.MNSBoard = { render: render, GRADES: GRADES, label: label, ensureStyle: ensureStyle };
