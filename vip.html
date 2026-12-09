@@ -277,12 +277,12 @@ function abView(examId) {
 }
 
 var BG={p4:'الصف الرابع الابتدائي',p5:'الصف الخامس الابتدائي',p6:'الصف السادس الابتدائي',m1:'الصف الأول الإعدادي',m2:'الصف الثاني الإعدادي',m3:'الصف الثالث الإعدادي',m3g:'الصف الثالث الإعدادي — طالبات',m3b:'الصف الثالث الإعدادي — طلاب',s1:'الصف الأول بكالوريا',s2:'الصف الثاني بكالوريا',s3:'الصف الثالث بكالوريا'};
-var BE=null,BA='all';
+var BE=null,BA='all',BS=null,BN=null;
 $('bbtn').onclick=function(){ if($('bd').style.display==='none'){bdView();}else{showPanel('res');} };
 function bdAud(a){return a.aud==='all'?'كل الطلبة':(BG[a.aud_value]||'إعلان');}
 function bdMsg(t,ok){var m=$('bdm');if(m){m.textContent=t||'';m.style.color=ok?'var(--gold)':'#ff8a8a';}}
 function bdView(){
-  showPanel('bd');BE=null;BA='all';
+  showPanel('bd');BE=null;BA='all';BS=null;BN=null;
   var sel='width:100%;padding:12px;border-radius:12px;background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(217,180,91,.35);font-family:inherit;font-size:15px;margin-top:8px';
   var h='<div class="card"><p id="bdh" style="color:var(--gold);font-weight:800;margin:0 0 8px">إضافة على السبورة</p>'
    +'<textarea id="bdt" maxlength="1500" rows="5" placeholder="اكتب الإعلان زي ما هتكتبه على السبورة..." style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(217,180,91,.35);font-family:inherit;font-size:15px;resize:vertical"></textarea>'
@@ -304,12 +304,12 @@ function bdView(){
     var t=$('bdt').value.trim();if(!t){bdMsg('اكتب نص الإعلان الأول.');return;}
     var av=BA==='grade'?$('bdg').value:(BA==='section'?$('bds').value:null),b=this;b.disabled=true;bdMsg('جارٍ النشر...',true);
     var keep=BE;
-    post('ann_save',{p_code:ACODE,p_id:BE,p_body:t,p_aud:BA,p_aud_value:av,p_starts:null,p_ends:null}).then(function(r){
+    post('admin_ann_save',{p_code:ACODE,p_id:BE,p_body:t,p_aud:BA,p_aud_value:av,p_starts:BS,p_ends:BN}).then(function(r){
       if(!r||!r.ok){bdMsg('مش اتنشر، جرب تاني.');b.disabled=false;return;}
       bdView();setTimeout(function(){bdMsg(keep?'اتحفظ التعديل ✓':'اتنشر على السبورة ✓',true);},50);
     }).catch(function(){bdMsg('مشكلة في الاتصال، جرب تاني.');b.disabled=false;});
   };
-  post('ann_list',{p_code:ACODE}).then(function(d){
+  post('admin_ann_list',{p_code:ACODE}).then(function(d){
     var L=$('bdl');if(!L)return;
     if(!d||d.error){L.innerHTML='<p style="color:var(--muted)">مش قادر أجيب الإعلانات.</p>';return;}
     var items=d.items||[],now=new Date(d.now);
@@ -325,12 +325,12 @@ function bdView(){
       m.appendChild(s1);m.appendChild(s2);c.appendChild(m);
       var r=document.createElement('div');r.style.cssText='display:flex;gap:8px';
       var e=document.createElement('button');e.className='btn';e.textContent='تعديل';e.onclick=function(){
-        BE=a.id;$('bdt').value=a.body;$('bdc').textContent=a.body.length;setA(a.aud);
+        BE=a.id;BS=a.starts_at||null;BN=a.ends_at||null;$('bdt').value=a.body;$('bdc').textContent=a.body.length;setA(a.aud);
         if(a.aud==='grade')$('bdg').value=a.aud_value;if(a.aud==='section')$('bds').value=a.aud_value;
         $('bdh').textContent='تعديل إعلان على السبورة';$('bdp').textContent='احفظ التعديل';$('bdx').style.display='';bdMsg('');window.scrollTo({top:0,behavior:'smooth'});};
       var x=document.createElement('button');x.className='btn';x.textContent='حذف';x.onclick=function(){
         if(!confirm('تمسح الإعلان ده من السبورة؟'))return;
-        post('ann_delete',{p_code:ACODE,p_id:a.id}).then(function(r2){if(r2&&r2.ok){bdView();setTimeout(function(){bdMsg('اتمسح ✓',true);},50);}else bdMsg('مش اتمسح، جرب تاني.');}).catch(function(){bdMsg('مشكلة في الاتصال.');});};
+        post('admin_ann_delete',{p_code:ACODE,p_id:a.id}).then(function(r2){if(r2&&r2.ok){bdView();setTimeout(function(){bdMsg('اتمسح ✓',true);},50);}else bdMsg('مش اتمسح، جرب تاني.');}).catch(function(){bdMsg('مشكلة في الاتصال.');});};
       r.appendChild(e);r.appendChild(x);c.appendChild(r);L.appendChild(c);
     });
   }).catch(function(){var L=$('bdl');if(L)L.innerHTML='<p style="color:var(--muted)">حدث خطأ، حاول تاني.</p>';});
