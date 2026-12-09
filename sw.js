@@ -1,6 +1,6 @@
 // Mans PWA service worker — شبكة أولًا (محتوى جديد دايمًا)، والكاش للطوارئ بس
-var CACHE = 'mansour-v13';
-var VERSION = 'v12';
+var CACHE = 'mansour-v14';
+var VERSION = 'v13';
 
 self.addEventListener('install', function (e) { self.skipWaiting(); });
 
