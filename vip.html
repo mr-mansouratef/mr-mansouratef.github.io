@@ -75,12 +75,14 @@
         <button class="btn btn-gold" id="admbtn" style="display:none;">إدارة الامتحانات</button>
         <button class="btn btn-gold" id="qbtn" style="display:none;">معاينة الامتحانات</button>
         <button class="btn btn-gold" id="gbtn" style="display:none;">غائب</button>
+        <button class="btn btn-gold" id="bbtn" style="display:none;">السبورة</button>
       </div>
     </div>
     <div id="res" style="max-width:720px;margin:0 auto;"></div>
     <div id="adm" style="display:none;"></div>
     <div id="pv" style="display:none;max-width:720px;margin:0 auto;"></div>
     <div id="ab" style="display:none;max-width:720px;margin:0 auto;"></div>
+    <div id="bd" style="display:none;max-width:720px;margin:0 auto;"></div>
   </div>
 </main>
 
@@ -207,11 +209,11 @@ function enter(c,first){
   post('admin_exams',{p_code:c}).then(function(d){
     if(d&&d.ok){
       ADMIN=true;ACODE=c;try{sessionStorage.setItem(SK,c);}catch(e){}
-      $('admbtn').style.display='inline-block';$('qbtn').style.display='inline-block';$('gbtn').style.display='inline-block';
+      $('admbtn').style.display='inline-block';$('qbtn').style.display='inline-block';$('gbtn').style.display='inline-block';$('bbtn').style.display='inline-block';
       $('adm').style.display='none';$('pv').style.display='none';$('res').style.display='';
       load(c,'',first);
     }else{
-      ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';
+      ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';
       load(c,'',first);
     }
   }).catch(function(){load(c,'',first);});
@@ -219,7 +221,7 @@ function enter(c,first){
 $('go').onclick=function(){var c=$('code').value.trim();if(!c){$('msg').textContent='اكتب الكود';return;}enter(c,true);};
 $('code').addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click();});
 $('q').addEventListener('input',function(){clearTimeout(_t);_t=setTimeout(function(){var c=null;try{c=sessionStorage.getItem(SK);}catch(e){}if(c)load(c,$('q').value.trim(),false);},350);});
-$('out_').onclick=function(){ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';lock();};
+$('out_').onclick=function(){ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';lock();};
 $('admbtn').onclick=function(){
   if($('adm').style.display==='none'){admView();$('admbtn').textContent='رجوع للنتايج';$('qbtn').textContent='معاينة الامتحانات';}
   else{showPanel('res');}
@@ -273,12 +275,74 @@ function abView(examId) {
     };
   }).catch(function () { $('ab').innerHTML = '<p style="color:var(--muted)">حدث خطأ، حاول تاني.</p>'; });
 }
+
+var BG={p4:'الصف الرابع الابتدائي',p5:'الصف الخامس الابتدائي',p6:'الصف السادس الابتدائي',m1:'الصف الأول الإعدادي',m2:'الصف الثاني الإعدادي',m3:'الصف الثالث الإعدادي',m3g:'الصف الثالث الإعدادي — طالبات',m3b:'الصف الثالث الإعدادي — طلاب',s1:'الصف الأول بكالوريا',s2:'الصف الثاني بكالوريا',s3:'الصف الثالث بكالوريا'};
+var BE=null,BA='all';
+$('bbtn').onclick=function(){ if($('bd').style.display==='none'){bdView();}else{showPanel('res');} };
+function bdAud(a){return a.aud==='all'?'كل الطلبة':(BG[a.aud_value]||'إعلان');}
+function bdMsg(t,ok){var m=$('bdm');if(m){m.textContent=t||'';m.style.color=ok?'var(--gold)':'#ff8a8a';}}
+function bdView(){
+  showPanel('bd');BE=null;BA='all';
+  var sel='width:100%;padding:12px;border-radius:12px;background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(217,180,91,.35);font-family:inherit;font-size:15px;margin-top:8px';
+  var h='<div class="card"><p id="bdh" style="color:var(--gold);font-weight:800;margin:0 0 8px">إضافة على السبورة</p>'
+   +'<textarea id="bdt" maxlength="1500" rows="5" placeholder="اكتب الإعلان زي ما هتكتبه على السبورة..." style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(217,180,91,.35);font-family:inherit;font-size:15px;resize:vertical"></textarea>'
+   +'<div style="color:var(--muted);font-size:.8em;margin:4px 0 10px"><span id="bdc">0</span> / 1500</div>'
+   +'<p style="color:var(--muted);margin:0 0 6px;font-size:.92em">الإعلان لمين؟</p>'
+   +'<div id="bda" style="display:flex;gap:8px;flex-wrap:wrap"></div>'
+   +'<select id="bdg" style="'+sel+';display:none"></select>'
+   +'<select id="bds" style="'+sel+';display:none"><option value="m3b">الثالث الإعدادي — طلاب</option><option value="m3g">الثالث الإعدادي — طالبات</option></select>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-gold" id="bdp">انشر على السبورة</button><button class="btn" id="bdx" style="display:none">إلغاء التعديل</button></div>'
+   +'<p id="bdm" style="margin:10px 0 0;min-height:1.2em"></p></div>'
+   +'<div class="card" style="margin-top:14px"><p style="color:var(--gold);font-weight:800;margin:0 0 8px">إعلانات السبورة</p><div id="bdl"><p style="color:var(--muted)">جارٍ التحميل...</p></div></div>';
+  $('bd').innerHTML=h;
+  var g=$('bdg');['p4','p5','p6','m1','m2','m3','s1','s2','s3'].forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=BG[k];g.appendChild(o);});
+  function setA(a){BA=a;$('bda').innerHTML='';[['all','كل الطلبة'],['grade','صف معين'],['section','قسم معين']].forEach(function(x){var b=document.createElement('button');b.type='button';b.className='btn'+(BA===x[0]?' btn-gold':'');b.textContent=x[1];b.onclick=function(){setA(x[0]);};$('bda').appendChild(b);});$('bdg').style.display=BA==='grade'?'block':'none';$('bds').style.display=BA==='section'?'block':'none';}
+  setA('all');
+  $('bdt').oninput=function(){$('bdc').textContent=this.value.length;};
+  $('bdx').onclick=function(){bdView();};
+  $('bdp').onclick=function(){
+    var t=$('bdt').value.trim();if(!t){bdMsg('اكتب نص الإعلان الأول.');return;}
+    var av=BA==='grade'?$('bdg').value:(BA==='section'?$('bds').value:null),b=this;b.disabled=true;bdMsg('جارٍ النشر...',true);
+    var keep=BE;
+    post('ann_save',{p_code:ACODE,p_id:BE,p_body:t,p_aud:BA,p_aud_value:av,p_starts:null,p_ends:null}).then(function(r){
+      if(!r||!r.ok){bdMsg('مش اتنشر، جرب تاني.');b.disabled=false;return;}
+      bdView();setTimeout(function(){bdMsg(keep?'اتحفظ التعديل ✓':'اتنشر على السبورة ✓',true);},50);
+    }).catch(function(){bdMsg('مشكلة في الاتصال، جرب تاني.');b.disabled=false;});
+  };
+  post('ann_list',{p_code:ACODE}).then(function(d){
+    var L=$('bdl');if(!L)return;
+    if(!d||d.error){L.innerHTML='<p style="color:var(--muted)">مش قادر أجيب الإعلانات.</p>';return;}
+    var items=d.items||[],now=new Date(d.now);
+    if(!items.length){L.innerHTML='<p style="color:var(--muted);margin:0">السبورة فاضية. اكتب أول إعلان من فوق.</p>';return;}
+    L.innerHTML='';
+    items.forEach(function(a){
+      var live=!(a.ends_at&&new Date(a.ends_at)<=now)&&!(a.starts_at&&new Date(a.starts_at)>now);
+      var c=document.createElement('div');c.style.cssText='border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;margin:0 0 10px;background:rgba(255,255,255,.04)';
+      var t=document.createElement('div');t.style.cssText='white-space:pre-wrap;line-height:1.8';t.textContent=a.body;c.appendChild(t);
+      var m=document.createElement('div');m.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;font-size:.82em';
+      var s1=document.createElement('span');s1.style.cssText='border:1px solid rgba(217,180,91,.4);border-radius:999px;padding:3px 10px;color:var(--gold)';s1.textContent=live?'ظاهر دلوقتي':(a.ends_at&&new Date(a.ends_at)<=now?'خلص':'لسه ما بدأش');
+      var s2=document.createElement('span');s2.style.cssText='border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px 10px;color:var(--muted)';s2.textContent=bdAud(a);
+      m.appendChild(s1);m.appendChild(s2);c.appendChild(m);
+      var r=document.createElement('div');r.style.cssText='display:flex;gap:8px';
+      var e=document.createElement('button');e.className='btn';e.textContent='تعديل';e.onclick=function(){
+        BE=a.id;$('bdt').value=a.body;$('bdc').textContent=a.body.length;setA(a.aud);
+        if(a.aud==='grade')$('bdg').value=a.aud_value;if(a.aud==='section')$('bds').value=a.aud_value;
+        $('bdh').textContent='تعديل إعلان على السبورة';$('bdp').textContent='احفظ التعديل';$('bdx').style.display='';bdMsg('');window.scrollTo({top:0,behavior:'smooth'});};
+      var x=document.createElement('button');x.className='btn';x.textContent='حذف';x.onclick=function(){
+        if(!confirm('تمسح الإعلان ده من السبورة؟'))return;
+        post('ann_delete',{p_code:ACODE,p_id:a.id}).then(function(r2){if(r2&&r2.ok){bdView();setTimeout(function(){bdMsg('اتمسح ✓',true);},50);}else bdMsg('مش اتمسح، جرب تاني.');}).catch(function(){bdMsg('مشكلة في الاتصال.');});};
+      r.appendChild(e);r.appendChild(x);c.appendChild(r);L.appendChild(c);
+    });
+  }).catch(function(){var L=$('bdl');if(L)L.innerHTML='<p style="color:var(--muted)">حدث خطأ، حاول تاني.</p>';});
+}
 var PV={qs:[],key:{},ans:{}};
 function showPanel(which){
   $('res').style.display = which === 'res' ? '' : 'none';
   $('adm').style.display = which === 'adm' ? 'block' : 'none';
   $('pv').style.display = which === 'pv' ? 'block' : 'none';
   $('ab').style.display = which === 'ab' ? 'block' : 'none';
+  $('bd').style.display = which === 'bd' ? 'block' : 'none';
+  $('bbtn').textContent = which === 'bd' ? 'رجوع للنتايج' : 'السبورة';
   $('admbtn').textContent = which === 'adm' ? 'رجوع للنتايج' : 'إدارة الامتحانات';
   $('qbtn').textContent = which === 'pv' ? 'رجوع للنتايج' : 'معاينة الامتحانات';
   $('gbtn').textContent = which === 'ab' ? 'رجوع للنتايج' : 'غائب';
@@ -286,6 +350,7 @@ function showPanel(which){
   if (which === 'adm') { $('info').textContent = 'إدارة الامتحانات'; }
   if (which === 'pv') { $('info').textContent = 'معاينة الامتحانات'; }
   if (which === 'ab') { $('info').textContent = 'غائب'; }
+  if (which === 'bd') { $('info').textContent = 'السبورة'; }
 }
 function qList(){
   showPanel('pv');
