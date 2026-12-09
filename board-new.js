@@ -34,7 +34,7 @@
     '.ab-eraser{position:absolute;top:-10px;left:26px;width:46px;height:11px;border-radius:3px;background:linear-gradient(180deg,#4a3a2a 0 55%,#d9c9a5 55%);box-shadow:0 1px 2px rgba(0,0,0,.5)}';
 
   var CSS2 =
-    '.ab-frame{background:linear-gradient(135deg,#8c6a24 0%,#e9cd7e 20%,#a67c2e 46%,#f0d98f 70%,#7d5c1c 100%)!important}' +
+    '\.ab-frame{background:linear-gradient(135deg,#b8903a 0%,#f3dfa2 25%,#d9b45b 50%,#f3dfa2 75%,#b8903a 100%)!important;padding:10px!important;box-shadow:0 14px 34px rgba(0,0,0,.5)!important}' +
     '.ab-slate{background:radial-gradient(ellipse 70% 55% at 22% 14%,rgba(217,180,91,.14),transparent 70%),radial-gradient(ellipse 60% 40% at 80% 90%,rgba(140,90,220,.22),transparent 70%),linear-gradient(160deg,#2c1757 0%,#1d1040 55%,#150b30 100%)!important;box-shadow:inset 0 0 40px rgba(0,0,0,.55),inset 0 0 0 1px rgba(217,180,91,.35)!important}' +
     '.ab-head{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 4px}' +
     '.ab-head .ab-title{margin:0;color:#ffe9a8!important;text-shadow:0 2px 10px rgba(217,180,91,.35);text-align:center}' +
@@ -46,10 +46,10 @@
     '.ab-item{background:rgba(255,255,255,.06)!important;border-right:0!important;border:1px solid rgba(217,180,91,.38);border-radius:14px!important;padding:12px 14px!important}' +
     '.ab-grade{display:inline-block!important;color:#2a1650!important;background:linear-gradient(135deg,#f3dfa2,#d9b45b);border-radius:999px;padding:1px 14px;font-size:clamp(1.1rem,4.2vw,1.4rem)!important;margin-bottom:6px;box-shadow:0 2px 8px rgba(0,0,0,.35)}' +
     '.ab-line{display:block;color:#fff;font-family:ArefRuqaa,"Aref Ruqaa",Cairo,sans-serif;font-weight:900;font-size:clamp(1.4rem,5vw,1.65rem);letter-spacing:.2px;word-break:break-word;padding:2px 0}' +
-    '.ab-sep{display:block;margin:2px auto 8px;max-width:340px;height:22px;line-height:0}.ab-sep svg{display:block;width:100%;height:22px}' +
+    '.ab-sep{display:flex;align-items:center;gap:0;width:100%;height:22px;margin:2px 0 8px;line-height:0}.ab-sep svg{display:block;height:22px}.ab-sep .ln{flex:1 1 auto;width:100%}' +
     '.ab-foot{border-top:0!important;position:relative;text-align:center;color:#ffe9a8!important;padding-top:14px!important}' +
     '.ab-foot::before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(217,180,91,.9),transparent)}';
-  var CHALKSVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 22" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><filter id="abch" x="-5%" y="-50%" width="110%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs><g filter="url(#abch)" fill="none" stroke="#f4f1e6" stroke-linecap="round"><path d="M4 11 C60 9.5 110 12.5 128 11 M192 11 C220 12 270 9.5 316 11" stroke-width="2.2" opacity=".9"/><path d="M10 12.4 C70 11 118 13.2 130 12 M190 12 C230 13 280 11 312 12.2" stroke-width="1" opacity=".55"/><g stroke-width="1.9" opacity=".95"><circle cx="134" cy="11" r="7.5"/><circle cx="148" cy="11" r="7.5" stroke="#ffe9a8"/><circle cx="162" cy="11" r="7.5"/><circle cx="176" cy="11" r="7.5" stroke="#ffe9a8"/><circle cx="190" cy="11" r="7.5" opacity="0"/></g></g></svg>';
+  var CHALKSVG = '<svg class="ln" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="abch" x="-5%" y="-50%" width="110%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs><g filter="url(#abch)" fill="none" stroke="#f4f1e6" stroke-linecap="round"><path d="M2 11 C50 9.5 120 12.5 198 11" stroke-width="2.2" vector-effect="non-scaling-stroke" opacity=".9"/><path d="M6 12.4 C60 11 130 13.2 196 12" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".55"/></g></svg>';
   function ensureStyle() {
     if (document.getElementById('ab-style')) return;
     var st = document.createElement('style'); st.id = 'ab-style'; st.textContent = CSS + CSS2; document.head.appendChild(st);
