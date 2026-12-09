@@ -108,7 +108,7 @@ function admView(){
 }
 function admSay(t,ok){var m=$('amsg');if(!m)return;m.style.color=ok?'#5ee39a':'#ff8a8a';m.textContent=t;}
 function admLoad(){
-  Promise.all([post('admin_exams',{p_code:ACODE}),post('review_flags',{}).catch(function(){return [];})]).then(function(rr){var d=rr[0];window.__RF=Array.isArray(rr[1])?rr[1]:[];
+  post('admin_exams',{p_code:ACODE}).then(function(d){
     if(!d||!d.ok){admSay('مشكلة في التحميل، حاول تاني.',false);return;}
     var box=$('atbl');box.innerHTML='';
     (d.exams||[]).forEach(function(x){
@@ -123,13 +123,6 @@ function admLoad(){
       bar.appendChild(mkB('افتح دلوقتي',function(){admAct('open',x);},true));
       bar.appendChild(mkB('اقفل دلوقتي',function(){admAct('close',x);}));
       bar.appendChild(mkB('تعديل المواعيد',function(ev){admEdit(x,c,ev.currentTarget);}));
-      (function(){var on=(window.__RF||[]).indexOf(x.id)>=0;
-        bar.appendChild(mkB(on?'شيله من المراجعات':'نقل للمراجعات',function(){
-          if(!confirm(on?('تشيل «'+x.title+'» من المراجعات؟'):('تنقل «'+x.title+'» للمراجعات؟'+(x.state==='open'?'\n\nالامتحان لسه مفتوح، هيفضل مفتوح للطلبة وهيظهر كمان في المراجعات.':''))))return;
-          post('admin_review_set',{p_code:ACODE,p_exam_id:x.id,p_on:!on}).then(function(d){
-            if(d&&d.ok){admSay(on?'اتشال من المراجعات.':'اتنقل للمراجعات.',true);admLoad();}else{admSay('معرفتش أنقل الامتحان، حاول تاني.',false);}
-          }).catch(function(){admSay('مشكلة في الاتصال، حاول تاني.',false);});
-        }));})();
       c.appendChild(bar);
       box.appendChild(c);
     });
