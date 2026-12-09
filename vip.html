@@ -74,11 +74,13 @@
         <button class="btn" id="out_">خروج</button>
         <button class="btn btn-gold" id="admbtn" style="display:none;">إدارة الامتحانات</button>
         <button class="btn btn-gold" id="qbtn" style="display:none;">معاينة الامتحانات</button>
+        <button class="btn btn-gold" id="gbtn" style="display:none;">غائب</button>
       </div>
     </div>
     <div id="res" style="max-width:720px;margin:0 auto;"></div>
     <div id="adm" style="display:none;"></div>
     <div id="pv" style="display:none;max-width:720px;margin:0 auto;"></div>
+    <div id="ab" style="display:none;max-width:720px;margin:0 auto;"></div>
   </div>
 </main>
 
@@ -205,11 +207,11 @@ function enter(c,first){
   post('admin_exams',{p_code:c}).then(function(d){
     if(d&&d.ok){
       ADMIN=true;ACODE=c;try{sessionStorage.setItem(SK,c);}catch(e){}
-      $('admbtn').style.display='inline-block';$('qbtn').style.display='inline-block';
+      $('admbtn').style.display='inline-block';$('qbtn').style.display='inline-block';$('gbtn').style.display='inline-block';
       $('adm').style.display='none';$('pv').style.display='none';$('res').style.display='';
       load(c,'',first);
     }else{
-      ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('res').style.display='';
+      ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';
       load(c,'',first);
     }
   }).catch(function(){load(c,'',first);});
@@ -217,22 +219,73 @@ function enter(c,first){
 $('go').onclick=function(){var c=$('code').value.trim();if(!c){$('msg').textContent='اكتب الكود';return;}enter(c,true);};
 $('code').addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click();});
 $('q').addEventListener('input',function(){clearTimeout(_t);_t=setTimeout(function(){var c=null;try{c=sessionStorage.getItem(SK);}catch(e){}if(c)load(c,$('q').value.trim(),false);},350);});
-$('out_').onclick=function(){ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('res').style.display='';lock();};
+$('out_').onclick=function(){ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';lock();};
 $('admbtn').onclick=function(){
   if($('adm').style.display==='none'){admView();$('admbtn').textContent='رجوع للنتايج';$('qbtn').textContent='معاينة الامتحانات';}
   else{showPanel('res');}
 };
 
+
+$('gbtn').onclick = function () {
+  if ($('ab').style.display === 'none') { abView(null); } else { showPanel('res'); }
+};
+function abView(examId) {
+  showPanel('ab');
+  $('ab').innerHTML = '<p style="color:var(--muted)">جارٍ التحميل...</p>';
+  post('admin_absent', { p_code: ACODE, p_exam: examId || null }).then(function (d) {
+    if (!d || !d.ok) { $('ab').innerHTML = '<p style="color:var(--muted)">مش قادر أجيب البيانات دلوقتي.</p>'; return; }
+    var stt = { open: 'مفتوح', closed: 'مقفول', upcoming: 'لسه مفتوحش' };
+    var h = '<div class="card">';
+    h += '<p style="color:var(--muted);margin:0 0 8px;font-size:.92em">اختار الامتحان</p>';
+    h += '<select id="abex" style="width:100%;padding:12px;border-radius:12px;background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(217,180,91,.35);font-family:inherit;font-size:15px">';
+    d.exams.forEach(function (x) {
+      h += '<option value="' + esc(x.id) + '"' + (x.id === d.exam.id ? ' selected' : '') + '>' + esc(x.grade_label) + ' — ' + esc(x.title) + ' — ' + esc(stt[x.state] || '') + ' (' + x.submitted + '/' + x.roster + ')</option>';
+    });
+    h += '</select>';
+    h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">'
+       + '<span style="background:rgba(217,180,91,.14);border:1px solid rgba(217,180,91,.35);border-radius:999px;padding:6px 12px">الغائبين: <b>' + d.absent_names.length + '</b></span>'
+       + '<span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px">الحاضرين: <b>' + d.present_names.length + '</b></span>'
+       + '<span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px">المسجلين: <b>' + d.total + '</b></span>'
+       + '</div>';
+    h += '<p style="color:#d9b45b;font-size:.9em;margin:0 0 4px">' + esc(d.exam.grade_label) + (d.exam.section_label ? ' — ' + esc(d.exam.section_label) : '') + '</p>';
+    h += '<p style="color:var(--muted);font-size:.85em;margin:0 0 12px">' + esc(d.exam.title) + ' | ' + esc(stt[d.exam.state] || '') + '</p>';
+    if (!d.absent_names.length) {
+      h += '<p style="color:var(--gold);margin:0">كل الطلاب سلّموا</p>';
+    } else {
+      h += '<button class="btn btn-gold" id="abcopy" style="margin-bottom:10px">انسخ الأسماء</button>';
+      h += '<ol style="padding-inline-start:22px;line-height:2;margin:0">';
+      d.absent_names.forEach(function (n) { h += '<li>' + esc(n) + '</li>'; });
+      h += '</ol>';
+    }
+    h += '</div>';
+    $('ab').innerHTML = h;
+    var sel = $('abex'); if (sel) sel.onchange = function () { abView(this.value); };
+    var cp = $('abcopy');
+    if (cp) cp.onclick = function () {
+      var t = d.absent_names.join('\n'), b = this;
+      function ok() { b.textContent = 'اتنسخت'; setTimeout(function () { b.textContent = 'انسخ الأسماء'; }, 1500); }
+      function fb() {
+        var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); ok(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(ok, fb); } else { fb(); }
+    };
+  }).catch(function () { $('ab').innerHTML = '<p style="color:var(--muted)">حدث خطأ، حاول تاني.</p>'; });
+}
 var PV={qs:[],key:{},ans:{}};
 function showPanel(which){
   $('res').style.display = which === 'res' ? '' : 'none';
   $('adm').style.display = which === 'adm' ? 'block' : 'none';
   $('pv').style.display = which === 'pv' ? 'block' : 'none';
+  $('ab').style.display = which === 'ab' ? 'block' : 'none';
   $('admbtn').textContent = which === 'adm' ? 'رجوع للنتايج' : 'إدارة الامتحانات';
   $('qbtn').textContent = which === 'pv' ? 'رجوع للنتايج' : 'معاينة الامتحانات';
+  $('gbtn').textContent = which === 'ab' ? 'رجوع للنتايج' : 'غائب';
   if (which === 'res') { $('info').textContent = 'آخر النتائج'; }
   if (which === 'adm') { $('info').textContent = 'إدارة الامتحانات'; }
   if (which === 'pv') { $('info').textContent = 'معاينة الامتحانات'; }
+  if (which === 'ab') { $('info').textContent = 'غائب'; }
 }
 function qList(){
   showPanel('pv');
