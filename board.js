@@ -52,6 +52,9 @@
   }
   var CSS2 =
     '.ab-line{display:block;color:#fff;font-family:ArefRuqaa,"Aref Ruqaa",Cairo,sans-serif;font-weight:900;font-size:clamp(1.4rem,5vw,1.65rem);letter-spacing:.2px;word-break:break-word;padding:2px 0}' +
+    '.ab-chalk{height:10px!important;top:-8px!important;border-radius:5px!important;background:linear-gradient(180deg,#ffffff 0%,#ece9de 55%,#cdc8b8 100%)!important;box-shadow:0 2px 3px rgba(0,0,0,.45),inset 0 -1px 0 rgba(0,0,0,.12)!important}' +
+    '.ab-chalk::after{content:"";position:absolute;top:1px;bottom:1px;left:1px;width:6px;border-radius:50%;background:rgba(0,0,0,.08)}' +
+    '.ab-chalk.c1{right:24px!important;width:40px!important;transform:rotate(-1deg)}.ab-chalk.c2{right:74px!important;width:32px!important;background:linear-gradient(180deg,#fff6cf,#f3e2a0 55%,#d6c27a)!important;transform:rotate(2deg)}.ab-chalk.c3{right:116px!important;width:20px!important;transform:rotate(-3deg)}.ab-chalk.c4{right:146px!important;width:36px!important;transform:rotate(1deg)}' +
     '.ab-sep{display:flex;align-items:center;width:100%;height:24px;margin:0 0 6px;line-height:0}.ab-sep svg{display:block;height:24px}.ab-sep .ln{flex:1 1 auto;width:100%}.ab-sep .orn{flex:0 0 28px;width:28px}';
   function ensureStyle() {
     if (document.getElementById('ab-style')) return;
@@ -95,7 +98,7 @@
     sl.appendChild(el('div', 'ab-foot', 'أ. منصور عاطف'));
     fr.appendChild(sl); box.appendChild(fr);
     var sh = el('div', 'ab-shelf');
-    sh.appendChild(el('i', 'ab-chalk c1')); sh.appendChild(el('i', 'ab-chalk c2')); sh.appendChild(el('i', 'ab-chalk c3')); sh.appendChild(el('i', 'ab-eraser'));
+    sh.appendChild(el('i', 'ab-chalk c1')); sh.appendChild(el('i', 'ab-chalk c2')); sh.appendChild(el('i', 'ab-chalk c3')); sh.appendChild(el('i', 'ab-chalk c4')); sh.appendChild(el('i', 'ab-eraser'));
     box.appendChild(sh);
     return box;
   }
