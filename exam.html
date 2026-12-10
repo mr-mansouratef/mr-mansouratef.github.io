@@ -67,7 +67,7 @@ var S={code:'',name:'',examId:'',token:'',qs:[],ans:{},closes:0,off:0,timer:null
 function rpc(fn,body){return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()});}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 function cairo(t){return new Date(t).toLocaleTimeString('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit'});}
-var ERR={bad_code:'كود الصف غير صحيح.',bad_name:'اكتب اسمك الكامل (كلمتين على الأقل).',locked:'محاولات كتير غلط. استنى 15 دقيقة وحاول تاني.',
+var ERR={bad_code:'كود الصف غير صحيح.',bad_name:'اكتب اسمك الكامل (كلمتين على الأقل).',locked:'محاولات كتير غلط. استنى ٣ دقايق وحاول تاني.',
  taken:'الاسم ده سلّم الامتحان قبل كده. لو في غلط في الاسم كلم أ. منصور.',started:'الاسم ده بدأ الامتحان قبل كده من جهاز تاني أو متصفح تاني. كلم أ. منصور.',
  closed:'الامتحان اتقفل. وقته كان من ٦ المغرب لـ ١٠ بالليل.',not_started:'لازم تبدأ الامتحان الأول.',bad_answers:'حصلت مشكلة في الإجابات، حاول تاني.'};
 try{var _c=localStorage.getItem('exam-code');if(_c)document.getElementById('code').value=_c;}catch(e){}
@@ -129,6 +129,7 @@ $('go').onclick=function(){
     normalFlow(c,n);
   }).catch(function(){normalFlow(c,n);});
 };
+function leftMsg(sd){var s='الكود غلط، اتأكد منه أو اسأل أ. منصور';if(sd&&typeof sd.left==='number'&&sd.left>0){s+=' — فاضل لك '+sd.left+' محاولة';}return s;}
 function normalFlow(c,n){
   if(S.stu&&S.stu.exams){showExams(null,n||S.stu.name,S.stu);return;}
   rpc('exam_info_student',{p_code:c}).then(function(sd){
@@ -139,9 +140,10 @@ function normalFlow(c,n){
       showExams(null,sd.name,S.stu);return;
     }
     S.stu=null;
+    if(PG){S.nameMode=false;$('nmw').style.display='none';msg(leftMsg(sd));return;}
     rpc('exam_info',{p_code:c}).then(function(d){
       if(d&&d.locked){msg(ERR.locked);return;}
-      if(!d||!d.exams){S.nameMode=false;$('nmw').style.display='none';msg('الكود مش صح، راجع الكود مع مدرسك');return;}
+      if(!d||!d.exams){S.nameMode=false;$('nmw').style.display='none';msg(leftMsg(d));return;}
       if(!S.nameMode||n.length<6||n.indexOf(' ')<0){S.nameMode=true;$('nmw').style.display='';msg(n?'اكتب اسمك كامل (كلمتين على الأقل) وادخل تاني.':'اكتب اسمك كامل وادخل تاني.');return;}
       showExams(c,n,d);
     }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
@@ -216,7 +218,7 @@ function showResult(d){
   $('login').style.display='none';$('exam').style.display='none';
   var dn=$('done');dn.style.display='block';dn.innerHTML='';
   dn.appendChild(el('h2',null,'تم تسليم الامتحان ✅'));
-  if(d.name)dn.appendChild(el('div','ex-note','الاسم: '+d.name));
+  if(d.name)dn.appendChild(el('div','ex-note','الطالب: '+d.name));
   dn.appendChild(el('div','ex-note','درجتك'));
   dn.appendChild(el('div','ex-big',d.auto+' من '+d.auto_total));
   var wr=(d.wrong||[]);
