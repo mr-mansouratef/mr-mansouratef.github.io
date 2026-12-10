@@ -129,7 +129,8 @@ $('go').onclick=function(){
     normalFlow(c,n);
   }).catch(function(){normalFlow(c,n);});
 };
-function leftMsg(sd){var s='الكود غلط، اتأكد منه أو اسأل أ. منصور';if(sd&&typeof sd.left==='number'&&sd.left>0){s+=' — فاضل لك '+sd.left+' محاولة';}return s;}
+function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+function leftMsg(sd){var s='الكود غلط، اتأكد منه أو اسأل أ. منصور';if(sd&&typeof sd.left==='number'&&sd.left>0){var L=sd.left;s+=' — فاضل لك '+(L===1?'محاولة واحدة':(L===2?'محاولتين':arNum(L)+' محاولات'));}return s;}
 function normalFlow(c,n){
   if(S.stu&&S.stu.exams){showExams(null,n||S.stu.name,S.stu);return;}
   rpc('exam_info_student',{p_code:c}).then(function(sd){
