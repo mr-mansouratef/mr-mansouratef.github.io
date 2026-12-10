@@ -58,6 +58,9 @@ var LESSONS = {
   ],
   m3: [
     { title: 'الثورة العرابية وبداية الاحتلال البريطاني لمصر', unit: 'الوحدة الرابعة — الدرس الأول', img: '1-lesson-orabi-poster.jpg', url: 'lesson-orabi.html', note: 'شرح الدرس كامل بالفيديو — 9 دقائق، جودة عالية.' }
+  ],
+  p5: [
+    { title: 'عوامل قيام الحضارة المصرية القديمة', unit: 'الوحدة الثانية — الدرس الأول', img: '3-p5-egypt-poster.jpg', url: 'lesson-p5-egypt.html', note: 'شرح الدرس بالفيديو — ٧ دقائق و٢٥ ثانية، جودة عالية تفتح على الموبايل.' }
   ]
 };
 function videoList(id) {
