@@ -788,5 +788,105 @@ if(sc)enter(sc,false);
 })();
 
 </script>
+<script>
+// ===== VIP: فيديوهات يوتيوب =====
+(function () {
+  if (!window.showPanel || !document.getElementById('ebtn')) return;
+  var orig = window.showPanel;
+  window.showPanel = function (w) {
+    orig(w);
+    var e = document.getElementById('vd'); if (e) e.style.display = (w === 'vd' ? 'block' : 'none');
+    var b = document.getElementById('vdbtn'); if (b) b.textContent = (w === 'vd' ? 'رجوع للنتايج' : 'فيديوهات');
+    if (w === 'vd') vdRender();
+  };
+  var GR = [['p4', 'رابع ابتدائي'], ['p5', 'خامس ابتدائي'], ['p6', 'السادس الابتدائي'], ['m1', 'أولى إعدادي'], ['m2', 'تانية إعدادي'], ['m3g', 'تالتة إعدادي — بنات'], ['m3b', 'تالتة إعدادي — أولاد']];
+  var GL = {}; GR.forEach(function (g) { GL[g[0]] = g[1]; });
+  function esc2(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function vdSay(t, ok) { var m = document.getElementById('vdmsg'); if (!m) return; m.style.color = ok ? '#5ee39a' : '#ff8a8a'; m.textContent = t; }
+
+  function vdRender() {
+    var host = document.getElementById('vd');
+    if (!host) return;
+    if (host.getAttribute('data-built') !== '1') {
+      var gopts = GR.map(function (g) { return '<option value="' + g[0] + '">' + g[1] + '</option>'; }).join('');
+      host.innerHTML = '<div class="card" style="margin:10px 0">' +
+        '<div style="font-weight:800;margin-bottom:8px">أضف فيديو شرح</div>' +
+        '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">الصف</label>' +
+        '<select id="vdg" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">' + gopts + '</select>' +
+        '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">عنوان الفيديو</label>' +
+        '<input id="vdt" type="text" placeholder="مثال: شرح الدرس الثاني — الوحدة الثالثة" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">' +
+        '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">لينك يوتيوب (غير مدرج)</label>' +
+        '<input id="vdu" type="text" dir="ltr" placeholder="https://youtu.be/..." style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">' +
+        '<button class="btn btn-gold" id="vdadd" type="button" style="margin-top:12px;width:100%">أضف الفيديو</button>' +
+        '<p id="vdmsg" style="margin-top:10px;font-weight:800;line-height:1.8"></p>' +
+        '</div><div id="vdlist"></div>';
+      host.setAttribute('data-built', '1');
+      document.getElementById('vdadd').onclick = vdAdd;
+    }
+    vdList();
+  }
+
+  async function vdAdd() {
+    var g = document.getElementById('vdg').value;
+    var t = document.getElementById('vdt').value.trim();
+    var u = document.getElementById('vdu').value.trim();
+    if (!t) { vdSay('اكتب عنوان الفيديو.', false); return; }
+    if (!u) { vdSay('الصق لينك يوتيوب.', false); return; }
+    var b = document.getElementById('vdadd'); b.disabled = true; vdSay('جارٍ الإضافة...', true);
+    try {
+      var d = await post('admin_add_video', { p_code: ACODE, p_grade: g, p_title: t, p_url: u });
+      if (d && d.ok) {
+        vdSay('اتضاف ✓ الفيديو هيظهر في شرح الدروس لصف ' + (GL[g] || g) + '.', true);
+        document.getElementById('vdt').value = ''; document.getElementById('vdu').value = '';
+        vdList();
+      } else if (d && d.error === 'bad_link') {
+        vdSay('اللينك مش لينك يوتيوب صح. جرب تلزق لينك الفيديو نفسه من المتصفح.', false);
+      } else { vdSay('مش اتضاف، جرب تاني.', false); }
+    } catch (e) { vdSay('مشكلة في الاتصال.', false); }
+    b.disabled = false;
+  }
+
+  function vdList() {
+    var box = document.getElementById('vdlist'); if (!box) return;
+    post('admin_videos', { p_code: ACODE }).then(function (d) {
+      if (!d || !d.ok) { box.innerHTML = ''; return; }
+      var xs = d.videos || [];
+      if (!xs.length) { box.innerHTML = '<p style="color:var(--muted);font-size:.85rem">مفيش فيديوهات مضافة لسه.</p>'; return; }
+      var h = '<div style="font-weight:800;margin:14px 0 6px">الفيديوهات المضافة (' + xs.length + ')</div>';
+      xs.forEach(function (v) {
+        h += '<div class="card" style="margin:8px 0;padding:10px">' +
+          '<div style="font-weight:700">' + esc2(v.title) + '</div>' +
+          '<div style="color:var(--muted);font-size:.8rem;margin-top:4px">' + (GL[v.grade_id] || v.grade_id) + '</div>' +
+          '<div style="margin-top:6px"><a class="btn-s" href="https://www.youtube.com/watch?v=' + esc2(v.yt_id) + '" target="_blank" rel="noopener" style="text-decoration:none">فتح</a>' +
+          '<button class="btn-s" data-vdel="' + v.id + '">حذف</button></div></div>';
+      });
+      box.innerHTML = h;
+      [].forEach.call(box.querySelectorAll('button[data-vdel]'), function (b) {
+        b.onclick = function () {
+          if (!confirm('تحذف الفيديو ده؟')) return;
+          post('admin_del_video', { p_code: ACODE, p_id: parseInt(b.getAttribute('data-vdel'), 10) }).then(function (r) {
+            if (r && r.ok) { vdSay('اتمسح ✓', true); vdList(); } else { vdSay('مش اتمسح، جرب تاني.', false); }
+          }).catch(function () { vdSay('مشكلة في الاتصال.', false); });
+        };
+      });
+    }).catch(function () {});
+  }
+
+  var eb = document.getElementById('ebtn');
+  if (eb && !document.getElementById('vdbtn')) {
+    var b = document.createElement('button');
+    b.id = 'vdbtn'; b.type = 'button'; b.textContent = 'فيديوهات';
+    b.className = eb.className; b.style.cssText = eb.style.cssText;
+    b.onclick = function () { showPanel('vd'); };
+    eb.parentNode.insertBefore(b, eb.nextSibling);
+  }
+  var ex = document.getElementById('ex');
+  var host = document.createElement('div');
+  host.id = 'vd'; host.style.display = 'none';
+  if (ex && ex.parentNode) ex.parentNode.insertBefore(host, ex.nextSibling);
+  else document.body.appendChild(host);
+})();
+
+</script>
 </body>
 </html>
