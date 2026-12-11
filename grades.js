@@ -81,6 +81,9 @@ function pdfLinks(id, cls) {
   a.forEach(function (p) { h += '<a class="' + cls + '" href="' + encodeURI(p.f) + '" download="' + p.f + '" target="_blank" rel="noopener">📄 ' + p.t + ' <span style="display:inline-block;margin-right:8px;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#f3dfa2,#d9b45b);color:#2a1650;font-weight:800;font-size:.8em;white-space:nowrap">⬇ تحميل</span></a>'; });
   return h;
 }
+var REVIEWS = {
+  m1: [{ t: 'حل تقييمات أولى إعدادي', f: 'حل-تقييمات-أولى-اعدادي.pdf' }]
+};
 // القسمين بياخدوا نفس المذكرات والدروس
 PDFS.m3g = PDFS.m3; PDFS.m3b = PDFS.m3;
 if (LESSONS.m3) { LESSONS.m3g = LESSONS.m3; LESSONS.m3b = LESSONS.m3; }
@@ -177,12 +180,16 @@ function onlyGrade() {
         stageHtml += gradeCard(s.name, g);
       } else {
         var what = kind === 'exams' ? 'امتحانات' : 'مراجعات';
-        var items = kind === 'exams' ? (g.exams || []) : [];
+        var items = kind === 'exams' ? (g.exams || []) : (REVIEWS[g.id] || []);
         if (items.length) {
           stageHtml += '<div class="grade-box" id="' + g.id + '"><h4>' + g.name + '</h4>' +
             
             '<ul class="exam-list">';
           items.forEach(function (e, i) {
+            if (kind === 'reviews') {
+              stageHtml += '<li><a class="pdf-link" href="' + encodeURI(e.f) + '" download="' + e.f + '" target="_blank" rel="noopener"><span class="exam-ico">📄</span><span>' + e.t + '</span><em style="display:inline-block;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#f3dfa2,#d9b45b);color:#2a1650;font-weight:800;font-size:.8em;white-space:nowrap">⬇ تحميل</em></a></li>';
+              return;
+            }
             stageHtml += '<li><a class="exam-link" href="#" data-g="' + g.id + '" data-i="' + i + '"' + (e.online ? ' data-online="1" data-ex="' + e.ex + '"' : '') + (e.closed ? ' data-closed="1"' : '') + '><span class="exam-ico">📝</span><span>' + e.title + '</span><em>' + (e.closed ? 'اتقفل (انتهى وقته)' : 'ابدأ الامتحان ←') + '</em></a></li>';
           });
           stageHtml += '</ul>' + (kind === 'exams' && PDFS[g.id] ? '<div class="pdf-links" style="display:none"><h5>ملفات PDF (الأسئلة والإجابات)</h5>' + pdfLinks(g.id, 'pdf-link') + '</div>' : '') + '</div>';
