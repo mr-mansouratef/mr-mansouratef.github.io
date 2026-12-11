@@ -231,6 +231,43 @@ function onlyGrade() {
     }).catch(function () {});
 })();
 
+// exams DB block inserted into grades.js
+(function () {
+  var el = document.getElementById('grades');
+  if (!el || el.getAttribute('data-kind') !== 'exams' || typeof fetch === 'undefined') return;
+  var U = 'https://hsgwpcoybwtwktkxkvgq.supabase.co', K = 'sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr';
+  function t(x) { return new Date(x).toLocaleTimeString('ar-EG', { timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit' }); }
+  function cairoDay(x) { return new Date(x).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); }
+  function isTomorrow(x) { return cairoDay(x) === cairoDay(Date.now() + 86400000); }
+  fetch(U + '/rest/v1/rpc/exams_public', { method: 'POST', headers: { 'apikey': K, 'Authorization': 'Bearer ' + K, 'Content-Type': 'application/json' }, body: '{}' })
+    .then(function (r) { return r.json(); })
+    .then(function (list) {
+      if (!Array.isArray(list) || !list.length) return;
+      list.forEach(function (x) {
+        var box = document.getElementById(x.grade_page);
+        if (!box) return;
+        var g = findGrade(x.grade_page);
+        if (!g) return;
+        if (box.querySelector('a.exam-link[data-ex="' + x.id + '"]')) return;
+        g.exams = g.exams || [];
+        var i = g.exams.length;
+        g.exams.push({ title: x.title, url: 'exam.html', online: true, ex: x.id });
+        var ul = box.querySelector('ul.exam-list');
+        if (!ul) {
+          var soon = box.querySelector('.soon-tag'); if (soon) soon.parentNode.removeChild(soon);
+          var ps = box.querySelectorAll('p');
+          for (var k = 0; k < ps.length; k++) { if (ps[k].textContent.indexOf('قريباً') >= 0) ps[k].parentNode.removeChild(ps[k]); }
+          ul = document.createElement('ul'); ul.className = 'exam-list'; box.appendChild(ul);
+        }
+        var em = x.state === 'open' ? 'مفتوح الآن، ابدأ ←' : (x.state === 'upcoming' ? ('بيفتح ' + (isTomorrow(x.opens_at) ? 'بكرة ' : '') + 'الساعة ' + t(x.opens_at) + ' (لسه مقفول)') : 'اتقفل (انتهى وقته)');
+        var li = document.createElement('li');
+        li.innerHTML = '<a class="exam-link" href="#" data-g="' + x.grade_page + '" data-i="' + i + '" data-online="1" data-ex="' + x.id + '" data-state="' + x.state + '"><span class="exam-ico">📝</span><span>' + x.title + '</span><em>' + em + '</em></a>';
+        ul.appendChild(li);
+        if (window.__examSplit) window.__examSplit(box);
+      });
+    }).catch(function () {});
+})();
+
 // ===== Class-code gate =====
 function normCode(v) {
   return String(v || '').replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; })
