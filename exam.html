@@ -84,7 +84,7 @@ var _rc=0,_rt=null;
 function tryCode(){
   var c=$('code').value.trim();
   if(_rt)clearTimeout(_rt);
-  if(c.length<8){S.stu=null;$('nmw').style.display=S.nameMode?'':'none';hideStu();return;}
+  if(c.length<8&&!/^[A-Za-z]\d{3}$/.test(c)){S.stu=null;$('nmw').style.display=S.nameMode?'':'none';hideStu();return;}
   _rt=setTimeout(function(){
     var my=++_rc;
     rpc('exam_info_student',{p_code:c}).then(function(d){
