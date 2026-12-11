@@ -73,6 +73,7 @@ var ERR={bad_code:'كود الصف غير صحيح.',bad_name:'اكتب اسمك
 try{var _c=localStorage.getItem('exam-code');if(_c)document.getElementById('code').value=_c;}catch(e){}
 var PN='اكتب الكود الشخصي اللي معاك، ولو مش معاك هتلاقيه مع أ. منصور';var PG=false;try{PG=/^(m2|m3|m3g|m3b|p6)$/.test(new URLSearchParams(location.search).get('g')||'');}catch(e){}
 if(PG){var _n=document.getElementById('cnote'),_n2=document.getElementById('cnote2');if(_n)_n.textContent=_n.textContent.replace('اكتب كودك اللي معاك من أ. منصور.',PN+'.');if(_n2)_n2.style.display='none';}
+var MODE_P=rpc('entry_mode',{p_grade:(function(){try{return new URLSearchParams(location.search).get('g')||'';}catch(e){return '';}})()}).then(function(d){var m=(d&&d.mode)||'both';PG=(m==='personal');return m;}).catch(function(){return PG?'personal':'both';});
 function msg(t){$('msg').textContent=t||'';}
 function save(){try{localStorage.setItem('exam-'+S.examId,JSON.stringify({code:S.code,name:S.name,token:S.token,ans:S.ans}));}catch(e){}autosave();}
 var _sv=0;
@@ -131,24 +132,30 @@ $('go').onclick=function(){
 };
 function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
 function leftMsg(sd){var s='الكود غلط، اتأكد منه أو اسأل أ. منصور';if(sd&&typeof sd.left==='number'&&sd.left>0){var L=sd.left;s+=' — فاضل لك '+(L===1?'محاولة واحدة':(L===2?'محاولتين':arNum(L)+' محاولات'));}return s;}
-function normalFlow(c,n){
-  if(S.stu&&S.stu.exams){showExams(null,n||S.stu.name,S.stu);return;}
-  rpc('exam_info_student',{p_code:c}).then(function(sd){
-    if(sd&&sd.locked){msg(ERR.locked);return;}
-    if(sd&&sd.ok&&sd.name){
-      S.stu={name:sd.name,grade:sd.grade,exams:sd.exams||[]};
-      $('nm').value=sd.name;$('nmw').style.display='none';showStu(sd.name,sd.grade);
-      showExams(null,sd.name,S.stu);return;
-    }
-    S.stu=null;
-    if(PG){S.nameMode=false;$('nmw').style.display='none';msg(leftMsg(sd));return;}
-    rpc('exam_info',{p_code:c}).then(function(d){
-      if(d&&d.locked){msg(ERR.locked);return;}
-      if(!d||!d.exams){S.nameMode=false;$('nmw').style.display='none';msg(leftMsg(d));return;}
-      if(!S.nameMode||n.length<6||n.indexOf(' ')<0){S.nameMode=true;$('nmw').style.display='';msg(n?'اكتب اسمك كامل (كلمتين على الأقل) وادخل تاني.':'اكتب اسمك كامل وادخل تاني.');return;}
-      showExams(c,n,d);
-    }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
+function classPath(c,n){
+  rpc('exam_info',{p_code:c}).then(function(d){
+    if(d&&d.locked){msg(ERR.locked);return;}
+    if(!d||!d.exams){S.nameMode=false;$('nmw').style.display='none';msg(leftMsg(d));return;}
+    if(!S.nameMode||n.length<6||n.indexOf(' ')<0){S.nameMode=true;$('nmw').style.display='';msg(n?'اكتب اسمك كامل (كلمتين على الأقل) وادخل تاني.':'اكتب اسمك كامل وادخل تاني.');return;}
+    showExams(c,n,d);
   }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
+}
+function normalFlow(c,n){
+  MODE_P.then(function(m){
+    if(S.stu&&S.stu.exams){showExams(null,n||S.stu.name,S.stu);return;}
+    if(m==='class'){S.nameMode=false;$('nmw').style.display='none';classPath(c,n);return;}
+    rpc('exam_info_student',{p_code:c}).then(function(sd){
+      if(sd&&sd.locked){msg(ERR.locked);return;}
+      if(sd&&sd.ok&&sd.name){
+        S.stu={name:sd.name,grade:sd.grade,exams:sd.exams||[]};
+        $('nm').value=sd.name;$('nmw').style.display='none';showStu(sd.name,sd.grade);
+        showExams(null,sd.name,S.stu);return;
+      }
+      S.stu=null;
+      if(m==='personal'){S.nameMode=false;$('nmw').style.display='none';msg(leftMsg(sd));return;}
+      classPath(c,n);
+    }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
+  });
 }
 function begin(id,tok){
   S.examId=id;
