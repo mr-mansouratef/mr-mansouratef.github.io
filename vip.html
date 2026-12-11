@@ -77,6 +77,7 @@
         <button class="btn btn-gold" id="gbtn" style="display:none;">غائب</button>
         <button class="btn btn-gold" id="bbtn" style="display:none;">السبورة</button>
         <button class="btn btn-gold" id="mbtn" style="display:none;">طريقة الدخول</button>
+        <button class="btn btn-gold" id="fbtn" style="display:none;">رفع ملف</button>
       </div>
     </div>
     <div id="res" style="max-width:720px;margin:0 auto;"></div>
@@ -85,6 +86,7 @@
     <div id="ab" style="display:none;max-width:720px;margin:0 auto;"></div>
     <div id="bd" style="display:none;max-width:720px;margin:0 auto;"></div>
     <div id="md" style="display:none;max-width:720px;margin:0 auto;"></div>
+    <div id="fl" style="display:none;max-width:720px;margin:0 auto;"></div>
   </div>
 </main>
 
@@ -211,11 +213,11 @@ function enter(c,first){
   post('admin_exams',{p_code:c}).then(function(d){
     if(d&&d.ok){
       ADMIN=true;ACODE=c;try{sessionStorage.setItem(SK,c);}catch(e){}
-      $('admbtn').style.display='inline-block';$('qbtn').style.display='inline-block';$('gbtn').style.display='inline-block';$('bbtn').style.display='inline-block';if($('mbtn'))$('mbtn').style.display='inline-block';
+      $('admbtn').style.display='inline-block';$('qbtn').style.display='inline-block';$('gbtn').style.display='inline-block';$('bbtn').style.display='inline-block';if($('mbtn'))$('mbtn').style.display='inline-block';if($('fbtn'))$('fbtn').style.display='inline-block';
       $('adm').style.display='none';$('pv').style.display='none';$('res').style.display='';
       load(c,'',first);
     }else{
-      ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';
+      ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';if($('fbtn'))$('fbtn').style.display='none';if($('fl'))$('fl').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';
       load(c,'',first);
     }
   }).catch(function(){load(c,'',first);});
@@ -223,7 +225,7 @@ function enter(c,first){
 $('go').onclick=function(){var c=$('code').value.trim();if(!c){$('msg').textContent='اكتب الكود';return;}enter(c,true);};
 $('code').addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click();});
 $('q').addEventListener('input',function(){clearTimeout(_t);_t=setTimeout(function(){var c=null;try{c=sessionStorage.getItem(SK);}catch(e){}if(c)load(c,$('q').value.trim(),false);},350);});
-$('out_').onclick=function(){ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';lock();};
+$('out_').onclick=function(){ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';if($('fbtn'))$('fbtn').style.display='none';if($('fl'))$('fl').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';lock();};
 $('admbtn').onclick=function(){
   if($('adm').style.display==='none'){admView();$('admbtn').textContent='رجوع للنتايج';$('qbtn').textContent='معاينة الامتحانات';}
   else{showPanel('res');}
@@ -231,6 +233,7 @@ $('admbtn').onclick=function(){
 
 
 if($('mbtn'))$('mbtn').onclick=function(){ if($('md').style.display==='none'){modView();} else {showPanel('res');} };
+if($('fbtn'))$('fbtn').onclick=function(){ if($('fl').style.display==='none'){flView();} else {showPanel('res');} };
 $('gbtn').onclick = function () {
   if ($('ab').style.display === 'none') { abView(null); } else { showPanel('res'); }
 };
@@ -374,6 +377,76 @@ function modSet(g,m,btn){
   }).catch(function(){var msg=$('mmsg');msg.style.color='#ff8a8a';msg.textContent='مشكلة في الاتصال.';btn.disabled=false;});
 }
 
+
+var GRADES=[['p4','رابع ابتدائي'],['p5','خامس ابتدائي'],['p6','السادس الابتدائي'],['m1','أولى إعدادي'],['m2','تانية إعدادي'],['m3g','تالتة إعدادي — بنات'],['m3b','تالتة إعدادي — أولاد'],['m3','تالتة إعدادي (عام)'],['s1','أولى بكالوريا'],['s2','تانية بكالوريا'],['s3','تالتة بكالوريا']];
+var KINDS=[['review','مراجعة'],['note','مذكرة'],['paper','امتحان ورقي']];
+var MAXMB=25;
+function flView(){ showPanel('fl'); flRender(); }
+function flRender(){
+  var opts=GRADES.map(function(g){return '<option value="'+g[0]+'">'+g[1]+'</option>';}).join('');
+  var kopts=KINDS.map(function(k){return '<option value="'+k[0]+'">'+k[1]+'</option>';}).join('');
+  $('fl').innerHTML='<div class="card" style="margin:10px 0">'+
+    '<div style="font-weight:800;margin-bottom:8px">رفع ملف PDF</div>'+
+    '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">الصف</label>'+
+    '<select id="fg" class="btn" style="width:100%;padding:10px;background:rgba(0,0,0,.3);color:inherit;border-radius:10px;border:1px solid rgba(255,255,255,.25)">'+opts+'</select>'+
+    '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">نوع الملف</label>'+
+    '<select id="fk" class="btn" style="width:100%;padding:10px;background:rgba(0,0,0,.3);color:inherit;border-radius:10px;border:1px solid rgba(255,255,255,.25)">'+kopts+'</select>'+
+    '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">عنوان الملف</label>'+
+    '<input id="ft" type="text" placeholder="مثال: حل تقييمات أولى إعدادي" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">'+
+    '<label style="display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px">ملف PDF (أقصى حجم '+MAXMB+' ميجا)</label>'+
+    '<input id="ff" type="file" accept="application/pdf" style="width:100%;font:inherit">'+
+    '<button class="btn btn-gold" id="fup" style="margin-top:12px;width:100%">ارفع</button>'+
+    '<p id="fmsg" style="margin-top:10px;font-weight:800;line-height:1.8"></p>'+
+    '</div><div id="flist"></div>';
+  $('fup').onclick=flUpload;
+  flList();
+}
+function flSay(t,ok){var m=$('fmsg');if(!m)return;m.style.color=ok?'#5ee39a':'#ff8a8a';m.textContent=t;}
+function flList(){
+  post('admin_review_files',{p_code:ACODE}).then(function(d){
+    var box=$('flist'); if(!box)return;
+    if(!d||!d.ok){box.innerHTML='';return;}
+    var fs=d.files||[];
+    if(!fs.length){box.innerHTML='<p style="color:var(--muted);font-size:.85rem">مفيش ملفات مرفوعة لسه.</p>';return;}
+    var h='<div style="font-weight:800;margin:14px 0 6px">الملفات المرفوعة ('+fs.length+')</div>';
+    fs.forEach(function(f){
+      h+='<div class="card" style="margin:8px 0;padding:10px">'+
+         '<div style="font-weight:700">'+esc(f.title)+'</div>'+
+         '<div style="color:var(--muted);font-size:.8rem;margin-top:4px">'+(GRADES.filter(function(g){return g[0]===f.grade_id;})[0]||[f.grade_id])[1]+' — '+Math.round((f.size||0)/1048576*10)/10+' ميجا</div>'+
+         '<div style="margin-top:6px"><a class="btn-s" href="'+esc(SUPBASE_PUBLIC+f.path)+'" target="_blank" rel="noopener" style="text-decoration:none">فتح</a>'+
+         '<button class="btn-s" data-del="'+f.id+'" data-path="'+esc(f.path)+'">حذف</button></div></div>';
+    });
+    box.innerHTML=h;
+    [].forEach.call(box.querySelectorAll('button[data-del]'),function(b){
+      b.onclick=function(){ flDel(b.getAttribute('data-del'), b.getAttribute('data-path')); };
+    });
+  }).catch(function(){});
+}
+var SUPBASE_PUBLIC=URL_+'/storage/v1/object/public/';
+function flUpload(){
+  var g=$('fg').value, k=$('fk').value, t=$('ft').value.trim(), f=($('ff').files||[])[0];
+  if(!t){flSay('اكتب عنوان الملف.',false);return;}
+  if(!f){flSay('اختار ملف PDF.',false);return;}
+  if(f.type!=='application/pdf' && !/\.pdf$/i.test(f.name)){flSay('الملف لازم يكون PDF.',false);return;}
+  if(f.size>MAXMB*1048576){flSay('الملف '+Math.round(f.size/1048576*10)/10+' ميجا — الحد الأقصى '+MAXMB+' ميجا. اضغطه أو قسّمه.',false);return;}
+  flSay('جارٍ الرفع...',true);
+  var name=Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.pdf';
+  var path=g+'/'+name;
+  fetch(URL_+'/storage/v1/object/reviews/'+encodeURI(path),{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'x-admin-code':ACODE,'Content-Type':'application/pdf','x-upsert':'true'},body:f})
+    .then(function(r){ if(!r.ok) return r.text().then(function(x){throw new Error(x);}); return post('admin_add_review',{p_code:ACODE,p_grade:g,p_kind:k,p_title:t,p_filename:f.name,p_path:path,p_size:f.size}); })
+    .then(function(d){ if(d&&d.ok){flSay('اترفع ✓ هيظهر في المراجعات على طول.',true);$('ft').value='';$('ff').value='';flList();} else flSay('الرفع فشل، جرب تاني.',false); })
+    .catch(function(e){flSay('الرفع فشل: '+(e&&e.message?String(e.message).slice(0,120):''),false);});
+}
+function flDel(id,path){
+  if(!confirm('تحذف الملف ده نهائي؟'))return;
+  post('admin_del_review',{p_code:ACODE,p_id:parseInt(id,10)}).then(function(d){
+    if(d&&d.ok){
+      fetch(URL_+'/storage/v1/object/reviews/'+encodeURI(path),{method:'DELETE',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'x-admin-code':ACODE}}).catch(function(){});
+      flSay('اتمسح ✓',true); flList();
+    } else flSay('مش اتمسح، جرب تاني.',false);
+  }).catch(function(){flSay('مشكلة في الاتصال.',false);});
+}
+
 function showPanel(which){
   $('res').style.display = which === 'res' ? '' : 'none';
   $('adm').style.display = which === 'adm' ? 'block' : 'none';
@@ -381,6 +454,8 @@ function showPanel(which){
   $('ab').style.display = which === 'ab' ? 'block' : 'none';
   $('bd').style.display = which === 'bd' ? 'block' : 'none';
   if($('md'))$('md').style.display = which === 'md' ? 'block' : 'none';
+  if($('fl'))$('fl').style.display = which === 'fl' ? 'block' : 'none';
+  if($('fbtn'))$('fbtn').textContent = which === 'fl' ? 'رجوع للنتائج' : 'رفع ملف';
   if($('mbtn'))$('mbtn').textContent = which === 'md' ? 'رجوع للنتايج' : 'طريقة الدخول';
   $('bbtn').textContent = which === 'bd' ? 'رجوع للنتايج' : 'السبورة';
   $('admbtn').textContent = which === 'adm' ? 'رجوع للنتايج' : 'إدارة الامتحانات';
@@ -390,6 +465,7 @@ function showPanel(which){
   if (which === 'adm') { $('info').textContent = 'إدارة الامتحانات'; }
   if (which === 'pv') { $('info').textContent = 'معاينة الامتحانات'; }
   if (which === 'md') { $('info').textContent = 'طريقة الدخول للامتحان'; }
+  if (which === 'fl') { $('info').textContent = 'رفع ملف'; }
   if (which === 'ab') { $('info').textContent = 'غائب'; }
   if (which === 'bd') { $('info').textContent = 'السبورة'; }
 }
