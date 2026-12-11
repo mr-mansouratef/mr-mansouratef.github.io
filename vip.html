@@ -592,5 +592,201 @@ $('qbtn').onclick = function () {
 var sc=null;try{sc=sessionStorage.getItem(SK);}catch(e){}
 if(sc)enter(sc,false);
 </script>
+<script>
+// ===== VIP: اعمل امتحان =====
+(function () {
+  if (!window.showPanel || !document.getElementById('fbtn')) return;
+  var orig = window.showPanel;
+  window.showPanel = function (w) {
+    orig(w);
+    var e = document.getElementById('ex'); if (e) e.style.display = (w === 'ex' ? 'block' : 'none');
+    var b = document.getElementById('ebtn'); if (b) b.textContent = (w === 'ex' ? 'رجوع للنتايج' : 'اعمل امتحان');
+    if (w === 'ex') exRender();
+  };
+
+  var GR = [['p4', 'رابع ابتدائي'], ['p5', 'خامس ابتدائي'], ['p6', 'السادس الابتدائي'], ['m1', 'أولى إعدادي'], ['m2', 'تانية إعدادي'], ['m3g', 'تالتة إعدادي — بنات'], ['m3b', 'تالتة إعدادي — أولاد']];
+  var GL = {}; GR.forEach(function (g) { GL[g[0]] = g[1]; });
+
+  function cairoOffset(ts) {
+    var p = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(ts));
+    var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
+    var asUtc = Date.UTC(+o.year, +o.month - 1, +o.day, (+o.hour) % 24, +o.minute, +o.second);
+    return asUtc - ts;
+  }
+  function cairoToUtc(s) {
+    if (!s || s.length < 16) return null;
+    var y = +s.slice(0, 4), mo = +s.slice(5, 7) - 1, da = +s.slice(8, 10), h = +s.slice(11, 13), mi = +s.slice(14, 16);
+    var guess = Date.UTC(y, mo, da, h, mi);
+    var off = cairoOffset(guess), ts = guess - off, off2 = cairoOffset(ts);
+    if (off2 !== off) ts = guess - off2;
+    return new Date(ts).toISOString();
+  }
+  function cairoShow(x) {
+    return new Date(x).toLocaleString('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'numeric', hour: 'numeric', minute: '2-digit' });
+  }
+  function pad(n) { return ('0' + n).slice(-2); }
+  function dtLocal(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function esc2(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  function qRowHtml(k) {
+    var opts = '';
+    for (var i = 0; i < 4; i++) {
+      opts += '<input class="qo" data-i="' + i + '" type="text" placeholder="الاختيار ' + (i + 1) + '" style="width:100%;box-sizing:border-box;margin-top:6px;padding:9px;border-radius:9px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">';
+    }
+    return '<div class="qcard card" style="margin:10px 0;padding:10px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center"><b class="qn">سؤال ' + (k + 1) + '</b><button class="btn-s qdel" type="button">امسح السؤال</button></div>' +
+      '<textarea class="qt" rows="2" placeholder="نص السؤال" style="width:100%;box-sizing:border-box;margin-top:8px;padding:9px;border-radius:9px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit"></textarea>' +
+      opts +
+      '<div style="margin-top:8px;display:flex;gap:8px;align-items:center"><span style="font-size:.85rem;color:var(--muted)">الإجابة الصح</span>' +
+      '<select class="qs" style="padding:8px;border-radius:9px;background:rgba(0,0,0,.3);color:inherit;border:1px solid rgba(255,255,255,.25);font:inherit"><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option></select></div>' +
+      '<div style="margin-top:8px;font-size:.85rem;color:var(--muted)">صورة مع السؤال (اختياري)</div>' +
+      '<input class="qi" type="file" accept="image/png,image/jpeg,image/webp" style="width:100%;font:inherit;margin-top:4px">' +
+      '</div>';
+  }
+
+  function exRender() {
+    var host = document.getElementById('ex');
+    if (!host) return;
+    if (host.getAttribute('data-built') === '1') { exList(); return; }
+    var gopts = GR.map(function (g) { return '<option value="' + g[0] + '">' + g[1] + '</option>'; }).join('');
+    var now = new Date(); var o1 = new Date(now.getTime() + 3600000); var o2 = new Date(now.getTime() + 7200000);
+    host.innerHTML = '<div class="card" style="margin:10px 0">' +
+      '<div style="font-weight:800;margin-bottom:8px">اعمل امتحان جديد</div>' +
+      '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">الصف</label>' +
+      '<select id="exg" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">' + gopts + '</select>' +
+      '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">عنوان الامتحان</label>' +
+      '<input id="ext" type="text" placeholder="مثال: امتحان الدرس الثاني — الوحدة الثالثة" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">' +
+      '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">يفتح الساعة (توقيت القاهرة)</label>' +
+      '<input id="exo" type="datetime-local" value="' + dtLocal(o1) + '" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">' +
+      '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">يقفل الساعة (توقيت القاهرة)</label>' +
+      '<input id="exc" type="datetime-local" value="' + dtLocal(o2) + '" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">' +
+      '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">تعليمات فوق الأسئلة (اختياري)</label>' +
+      '<input id="exi" type="text" placeholder="مثال: اختر الإجابة الصحيحة من بين البدائل التالية" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">' +
+      '</div>' +
+      '<div id="exq"></div>' +
+      '<button class="btn" id="exadd" type="button" style="width:100%;margin-top:6px">+ أضف سؤال</button>' +
+      '<button class="btn btn-gold" id="expub" type="button" style="width:100%;margin-top:12px">انشر الامتحان</button>' +
+      '<p id="exmsg" style="margin-top:10px;font-weight:800;line-height:1.8"></p>' +
+      '<div id="exlist"></div>';
+    host.setAttribute('data-built', '1');
+    function addQ() {
+      var box = document.getElementById('exq');
+      var d = document.createElement('div');
+      d.innerHTML = qRowHtml(box.children.length);
+      var card = d.firstChild;
+      card.querySelector('.qdel').onclick = function () {
+        card.parentNode.removeChild(card);
+        [].forEach.call(box.querySelectorAll('.qcard'), function (c, i) { c.querySelector('.qn').textContent = 'سؤال ' + (i + 1); });
+      };
+      box.appendChild(card);
+    }
+    document.getElementById('exadd').onclick = addQ;
+    document.getElementById('expub').onclick = exPub;
+    addQ();
+    exList();
+  }
+
+  function exSay(t, ok) { var m = document.getElementById('exmsg'); if (!m) return; m.style.color = ok ? '#5ee39a' : '#ff8a8a'; m.textContent = t; }
+
+  async function upImg(file, k) {
+    var ext = (file.name.split('.').pop() || 'png').toLowerCase();
+    if (['png', 'jpg', 'jpeg', 'webp'].indexOf(ext) < 0) ext = 'png';
+    var name = 'q' + Date.now() + '-' + Math.random().toString(36).slice(2, 7) + '.' + ext;
+    var r = await fetch(URL_ + '/storage/v1/object/examimg/' + name, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'x-admin-code': ACODE, 'Content-Type': file.type || 'image/png', 'x-upsert': 'true' }, body: file });
+    if (!r.ok) throw new Error('img');
+    return URL_ + '/storage/v1/object/public/examimg/' + name;
+  }
+
+  async function exPub() {
+    var page = document.getElementById('exg').value;
+    var title = document.getElementById('extitle') ? document.getElementById('extitle').value : document.getElementById('ext').value;
+    var opens = document.getElementById('exo').value, closes = document.getElementById('exc').value;
+    var instr = document.getElementById('exi').value.trim();
+    title = (title || '').trim();
+    if (!title) { exSay('اكتب عنوان الامتحان.', false); return; }
+    var o = cairoToUtc(opens), c = cairoToUtc(closes);
+    if (!o || !c) { exSay('حدد وقت الفتح ووقت القفل.', false); return; }
+    if (new Date(c) <= new Date(o)) { exSay('وقت القفل لازم يكون بعد وقت الفتح.', false); return; }
+    var cards = [].slice.call(document.querySelectorAll('#exq .qcard'));
+    if (!cards.length) { exSay('ضيف سؤال واحد على الأقل.', false); return; }
+    var qs = [], files = [];
+    for (var i = 0; i < cards.length; i++) {
+      var t = cards[i].querySelector('.qt').value.trim();
+      var os = [].slice.call(cards[i].querySelectorAll('.qo')).map(function (x) { return x.value.trim(); });
+      var s = parseInt(cards[i].querySelector('.qs').value, 10);
+      if (!t) { exSay('السؤال رقم ' + (i + 1) + ' فاضي.', false); return; }
+      if (os.some(function (x) { return !x; })) { exSay('السؤال رقم ' + (i + 1) + ': اكتب الاختيارات الأربعة.', false); return; }
+      var q = { t: 'mc', n: i + 1, q: t, o: os, s: s, d: String(i + 1) };
+      if (instr) q.g = instr;
+      var f = cards[i].querySelector('.qi').files[0];
+      if (f) { qs.push(q); files.push(f); } else { qs.push(q); files.push(null); }
+    }
+    var btn = document.getElementById('expub'); btn.disabled = true; exSay('جارٍ النشر...', true);
+    try {
+      for (var j = 0; j < qs.length; j++) {
+        if (files[j]) { qs[j].img = await upImg(files[j], j); }
+      }
+      var d = await post('admin_create_exam', { p_code: ACODE, p_page: page, p_title: title, p_opens: o, p_closes: c, p_questions: qs });
+      if (d && d.ok) {
+        exSay('اتنشر ✓ الامتحان ظهر في صفحة ' + (GL[page] || page) + ' ومعاه ' + d.nq + ' سؤال.', true);
+        document.getElementById('exq').innerHTML = '';
+        document.getElementById('ext').value = '';
+        var a = document.createElement('div'); a.innerHTML = qRowHtml(0);
+        document.getElementById('exq').appendChild(a.firstChild);
+        exList();
+      } else {
+        exSay('مش اتنشر (' + ((d && d.error) || 'خطأ') + ')، جرب تاني.', false);
+      }
+    } catch (e) { exSay('حصلت مشكلة أثناء النشر، جرب تاني.', false); }
+    btn.disabled = false;
+  }
+
+  function exList() {
+    var box = document.getElementById('exlist'); if (!box) return;
+    post('admin_exams', { p_code: ACODE }).then(function (d) {
+      if (!d || !d.ok) { box.innerHTML = ''; return; }
+      var xs = d.exams || [];
+      if (!xs.length) { box.innerHTML = '<p style="color:var(--muted);font-size:.85rem">مفيش امتحانات مضافة من هنا لسه.</p>'; return; }
+      var h = '<div style="font-weight:800;margin:14px 0 6px">الامتحانات المضافة (' + xs.length + ')</div>';
+      xs.forEach(function (x) {
+        h += '<div class="card" style="margin:8px 0;padding:10px">' +
+          '<div style="font-weight:700">' + esc2(x.title) + '</div>' +
+          '<div style="color:var(--muted);font-size:.8rem;margin-top:4px">' + (GL[x.grade_page] || x.grade_page) + ' — ' + x.nq + ' سؤال — محاولات: ' + x.attempts + '</div>' +
+          '<div style="color:var(--muted);font-size:.8rem;margin-top:2px">من ' + cairoShow(x.opens_at) + ' إلى ' + cairoShow(x.closes_at) + '</div>' +
+          '<div style="margin-top:6px"><button class="btn-s" data-xdel="' + esc2(x.id) + '" data-n="' + x.attempts + '">حذف</button></div></div>';
+      });
+      box.innerHTML = h;
+      [].forEach.call(box.querySelectorAll('button[data-xdel]'), function (b) {
+        b.onclick = function () { exDel(b.getAttribute('data-xdel'), b.getAttribute('data-n')); };
+      });
+    }).catch(function () {});
+  }
+
+  function exDel(id, n) {
+    if (parseInt(n, 10) > 0) { exSay('الامتحان ده فيه ' + n + ' محاولة مسجلة، مش هينفع يتمسح.', false); return; }
+    if (!confirm('تحذف الامتحان ده نهائي؟')) return;
+    post('admin_del_exam', { p_code: ACODE, p_id: id }).then(function (d) {
+      if (d && d.ok) { exSay('اتمسح ✓', true); exList(); }
+      else if (d && d.error === 'has_attempts') { exSay('الامتحان ده فيه ' + d.n + ' محاولة مسجلة، مش هينفع يتمسح.', false); }
+      else { exSay('مش اتمسح، جرب تاني.', false); }
+    }).catch(function () { exSay('مشكلة في الاتصال.', false); });
+  }
+
+  var fb = document.getElementById('fbtn');
+  if (fb && !document.getElementById('ebtn')) {
+    var b = document.createElement('button');
+    b.id = 'ebtn'; b.type = 'button'; b.textContent = 'اعمل امتحان';
+    b.className = fb.className; b.style.cssText = fb.style.cssText;
+    b.onclick = function () { showPanel('ex'); };
+    fb.parentNode.insertBefore(b, fb.nextSibling);
+  }
+  var fl = document.getElementById('fl');
+  var host = document.createElement('div');
+  host.id = 'ex'; host.style.display = 'none';
+  if (fl && fl.parentNode) fl.parentNode.insertBefore(host, fl.nextSibling);
+  else document.body.appendChild(host);
+})();
+
+</script>
 </body>
 </html>
