@@ -204,6 +204,33 @@ function onlyGrade() {
   el.innerHTML = html;
 })();
 
+// ===== Reviews from DB (files uploaded from VIP) =====
+(function () {
+  var el = document.getElementById('grades');
+  if (!el || el.getAttribute('data-kind') !== 'reviews' || typeof fetch === 'undefined') return;
+  var U = 'https://hsgwpcoybwtwktkxkvgq.supabase.co', K = 'sb_publishable_C3vwQ0ejHqExWtF-Fxd3Rg_pDWaO6Rr';
+  K = 'sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr';
+  fetch(U + '/rest/v1/rpc/reviews_public', { method: 'POST', headers: { 'apikey': K, 'Authorization': 'Bearer ' + K, 'Content-Type': 'application/json' }, body: '{}' })
+    .then(function (r) { return r.json(); })
+    .then(function (list) {
+      if (!Array.isArray(list) || !list.length) return;
+      list.forEach(function (f) {
+        var box = document.getElementById(f.grade_id);
+        if (!box) return;
+        var ul = box.querySelector('ul.exam-list');
+        if (!ul) {
+          var soon = box.querySelector('.soon-tag'); if (soon) soon.parentNode.removeChild(soon);
+          var ps = box.querySelectorAll('p'); for (var i = 0; i < ps.length; i++) { if (ps[i].textContent.indexOf('قريباً') >= 0) ps[i].parentNode.removeChild(ps[i]); }
+          ul = document.createElement('ul'); ul.className = 'exam-list'; box.appendChild(ul);
+        }
+        var li = document.createElement('li');
+        var url = U + '/storage/v1/object/public/' + f.path.split('/').map(encodeURIComponent).join('/');
+        li.innerHTML = '<a class="pdf-link" href="' + url + '" download="' + f.filename + '" target="_blank" rel="noopener"><span class="exam-ico">📄</span><span>' + f.title + '</span><em style="display:inline-block;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#f3dfa2,#d9b45b);color:#2a1650;font-weight:800;font-size:.8em;white-space:nowrap">⬇ تحميل</em></a>';
+        ul.appendChild(li);
+      });
+    }).catch(function () {});
+})();
+
 // ===== Class-code gate =====
 function normCode(v) {
   return String(v || '').replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; })
