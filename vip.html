@@ -776,7 +776,7 @@ if(sc)enter(sc,false);
   if (fb && !document.getElementById('ebtn')) {
     var b = document.createElement('button');
     b.id = 'ebtn'; b.type = 'button'; b.textContent = 'اعمل امتحان';
-    b.className = fb.className; b.style.cssText = fb.style.cssText;
+    b.className = fb.className; b.style.cssText = fb.style.cssText; b.style.display='';
     b.onclick = function () { showPanel('ex'); };
     fb.parentNode.insertBefore(b, fb.nextSibling);
   }
@@ -876,7 +876,7 @@ if(sc)enter(sc,false);
   if (eb && !document.getElementById('vdbtn')) {
     var b = document.createElement('button');
     b.id = 'vdbtn'; b.type = 'button'; b.textContent = 'فيديوهات';
-    b.className = eb.className; b.style.cssText = eb.style.cssText;
+    b.className = eb.className; b.style.cssText = eb.style.cssText; b.style.display='';
     b.onclick = function () { showPanel('vd'); };
     eb.parentNode.insertBefore(b, eb.nextSibling);
   }
