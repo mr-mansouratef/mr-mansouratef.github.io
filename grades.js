@@ -40,7 +40,8 @@ var CODES = {
 // To add an exam to a grade: add  exams: [ { title: '...', url: '...' } ]  to that grade.
 // PDF files per grade (file must exist in the repo root). Add a line to attach more.
 var PDFS = {
-  m1: [{ t: 'امتحان الدرس الأول - الوحدة الأولى: قارتنا إفريقيا (الأسئلة + الإجابات)', f: 'امتحان-الدرس-الأول-الوحدة-الأولى-أولى-إعدادي.pdf' }],
+  m1: [{ t: 'حل تقييمات أولى إعدادي', f: 'حل-تقييمات-أولى-اعدادي.pdf' },
+       { t: 'امتحان الدرس الأول - الوحدة الأولى: قارتنا إفريقيا (الأسئلة + الإجابات)', f: 'امتحان-الدرس-الأول-الوحدة-الأولى-أولى-إعدادي.pdf' }],
   m2: [{ t: 'امتحان الدرس الأول - الوحدة الرابعة (الأسئلة + الإجابات)', f: 'ثانية-إعدادي-امتحان-الدرس-الأول-الوحدة-الرابعة.pdf' }],
   m3: [{ t: 'امتحان الدرس الأول - الوحدة الثالثة (الأسئلة + الإجابات)', f: 'امتحان-الدرس-الأول-الوحدة-الثالثة.pdf' },
        { t: 'امتحان الدرس الأول - الوحدة الرابعة (الأسئلة + الإجابات)', f: 'امتحان-الدرس-الأول-الوحدة-الرابعة.pdf' },
@@ -77,7 +78,7 @@ function onlineList(g) {
 }
 function pdfLinks(id, cls) {
   var a = PDFS[id] || [], h = '';
-  a.forEach(function (p) { h += '<a class="' + cls + '" href="' + encodeURI(p.f) + '" download target="_blank" rel="noopener">📄 ' + p.t + '</a>'; });
+  a.forEach(function (p) { h += '<a class="' + cls + '" href="' + encodeURI(p.f) + '" download="' + p.f + '" target="_blank" rel="noopener">📄 ' + p.t + ' <span style="display:inline-block;margin-right:8px;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#f3dfa2,#d9b45b);color:#2a1650;font-weight:800;font-size:.8em;white-space:nowrap">⬇ تحميل</span></a>'; });
   return h;
 }
 // القسمين بياخدوا نفس المذكرات والدروس
