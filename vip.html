@@ -32,44 +32,6 @@
 #pv .ex-big{font-size:2.2rem;font-weight:900;color:var(--gold);margin:8px 0}
 </style>
 
-<style>
-.verse-band{position:relative;direction:rtl;text-align:center;padding:20px 20px 18px;background:linear-gradient(180deg,rgba(217,180,91,.10),rgba(217,180,91,.035) 55%,rgba(21,8,38,0)),linear-gradient(180deg,rgba(36,16,64,.65),rgba(31,13,56,.25));border-bottom:1px solid rgba(217,180,91,.20);overflow:hidden}
-.verse-band::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(560px,80%);height:1px;background:linear-gradient(90deg,transparent,rgba(232,207,143,.75),transparent)}
-.verse-band::after{content:"";position:absolute;inset:auto 0 -40% 0;height:120%;background:radial-gradient(ellipse 50% 70% at 50% 0%,rgba(217,180,91,.10),transparent 70%);pointer-events:none}
-.verse-band .v-wrap{position:relative;z-index:1;max-width:920px;margin:0 auto}
-.verse-band .v{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;font-weight:800;font-size:clamp(1.05rem,2.1vw,1.5rem);line-height:2.05;letter-spacing:.2px;color:#f8efd6;margin:0 auto;text-shadow:0 1px 0 rgba(0,0,0,.35),0 0 26px rgba(217,180,91,.18)}
-.verse-band .ref{display:inline-flex;align-items:center;gap:9px;margin-top:6px;font-family:'Cairo',sans-serif;font-size:.82rem;font-weight:700;color:#e8cf8f;opacity:.92}
-.verse-band .ref::before,.verse-band .ref::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,rgba(217,180,91,.65))}
-.verse-band .ref::after{background:linear-gradient(90deg,rgba(217,180,91,.65),transparent)}
-@media(max-width:640px){.verse-band{padding:16px 14px 14px}.verse-band .v{font-size:1.0rem;line-height:2.05}.verse-band .ref{font-size:.76rem;gap:7px}.verse-band .ref::before,.verse-band .ref::after{width:22px}}
-/* v7: short warm fans from the lamps landing on the two ends of the verse + pool behind the words */
-.verse-band{overflow:hidden}
-.verse-band .spot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,76%);height:112px;z-index:1;pointer-events:none;
-  background:radial-gradient(ellipse 50% 34% at 50% 50%,rgba(255,222,158,.46),rgba(255,204,116,.22) 44%,rgba(255,192,96,.08) 68%,transparent 86%)}
-.verse-band .lampbox{position:absolute;top:0;width:42px;height:62px;z-index:2;pointer-events:none}
-.verse-band .lampbox.r{right:26%}
-.verse-band .lampbox.l{left:26%}
-.verse-band .lampbox svg{display:block;width:100%;height:100%;position:relative;z-index:2;filter:drop-shadow(0 0 10px rgba(240,215,154,.6))}
-.verse-band .beam{position:absolute;top:24px;left:50%;width:180px;height:68px;margin-left:-90px;transform-origin:50% 0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,204,108,.50),rgba(255,196,92,.18) 48%,rgba(255,190,80,0) 96%);
-  clip-path:polygon(45% 0,55% 0,92% 100%,8% 100%);filter:blur(19px);opacity:.78}
-.verse-band .lampbox.r .beam{transform:rotate(31deg)}
-.verse-band .lampbox.l .beam{transform:rotate(-31deg)}
-.verse-band .v-wrap{position:relative;z-index:3}
-.verse-band .v{color:#fffdf7;text-shadow:0 1px 2px rgba(0,0,0,.45)}
-@media(max-width:640px){
- .verse-band .spot{top:52%;width:96%;height:98px}
- .verse-band .lampbox{width:26px;height:40px;top:-2px}
- .verse-band .lampbox.r{right:10%}
- .verse-band .lampbox.l{left:10%}
- .verse-band .beam{top:13px;width:100px;height:58px;margin-left:-50px;filter:blur(11px);opacity:.85}
- .verse-band .lampbox.r .beam{transform:rotate(27deg)}
- .verse-band .lampbox.l .beam{transform:rotate(-27deg)}
- .verse-band .v{color:#fffdf7;text-shadow:0 1px 2px rgba(0,0,0,.45)}
-}
-.verse-band{padding:26px 20px 18px}
-@media(max-width:640px){.verse-band{padding:24px 14px 14px}}
-</style>
 </head>
 <body>
 <div class="geo-bg"></div>
@@ -93,41 +55,6 @@
     </nav>
   </div>
 </header>
-<section class="verse-band" aria-label="آية اليوم">
-  <div class="lampbox r">
-<div class="beam" aria-hidden="true"></div>
-<svg viewBox="0 0 44 64" aria-hidden="true">
-  <defs>
-    <linearGradient id="shR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6b4"/><stop offset=".55" stop-color="#d9b45b"/><stop offset="1" stop-color="#9a7429"/></linearGradient>
-    <radialGradient id="glR"><stop offset="0" stop-color="#fff7dd" stop-opacity=".95"/><stop offset=".45" stop-color="#f0d79a" stop-opacity=".55"/><stop offset="1" stop-color="#e8cf8f" stop-opacity="0"/></radialGradient>
-  </defs>
-  <path d="M22 0v9" stroke="#d9b45b" stroke-width="1.2" opacity=".8"/><g transform="rotate(14 22 9)">
-  <path d="M6 27 L14 10 H30 L38 27 Z" fill="url(#shR)" opacity=".92"/>
-  <path d="M6 27 H38" stroke="#8a6a25" stroke-width="1" opacity=".7"/>
-  <circle cx="22" cy="31" r="12" fill="url(#glR)"/>
-  <circle cx="22" cy="29.5" r="3.4" fill="#fff4d2"/>
-</g></svg>
-</div>
-  <div class="lampbox l">
-<div class="beam" aria-hidden="true"></div>
-<svg viewBox="0 0 44 64" aria-hidden="true">
-  <defs>
-    <linearGradient id="shL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6b4"/><stop offset=".55" stop-color="#d9b45b"/><stop offset="1" stop-color="#9a7429"/></linearGradient>
-    <radialGradient id="glL"><stop offset="0" stop-color="#fff7dd" stop-opacity=".95"/><stop offset=".45" stop-color="#f0d79a" stop-opacity=".55"/><stop offset="1" stop-color="#e8cf8f" stop-opacity="0"/></radialGradient>
-  </defs>
-  <path d="M22 0v9" stroke="#d9b45b" stroke-width="1.2" opacity=".8"/><g transform="rotate(-14 22 9)">
-  <path d="M6 27 L14 10 H30 L38 27 Z" fill="url(#shL)" opacity=".92"/>
-  <path d="M6 27 H38" stroke="#8a6a25" stroke-width="1" opacity=".7"/>
-  <circle cx="22" cy="31" r="12" fill="url(#glL)"/>
-  <circle cx="22" cy="29.5" r="3.4" fill="#fff4d2"/>
-</g></svg>
-</div>
-  <div class="spot" aria-hidden="true"></div>
-  <div class="v-wrap">
-    <p class="v" dir="rtl" lang="ar">«لأَنَّ الرَّبَّ يُعْطِي حِكْمَةً. مِنْ فَمِهِ الْمَعْرِفَةُ وَالْفَهْمُ»</p>
-    <span class="ref">أمثال 2:6</span>
-  </div>
-</section>
 
 <main>
   <h1 class="section-title">VIP</h1>
@@ -149,6 +76,7 @@
         <button class="btn btn-gold" id="qbtn" style="display:none;">معاينة الامتحانات</button>
         <button class="btn btn-gold" id="gbtn" style="display:none;">غائب</button>
         <button class="btn btn-gold" id="bbtn" style="display:none;">السبورة</button>
+        <button class="btn btn-gold" id="mbtn" style="display:none;">طريقة الدخول</button>
       </div>
     </div>
     <div id="res" style="max-width:720px;margin:0 auto;"></div>
@@ -156,6 +84,7 @@
     <div id="pv" style="display:none;max-width:720px;margin:0 auto;"></div>
     <div id="ab" style="display:none;max-width:720px;margin:0 auto;"></div>
     <div id="bd" style="display:none;max-width:720px;margin:0 auto;"></div>
+    <div id="md" style="display:none;max-width:720px;margin:0 auto;"></div>
   </div>
 </main>
 
@@ -282,11 +211,11 @@ function enter(c,first){
   post('admin_exams',{p_code:c}).then(function(d){
     if(d&&d.ok){
       ADMIN=true;ACODE=c;try{sessionStorage.setItem(SK,c);}catch(e){}
-      $('admbtn').style.display='inline-block';$('qbtn').style.display='inline-block';$('gbtn').style.display='inline-block';$('bbtn').style.display='inline-block';
+      $('admbtn').style.display='inline-block';$('qbtn').style.display='inline-block';$('gbtn').style.display='inline-block';$('bbtn').style.display='inline-block';if($('mbtn'))$('mbtn').style.display='inline-block';
       $('adm').style.display='none';$('pv').style.display='none';$('res').style.display='';
       load(c,'',first);
     }else{
-      ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';
+      ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';
       load(c,'',first);
     }
   }).catch(function(){load(c,'',first);});
@@ -294,13 +223,14 @@ function enter(c,first){
 $('go').onclick=function(){var c=$('code').value.trim();if(!c){$('msg').textContent='اكتب الكود';return;}enter(c,true);};
 $('code').addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click();});
 $('q').addEventListener('input',function(){clearTimeout(_t);_t=setTimeout(function(){var c=null;try{c=sessionStorage.getItem(SK);}catch(e){}if(c)load(c,$('q').value.trim(),false);},350);});
-$('out_').onclick=function(){ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';lock();};
+$('out_').onclick=function(){ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';lock();};
 $('admbtn').onclick=function(){
   if($('adm').style.display==='none'){admView();$('admbtn').textContent='رجوع للنتايج';$('qbtn').textContent='معاينة الامتحانات';}
   else{showPanel('res');}
 };
 
 
+if($('mbtn'))$('mbtn').onclick=function(){ if($('md').style.display==='none'){modView();} else {showPanel('res');} };
 $('gbtn').onclick = function () {
   if ($('ab').style.display === 'none') { abView(null); } else { showPanel('res'); }
 };
@@ -409,12 +339,48 @@ function bdView(){
   }).catch(function(){var L=$('bdl');if(L)L.innerHTML='<p style="color:var(--muted)">حدث خطأ، حاول تاني.</p>';});
 }
 var PV={qs:[],key:{},ans:{}};
+
+var MODE_LAB={class:'كود الصف + الاسم',personal:'الكود الشخصي بس',both:'الاتنين (كود الصف أو الشخصي)'};
+function modView(){ showPanel('md'); modLoad(); }
+function modLoad(){
+  var box=$('md'); box.innerHTML='<p style="color:var(--muted);font-size:.85rem;line-height:1.7">اختار طريقة دخول كل صف. التغيير بيتحفظ في قاعدة البيانات وبيطبّق على صفحة الامتحانات فورًا.</p><div id="modlist"></div><p id="mmsg" style="font-weight:800;margin-top:8px"></p>';
+  post('admin_entry_modes',{p_code:ACODE}).then(function(d){
+    var L=$('modlist'); if(!d||!d.ok){$('mmsg').textContent='مشكلة في التحميل.';return;}
+    (d.grades||[]).forEach(function(g){
+      var c=document.createElement('div'); c.className='card'; c.style.margin='10px 0';
+      var lbl=g.labels?esc(g.labels):esc(g.grade_code);
+      var h='<div style="font-weight:800;margin-bottom:4px">'+lbl+' <span style="color:var(--muted);font-size:.8rem" dir="ltr">('+esc(g.grade_code)+')</span></div>'+
+        '<div style="color:var(--muted);font-size:.82rem;margin-bottom:8px">الطلبة: '+g.students+' — عندهم كود شخصي: '+g.with_code+'</div>';
+      c.innerHTML=h;
+      ['class','personal','both'].forEach(function(m){
+        var bt=document.createElement('button');
+        bt.className='btn-s'+(g.mode===m?' gold':'');
+        bt.textContent=MODE_LAB[m];
+        bt.style.marginLeft='6px'; bt.style.marginTop='4px';
+        bt.onclick=function(){ modSet(g.grade_code,m,bt); };
+        c.appendChild(bt);
+      });
+      L.appendChild(c);
+    });
+  }).catch(function(){$('mmsg').textContent='مشكلة في الاتصال.';});
+}
+function modSet(g,m,btn){
+  btn.disabled=true;
+  post('admin_set_entry_mode',{p_code:ACODE,p_grade:g,p_mode:m}).then(function(d){
+    var msg=$('mmsg');
+    if(d&&d.ok){msg.style.color='#5ee39a';msg.textContent='اتحفظ: '+g+' = '+MODE_LAB[m];modLoad();}
+    else{msg.style.color='#ff8a8a';msg.textContent='مش اتحفظ، جرب تاني.';btn.disabled=false;}
+  }).catch(function(){var msg=$('mmsg');msg.style.color='#ff8a8a';msg.textContent='مشكلة في الاتصال.';btn.disabled=false;});
+}
+
 function showPanel(which){
   $('res').style.display = which === 'res' ? '' : 'none';
   $('adm').style.display = which === 'adm' ? 'block' : 'none';
   $('pv').style.display = which === 'pv' ? 'block' : 'none';
   $('ab').style.display = which === 'ab' ? 'block' : 'none';
   $('bd').style.display = which === 'bd' ? 'block' : 'none';
+  if($('md'))$('md').style.display = which === 'md' ? 'block' : 'none';
+  if($('mbtn'))$('mbtn').textContent = which === 'md' ? 'رجوع للنتايج' : 'طريقة الدخول';
   $('bbtn').textContent = which === 'bd' ? 'رجوع للنتايج' : 'السبورة';
   $('admbtn').textContent = which === 'adm' ? 'رجوع للنتايج' : 'إدارة الامتحانات';
   $('qbtn').textContent = which === 'pv' ? 'رجوع للنتايج' : 'معاينة الامتحانات';
@@ -422,6 +388,7 @@ function showPanel(which){
   if (which === 'res') { $('info').textContent = 'آخر النتائج'; }
   if (which === 'adm') { $('info').textContent = 'إدارة الامتحانات'; }
   if (which === 'pv') { $('info').textContent = 'معاينة الامتحانات'; }
+  if (which === 'md') { $('info').textContent = 'طريقة الدخول للامتحان'; }
   if (which === 'ab') { $('info').textContent = 'غائب'; }
   if (which === 'bd') { $('info').textContent = 'السبورة'; }
 }
