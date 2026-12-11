@@ -268,6 +268,54 @@ function onlyGrade() {
     }).catch(function () {});
 })();
 
+// ===== Videos from DB (lessons page) =====
+(function () {
+  var host = document.getElementById('lessons');
+  if (!host || typeof fetch === 'undefined') return;
+  var U = 'https://hsgwpcoybwtwktkxkvgq.supabase.co', K = 'sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr';
+  var NAMES = { p4: 'الصف الرابع الابتدائي', p5: 'الصف الخامس الابتدائي', p6: 'الصف السادس الابتدائي', m1: 'الصف الأول الإعدادي', m2: 'الصف الثاني الإعدادي', m3g: 'الصف الثالث الإعدادي — طالبات', m3b: 'الصف الثالث الإعدادي — طلاب', m3: 'الصف الثالث الإعدادي' };
+  function esc2(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  fetch(U + '/rest/v1/rpc/videos_public', { method: 'POST', headers: { 'apikey': K, 'Authorization': 'Bearer ' + K, 'Content-Type': 'application/json' }, body: '{}' })
+    .then(function (r) { return r.json(); })
+    .then(function (list) {
+      if (!Array.isArray(list) || !list.length) return;
+      var by = {};
+      list.forEach(function (v) { (by[v.grade_id] = by[v.grade_id] || []).push(v); });
+      Object.keys(by).forEach(function (gid) {
+        var sec = document.getElementById('lessons-' + gid);
+        if (!sec) {
+          sec = document.createElement('div');
+          sec.className = 'lesson-grade';
+          sec.id = 'lessons-' + gid;
+          sec.innerHTML = '<h4>' + (NAMES[gid] || gid) + '</h4><div class="lesson-grid"></div>';
+          host.appendChild(sec);
+          var soon = host.querySelector('.section-desc');
+          if (soon && soon.textContent.indexOf('قريباً') >= 0) soon.parentNode.removeChild(soon);
+        }
+        var grid = sec.querySelector('.lesson-grid');
+        if (!grid) { grid = document.createElement('div'); grid.className = 'lesson-grid'; sec.appendChild(grid); }
+        by[gid].forEach(function (v) {
+          var art = document.createElement('article');
+          art.className = 'lesson-card';
+          art.innerHTML = '<a class="lesson-thumb" href="#" data-yt="' + esc2(v.yt_id) + '"><img src="https://img.youtube.com/vi/' + esc2(v.yt_id) + '/hqdefault.jpg" alt="' + esc2(v.title) + '" loading="lazy"></a>' +
+            '<div class="lesson-body"><span class="lesson-unit">فيديو شرح</span><h5>' + esc2(v.title) + '</h5>' +
+            '<a class="lesson-btn" href="#" data-yt="' + esc2(v.yt_id) + '">▶ اتفرج على الشرح</a></div>';
+          grid.appendChild(art);
+        });
+      });
+      document.addEventListener('click', function (ev) {
+        var a = ev.target.closest ? ev.target.closest('[data-yt]') : null;
+        if (!a) return;
+        ev.preventDefault();
+        var id = a.getAttribute('data-yt');
+        var card = a.closest('.lesson-card');
+        if (!card || card.getAttribute('data-playing') === '1') return;
+        card.setAttribute('data-playing', '1');
+        card.innerHTML = '<div style="position:relative;width:100%;aspect-ratio:16/9;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="شرح" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+      });
+    }).catch(function () {});
+})();
+
 // ===== Class-code gate =====
 function normCode(v) {
   return String(v || '').replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; })
