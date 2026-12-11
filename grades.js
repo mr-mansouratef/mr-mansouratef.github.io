@@ -92,13 +92,15 @@ var STAGES = [
       { title: 'امتحان إلكتروني — الدرس الثاني - الوحدة الثانية (حياة المصري القديم — عصور ما قبل التاريخ)', url: 'exam.html', online: true, ex: 'p5-u2l2-ancient-life' } ] },
     { id: 'p6', name: 'الصف السادس الابتدائي', exams: [
       { title: 'امتحان أونلاين — الدرس الثالث - الوحدة الثالثة (وطننا العربي: المناخ والنبات الطبيعي)', url: 'exam.html', online: true, ex: 'p6-u3l3' },
-      { title: 'امتحان إلكتروني — الدرس الرابع - الوحدة الأولى (التحديات البيئية في وطننا العربي)', url: 'exam.html', online: true, ex: 'p6-u1l4-env' }
+      { title: 'امتحان إلكتروني — الدرس الرابع - الوحدة الأولى (التحديات البيئية في وطننا العربي)', url: 'exam.html', online: true, ex: 'p6-u1l4-env' },
+      { title: 'اختبار الوحدة الأولى — الوطن العربي (السادس الابتدائي)', url: 'exam.html', online: true, ex: 'p6-u1-review' }
       ] } ] },
   { id: 'prep', name: 'المرحلة الإعدادية', icon: '📘', grades: [
     { id: 'm1', name: 'الصف الأول الإعدادي', exams: [
       { title: 'امتحان أونلاين — الدرس الأول - الوحدة الأولى (قارتنا إفريقيا)', url: 'exam.html', online: true, ex: 'p1-u1l1' },
       { title: 'امتحان أونلاين — الدرس الثاني - الوحدة الأولى (مظاهر سطح قارة إفريقيا)', url: 'exam.html', online: true, ex: 'm1-u1l2-surface' },
-      { title: 'امتحان إلكتروني — الدرس الثالث - الوحدة الأولى (نهر النيل والحضارات القديمة في إفريقيا)', url: 'exam.html', online: true, ex: 'm1-u1l3-nile' } ] },
+      { title: 'امتحان إلكتروني — الدرس الثالث - الوحدة الأولى (نهر النيل والحضارات القديمة في إفريقيا)', url: 'exam.html', online: true, ex: 'm1-u1l3-nile' },
+      { title: 'امتحان إلكتروني — وحدة قارة أفريقيا', url: 'exam.html', online: true, ex: 'm1-u1-africa-unit' } ] },
     { id: 'm2', name: 'الصف الثاني الإعدادي', exams: [
       { title: 'امتحان إلكتروني: الدرس الأول - حضارة بلاد اليونان ومصر تحت حكم الإسكندر الأكبر - الوحدة الرابعة', url: 'https://docs.google.com/forms/d/e/1FAIpQLSeQmlaCCThG7Z6J52MLL5EAHWE9FGl7YghUl1OtsEtC6YbdEw/viewform', closed: true },
       { title: 'امتحان أونلاين — الدرس الثاني - الوحدة الرابعة (الحضارة الرومانية)', url: 'exam.html', online: true, ex: 'm2-u4l2-rome' },
@@ -325,6 +327,8 @@ document.addEventListener('click', function (ev) {
   var codes = {};
   order.forEach(function (g) { codes[g] = CODES[g]; });
   function t(x) { return new Date(x).toLocaleTimeString('ar-EG', { timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit' }); }
+  function cairoDay(x) { return new Date(x).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); }
+  function isTomorrow(x) { return cairoDay(x) === cairoDay(Date.now() + 86400000); }
   // قسمين جوه كل صف: امتحانات جديدة (شغال/جاي) وامتحانات سابقة (مقفول)
   function exHost(box) {
     var h = null, k;
@@ -407,7 +411,7 @@ document.addEventListener('click', function (ev) {
         if (b && boxes.indexOf(b) < 0) boxes.push(b);
         var em = a.querySelector('em'); if (!x || !em) return;
         if (x.state === 'open') em.textContent = 'مفتوح الآن، ابدأ ←';
-        else if (x.state === 'upcoming') em.textContent = 'بيفتح الساعة ' + t(x.opens_at) + ' (لسه مقفول)';
+        else if (x.state === 'upcoming') em.textContent = 'بيفتح ' + (isTomorrow(x.opens_at) ? 'بكرة ' : '') + 'الساعة ' + t(x.opens_at) + ' (لسه مقفول)';
         else em.textContent = 'اتقفل (انتهى وقته)';
       });
       boxes.forEach(splitBox);
