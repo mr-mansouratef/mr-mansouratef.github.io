@@ -341,6 +341,7 @@ function bdView(){
 var PV={qs:[],key:{},ans:{}};
 
 var MODE_LAB={class:'كود الصف + الاسم',personal:'الكود الشخصي بس',both:'الاتنين (كود الصف أو الشخصي)'};
+var GNAME={M1010:'أولى إعدادي',M2020:'تانية إعدادي',M2B:'تانية إعدادي — أولاد',M2G:'تانية إعدادي — بنات',M3030:'تالتة إعدادي',M3B:'تالتة إعدادي — أولاد',M3G:'تالتة إعدادي — بنات',M4040:'رابع ابتدائي',M5050:'خامس ابتدائي',M6060:'السادس الابتدائي'};
 function modView(){ showPanel('md'); modLoad(); }
 function modLoad(){
   var box=$('md'); box.innerHTML='<p style="color:var(--muted);font-size:.85rem;line-height:1.7">اختار طريقة دخول كل صف. التغيير بيتحفظ في قاعدة البيانات وبيطبّق على صفحة الامتحانات فورًا.</p><div id="modlist"></div><p id="mmsg" style="font-weight:800;margin-top:8px"></p>';
@@ -348,7 +349,7 @@ function modLoad(){
     var L=$('modlist'); if(!d||!d.ok){$('mmsg').textContent='مشكلة في التحميل.';return;}
     (d.grades||[]).forEach(function(g){
       var c=document.createElement('div'); c.className='card'; c.style.margin='10px 0';
-      var lbl=g.labels?esc(g.labels):esc(g.grade_code);
+      var lbl=esc(GNAME[g.grade_code]||g.labels||g.grade_code);
       var h='<div style="font-weight:800;margin-bottom:4px">'+lbl+' <span style="color:var(--muted);font-size:.8rem" dir="ltr">('+esc(g.grade_code)+')</span></div>'+
         '<div style="color:var(--muted);font-size:.82rem;margin-bottom:8px">الطلبة: '+g.students+' — عندهم كود شخصي: '+g.with_code+'</div>';
       c.innerHTML=h;
