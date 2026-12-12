@@ -57,6 +57,16 @@
 #qe table.qlog td{padding:6px;border-top:1px solid rgba(255,255,255,.1)}
 #qe .warn{background:rgba(255,120,120,.1);border:1px solid rgba(255,120,120,.35);color:#ffb3b3;border-radius:10px;padding:8px 12px;font-size:.82rem;margin-top:10px}
 </style>
+
+<style>
+#st .st-row{margin-bottom:12px}
+#st label{display:block;color:var(--muted);font-size:.82rem;margin-bottom:6px}
+#st select,#st input{width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3);color:#fff;font-family:inherit;font-size:.95rem}
+#st .st-hint{color:var(--muted);font-size:.78rem;margin-top:6px}
+#st .st-out{margin-top:16px;border-radius:14px;padding:16px;text-align:center;background:linear-gradient(160deg,rgba(217,180,91,.16),rgba(217,180,91,.05));border:1px solid rgba(217,180,91,.5)}
+#st .st-out b{display:block;font-size:1.9rem;letter-spacing:3px;color:var(--gold);font-weight:900;direction:ltr;margin:6px 0}
+#st .st-err{background:rgba(255,120,120,.1);border:1px solid rgba(255,120,120,.4);color:#ffb3b3;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:.85rem}
+</style>
 </head>
 <body>
 <div class="geo-bg"></div>
@@ -105,6 +115,7 @@
         <button class="btn btn-gold" id="fbtn" style="display:none;">رفع ملف</button>
         <button class="btn btn-gold" id="sbtn" style="display:none;">تعديل درجة</button>
         <button class="btn btn-gold" id="qebtn" style="display:none;">تعديل الأسئلة</button>
+        <button class="btn btn-gold" id="stbtn" style="display:none;">إضافة طالب</button>
       </div>
     </div>
     <div id="res" style="max-width:720px;margin:0 auto;"></div>
@@ -116,6 +127,7 @@
     <div id="fl" style="display:none;max-width:720px;margin:0 auto;"></div>
     <div id="sb" style="display:none;max-width:720px;margin:0 auto;"></div>
     <div id="qe" style="display:none;max-width:720px;margin:0 auto;"></div>
+    <div id="st" style="display:none;max-width:720px;margin:0 auto;"></div>
   </div>
 </main>
 
@@ -242,11 +254,11 @@ function enter(c,first){
   post('admin_exams',{p_code:c}).then(function(d){
     if(d&&d.ok){
       ADMIN=true;ACODE=c;try{sessionStorage.setItem(SK,c);}catch(e){}
-      $('admbtn').style.display='inline-block';$('qbtn').style.display='inline-block';$('gbtn').style.display='inline-block';$('bbtn').style.display='inline-block';if($('mbtn'))$('mbtn').style.display='inline-block';if($('fbtn'))$('fbtn').style.display='inline-block';if($('sbtn'))$('sbtn').style.display='inline-block';if($('qebtn'))$('qebtn').style.display='inline-block';
+      $('admbtn').style.display='inline-block';$('qbtn').style.display='inline-block';$('gbtn').style.display='inline-block';$('bbtn').style.display='inline-block';if($('mbtn'))$('mbtn').style.display='inline-block';if($('fbtn'))$('fbtn').style.display='inline-block';if($('sbtn'))$('sbtn').style.display='inline-block';if($('qebtn'))$('qebtn').style.display='inline-block';if($('stbtn'))$('stbtn').style.display='inline-block';
       $('adm').style.display='none';$('pv').style.display='none';$('res').style.display='';
       load(c,'',first);
     }else{
-      ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';if($('fbtn'))$('fbtn').style.display='none';if($('sbtn'))$('sbtn').style.display='none';if($('sb'))$('sb').style.display='none';if($('qebtn'))$('qebtn').style.display='none';if($('qe'))$('qe').style.display='none';if($('fl'))$('fl').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';
+      ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';if($('fbtn'))$('fbtn').style.display='none';if($('sbtn'))$('sbtn').style.display='none';if($('sb'))$('sb').style.display='none';if($('qebtn'))$('qebtn').style.display='none';if($('qe'))$('qe').style.display='none';if($('stbtn'))$('stbtn').style.display='none';if($('st'))$('st').style.display='none';if($('fl'))$('fl').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';
       load(c,'',first);
     }
   }).catch(function(){load(c,'',first);});
@@ -254,7 +266,7 @@ function enter(c,first){
 $('go').onclick=function(){var c=$('code').value.trim();if(!c){$('msg').textContent='اكتب الكود';return;}enter(c,true);};
 $('code').addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click();});
 $('q').addEventListener('input',function(){clearTimeout(_t);_t=setTimeout(function(){var c=null;try{c=sessionStorage.getItem(SK);}catch(e){}if(c)load(c,$('q').value.trim(),false);},350);});
-$('out_').onclick=function(){ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';if($('fbtn'))$('fbtn').style.display='none';if($('sbtn'))$('sbtn').style.display='none';if($('sb'))$('sb').style.display='none';if($('qebtn'))$('qebtn').style.display='none';if($('qe'))$('qe').style.display='none';if($('fl'))$('fl').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';lock();};
+$('out_').onclick=function(){ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';if($('fbtn'))$('fbtn').style.display='none';if($('sbtn'))$('sbtn').style.display='none';if($('sb'))$('sb').style.display='none';if($('qebtn'))$('qebtn').style.display='none';if($('qe'))$('qe').style.display='none';if($('stbtn'))$('stbtn').style.display='none';if($('st'))$('st').style.display='none';if($('fl'))$('fl').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';lock();};
 $('admbtn').onclick=function(){
   if($('adm').style.display==='none'){admView();$('admbtn').textContent='رجوع للنتايج';$('qbtn').textContent='معاينة الامتحانات';}
   else{showPanel('res');}
@@ -485,6 +497,7 @@ function showPanel(which){
   if($('md'))$('md').style.display = which === 'md' ? 'block' : 'none';
   if($('sb'))$('sb').style.display = which === 'sb' ? 'block' : 'none';
   if($('qe'))$('qe').style.display = which === 'qe' ? 'block' : 'none';
+  if($('st'))$('st').style.display = which === 'st' ? 'block' : 'none';
   if($('fl'))$('fl').style.display = which === 'fl' ? 'block' : 'none';
   if($('fbtn'))$('fbtn').textContent = which === 'fl' ? 'رجوع للنتائج' : 'رفع ملف';
   if($('mbtn'))$('mbtn').textContent = which === 'md' ? 'رجوع للنتايج' : 'طريقة الدخول';
@@ -803,6 +816,42 @@ function qeLog(){
   });
 }
 if($('qebtn'))$('qebtn').onclick=function(){ if($('qe').style.display==='none'){qeView();} else {showPanel('res');} };
+
+function stView(){
+  showPanel('st');
+  $('st').innerHTML='<div class="card" style="padding:18px">'
+   +'<h2 style="color:#fff;font-size:1.05rem;margin:0 0 14px">إضافة طالب</h2>'
+   +'<div class="st-row"><label>الصف</label><select id="stg"></select></div>'
+   +'<div class="st-row"><label>اسم الطالب</label><input id="stn" type="text" placeholder="الاسم الأول واسم العائلة" autocomplete="off"></div>'
+   +'<div class="st-row"><label>الكود الشخصي (اختياري)</label><input id="stc" type="text" dir="ltr" placeholder="سيبه فاضي ويتولّد كود تلقائي" autocomplete="off">'
+   +'<div class="st-hint">لو كتبت كود بنفسك، لازم يكون ٤ حروف/أرقام على الأقل ومش مستخدم قبل كده.</div></div>'
+   +'<button class="btn btn-gold" id="stgo" style="margin-top:6px;padding:11px 22px">إضافة الطالب</button>'
+   +'<div id="stout"></div></div>';
+  post('admin_grades',{p_code:ACODE}).then(function(d){
+    if(d&&d.ok&&$('stg')){$('stg').innerHTML=d.rows.map(function(g){return '<option value="'+esc(g)+'">'+esc(g)+'</option>';}).join('');}
+  });
+  if($('stgo'))$('stgo').onclick=stAdd;
+}
+function stAdd(){
+  var nm=$('stn').value.trim(), gr=$('stg').value, cd=$('stc').value.trim();
+  $('stout').innerHTML='';
+  if(!nm||nm.split(' ').length<2){$('stout').innerHTML='<div class="st-err">اكتب الاسم كامل (كلمتين على الأقل).</div>';return;}
+  post('admin_add_student',{p_code:ACODE,p_name:nm,p_grade:gr,p_student_code:(cd||null)}).then(function(d){
+    if(d&&d.ok){
+      if(d.duplicate){
+        $('stout').innerHTML='<div class="st-out"><span style="color:#fff;font-size:.9rem">الطالب ده موجود بالفعل في '+esc(d.grade)+'</span><b>'+esc(d.code)+'</b><span style="color:#fff;font-size:.9rem">'+esc(d.name)+'</span></div>';
+      }else{
+        $('stout').innerHTML='<div class="st-out"><span style="color:#fff;font-size:.9rem">اتضاف: '+esc(d.name)+' — '+esc(d.grade)+'</span><b>'+esc(d.code)+'</b><span style="color:var(--muted);font-size:.8rem">ده الكود الشخصي بتاعه — ابعتهوله</span></div>';
+      }
+      $('stn').value='';$('stc').value='';
+      return;
+    }
+    var m=(d&&d.error)||'';
+    var t=m==='code_taken'?'الكود ده مستخدم قبل كده، اختار كود تاني.':(m==='code_short'?'الكود لازم ٤ حروف/أرقام على الأقل.':(m==='bad_name'?'اكتب الاسم كامل (كلمتين على الأقل).':'حصلت مشكلة، حاول تاني.'));
+    $('stout').innerHTML='<div class="st-err">'+esc(t)+'</div>';
+  });
+}
+if($('stbtn'))$('stbtn').onclick=function(){ if($('st').style.display==='none'){stView();} else {showPanel('res');} };
 </script>
 </body>
 </html>
