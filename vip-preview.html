@@ -91,6 +91,8 @@
 #ar table.ar-tb tr.open td{color:#cbb8e6}
 #ar .ar-csv{background:rgba(217,180,91,.14);border:1px solid rgba(217,180,91,.5);color:var(--gold);border-radius:10px;padding:7px 14px;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
 #ar .ar-empty{color:var(--muted);text-align:center;padding:22px 0;font-size:.88rem}
+#ar .ar-noTop{background:rgba(255,120,120,.1);border:1px solid rgba(255,120,120,.35);color:#ffb3b3;border-radius:12px;padding:11px 14px;font-size:.86rem;text-align:center;margin-bottom:12px}
+#ar .ar-tab{font-size:.82rem;padding:11px 4px}
 </style>
 <style>
 #vbtns .vb-grp{margin-bottom:14px}
@@ -99,6 +101,24 @@
 #vbtns .vb-h:before{content:"";width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,#d9b45b,rgba(157,107,255,.85))}
 #vbtns .vb-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #vbtns .vb-row .btn{width:100%;box-sizing:border-box;margin:0;padding:11px 8px;font-size:.86rem;text-align:center}
+#vbtns .vb-row #out_{grid-column:1/-1}
+</style>
+<style>
+@media (max-width:560px){
+  #res table{display:table;table-layout:fixed;width:100%}
+  #res table th,#res table td{white-space:normal;overflow-wrap:anywhere;font-size:.72rem;padding:6px 4px}
+  #res table th:nth-child(3),#res table td:nth-child(3),
+  #res table th:nth-child(5),#res table td:nth-child(5){display:none}
+  #res table td:nth-child(4){white-space:nowrap}
+  #ar table.ar-tb{display:table;table-layout:fixed;width:100%}
+  #ar table.ar-tb th,#ar table.ar-tb td{font-size:.72rem;padding:6px 4px;overflow-wrap:anywhere}
+  #ar table.ar-tb th:first-child,#ar table.ar-tb td:first-child{width:26px}
+  #ar table.ar-tb th:nth-child(3),#ar table.ar-tb td:nth-child(3){max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #ar table.ar-tb td:nth-child(4){white-space:nowrap}
+  #qe table.qlog,#sres table,#slog table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #ar .ar-top{padding:10px 12px}
+  #ar .ar-nm{font-size:.86rem}
+}
 </style>
 </head>
 <body>
@@ -905,19 +925,20 @@ function stAdd(){
 if($('stbtn'))$('stbtn').onclick=function(){ if($('st').style.display==='none'){stView();} else {showPanel('res');} };
 
 /* ===== الأرشيف ===== */
-var ARG='',AREX='',ARTAB='top',ARROWS=[],AREXS=[],ARQ='';
+var ARG='',AREX='',ARTAB='top',ARROWS=[],AREXS=[],ARQ='',ARPROWS=null;
 function arView(){
   showPanel('ar');
   $('ar').innerHTML='<div class="card" style="padding:18px">'
    +'<h2 style="color:#fff;font-size:1.05rem;margin:0 0 12px">الأرشيف</h2>'
    +'<div class="ar-tabs"><button class="ar-tab on" id="art1">أرشيف الأوائل</button>'
-   +'<button class="ar-tab" id="art2">الأرشيف العام</button></div>'
+   +'<button class="ar-tab" id="art2">الأرشيف العام</button><button class="ar-tab" id="art3">أرشيف شخصي</button></div>'
    +'<div class="ar-bar"><select id="arg"><option value="all">كل الصفوف</option></select>'
    +'<select id="arex"><option value="">كل الامتحانات</option></select>'
    +'<input id="arq" type="text" placeholder="ابحث باسم الطالب" style="display:none"></div>'
    +'<div id="arout"><p class="ar-empty">جارٍ التحميل...</p></div></div>';
   $('art1').onclick=function(){arTab('top');};
   $('art2').onclick=function(){arTab('all');};
+  $('art3').onclick=function(){arTab('me');};
   $('arg').onchange=function(){ARG=($('arg').value==='all'?'':$('arg').value);AREX='';arExams();};
   $('arex').onchange=function(){AREX=$('arex').value;arLoad();};
   $('arq').oninput=function(){ARQ=$('arq').value;arRender();};
@@ -933,8 +954,23 @@ function arTab(t){
   ARTAB=t;ARQ='';
   if($('art1'))$('art1').className='ar-tab'+(t==='top'?' on':'');
   if($('art2'))$('art2').className='ar-tab'+(t==='all'?' on':'');
-  if($('arq')){$('arq').style.display=t==='all'?'':'none';$('arq').value='';}
+  if($('art3'))$('art3').className='ar-tab'+(t==='me'?' on':'');
+  if($('arg'))$('arg').style.display=(t==='me'?'none':'');
+  if($('arex'))$('arex').style.display=(t==='me'?'none':'');
+  if($('arq')){
+    $('arq').style.display=(t==='all'||t==='me')?'':'none';
+    $('arq').value='';
+    $('arq').placeholder=(t==='me'?'اكتب اسم الطالب':'ابحث باسم الطالب');
+  }
+  if(t==='me'&&!ARPROWS){arLoadAll();return;}
   arRender();
+}
+function arLoadAll(){
+  if($('arout'))$('arout').innerHTML='<p class="ar-empty">جارٍ التحميل...</p>';
+  post('admin_archive',{p_code:ACODE,p_grade:null,p_exam:null}).then(function(d){
+    ARPROWS=(d&&d.ok&&d.rows)?d.rows:[];
+    arRender();
+  });
 }
 function arExams(){
   post('admin_archive_exams',{p_code:ACODE,p_grade:(ARG||null)}).then(function(d){
@@ -961,12 +997,14 @@ function arPct(r){
 }
 function arRender(){
   if(!$('arout'))return;
+  if(ARTAB==='me'){arRenderMe();return;}
   var rows=ARROWS.slice();
   if(ARTAB==='all'&&ARQ.trim()){
     var q=ARQ.trim();
     rows=rows.filter(function(r){return (r.name||'').indexOf(q)>-1;});
   }
   if(!rows.length){$('arout').innerHTML='<p class="ar-empty">مفيش نتايج في القسم ده لسه</p>';return;}
+  if(ARTAB==='me'){arRenderMe();return;}
   if(ARTAB==='top'){arRenderTop(rows);}else{arRenderAll(rows);}
 }
 function arRenderTop(rows){
@@ -1024,6 +1062,66 @@ function arRenderAll(rows){
   h+='</table>';
   $('arout').innerHTML=h;
   if($('arcsv'))$('arcsv').onclick=function(){arCsv(list,'all');};
+}
+function arRenderMe(){
+  var out=$('arout');
+  var q=(ARQ||'').trim();
+  if(!q){out.innerHTML='<p class="ar-empty">اكتب اسم الطالب فوق عشان تشوف درجاته وأوائله</p>';return;}
+  var pool=ARPROWS||[];
+  var hits=pool.filter(function(r){return (r.name||'').indexOf(q)>-1;});
+  if(!hits.length){out.innerHTML='<p class="ar-empty">مفيش طالب بالاسم ده في الأرشيف</p>';return;}
+  var names=[];
+  hits.forEach(function(r){if(names.indexOf(r.name)<0)names.push(r.name);});
+  if(names.length>1){
+    var hh='<div class="ar-sect" style="margin-top:0"><h3>في '+names.length+' طالب بالاسم ده</h3><span>اختار الاسم</span></div>';
+    names.forEach(function(n){
+      hh+='<div class="ar-row" style="cursor:pointer" onclick="ARQ=\''+n.replace(/'/g,"\\'")+'\';document.getElementById(\'arq\').value=ARQ;arRender();">'
+        +'<div class="ar-med">›</div><div class="ar-nm">'+esc(n)+'</div></div>';
+    });
+    out.innerHTML=hh;return;
+  }
+  var name=names[0];
+  var mine=pool.filter(function(r){return r.name===name;});
+  var grade=(mine[0]||{}).grade||'';
+  // ranks per exam across everyone
+  var byEx={};
+  pool.forEach(function(r){var p=arPct(r);if(p<0)return;(byEx[r.exam]=byEx[r.exam]||[]).push({n:r.name,p:p});});
+  var tops=[],seen={};
+  mine.forEach(function(r){
+    var p=arPct(r);if(p<0)return;
+    var arr=byEx[r.exam]||[];
+    var better=0;arr.forEach(function(x){if(x.p>p)better++;});
+    var rank=better+1;
+    if(rank<=3&&!seen[r.exam]){
+      seen[r.exam]=1;
+      tops.push({exam:r.exam_title||r.exam,rank:rank,score:r.score,total:r.total,pct:p});
+    }
+  });
+  tops.sort(function(a,b){return a.rank-b.rank;});
+  var h='<div class="ar-sect" style="margin-top:0"><h3>'+esc(name)+'</h3><span>'+esc(grade)+' · '+mine.length+' امتحان</span></div>';
+  if(tops.length){
+    h+='<div class="ar-top">';
+    tops.forEach(function(t){
+      var med=t.rank===1?'🥇':(t.rank===2?'🥈':'🥉');
+      h+='<div class="ar-row g'+t.rank+'"><div class="ar-med">'+med+'</div>'
+       +'<div class="ar-nm" style="font-size:.84rem">'+esc(t.exam)+'</div>'
+       +'<div class="ar-sc">'+esc(t.score)+' / '+esc(t.total)+'</div></div>';
+    });
+    h+='</div>';
+  }else{
+    h+='<div class="ar-noTop">مطلعش ولا مرة أول في أي امتحان</div>';
+  }
+  var list=mine.slice().sort(function(a,b){return String(b.opens_at||'').localeCompare(String(a.opens_at||''));});
+  h+='<table class="ar-tb"><tr><th>الامتحان</th><th>الدرجة</th><th>النسبة</th><th>الحالة</th></tr>';
+  list.forEach(function(r){
+    var p=arPct(r);
+    h+='<tr'+(r.state==='done'?'':' class="open"')+'><td style="font-size:.74rem">'+esc(r.exam_title||r.exam)+'</td>'
+     +'<td style="white-space:nowrap;color:'+(r.state==='done'?'var(--gold)':'#cbb8e6')+'">'+(r.score==null?'—':esc(r.score)+' / '+esc(r.total))+'</td>'
+     +'<td style="white-space:nowrap">'+(p<0?'—':p+'%')+'</td>'
+     +'<td style="font-size:.74rem">'+(r.state==='done'?'سلّم':'لسه')+'</td></tr>';
+  });
+  h+='</table>';
+  out.innerHTML=h;
 }
 function arCsv(rows,kind){
   var head=(kind==='top'?['الطالب','الصف','الامتحان','الدرجة','من','النسبة','الحالة']:['الطالب','الصف','الامتحان','الدرجة','من','النسبة','الحالة','التاريخ']);
