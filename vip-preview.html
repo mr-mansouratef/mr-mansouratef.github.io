@@ -32,6 +32,31 @@
 #pv .ex-big{font-size:2.2rem;font-weight:900;color:var(--gold);margin:8px 0}
 </style>
 
+
+<style>
+#qe .qe-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#qe .qe-bar select{flex:1 1 220px;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3);color:#fff;font-family:inherit}
+#qe .qe-stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+#qe .qe-box{flex:1 1 120px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;text-align:center}
+#qe .qe-box b{display:block;font-size:1.25rem;font-weight:900;color:var(--gold)}
+#qe .qe-box span{font-size:.78rem;color:var(--muted)}
+#qe .qcard{background:rgba(21,8,38,.45);border:1px solid rgba(157,107,255,.2);border-radius:14px;padding:14px;margin-bottom:12px}
+#qe .qhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#qe .qnum{background:rgba(217,180,91,.16);border:1px solid rgba(217,180,91,.5);color:var(--gold);font-weight:800;font-size:.8rem;border-radius:999px;padding:4px 12px}
+#qe .qdel{background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.45);color:#ff9b9b;border-radius:10px;padding:6px 12px;font-size:.78rem;font-family:inherit;cursor:pointer}
+#qe textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.28);color:#fff;font-family:inherit;font-size:.92rem;line-height:1.7;resize:vertical}
+#qe .qopt{display:flex;align-items:center;gap:8px;margin-top:8px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 10px}
+#qe .qopt input[type=radio]{width:18px;height:18px;accent-color:#d9b45b;flex:none}
+#qe .qopt input[type=text]{flex:1;background:transparent;border:0;color:#fff;font-family:inherit;font-size:.9rem;padding:2px 0}
+#qe .qopt input[type=text]:focus{outline:0;border-bottom:1px solid rgba(217,180,91,.6)}
+#qe .qfoot{display:flex;justify-content:flex-end;margin-top:10px}
+#qe .qadd{display:flex;justify-content:space-between;align-items:center;margin:16px 0 10px}
+#qe .qadd h3{color:#fff;font-size:.95rem;margin:0;font-weight:800}
+#qe table.qlog{width:100%;border-collapse:collapse;font-size:.78rem}
+#qe table.qlog th{color:var(--muted);font-weight:700;padding:6px;text-align:right}
+#qe table.qlog td{padding:6px;border-top:1px solid rgba(255,255,255,.1)}
+#qe .warn{background:rgba(255,120,120,.1);border:1px solid rgba(255,120,120,.35);color:#ffb3b3;border-radius:10px;padding:8px 12px;font-size:.82rem;margin-top:10px}
+</style>
 </head>
 <body>
 <div class="geo-bg"></div>
@@ -659,15 +684,13 @@ function sLog(){
 }
 if($('sbtn'))$('sbtn').onclick=function(){ if($('sb').style.display==='none'){sView();} else {showPanel('res');} };
 
-var QD=null,QEX='';
+var QD=null,QEX='',QADD=false;
 function qeView(){
   showPanel('qe');
   $('qe').innerHTML='<div class="card" style="padding:18px">'
-   +'<h2 style="color:#fff;font-size:1.05rem;margin:0 0 10px">تعديل أسئلة الامتحان</h2>'
-   +'<div class="field"><select id="qex" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff"></select></div>'
-   +'<button class="btn btn-gold" id="qload" style="margin-top:8px">تحميل الأسئلة</button>'
-   +'<div id="qmeta" style="margin-top:10px;color:#bbb;font-size:.9rem"></div>'
-   +'<div id="qlist" style="margin-top:12px"></div></div>'
+   +'<h2 style="color:#fff;font-size:1.05rem;margin:0 0 12px">تعديل أسئلة الامتحان</h2>'
+   +'<div class="qe-bar"><select id="qex"></select><button class="btn btn-gold" id="qload" style="padding:10px 18px">تحميل الأسئلة</button></div>'
+   +'<div id="qmeta"></div><div id="qadd"></div><div id="qlist"></div></div>'
    +'<div class="card" style="padding:18px;margin-top:14px"><h2 style="color:#fff;font-size:1.05rem;margin:0 0 10px">آخر تعديلات الأسئلة</h2><div id="qlog"></div></div>';
   post('admin_exams_list',{p_code:ACODE}).then(function(d){
     if(d&&d.ok&&$('qex')){$('qex').innerHTML=d.rows.map(function(e){return '<option value="'+esc(e.id)+'">'+esc(e.title)+' — '+esc(e.grade||'')+'</option>';}).join('');}
@@ -676,62 +699,105 @@ function qeView(){
   qeLog();
 }
 function qeLoad(){
-  QEX=$('qex').value;
-  $('qlist').innerHTML='<p style="color:#bbb">جارٍ التحميل...</p>';
+  QEX=$('qex').value;QADD=false;
+  $('qlist').innerHTML='<p style="color:#bbb">جارٍ التحميل...</p>';$('qadd').innerHTML='';
   post('admin_exam_questions',{p_code:ACODE,p_exam:QEX}).then(function(d){
     if(!d||!d.ok){$('qlist').innerHTML='<p style="color:#ff8a8a">مشكلة في الكود</p>';return;}
     QD=d;
     var st=d.exam.state==='open'?'مفتوح':(d.exam.state==='closed'?'مقفول':'لسه ما فتحش');
-    $('qmeta').innerHTML='الحالة: <b style="color:#d9b45b">'+st+'</b> — تسليمات: '+d.submitted+' — محاولات شغالة دلوقتي: <b style="color:'+(d.in_progress?'#ff8a8a':'#5ee39a')+'">'+d.in_progress+'</b>';
-    var h='';
-    (d.questions||[]).forEach(function(q){
-      var key=(d.key&&d.key[String(q.n)])?d.key[String(q.n)]:{};
-      var corr=(key.i===null||key.i===undefined)?'':key.i;
-      h+='<div style="border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px;margin-bottom:10px">'
-        +'<div style="color:#d9b45b;font-size:.8rem;margin-bottom:6px">سؤال '+esc(q.n)+(q.d&&String(q.d)!==String(q.n)?' (رقمه في العرض '+esc(q.d)+')':'')+'</div>'
-        +'<textarea id="qt'+q.n+'" rows="2" style="width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff">'+esc(q.q)+'</textarea>';
-      if(q.o&&q.o.length){
-        h+='<div style="margin-top:8px">';
-        q.o.forEach(function(o,i){
-          h+='<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><span style="color:#bbb;font-size:.8rem">'+(i+1)+'</span>'
-            +'<input id="qo'+q.n+'_'+i+'" type="text" value="'+esc(o)+'" style="flex:1;padding:7px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff"></div>';
-        });
-        h+='</div><div style="margin-top:6px;font-size:.85rem;color:#bbb">الإجابة الصح: <select id="qk'+q.n+'" style="padding:6px;border-radius:8px;background:rgba(0,0,0,.3);color:#fff;border:1px solid rgba(255,255,255,.2)">'
-          +q.o.map(function(o,i){return '<option value="'+i+'"'+(String(corr)===String(i)?' selected':'')+'>'+(i+1)+'</option>';}).join('')+'</select></div>';
-      }
-      h+='<button class="btn btn-gold" data-qn="'+q.n+'" style="margin-top:10px;padding:7px 14px;font-size:.82rem">حفظ السؤال</button></div>';
-    });
-    $('qlist').innerHTML=h||'<p style="color:#bbb">مفيش أسئلة</p>';
-    Array.prototype.forEach.call($('qlist').querySelectorAll('button[data-qn]'),function(b){b.onclick=function(){qeSave(Number(b.getAttribute('data-qn')));};});
+    $('qmeta').innerHTML='<div class="qe-stats">'
+      +'<div class="qe-box"><b>'+st+'</b><span>حالة الامتحان</span></div>'
+      +'<div class="qe-box"><b>'+d.submitted+'</b><span>تسليم</span></div>'
+      +'<div class="qe-box"><b style="color:'+(d.in_progress?'#ff9b9b':'#5ee39a')+'">'+d.in_progress+'</b><span>بيمتحنوا دلوقتي</span></div>'
+      +'<div class="qe-box"><b>'+(d.questions||[]).length+'</b><span>سؤال</span></div></div>'
+      +(d.in_progress?'<div class="warn">فيه '+d.in_progress+' طالب جوه الامتحان دلوقتي — أي تعديل محتاج تأكيدك قبل الحفظ.</div>':'');
+    qeRender();
+  });
+}
+function qeRender(){
+  var h='<div class="qadd"><h3>الأسئلة</h3><button class="btn btn-gold" id="qnew" style="padding:8px 16px;font-size:.82rem">+ إضافة سؤال</button></div>';
+  (QD.questions||[]).forEach(function(q){
+    var key=(QD.key&&QD.key[String(q.n)])?QD.key[String(q.n)]:{};
+    var corr=(key.i===null||key.i===undefined)?-1:Number(key.i);
+    h+='<div class="qcard" data-card="'+q.n+'"><div class="qhead"><span class="qnum">سؤال '+esc(q.n)+'</span>'
+      +'<button class="qdel" data-del="'+q.n+'">حذف السؤال</button></div>'
+      +'<textarea id="qt'+q.n+'" rows="2">'+esc(q.q)+'</textarea>';
+    if(q.o&&q.o.length){
+      q.o.forEach(function(o,i){
+        h+='<label class="qopt"><input type="radio" name="qk'+q.n+'" value="'+i+'"'+(corr===i?' checked':'')+'>'
+          +'<input type="text" id="qo'+q.n+'_'+i+'" value="'+esc(o)+'"></label>';
+      });
+    }
+    h+='<div class="qfoot"><button class="btn btn-gold" data-save="'+q.n+'" style="padding:8px 18px;font-size:.82rem">حفظ السؤال</button></div></div>';
+  });
+  $('qlist').innerHTML=h;
+  if($('qnew'))$('qnew').onclick=qeAddForm;
+  Array.prototype.forEach.call($('qlist').querySelectorAll('button[data-save]'),function(b){b.onclick=function(){qeSave(Number(b.getAttribute('data-save')));};});
+  Array.prototype.forEach.call($('qlist').querySelectorAll('button[data-del]'),function(b){b.onclick=function(){qeDel(Number(b.getAttribute('data-del')));};});
+}
+function qeAddForm(){
+  if(QADD){$('qadd').innerHTML='';QADD=false;return;}
+  QADD=true;
+  var h='<div class="qcard" style="border-color:rgba(217,180,91,.5)"><div class="qhead"><span class="qnum">سؤال جديد</span></div>'
+   +'<textarea id="nqt" rows="2" placeholder="نص السؤال الجديد"></textarea>';
+  for(var i=0;i<4;i++){h+='<label class="qopt"><input type="radio" name="nk" value="'+i+'"'+(i===0?' checked':'')+'><input type="text" id="nqo'+i+'" placeholder="الاختيار '+(i+1)+'"></label>';}
+  h+='<div class="qfoot"><button class="btn btn-gold" id="nqsave" style="padding:8px 18px;font-size:.82rem">إضافة السؤال</button></div></div>';
+  $('qadd').innerHTML=h;
+  $('nqsave').onclick=function(){
+    var q=$('nqt').value.trim(),os=[];
+    for(var i=0;i<4;i++){var v=$('nqo'+i).value.trim();if(v)os.push(v);}
+    if(!q){alert('اكتب نص السؤال');return;}
+    if(os.length<2){alert('اكتب اختيارين على الأقل');return;}
+    var sel=document.querySelector('input[name=nk]:checked');
+    var corr=sel?Number(sel.value):0;
+    if(corr>=os.length)corr=0;
+    qeAddSend(q,os,corr,false);
+  };
+}
+function qeAddSend(q,os,corr,force){
+  post('admin_add_question',{p_code:ACODE,p_exam:QEX,p_q:q,p_o:os,p_correct:corr,p_force:!!force}).then(function(d){
+    qeAfter(d,function(){qeAddSend(q,os,corr,true);});
   });
 }
 function qeSave(n){
-  var q=$('qt'+n).value, os=[], sel=$('qk'+n);
-  if(QD){var orig=null;(QD.questions||[]).forEach(function(x){if(Number(x.n)===n)orig=x;});
-    if(orig&&orig.o){orig.o.forEach(function(o,i){var el=$('qo'+n+'_'+i);os.push(el?el.value:o);});}}
-  var corr=sel?Number(sel.value):null;
-  qePost(n,q,os,corr,false);
+  var q=$('qt'+n).value, os=[];
+  (QD.questions||[]).forEach(function(x){if(Number(x.n)===n&&x.o){x.o.forEach(function(o,i){var el=$('qo'+n+'_'+i);os.push(el?el.value:o);});}});
+  var sel=document.querySelector('input[name="qk'+n+'"]:checked');
+  qeSaveSend(n,q,os,sel?Number(sel.value):null,false);
 }
-function qePost(n,q,os,corr,force){
-  post('admin_save_question',{p_code:ACODE,p_exam:QEX,p_n:n,p_q:q,p_o:(os.length?os:null),p_correct:corr,p_force:force}).then(function(d){
-    if(d&&d.ok){alert('تم حفظ السؤال '+n+(d.rescored?' — اتعاد تصحيح '+d.rescored+' تسليم':''));qeLoad();qeLog();return;}
-    if(d&&d.error==='in_progress'){
-      if(confirm('فيه '+d.count+' طالب بيمتحن دلوقتي. لو حفظت، الاختيارات هتتغير تحت إيدهم والتصحيح هيبقى بالنص الجديد. تحب تكمل؟')){qePost(n,q,os,corr,true);}
-      return;
-    }
-    alert('حصلت مشكلة: '+(d&&d.error||''));
+function qeSaveSend(n,q,os,corr,force){
+  post('admin_save_question',{p_code:ACODE,p_exam:QEX,p_n:n,p_q:q,p_o:(os.length?os:null),p_correct:corr,p_force:!!force}).then(function(d){
+    qeAfter(d,function(){qeSaveSend(n,q,os,corr,true);});
   });
+}
+function qeDel(n){
+  if(!confirm('تحذف السؤال '+n+'؟ إجاباته هتتشال من التصحيح.'))return;
+  qeDelSend(n,false);
+}
+function qeDelSend(n,force){
+  post('admin_del_question',{p_code:ACODE,p_exam:QEX,p_n:n,p_force:!!force}).then(function(d){
+    qeAfter(d,function(){qeDelSend(n,true);});
+  });
+}
+function qeAfter(d,retry){
+  if(d&&d.ok){alert('تم');qeLoad();qeLog();return;}
+  if(d&&d.error==='in_progress'){
+    if(confirm('فيه '+d.count+' طالب بيمتحن دلوقتي. التعديل هيغيّر الاختيارات تحت إيدهم. تكمل؟')){ retry(); }
+    return;
+  }
+  alert('حصلت مشكلة: '+((d&&d.error)||''));
 }
 function qeLog(){
   post('admin_question_edits',{p_code:ACODE}).then(function(d){
     if(!d||!d.ok||!$('qlog')){if($('qlog'))$('qlog').innerHTML='';return;}
     if(!d.rows.length){$('qlog').innerHTML='<p style="color:#bbb">مفيش تعديلات لسه</p>';return;}
-    var h='<table style="width:100%;border-collapse:collapse;font-size:.8rem"><tr style="color:#bbb"><th style="padding:5px">الامتحان</th><th style="padding:5px">سؤال</th><th style="padding:5px">النص الجديد</th><th style="padding:5px">الصح قبل/بعد</th><th style="padding:5px">الوقت</th></tr>';
+    var h='<table class="qlog"><tr><th>الامتحان</th><th>سؤال</th><th>العملية</th><th>النص</th><th>الصح قبل → بعد</th><th>الوقت</th></tr>';
     d.rows.forEach(function(r){
-      h+='<tr style="border-top:1px solid rgba(255,255,255,.12)"><td style="padding:5px;font-size:.7rem">'+esc(r.exam)+'</td><td style="padding:5px;text-align:center">'+esc(r.n)+'</td>'
-       +'<td style="padding:5px;font-size:.72rem">'+esc((r.new_q||'').slice(0,40))+'</td>'
-       +'<td style="padding:5px;text-align:center">'+esc(r.old_key==null?'—':r.old_key)+' → '+esc(r.new_key==null?'—':r.new_key)+'</td>'
-       +'<td style="padding:5px;font-size:.7rem">'+fmtT(r.at)+'</td></tr>';
+      h+='<tr><td style="font-size:.72rem">'+esc(r.exam)+'</td><td style="text-align:center">'+esc(r.n)+'</td>'
+       +'<td style="text-align:center">'+esc(r.action||'edit')+'</td>'
+       +'<td style="font-size:.72rem">'+esc((r.new_q||'').slice(0,34))+'</td>'
+       +'<td style="text-align:center">'+esc(r.old_key==null?'—':r.old_key)+' → '+esc(r.new_key==null?'—':r.new_key)+'</td>'
+       +'<td style="font-size:.7rem">'+fmtT(r.at)+'</td></tr>';
     });
     $('qlog').innerHTML=h+'</table>';
   });
