@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقييم الطالب | Mr: MansourAtef Social Studies</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d9b45b;--purple:#9d6bff;--muted:#b9a7d6}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#2a1246,#120820 60%,#0c0518);color:#fff;font-family:Cairo,system-ui,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+header .b{font-weight:900;color:var(--gold);font-size:1rem}
+header a{color:#fff;text-decoration:none;font-size:.85rem;opacity:.8}
+main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+.card{background:rgba(21,8,38,.55);border:1px solid rgba(157,107,255,.22);border-radius:18px;padding:18px;margin-bottom:16px}
+h1{font-size:1.15rem;margin:0 0 14px}
+.gate{max-width:420px;margin:40px auto;text-align:center}
+.gate input{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:#fff;font-family:inherit;font-size:1.1rem;text-align:center;letter-spacing:6px}
+.btn{background:linear-gradient(160deg,#e7c877,#c9a24a);color:#2b1a05;border:0;border-radius:12px;padding:12px 20px;font-family:inherit;font-weight:800;font-size:.9rem;cursor:pointer}
+.btn.ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.bar select,.bar input{padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3);color:#fff;font-family:inherit;font-size:.9rem;direction:ltr;text-align:right}
+.bar select{flex:1 1 180px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{color:var(--muted);font-weight:700;padding:8px 6px;text-align:right;font-size:.78rem}
+td{padding:6px;border-top:1px solid rgba(255,255,255,.08)}
+td input{width:58px;padding:7px 6px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.3);color:#fff;font-family:inherit;text-align:center;font-size:.9rem}
+td.tot{color:var(--gold);font-weight:900;white-space:nowrap}
+tr.saved td:first-child{color:#bfe6c0}
+.mini{background:rgba(217,180,91,.15);border:1px solid rgba(217,180,91,.5);color:var(--gold);border-radius:9px;padding:6px 10px;font-family:inherit;font-size:.75rem;font-weight:700;cursor:pointer}
+.muted{color:var(--muted);font-size:.8rem}
+#sheet{display:none}
+@media print{
+  body{background:#fff;color:#000}
+  header,.bar,.card,#list,.gate{display:none !important}
+  #sheet{display:block !important}
+  .sheet{page-break-after:always;padding:10mm;font-family:Cairo,sans-serif;color:#000}
+  .sheet:last-child{page-break-after:auto}
+  .sheet h2{margin:0 0 4px;font-size:20px;color:#7a5a12}
+  .sheet .sub{color:#555;font-size:13px;margin-bottom:14px}
+  .sheet table{width:100%;border-collapse:collapse;margin-top:8px}
+  .sheet th,.sheet td{border:1px solid #999;padding:9px;font-size:14px;color:#000}
+  .sheet th{background:#f3ead2;color:#4a3410}
+  .sheet .total{font-size:18px;font-weight:900;color:#7a5a12;margin-top:12px}
+  .sheet .sig{margin-top:26px;color:#555;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><span class="b">Mr: MansourAtef Social Studies</span><a href="index.html">الرئيسية</a></header>
+<main>
+  <div class="card gate" id="gate">
+    <h1>تقييم الطالب</h1>
+    <p class="muted">اكتب كود الأدمن</p>
+    <input id="cd" type="text" inputmode="numeric" placeholder="272727" autocomplete="off">
+    <p id="gm" class="muted" style="min-height:20px"></p>
+    <button class="btn" id="go">دخول</button>
+  </div>
+  <div id="app" style="display:none">
+    <div class="card">
+      <h1>تقييم الطالب — شهري</h1>
+      <div class="bar">
+        <input id="mth" type="month" value="2026-12">
+        <select id="gr"></select>
+        <input id="q" type="text" placeholder="ابحث بالاسم" style="flex:1 1 160px;direction:rtl">
+      </div>
+      <div class="bar">
+        <button class="btn ghost" id="prAll">طباعة الصف كله PDF</button>
+        <span class="muted" id="cnt"></span>
+      </div>
+      <table id="list"></table>
+    </div>
+  </div>
+</main>
+<div id="sheet"></div>
+<script>
+var URL_='https://hsgwpcoybwtwktkxkvgq.supabase.co',KEY='sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr';
+var ACODE='',ROWS=[],MONTH='2026-12',GRADE='';
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function post(fn,b){return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json();});}
+var CATS=[['exam','الامتحان'],['behavior','السلوك'],['attendance','الحضور'],['homework','الواجبات'],['rewards','المكافآت']];
+function login(){
+  var c=($('cd').value||'').trim();
+  if(c.length<4){$('gm').textContent='اكتب الكود';return;}
+  $('gm').textContent='جارٍ التحقق...';
+  post('admin_grades',{p_code:c}).then(function(d){
+    if(d&&d.ok){ACODE=c;sessionStorage.setItem('tq',c);$('gate').style.display='none';$('app').style.display='';load();}
+    else{$('gm').textContent='الكود مش صح';}
+  }).catch(function(){$('gm').textContent='مشكلة في الاتصال';});
+}
+$('go').onclick=login;
+$('cd').onkeydown=function(e){if(e.key==='Enter')login();};
+function load(){
+  $('list').innerHTML='<tr><td class="muted">جارٍ التحميل...</td></tr>';
+  post('admin_eval_rows',{p_code:ACODE,p_grade:null,p_month:MONTH}).then(function(d){
+    ROWS=(d&&d.ok)?d.rows:[];
+    var gs=[];ROWS.forEach(function(r){if(gs.indexOf(r.grade)<0)gs.push(r.grade);});
+    var g=$('gr');
+    g.innerHTML='<option value="">كل الصفوف</option>'+gs.map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+'</option>';}).join('');
+    g.value=GRADE||'';
+    render();
+  });
+}
+function render(){
+  var q=($('q').value||'').trim();
+  var list=ROWS.filter(function(r){
+    if(GRADE&&r.grade!==GRADE)return false;
+    if(q&&(r.name||'').indexOf(q)<0)return false;
+    return true;
+  });
+  $('cnt').textContent=list.length+' طالب';
+  var h='<tr><th>الطالب</th>'+CATS.map(function(c){return '<th>'+c[1]+' /20</th>';}).join('')+'<th>المجموع</th><th></th></tr>';
+  list.forEach(function(r){
+    var tot=0;CATS.forEach(function(c){tot+=(+r[c[0]]||0);});
+    h+='<tr class="'+(r.saved?'saved':'')+'" data-id="'+r.student_id+'">'
+     +'<td style="white-space:nowrap">'+esc(r.name)+'</td>'
+     +CATS.map(function(c){return '<td><input type="number" min="0" max="20" data-f="'+c[0]+'" value="'+(r[c[0]]==null?'':r[c[0]])+'"></td>';}).join('')
+     +'<td class="tot">'+tot+' / 100</td>'
+     +'<td><button class="mini" onclick="saveRow('+r.student_id+')">حفظ</button></td></tr>';
+  });
+  $('list').innerHTML=h;
+}
+function rowData(id){
+  var tr=document.querySelector('tr[data-id="'+id+'"]');
+  if(!tr)return null;
+  var o={};
+  CATS.forEach(function(c){
+    var inp=tr.querySelector('input[data-f="'+c[0]+'"]');
+    var v=inp&&inp.value!==''?parseInt(inp.value,10):0;
+    if(isNaN(v))v=0;if(v<0)v=0;if(v>20)v=20;
+    o[c[0]]=v;
+  });
+  return o;
+}
+function saveRow(id){
+  var o=rowData(id);
+  post('admin_eval_save',{p_code:ACODE,p_student_id:id,p_month:MONTH,p_exam:o.exam,p_behavior:o.behavior,p_attendance:o.attendance,p_homework:o.homework,p_rewards:o.rewards}).then(function(d){
+    if(d&&d.ok){
+      var r=ROWS.filter(function(x){return x.student_id===id;})[0];
+      if(r){r.exam=o.exam;r.behavior=o.behavior;r.attendance=o.attendance;r.homework=o.homework;r.rewards=o.rewards;r.saved=true;}
+      render();
+    }else{alert('مشكلة في الحفظ');}
+  });
+}
+$('gr').onchange=function(){GRADE=$('gr').value;render();};
+$('q').oninput=render;
+$('mth').onchange=function(){MONTH=$('mth').value;load();};
+function sheetFor(r){
+  var tot=0;
+  var rows=CATS.map(function(c){var v=+r[c[0]]||0;tot+=v;return '<tr><td>'+c[1]+'</td><td style="text-align:center">'+v+' / 20</td></tr>';}).join('');
+  return '<div class="sheet"><h2>تقييم الطالب الشهري</h2>'
+   +'<div class="sub">Mr: MansourAtef Social Studies</div>'
+   +'<table><tr><th style="width:40%">البيان</th><th>الدرجة</th></tr>'+rows+'</table>'
+   +'<div class="total">المجموع: '+tot+' من 100</div>'
+   +'<div class="sig">الطالب: '+esc(r.name)+' — '+esc(r.grade)+' — شهر '+esc(MONTH)+'</div>'
+   +'<div class="sig">توقيع المعلم: ..............................</div></div>';
+}
+$('prAll').onclick=function(){
+  var list=ROWS.filter(function(r){return !GRADE||r.grade===GRADE;});
+  if(!list.length){alert('مفيش طلبة');return;}
+  $('sheet').innerHTML=list.map(sheetFor).join('');
+  window.print();
+};
+if(sessionStorage.getItem('tq')){ACODE=sessionStorage.getItem('tq');$('gate').style.display='none';$('app').style.display='';load();}
+</script>
+</body>
+</html>
