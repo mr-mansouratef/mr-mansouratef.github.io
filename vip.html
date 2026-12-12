@@ -103,15 +103,17 @@
 </style>
 <style>
 @media (max-width:560px){
-  #res table,#ar table.ar-tb,#qe table.qlog,#sres table,#slog table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  #res table th,#res table td{white-space:normal;font-size:.72rem;padding:6px 4px}
+  #res table{display:table;table-layout:fixed;width:100%}
+  #res table th,#res table td{white-space:normal;overflow-wrap:anywhere;font-size:.72rem;padding:6px 4px}
   #res table th:nth-child(3),#res table td:nth-child(3),
   #res table th:nth-child(5),#res table td:nth-child(5){display:none}
-  #res table td:first-child{max-width:96px}
   #res table td:nth-child(4){white-space:nowrap}
-  #ar table.ar-tb th,#ar table.ar-tb td{font-size:.72rem;padding:6px 4px}
-  #ar table.ar-tb td:nth-child(3){max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #ar table.ar-tb{display:table;table-layout:fixed;width:100%}
+  #ar table.ar-tb th,#ar table.ar-tb td{font-size:.72rem;padding:6px 4px;overflow-wrap:anywhere}
+  #ar table.ar-tb th:first-child,#ar table.ar-tb td:first-child{width:26px}
+  #ar table.ar-tb th:nth-child(3),#ar table.ar-tb td:nth-child(3){max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #ar table.ar-tb td:nth-child(4){white-space:nowrap}
+  #qe table.qlog,#sres table,#slog table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
   #ar .ar-top{padding:10px 12px}
   #ar .ar-nm{font-size:.86rem}
 }
