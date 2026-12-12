@@ -116,7 +116,7 @@ function showExams(c,n,d){
     var up=exs.filter(function(x){return x.state==='upcoming'})[0];
     var cl=exs.filter(function(x){return x.state==='closed'})[0];
     if(up){msg('لسه يا عم، مستعجل ليه؟ الامتحان بيفتح الساعة '+cairo(up.opens_at)+' (بتوقيت القاهرة).');return;}
-    if(cl){msg('جارٍ عرض نتيجتك...');findResultAny(exs,n,0);return;}
+    if(cl){msg('الاسم ده سلّم الامتحان ده خلاص. لو عايز نتيجتك اكتب كودك الشخصي، أو كلم أ. منصور.');return;}
     msg('مفيش امتحانات متاحة دلوقتي.');return;
   }
   open.forEach(function(x){var b=el('button','btn btn-gold',x.title);b.style.marginTop='10px';b.onclick=function(){pick(x)};$('list').appendChild(b);});
@@ -165,7 +165,7 @@ function begin(id,tok){
   rpc('exam_start',{p_code:S.code,p_exam:id,p_name:S.name,p_token:tok||''}).then(function(d){
     if(!d||d.error||!d.ok){
       if(d&&d.error==='not_open'){msg('لسه يا عم، مستعجل ليه؟ الامتحان بيفتح الساعة '+cairo(d.opens_at)+' (بتوقيت القاهرة).');return;}
-      if(d&&d.error==='taken'){msg('جارٍ عرض نتيجتك...');findResult(S.code,S.name,[{id:id}],0);return;}
+      if(d&&d.error==='taken'){msg('الاسم ده سلّم الامتحان ده خلاص. لو عايز نتيجتك اكتب كودك الشخصي، أو كلم أ. منصور.');return;}
       msg((d&&ERR[d.error])||'حصلت مشكلة، حاول تاني.');return;}
     S.token=d.token;S.qs=d.questions;if(d.answers){for(var _k in d.answers){if(!(_k in S.ans))S.ans[_k]=d.answers[_k];}}S.closes=new Date(d.closes_at).getTime();S.off=new Date(d.now).getTime()-Date.now();S.name=d.name||S.name;
     msg('');save();render(d.title);
