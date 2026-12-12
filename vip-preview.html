@@ -894,13 +894,13 @@ function arView(){
    +'<div id="arout"><p class="ar-empty">جارٍ التحميل...</p></div></div>';
   $('art1').onclick=function(){arTab('top');};
   $('art2').onclick=function(){arTab('all');};
-  $('arg').onchange=function(){ARG=$('arg').value;AREX='';arExams();};
+  $('arg').onchange=function(){ARG=($('arg').value==='all'?'':$('arg').value);AREX='';arExams();};
   $('arex').onchange=function(){AREX=$('arex').value;arLoad();};
   $('arq').oninput=function(){ARQ=$('arq').value;arRender();};
   post('admin_grades',{p_code:ACODE}).then(function(d){
     if(d&&d.ok&&$('arg')){
-      $('arg').innerHTML='<option value="">كل الصفوف</option>'+d.rows.map(function(g){return '<option value="'+esc(g)+'">'+esc(g)+'</option>';}).join('');
-      $('arg').selectedIndex=0;ARG='';
+      $('arg').innerHTML='<option value="all">كل الصفوف</option>'+d.rows.map(function(g){return '<option value="'+esc(g)+'">'+esc(g)+'</option>';}).join('');
+      $('arg').value='all';ARG='';
       arExams();
     }
   });
@@ -961,7 +961,7 @@ function arRenderTop(rows){
       return (a.name||'').localeCompare(b.name||'','ar');
     });
     var fin=list.filter(function(r){return arPct(r)>=0;});
-    if(!fin.length){empty++;return;}
+    if(!fin.length||arPct(fin[0])<=0){empty++;return;}
     h+='<div class="ar-sect"><h3>'+esc(g.title)+'</h3><span>'+esc(g.grade||'')+' · '+fin.length+' طالب</span></div>';
     h+='<div class="ar-top">';
     var show=(AREX?fin:fin.slice(0,3));
