@@ -101,6 +101,15 @@
 #vbtns .vb-row .btn{width:100%;box-sizing:border-box;margin:0;padding:11px 8px;font-size:.86rem;text-align:center}
 #vbtns .vb-row #out_{grid-column:1/-1}
 </style>
+<style>
+@media (max-width:560px){
+  #res table,#ar table.ar-tb,#qe table.qlog,#sres table,#slog table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #res table th,#res table td,#ar table.ar-tb th,#ar table.ar-tb td{white-space:nowrap;font-size:.76rem;padding:6px 5px}
+  #res table th:last-child,#res table td:last-child{display:none}
+  #ar .ar-top{padding:10px 12px}
+  #ar .ar-nm{font-size:.86rem}
+}
+</style>
 </head>
 <body>
 <div class="geo-bg"></div>
