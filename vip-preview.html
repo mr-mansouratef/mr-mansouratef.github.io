@@ -900,6 +900,7 @@ function arView(){
   post('admin_grades',{p_code:ACODE}).then(function(d){
     if(d&&d.ok&&$('arg')){
       $('arg').innerHTML='<option value="">كل الصفوف</option>'+d.rows.map(function(g){return '<option value="'+esc(g)+'">'+esc(g)+'</option>';}).join('');
+      $('arg').selectedIndex=0;ARG='';
       arExams();
     }
   });
@@ -951,7 +952,7 @@ function arRenderTop(rows){
     if(!groups[k]){groups[k]={title:r.exam_title||r.exam,grade:r.grade,rows:[]};order.push(k);}
     groups[k].rows.push(r);
   });
-  var h='';
+  var h='',empty=0;
   order.forEach(function(k){
     var g=groups[k];
     var list=g.rows.slice().sort(function(a,b){
@@ -960,8 +961,8 @@ function arRenderTop(rows){
       return (a.name||'').localeCompare(b.name||'','ar');
     });
     var fin=list.filter(function(r){return arPct(r)>=0;});
+    if(!fin.length){empty++;return;}
     h+='<div class="ar-sect"><h3>'+esc(g.title)+'</h3><span>'+esc(g.grade||'')+' · '+fin.length+' طالب</span></div>';
-    if(!fin.length){h+='<p class="ar-empty">مفيش درجات مسجلة في الامتحان ده</p>';return;}
     h+='<div class="ar-top">';
     var show=(AREX?fin:fin.slice(0,3));
     show.forEach(function(r,i){
@@ -974,6 +975,8 @@ function arRenderTop(rows){
     h+='</div>';
     if(!AREX&&fin.length>3)h+='<p class="ar-empty" style="padding:4px 0 0;text-align:right;font-size:.78rem">+ '+(fin.length-3)+' طالب في الامتحان ده — اختار الامتحان من فوق تشوف الترتيب كامل</p>';
   });
+  if(!h){$('arout').innerHTML='<p class="ar-empty">مفيش أوائل متسجلين في القسم ده لسه</p>';return;}
+  if(empty)h+='<p class="ar-empty" style="padding:10px 0 0;font-size:.76rem">وفيه '+empty+' امتحان لسه مفيهوش درجات</p>';
   h='<div class="ar-sect" style="margin-top:0"><h3>أوائل الطلبة</h3><button class="ar-csv" id="arcsv">تنزيل Excel/CSV</button></div>'+h;
   $('arout').innerHTML=h;
   if($('arcsv'))$('arcsv').onclick=function(){arCsv(rows,'top');};
