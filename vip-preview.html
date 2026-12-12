@@ -112,8 +112,9 @@
   #res table td:nth-child(4){white-space:nowrap}
   #ar table.ar-tb{display:table;table-layout:fixed;width:100%}
   #ar table.ar-tb th,#ar table.ar-tb td{font-size:.72rem;padding:6px 4px;overflow-wrap:anywhere}
-  #ar table.ar-tb th:first-child,#ar table.ar-tb td:first-child{width:26px}
-  #ar table.ar-tb th:nth-child(3),#ar table.ar-tb td:nth-child(3){max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #ar table.ar-tb:not(.ar-mine) th:first-child,#ar table.ar-tb:not(.ar-mine) td:first-child{width:26px}
+  #ar table.ar-tb:not(.ar-mine) th:nth-child(3),#ar table.ar-tb:not(.ar-mine) td:nth-child(3){max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #ar table.ar-mine td:nth-child(2),#ar table.ar-mine td:nth-child(3){white-space:nowrap}
   #ar table.ar-tb td:nth-child(4){white-space:nowrap}
   #qe table.qlog,#sres table,#slog table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
   #ar .ar-top{padding:10px 12px}
@@ -1112,7 +1113,7 @@ function arRenderMe(){
     h+='<div class="ar-noTop">مطلعش ولا مرة أول في أي امتحان</div>';
   }
   var list=mine.slice().sort(function(a,b){return String(b.opens_at||'').localeCompare(String(a.opens_at||''));});
-  h+='<table class="ar-tb"><tr><th>الامتحان</th><th>الدرجة</th><th>النسبة</th><th>الحالة</th></tr>';
+  h+='<table class="ar-tb ar-mine"><tr><th>الامتحان</th><th>الدرجة</th><th>النسبة</th><th>الحالة</th></tr>';
   list.forEach(function(r){
     var p=arPct(r);
     h+='<tr'+(r.state==='done'?'':' class="open"')+'><td style="font-size:.74rem">'+esc(r.exam_title||r.exam)+'</td>'
