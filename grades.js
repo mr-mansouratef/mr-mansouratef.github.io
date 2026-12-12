@@ -350,7 +350,7 @@ function askCode(g, exam) {
   var ov = document.createElement('div');
   ov.className = 'gate-overlay';
   ov.innerHTML = '<div class="gate-box" role="dialog" aria-modal="true">' +
-    '<div class="gate-ico">🔐</div><h3>كود ' + g.name + '</h3>' +
+    '<div class="gate-ico">🔐</div><h3>' + (PERSONAL_GATE[g.id] ? 'كودك الشخصي' : 'كود ' + g.name) + '</h3>' +
     '<p>' + (PERSONAL_GATE[g.id] ? PERSONAL_NOTE : 'اكتب كود صفك لفتح الامتحان. هتلاقي الكود عند مستر منصور.') + '</p>' +
     '<form><input type="text" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="' + (PERSONAL_GATE[g.id] ? 'كودك' : 'مثال: M3-0000') + '" aria-label="كود الصف">' +
     '<div class="gate-err" aria-live="polite"></div>' +
@@ -377,7 +377,7 @@ function askCode(g, exam) {
         else { err.textContent = 'الكود ده مش صح. اتأكد منه وجرّب تاني، أو اسأل مستر منصور.'; input.select(); }
       });
     } else {
-      err.textContent = 'الكود ده مش صح. اتأكد إنه كود ' + g.name + ' وجرّب تاني، أو اسأل مستر منصور عن الكود الصحيح.';
+      err.textContent = PERSONAL_GATE[g.id] ? 'الكود ده مش صح. اتأكد منه وجرّب تاني، أو اسأل مستر منصور.' : ('الكود ده مش صح. اتأكد إنه كود ' + g.name + ' وجرّب تاني، أو اسأل مستر منصور عن الكود الصحيح.');
       input.select();
     }
   };
