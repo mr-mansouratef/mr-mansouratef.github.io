@@ -78,6 +78,7 @@
         <button class="btn btn-gold" id="bbtn" style="display:none;">السبورة</button>
         <button class="btn btn-gold" id="mbtn" style="display:none;">طريقة الدخول</button>
         <button class="btn btn-gold" id="fbtn" style="display:none;">رفع ملف</button>
+        <button class="btn btn-gold" id="sbtn" style="display:none;">تعديل درجة</button>
       </div>
     </div>
     <div id="res" style="max-width:720px;margin:0 auto;"></div>
@@ -87,6 +88,7 @@
     <div id="bd" style="display:none;max-width:720px;margin:0 auto;"></div>
     <div id="md" style="display:none;max-width:720px;margin:0 auto;"></div>
     <div id="fl" style="display:none;max-width:720px;margin:0 auto;"></div>
+    <div id="sb" style="display:none;max-width:720px;margin:0 auto;"></div>
   </div>
 </main>
 
@@ -213,11 +215,11 @@ function enter(c,first){
   post('admin_exams',{p_code:c}).then(function(d){
     if(d&&d.ok){
       ADMIN=true;ACODE=c;try{sessionStorage.setItem(SK,c);}catch(e){}
-      $('admbtn').style.display='inline-block';$('qbtn').style.display='inline-block';$('gbtn').style.display='inline-block';$('bbtn').style.display='inline-block';if($('mbtn'))$('mbtn').style.display='inline-block';if($('fbtn'))$('fbtn').style.display='inline-block';
+      $('admbtn').style.display='inline-block';$('qbtn').style.display='inline-block';$('gbtn').style.display='inline-block';$('bbtn').style.display='inline-block';if($('mbtn'))$('mbtn').style.display='inline-block';if($('fbtn'))$('fbtn').style.display='inline-block';if($('sbtn'))$('sbtn').style.display='inline-block';
       $('adm').style.display='none';$('pv').style.display='none';$('res').style.display='';
       load(c,'',first);
     }else{
-      ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';if($('fbtn'))$('fbtn').style.display='none';if($('fl'))$('fl').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';
+      ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';if($('fbtn'))$('fbtn').style.display='none';if($('sbtn'))$('sbtn').style.display='none';if($('sb'))$('sb').style.display='none';if($('fl'))$('fl').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';
       load(c,'',first);
     }
   }).catch(function(){load(c,'',first);});
@@ -225,7 +227,7 @@ function enter(c,first){
 $('go').onclick=function(){var c=$('code').value.trim();if(!c){$('msg').textContent='اكتب الكود';return;}enter(c,true);};
 $('code').addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click();});
 $('q').addEventListener('input',function(){clearTimeout(_t);_t=setTimeout(function(){var c=null;try{c=sessionStorage.getItem(SK);}catch(e){}if(c)load(c,$('q').value.trim(),false);},350);});
-$('out_').onclick=function(){ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';if($('fbtn'))$('fbtn').style.display='none';if($('fl'))$('fl').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';lock();};
+$('out_').onclick=function(){ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';if($('fbtn'))$('fbtn').style.display='none';if($('sbtn'))$('sbtn').style.display='none';if($('sb'))$('sb').style.display='none';if($('fl'))$('fl').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';lock();};
 $('admbtn').onclick=function(){
   if($('adm').style.display==='none'){admView();$('admbtn').textContent='رجوع للنتايج';$('qbtn').textContent='معاينة الامتحانات';}
   else{showPanel('res');}
@@ -454,6 +456,7 @@ function showPanel(which){
   $('ab').style.display = which === 'ab' ? 'block' : 'none';
   $('bd').style.display = which === 'bd' ? 'block' : 'none';
   if($('md'))$('md').style.display = which === 'md' ? 'block' : 'none';
+  if($('sb'))$('sb').style.display = which === 'sb' ? 'block' : 'none';
   if($('fl'))$('fl').style.display = which === 'fl' ? 'block' : 'none';
   if($('fbtn'))$('fbtn').textContent = which === 'fl' ? 'رجوع للنتائج' : 'رفع ملف';
   if($('mbtn'))$('mbtn').textContent = which === 'md' ? 'رجوع للنتايج' : 'طريقة الدخول';
@@ -591,302 +594,67 @@ $('qbtn').onclick = function () {
 
 var sc=null;try{sc=sessionStorage.getItem(SK);}catch(e){}
 if(sc)enter(sc,false);
-</script>
-<script>
-// ===== VIP: اعمل امتحان =====
-(function () {
-  if (!window.showPanel || !document.getElementById('fbtn')) return;
-  var orig = window.showPanel;
-  window.showPanel = function (w) {
-    orig(w);
-    var e = document.getElementById('ex'); if (e) e.style.display = (w === 'ex' ? 'block' : 'none');
-    var b = document.getElementById('ebtn'); if (b) b.textContent = (w === 'ex' ? 'رجوع للنتايج' : 'اعمل امتحان');
-    if (w === 'ex') exRender();
-  };
 
-  var GR = [['p4', 'رابع ابتدائي'], ['p5', 'خامس ابتدائي'], ['p6', 'السادس الابتدائي'], ['m1', 'أولى إعدادي'], ['m2', 'تانية إعدادي'], ['m3g', 'تالتة إعدادي — بنات'], ['m3b', 'تالتة إعدادي — أولاد']];
-  var GL = {}; GR.forEach(function (g) { GL[g[0]] = g[1]; });
-
-  function cairoOffset(ts) {
-    var p = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(ts));
-    var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
-    var asUtc = Date.UTC(+o.year, +o.month - 1, +o.day, (+o.hour) % 24, +o.minute, +o.second);
-    return asUtc - ts;
-  }
-  function cairoToUtc(s) {
-    if (!s || s.length < 16) return null;
-    var y = +s.slice(0, 4), mo = +s.slice(5, 7) - 1, da = +s.slice(8, 10), h = +s.slice(11, 13), mi = +s.slice(14, 16);
-    var guess = Date.UTC(y, mo, da, h, mi);
-    var off = cairoOffset(guess), ts = guess - off, off2 = cairoOffset(ts);
-    if (off2 !== off) ts = guess - off2;
-    return new Date(ts).toISOString();
-  }
-  function cairoShow(x) {
-    return new Date(x).toLocaleString('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'numeric', hour: 'numeric', minute: '2-digit' });
-  }
-  function pad(n) { return ('0' + n).slice(-2); }
-  function dtLocal(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
-  function esc2(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-
-  function qRowHtml(k) {
-    var opts = '';
-    for (var i = 0; i < 4; i++) {
-      opts += '<input class="qo" data-i="' + i + '" type="text" placeholder="الاختيار ' + (i + 1) + '" style="width:100%;box-sizing:border-box;margin-top:6px;padding:9px;border-radius:9px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">';
-    }
-    return '<div class="qcard card" style="margin:10px 0;padding:10px">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center"><b class="qn">سؤال ' + (k + 1) + '</b><button class="btn-s qdel" type="button">امسح السؤال</button></div>' +
-      '<textarea class="qt" rows="2" placeholder="نص السؤال" style="width:100%;box-sizing:border-box;margin-top:8px;padding:9px;border-radius:9px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit"></textarea>' +
-      opts +
-      '<div style="margin-top:8px;display:flex;gap:8px;align-items:center"><span style="font-size:.85rem;color:var(--muted)">الإجابة الصح</span>' +
-      '<select class="qs" style="padding:8px;border-radius:9px;background:rgba(0,0,0,.3);color:inherit;border:1px solid rgba(255,255,255,.25);font:inherit"><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option></select></div>' +
-      '<div style="margin-top:8px;font-size:.85rem;color:var(--muted)">صورة مع السؤال (اختياري)</div>' +
-      '<input class="qi" type="file" accept="image/png,image/jpeg,image/webp" style="width:100%;font:inherit;margin-top:4px">' +
-      '</div>';
-  }
-
-  function exRender() {
-    var host = document.getElementById('ex');
-    if (!host) return;
-    if (host.getAttribute('data-built') === '1') { exList(); return; }
-    var gopts = GR.map(function (g) { return '<option value="' + g[0] + '">' + g[1] + '</option>'; }).join('');
-    var now = new Date(); var o1 = new Date(now.getTime() + 3600000); var o2 = new Date(now.getTime() + 7200000);
-    host.innerHTML = '<div class="card" style="margin:10px 0">' +
-      '<div style="font-weight:800;margin-bottom:8px">اعمل امتحان جديد</div>' +
-      '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">الصف</label>' +
-      '<select id="exg" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">' + gopts + '</select>' +
-      '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">عنوان الامتحان</label>' +
-      '<input id="ext" type="text" placeholder="مثال: امتحان الدرس الثاني — الوحدة الثالثة" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">' +
-      '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">يفتح الساعة (توقيت القاهرة)</label>' +
-      '<input id="exo" type="datetime-local" value="' + dtLocal(o1) + '" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">' +
-      '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">يقفل الساعة (توقيت القاهرة)</label>' +
-      '<input id="exc" type="datetime-local" value="' + dtLocal(o2) + '" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">' +
-      '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">تعليمات فوق الأسئلة (اختياري)</label>' +
-      '<input id="exi" type="text" placeholder="مثال: اختر الإجابة الصحيحة من بين البدائل التالية" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">' +
-      '</div>' +
-      '<div id="exq"></div>' +
-      '<button class="btn" id="exadd" type="button" style="width:100%;margin-top:6px">+ أضف سؤال</button>' +
-      '<button class="btn btn-gold" id="expub" type="button" style="width:100%;margin-top:12px">انشر الامتحان</button>' +
-      '<p id="exmsg" style="margin-top:10px;font-weight:800;line-height:1.8"></p>' +
-      '<div id="exlist"></div>';
-    host.setAttribute('data-built', '1');
-    function addQ() {
-      var box = document.getElementById('exq');
-      var d = document.createElement('div');
-      d.innerHTML = qRowHtml(box.children.length);
-      var card = d.firstChild;
-      card.querySelector('.qdel').onclick = function () {
-        card.parentNode.removeChild(card);
-        [].forEach.call(box.querySelectorAll('.qcard'), function (c, i) { c.querySelector('.qn').textContent = 'سؤال ' + (i + 1); });
-      };
-      box.appendChild(card);
-    }
-    document.getElementById('exadd').onclick = addQ;
-    document.getElementById('expub').onclick = exPub;
-    addQ();
-    exList();
-  }
-
-  function exSay(t, ok) { var m = document.getElementById('exmsg'); if (!m) return; m.style.color = ok ? '#5ee39a' : '#ff8a8a'; m.textContent = t; }
-
-  async function upImg(file, k) {
-    var ext = (file.name.split('.').pop() || 'png').toLowerCase();
-    if (['png', 'jpg', 'jpeg', 'webp'].indexOf(ext) < 0) ext = 'png';
-    var name = 'q' + Date.now() + '-' + Math.random().toString(36).slice(2, 7) + '.' + ext;
-    var r = await fetch(URL_ + '/storage/v1/object/examimg/' + name, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'x-admin-code': ACODE, 'Content-Type': file.type || 'image/png', 'x-upsert': 'true' }, body: file });
-    if (!r.ok) throw new Error('img');
-    return URL_ + '/storage/v1/object/public/examimg/' + name;
-  }
-
-  async function exPub() {
-    var page = document.getElementById('exg').value;
-    var title = document.getElementById('extitle') ? document.getElementById('extitle').value : document.getElementById('ext').value;
-    var opens = document.getElementById('exo').value, closes = document.getElementById('exc').value;
-    var instr = document.getElementById('exi').value.trim();
-    title = (title || '').trim();
-    if (!title) { exSay('اكتب عنوان الامتحان.', false); return; }
-    var o = cairoToUtc(opens), c = cairoToUtc(closes);
-    if (!o || !c) { exSay('حدد وقت الفتح ووقت القفل.', false); return; }
-    if (new Date(c) <= new Date(o)) { exSay('وقت القفل لازم يكون بعد وقت الفتح.', false); return; }
-    var cards = [].slice.call(document.querySelectorAll('#exq .qcard'));
-    if (!cards.length) { exSay('ضيف سؤال واحد على الأقل.', false); return; }
-    var qs = [], files = [];
-    for (var i = 0; i < cards.length; i++) {
-      var t = cards[i].querySelector('.qt').value.trim();
-      var os = [].slice.call(cards[i].querySelectorAll('.qo')).map(function (x) { return x.value.trim(); });
-      var s = parseInt(cards[i].querySelector('.qs').value, 10);
-      if (!t) { exSay('السؤال رقم ' + (i + 1) + ' فاضي.', false); return; }
-      if (os.some(function (x) { return !x; })) { exSay('السؤال رقم ' + (i + 1) + ': اكتب الاختيارات الأربعة.', false); return; }
-      var q = { t: 'mc', n: i + 1, q: t, o: os, s: s, d: String(i + 1) };
-      if (instr) q.g = instr;
-      var f = cards[i].querySelector('.qi').files[0];
-      if (f) { qs.push(q); files.push(f); } else { qs.push(q); files.push(null); }
-    }
-    var btn = document.getElementById('expub'); btn.disabled = true; exSay('جارٍ النشر...', true);
-    try {
-      for (var j = 0; j < qs.length; j++) {
-        if (files[j]) { qs[j].img = await upImg(files[j], j); }
-      }
-      var d = await post('admin_create_exam', { p_code: ACODE, p_page: page, p_title: title, p_opens: o, p_closes: c, p_questions: qs });
-      if (d && d.ok) {
-        exSay('اتنشر ✓ الامتحان ظهر في صفحة ' + (GL[page] || page) + ' ومعاه ' + d.nq + ' سؤال.', true);
-        document.getElementById('exq').innerHTML = '';
-        document.getElementById('ext').value = '';
-        var a = document.createElement('div'); a.innerHTML = qRowHtml(0);
-        document.getElementById('exq').appendChild(a.firstChild);
-        exList();
-      } else {
-        exSay('مش اتنشر (' + ((d && d.error) || 'خطأ') + ')، جرب تاني.', false);
-      }
-    } catch (e) { exSay('حصلت مشكلة أثناء النشر، جرب تاني.', false); }
-    btn.disabled = false;
-  }
-
-  function exList() {
-    var box = document.getElementById('exlist'); if (!box) return;
-    post('admin_exams', { p_code: ACODE }).then(function (d) {
-      if (!d || !d.ok) { box.innerHTML = ''; return; }
-      var xs = d.exams || [];
-      if (!xs.length) { box.innerHTML = '<p style="color:var(--muted);font-size:.85rem">مفيش امتحانات مضافة من هنا لسه.</p>'; return; }
-      var h = '<div style="font-weight:800;margin:14px 0 6px">الامتحانات المضافة (' + xs.length + ')</div>';
-      xs.forEach(function (x) {
-        h += '<div class="card" style="margin:8px 0;padding:10px">' +
-          '<div style="font-weight:700">' + esc2(x.title) + '</div>' +
-          '<div style="color:var(--muted);font-size:.8rem;margin-top:4px">' + (GL[x.grade_page] || x.grade_page) + ' — ' + x.nq + ' سؤال — محاولات: ' + x.attempts + '</div>' +
-          '<div style="color:var(--muted);font-size:.8rem;margin-top:2px">من ' + cairoShow(x.opens_at) + ' إلى ' + cairoShow(x.closes_at) + '</div>' +
-          '<div style="margin-top:6px"><button class="btn-s" data-xdel="' + esc2(x.id) + '" data-n="' + x.attempts + '">حذف</button></div></div>';
-      });
-      box.innerHTML = h;
-      [].forEach.call(box.querySelectorAll('button[data-xdel]'), function (b) {
-        b.onclick = function () { exDel(b.getAttribute('data-xdel'), b.getAttribute('data-n')); };
-      });
-    }).catch(function () {});
-  }
-
-  function exDel(id, n) {
-    if (parseInt(n, 10) > 0) { exSay('الامتحان ده فيه ' + n + ' محاولة مسجلة، مش هينفع يتمسح.', false); return; }
-    if (!confirm('تحذف الامتحان ده نهائي؟')) return;
-    post('admin_del_exam', { p_code: ACODE, p_id: id }).then(function (d) {
-      if (d && d.ok) { exSay('اتمسح ✓', true); exList(); }
-      else if (d && d.error === 'has_attempts') { exSay('الامتحان ده فيه ' + d.n + ' محاولة مسجلة، مش هينفع يتمسح.', false); }
-      else { exSay('مش اتمسح، جرب تاني.', false); }
-    }).catch(function () { exSay('مشكلة في الاتصال.', false); });
-  }
-
-  var fb = document.getElementById('fbtn');
-  if (fb && !document.getElementById('ebtn')) {
-    var b = document.createElement('button');
-    b.id = 'ebtn'; b.type = 'button'; b.textContent = 'اعمل امتحان';
-    b.className = fb.className; b.style.cssText = fb.style.cssText; b.style.display='';
-    b.onclick = function () { showPanel('ex'); };
-    fb.parentNode.insertBefore(b, fb.nextSibling);
-  }
-  var fl = document.getElementById('fl');
-  var host = document.createElement('div');
-  host.id = 'ex'; host.style.display = 'none';
-  if (fl && fl.parentNode) fl.parentNode.insertBefore(host, fl.nextSibling);
-  else document.body.appendChild(host);
-})();
-
-</script>
-<script>
-// ===== VIP: فيديوهات يوتيوب =====
-(function () {
-  if (!window.showPanel || !document.getElementById('ebtn')) return;
-  var orig = window.showPanel;
-  window.showPanel = function (w) {
-    orig(w);
-    var e = document.getElementById('vd'); if (e) e.style.display = (w === 'vd' ? 'block' : 'none');
-    var b = document.getElementById('vdbtn'); if (b) b.textContent = (w === 'vd' ? 'رجوع للنتايج' : 'فيديوهات');
-    if (w === 'vd') vdRender();
-  };
-  var GR = [['p4', 'رابع ابتدائي'], ['p5', 'خامس ابتدائي'], ['p6', 'السادس الابتدائي'], ['m1', 'أولى إعدادي'], ['m2', 'تانية إعدادي'], ['m3g', 'تالتة إعدادي — بنات'], ['m3b', 'تالتة إعدادي — أولاد']];
-  var GL = {}; GR.forEach(function (g) { GL[g[0]] = g[1]; });
-  function esc2(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  function vdSay(t, ok) { var m = document.getElementById('vdmsg'); if (!m) return; m.style.color = ok ? '#5ee39a' : '#ff8a8a'; m.textContent = t; }
-
-  function vdRender() {
-    var host = document.getElementById('vd');
-    if (!host) return;
-    if (host.getAttribute('data-built') !== '1') {
-      var gopts = GR.map(function (g) { return '<option value="' + g[0] + '">' + g[1] + '</option>'; }).join('');
-      host.innerHTML = '<div class="card" style="margin:10px 0">' +
-        '<div style="font-weight:800;margin-bottom:8px">أضف فيديو شرح</div>' +
-        '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">الصف</label>' +
-        '<select id="vdg" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">' + gopts + '</select>' +
-        '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">عنوان الفيديو</label>' +
-        '<input id="vdt" type="text" placeholder="مثال: شرح الدرس الثاني — الوحدة الثالثة" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">' +
-        '<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">لينك يوتيوب (غير مدرج)</label>' +
-        '<input id="vdu" type="text" dir="ltr" placeholder="https://youtu.be/..." style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit">' +
-        '<button class="btn btn-gold" id="vdadd" type="button" style="margin-top:12px;width:100%">أضف الفيديو</button>' +
-        '<p id="vdmsg" style="margin-top:10px;font-weight:800;line-height:1.8"></p>' +
-        '</div><div id="vdlist"></div>';
-      host.setAttribute('data-built', '1');
-      document.getElementById('vdadd').onclick = vdAdd;
-    }
-    vdList();
-  }
-
-  async function vdAdd() {
-    var g = document.getElementById('vdg').value;
-    var t = document.getElementById('vdt').value.trim();
-    var u = document.getElementById('vdu').value.trim();
-    if (!t) { vdSay('اكتب عنوان الفيديو.', false); return; }
-    if (!u) { vdSay('الصق لينك يوتيوب.', false); return; }
-    var b = document.getElementById('vdadd'); b.disabled = true; vdSay('جارٍ الإضافة...', true);
-    try {
-      var d = await post('admin_add_video', { p_code: ACODE, p_grade: g, p_title: t, p_url: u });
-      if (d && d.ok) {
-        vdSay('اتضاف ✓ الفيديو هيظهر في شرح الدروس لصف ' + (GL[g] || g) + '.', true);
-        document.getElementById('vdt').value = ''; document.getElementById('vdu').value = '';
-        vdList();
-      } else if (d && d.error === 'bad_link') {
-        vdSay('اللينك مش لينك يوتيوب صح. جرب تلزق لينك الفيديو نفسه من المتصفح.', false);
-      } else { vdSay('مش اتضاف، جرب تاني.', false); }
-    } catch (e) { vdSay('مشكلة في الاتصال.', false); }
-    b.disabled = false;
-  }
-
-  function vdList() {
-    var box = document.getElementById('vdlist'); if (!box) return;
-    post('admin_videos', { p_code: ACODE }).then(function (d) {
-      if (!d || !d.ok) { box.innerHTML = ''; return; }
-      var xs = d.videos || [];
-      if (!xs.length) { box.innerHTML = '<p style="color:var(--muted);font-size:.85rem">مفيش فيديوهات مضافة لسه.</p>'; return; }
-      var h = '<div style="font-weight:800;margin:14px 0 6px">الفيديوهات المضافة (' + xs.length + ')</div>';
-      xs.forEach(function (v) {
-        h += '<div class="card" style="margin:8px 0;padding:10px">' +
-          '<div style="font-weight:700">' + esc2(v.title) + '</div>' +
-          '<div style="color:var(--muted);font-size:.8rem;margin-top:4px">' + (GL[v.grade_id] || v.grade_id) + '</div>' +
-          '<div style="margin-top:6px"><a class="btn-s" href="https://www.youtube.com/watch?v=' + esc2(v.yt_id) + '" target="_blank" rel="noopener" style="text-decoration:none">فتح</a>' +
-          '<button class="btn-s" data-vdel="' + v.id + '">حذف</button></div></div>';
-      });
-      box.innerHTML = h;
-      [].forEach.call(box.querySelectorAll('button[data-vdel]'), function (b) {
-        b.onclick = function () {
-          if (!confirm('تحذف الفيديو ده؟')) return;
-          post('admin_del_video', { p_code: ACODE, p_id: parseInt(b.getAttribute('data-vdel'), 10) }).then(function (r) {
-            if (r && r.ok) { vdSay('اتمسح ✓', true); vdList(); } else { vdSay('مش اتمسح، جرب تاني.', false); }
-          }).catch(function () { vdSay('مشكلة في الاتصال.', false); });
-        };
-      });
-    }).catch(function () {});
-  }
-
-  var eb = document.getElementById('ebtn');
-  if (eb && !document.getElementById('vdbtn')) {
-    var b = document.createElement('button');
-    b.id = 'vdbtn'; b.type = 'button'; b.textContent = 'فيديوهات';
-    b.className = eb.className; b.style.cssText = eb.style.cssText; b.style.display='';
-    b.onclick = function () { showPanel('vd'); };
-    eb.parentNode.insertBefore(b, eb.nextSibling);
-  }
-  var ex = document.getElementById('ex');
-  var host = document.createElement('div');
-  host.id = 'vd'; host.style.display = 'none';
-  if (ex && ex.parentNode) ex.parentNode.insertBefore(host, ex.nextSibling);
-  else document.body.appendChild(host);
-})();
-
+function sView(){
+  showPanel('sb');
+  $('sb').innerHTML='<div class="card" style="padding:18px">'
+   +'<h2 style="color:#fff;font-size:1.05rem;margin:0 0 10px">تعديل درجة طالب</h2>'
+   +'<div class="field"><select id="sex" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff"></select></div>'
+   +'<div class="field" style="margin-top:8px"><input id="sq" type="text" placeholder="اسم الطالب أو كوده" autocomplete="off"></div>'
+   +'<button class="btn btn-gold" id="sfind" style="margin-top:8px">بحث</button>'
+   +'<div id="sres" style="margin-top:14px"></div></div>'
+   +'<div class="card" style="padding:18px;margin-top:14px"><h2 style="color:#fff;font-size:1.05rem;margin:0 0 10px">آخر التعديلات</h2><div id="slog"></div></div>';
+  post('admin_exams_list',{p_code:ACODE}).then(function(d){
+    if(d&&d.ok&&$('sex')){$('sex').innerHTML='<option value="">كل الامتحانات</option>'+d.rows.map(function(e){return '<option value="'+esc(e.id)+'">'+esc(e.title)+' — '+esc(e.grade||'')+'</option>';}).join('');}
+  });
+  if($('sfind'))$('sfind').onclick=sFind;
+  if($('sq'))$('sq').addEventListener('keydown',function(e){if(e.key==='Enter')sFind();});
+  sLog();
+}
+function sFind(){
+  var q=$('sq').value.trim(), ex=$('sex').value;
+  $('sres').innerHTML='<p style="color:#bbb">جارٍ البحث...</p>';
+  post('admin_find_attempts',{p_code:ACODE,p_exam:ex,p_q:q}).then(function(d){
+    if(!d||!d.ok){$('sres').innerHTML='<p style="color:#ff8a8a">مشكلة في الكود</p>';return;}
+    if(!d.rows||!d.rows.length){$('sres').innerHTML='<p style="color:#bbb">مفيش نتايج</p>';return;}
+    var h='<table style="width:100%;border-collapse:collapse;font-size:.9rem"><tr style="color:#bbb"><th style="padding:6px">الاسم</th><th style="padding:6px">الامتحان</th><th style="padding:6px">الحالية</th><th style="padding:6px">الجديدة</th><th></th></tr>';
+    d.rows.forEach(function(r,i){
+      h+='<tr style="border-top:1px solid rgba(255,255,255,.12)"><td style="padding:6px">'+esc(r.name)+'</td>'
+       +'<td style="padding:6px;font-size:.72rem">'+esc(r.exam)+'</td>'
+       +'<td style="padding:6px;text-align:center">'+esc(r.score==null?'—':r.score)+'</td>'
+       +'<td style="padding:6px"><input id="sv'+i+'" type="number" step="0.5" min="0" value="'+(r.score==null?'':r.score)+'" style="width:64px;padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff"></td>'
+       +'<td style="padding:6px"><button class="btn btn-gold" data-a="'+r.id+'" data-i="'+i+'" style="padding:6px 10px;font-size:.78rem">حفظ</button></td></tr>';
+    });
+    $('sres').innerHTML=h+'</table>';
+    Array.prototype.forEach.call($('sres').querySelectorAll('button[data-a]'),function(btn){
+      btn.onclick=function(){sSave(btn.getAttribute('data-a'), $('sv'+btn.getAttribute('data-i')).value);};
+    });
+  });
+}
+function sSave(id,v){
+  var n=parseFloat(v);
+  if(isNaN(n)){alert('اكتب درجة صحيحة');return;}
+  post('admin_set_score',{p_code:ACODE,p_attempt:Number(id),p_score:n}).then(function(d){
+    if(d&&d.ok){alert('تم تعديل درجة '+d.name+': من '+d.old+' إلى '+d.new);sFind();sLog();}
+    else alert('حصلت مشكلة، حاول تاني');
+  });
+}
+function sLog(){
+  post('admin_grade_edits',{p_code:ACODE}).then(function(d){
+    if(!d||!d.ok||!$('slog')){$('slog')&&($('slog').innerHTML='');return;}
+    if(!d.rows.length){$('slog').innerHTML='<p style="color:#bbb">مفيش تعديلات لسه</p>';return;}
+    var h='<table style="width:100%;border-collapse:collapse;font-size:.82rem"><tr style="color:#bbb"><th style="padding:5px">الاسم</th><th style="padding:5px">الامتحان</th><th style="padding:5px">قبل</th><th style="padding:5px">بعد</th><th style="padding:5px">الوقت</th></tr>';
+    d.rows.forEach(function(r){
+      h+='<tr style="border-top:1px solid rgba(255,255,255,.12)"><td style="padding:5px">'+esc(r.name)+'</td>'
+       +'<td style="padding:5px;font-size:.7rem">'+esc(r.exam)+'</td>'
+       +'<td style="padding:5px;text-align:center">'+esc(r.old)+'</td>'
+       +'<td style="padding:5px;text-align:center;color:#d9b45b">'+esc(r.new)+'</td>'
+       +'<td style="padding:5px;font-size:.72rem">'+fmtT(r.at)+'</td></tr>';
+    });
+    $('slog').innerHTML=h+'</table>';
+  });
+}
+if($('sbtn'))$('sbtn').onclick=function(){ if($('sb').style.display==='none'){sView();} else {showPanel('res');} };
 </script>
 </body>
 </html>
