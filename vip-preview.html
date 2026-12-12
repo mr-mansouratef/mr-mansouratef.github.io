@@ -92,6 +92,14 @@
 #ar .ar-csv{background:rgba(217,180,91,.14);border:1px solid rgba(217,180,91,.5);color:var(--gold);border-radius:10px;padding:7px 14px;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
 #ar .ar-empty{color:var(--muted);text-align:center;padding:22px 0;font-size:.88rem}
 </style>
+<style>
+#vbtns .vb-grp{margin-bottom:14px}
+#vbtns .vb-grp:last-child{margin-bottom:0}
+#vbtns .vb-h{color:var(--muted);font-size:.74rem;font-weight:800;letter-spacing:.3px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+#vbtns .vb-h:before{content:"";width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,#d9b45b,rgba(157,107,255,.85))}
+#vbtns .vb-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#vbtns .vb-row .btn{width:100%;box-sizing:border-box;margin:0;padding:11px 8px;font-size:.86rem;text-align:center}
+</style>
 </head>
 <body>
 <div class="geo-bg"></div>
@@ -130,18 +138,33 @@
     <div class="card" style="max-width:720px;margin:0 auto 24px;">
       <div class="field"><input id="q" type="text" placeholder="ابحث باسم الطالب" autocomplete="off"></div>
       <p id="info" style="margin-top:12px;color:var(--muted)"></p>
-      <div id="vbtns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-        <button class="btn" id="out_">خروج</button>
-        <button class="btn btn-gold" id="admbtn" style="display:none;">إدارة الامتحانات</button>
-        <button class="btn btn-gold" id="qbtn" style="display:none;">معاينة الامتحانات</button>
-        <button class="btn btn-gold" id="gbtn" style="display:none;">غائب</button>
-        <button class="btn btn-gold" id="bbtn" style="display:none;">السبورة</button>
-        <button class="btn btn-gold" id="mbtn" style="display:none;">طريقة الدخول</button>
-        <button class="btn btn-gold" id="fbtn" style="display:none;">رفع ملف</button>
-        <button class="btn btn-gold" id="sbtn" style="display:none;">تعديل درجة</button>
-        <button class="btn btn-gold" id="qebtn" style="display:none;">تعديل الأسئلة</button>
-        <button class="btn btn-gold" id="stbtn" style="display:none;">إضافة طالب</button>
-        <button class="btn btn-gold" id="arbtn" style="display:none;">الأرشيف</button>
+      <div id="vbtns" style="margin-top:16px;">
+        <div class="vb-grp">
+          <div class="vb-h">الامتحانات</div>
+          <div class="vb-row">
+            <button class="btn btn-gold" id="admbtn" style="display:none;">إدارة الامتحانات</button>
+            <button class="btn btn-gold" id="qbtn" style="display:none;">معاينة الامتحانات</button>
+            <button class="btn btn-gold" id="sbtn" style="display:none;">تعديل درجة</button>
+            <button class="btn btn-gold" id="qebtn" style="display:none;">تعديل الأسئلة</button>
+          </div>
+        </div>
+        <div class="vb-grp">
+          <div class="vb-h">الطلبة</div>
+          <div class="vb-row">
+            <button class="btn btn-gold" id="stbtn" style="display:none;">إضافة طالب</button>
+            <button class="btn btn-gold" id="arbtn" style="display:none;">الأرشيف</button>
+            <button class="btn btn-gold" id="gbtn" style="display:none;">غائب</button>
+            <button class="btn btn-gold" id="fbtn" style="display:none;">رفع ملف</button>
+          </div>
+        </div>
+        <div class="vb-grp">
+          <div class="vb-h">أدوات</div>
+          <div class="vb-row">
+            <button class="btn btn-gold" id="bbtn" style="display:none;">السبورة</button>
+            <button class="btn btn-gold" id="mbtn" style="display:none;">طريقة الدخول</button>
+            <button class="btn" id="out_">خروج</button>
+          </div>
+        </div>
       </div>
     </div>
     <div id="res" style="max-width:720px;margin:0 auto;"></div>
