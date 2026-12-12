@@ -67,6 +67,40 @@
 #st .st-out b{display:block;font-size:1.9rem;letter-spacing:3px;color:var(--gold);font-weight:900;direction:ltr;margin:6px 0}
 #st .st-err{background:rgba(255,120,120,.1);border:1px solid rgba(255,120,120,.4);color:#ffb3b3;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:.85rem}
 </style>
+<style>
+#ar .ar-tabs{display:flex;gap:8px;margin:0 0 14px}
+#ar .ar-tab{flex:1;padding:11px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);color:#cbb8e6;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+#ar .ar-tab.on{background:linear-gradient(160deg,rgba(217,180,91,.22),rgba(217,180,91,.06));border-color:rgba(217,180,91,.65);color:var(--gold)}
+#ar .ar-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+#ar .ar-bar select,#ar .ar-bar input{flex:1 1 180px;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3);color:#fff;font-family:inherit;font-size:.9rem}
+#ar .ar-bar select{direction:ltr;text-align:right}
+#ar .ar-sect{margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#ar .ar-sect h3{color:var(--gold);font-size:.95rem;margin:0;font-weight:800}
+#ar .ar-sect span{color:var(--muted);font-size:.78rem}
+#ar .ar-top{background:linear-gradient(160deg,rgba(217,180,91,.12),rgba(157,107,255,.06));border:1px solid rgba(217,180,91,.4);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+#ar .ar-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.09)}
+#ar .ar-row:first-child{border-top:0}
+#ar .ar-med{width:34px;flex:none;text-align:center;font-size:1.05rem;font-weight:900;color:var(--muted)}
+#ar .ar-row.g1 .ar-med{color:#ffd76a}
+#ar .ar-nm{flex:1;color:#fff;font-size:.92rem;font-weight:700}
+#ar .ar-sc{color:var(--gold);font-weight:900;font-size:.9rem;direction:ltr}
+#ar .ar-pc{color:var(--muted);font-size:.76rem;direction:ltr;min-width:44px;text-align:left}
+#ar table.ar-tb{width:100%;border-collapse:collapse;font-size:.8rem}
+#ar table.ar-tb th{color:var(--muted);font-weight:700;padding:7px 6px;text-align:right;white-space:nowrap}
+#ar table.ar-tb td{padding:7px 6px;border-top:1px solid rgba(255,255,255,.09);color:#fff}
+#ar table.ar-tb tr.open td{color:#cbb8e6}
+#ar .ar-csv{background:rgba(217,180,91,.14);border:1px solid rgba(217,180,91,.5);color:var(--gold);border-radius:10px;padding:7px 14px;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+#ar .ar-empty{color:var(--muted);text-align:center;padding:22px 0;font-size:.88rem}
+</style>
+<style>
+#vbtns .vb-grp{margin-bottom:14px}
+#vbtns .vb-grp:last-child{margin-bottom:0}
+#vbtns .vb-h{color:var(--muted);font-size:.74rem;font-weight:800;letter-spacing:.3px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+#vbtns .vb-h:before{content:"";width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,#d9b45b,rgba(157,107,255,.85))}
+#vbtns .vb-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#vbtns .vb-row .btn{width:100%;box-sizing:border-box;margin:0;padding:11px 8px;font-size:.86rem;text-align:center}
+#vbtns .vb-row #out_{grid-column:1/-1}
+</style>
 </head>
 <body>
 <div class="geo-bg"></div>
@@ -105,17 +139,33 @@
     <div class="card" style="max-width:720px;margin:0 auto 24px;">
       <div class="field"><input id="q" type="text" placeholder="ابحث باسم الطالب" autocomplete="off"></div>
       <p id="info" style="margin-top:12px;color:var(--muted)"></p>
-      <div id="vbtns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-        <button class="btn" id="out_">خروج</button>
-        <button class="btn btn-gold" id="admbtn" style="display:none;">إدارة الامتحانات</button>
-        <button class="btn btn-gold" id="qbtn" style="display:none;">معاينة الامتحانات</button>
-        <button class="btn btn-gold" id="gbtn" style="display:none;">غائب</button>
-        <button class="btn btn-gold" id="bbtn" style="display:none;">السبورة</button>
-        <button class="btn btn-gold" id="mbtn" style="display:none;">طريقة الدخول</button>
-        <button class="btn btn-gold" id="fbtn" style="display:none;">رفع ملف</button>
-        <button class="btn btn-gold" id="sbtn" style="display:none;">تعديل درجة</button>
-        <button class="btn btn-gold" id="qebtn" style="display:none;">تعديل الأسئلة</button>
-        <button class="btn btn-gold" id="stbtn" style="display:none;">إضافة طالب</button>
+      <div id="vbtns" style="margin-top:16px;">
+        <div class="vb-grp">
+          <div class="vb-h">الامتحانات</div>
+          <div class="vb-row">
+            <button class="btn btn-gold" id="admbtn" style="display:none;">إدارة الامتحانات</button>
+            <button class="btn btn-gold" id="qbtn" style="display:none;">معاينة الامتحانات</button>
+            <button class="btn btn-gold" id="sbtn" style="display:none;">تعديل درجة</button>
+            <button class="btn btn-gold" id="qebtn" style="display:none;">تعديل الأسئلة</button>
+          </div>
+        </div>
+        <div class="vb-grp">
+          <div class="vb-h">الطلبة</div>
+          <div class="vb-row">
+            <button class="btn btn-gold" id="stbtn" style="display:none;">إضافة طالب</button>
+            <button class="btn btn-gold" id="arbtn" style="display:none;">الأرشيف</button>
+            <button class="btn btn-gold" id="gbtn" style="display:none;">غائب</button>
+            <button class="btn btn-gold" id="fbtn" style="display:none;">رفع ملف</button>
+          </div>
+        </div>
+        <div class="vb-grp">
+          <div class="vb-h">أدوات</div>
+          <div class="vb-row">
+            <button class="btn btn-gold" id="bbtn" style="display:none;">السبورة</button>
+            <button class="btn btn-gold" id="mbtn" style="display:none;">طريقة الدخول</button>
+            <button class="btn" id="out_">خروج</button>
+          </div>
+        </div>
       </div>
     </div>
     <div id="res" style="max-width:720px;margin:0 auto;"></div>
@@ -128,6 +178,7 @@
     <div id="sb" style="display:none;max-width:720px;margin:0 auto;"></div>
     <div id="qe" style="display:none;max-width:720px;margin:0 auto;"></div>
     <div id="st" style="display:none;max-width:720px;margin:0 auto;"></div>
+    <div id="ar" style="display:none;max-width:720px;margin:0 auto;"></div>
   </div>
 </main>
 
@@ -254,11 +305,11 @@ function enter(c,first){
   post('admin_exams',{p_code:c}).then(function(d){
     if(d&&d.ok){
       ADMIN=true;ACODE=c;try{sessionStorage.setItem(SK,c);}catch(e){}
-      $('admbtn').style.display='inline-block';$('qbtn').style.display='inline-block';$('gbtn').style.display='inline-block';$('bbtn').style.display='inline-block';if($('mbtn'))$('mbtn').style.display='inline-block';if($('fbtn'))$('fbtn').style.display='inline-block';if($('sbtn'))$('sbtn').style.display='inline-block';if($('qebtn'))$('qebtn').style.display='inline-block';if($('stbtn'))$('stbtn').style.display='inline-block';
+      $('admbtn').style.display='inline-block';$('qbtn').style.display='inline-block';$('gbtn').style.display='inline-block';$('bbtn').style.display='inline-block';if($('mbtn'))$('mbtn').style.display='inline-block';if($('fbtn'))$('fbtn').style.display='inline-block';if($('sbtn'))$('sbtn').style.display='inline-block';if($('qebtn'))$('qebtn').style.display='inline-block';if($('stbtn'))$('stbtn').style.display='inline-block';if($('arbtn'))$('arbtn').style.display='inline-block';
       $('adm').style.display='none';$('pv').style.display='none';$('res').style.display='';
       load(c,'',first);
     }else{
-      ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';if($('fbtn'))$('fbtn').style.display='none';if($('sbtn'))$('sbtn').style.display='none';if($('sb'))$('sb').style.display='none';if($('qebtn'))$('qebtn').style.display='none';if($('qe'))$('qe').style.display='none';if($('stbtn'))$('stbtn').style.display='none';if($('st'))$('st').style.display='none';if($('fl'))$('fl').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';
+      ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';if($('fbtn'))$('fbtn').style.display='none';if($('sbtn'))$('sbtn').style.display='none';if($('sb'))$('sb').style.display='none';if($('qebtn'))$('qebtn').style.display='none';if($('qe'))$('qe').style.display='none';if($('stbtn'))$('stbtn').style.display='none';if($('st'))$('st').style.display='none';if($('arbtn'))$('arbtn').style.display='none';if($('ar'))$('ar').style.display='none';if($('fl'))$('fl').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';
       load(c,'',first);
     }
   }).catch(function(){load(c,'',first);});
@@ -266,7 +317,7 @@ function enter(c,first){
 $('go').onclick=function(){var c=$('code').value.trim();if(!c){$('msg').textContent='اكتب الكود';return;}enter(c,true);};
 $('code').addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click();});
 $('q').addEventListener('input',function(){clearTimeout(_t);_t=setTimeout(function(){var c=null;try{c=sessionStorage.getItem(SK);}catch(e){}if(c)load(c,$('q').value.trim(),false);},350);});
-$('out_').onclick=function(){ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';if($('fbtn'))$('fbtn').style.display='none';if($('sbtn'))$('sbtn').style.display='none';if($('sb'))$('sb').style.display='none';if($('qebtn'))$('qebtn').style.display='none';if($('qe'))$('qe').style.display='none';if($('stbtn'))$('stbtn').style.display='none';if($('st'))$('st').style.display='none';if($('fl'))$('fl').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';lock();};
+$('out_').onclick=function(){ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';if($('fbtn'))$('fbtn').style.display='none';if($('sbtn'))$('sbtn').style.display='none';if($('sb'))$('sb').style.display='none';if($('qebtn'))$('qebtn').style.display='none';if($('qe'))$('qe').style.display='none';if($('stbtn'))$('stbtn').style.display='none';if($('st'))$('st').style.display='none';if($('arbtn'))$('arbtn').style.display='none';if($('ar'))$('ar').style.display='none';if($('fl'))$('fl').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';lock();};
 $('admbtn').onclick=function(){
   if($('adm').style.display==='none'){admView();$('admbtn').textContent='رجوع للنتايج';$('qbtn').textContent='معاينة الامتحانات';}
   else{showPanel('res');}
@@ -498,6 +549,7 @@ function showPanel(which){
   if($('sb'))$('sb').style.display = which === 'sb' ? 'block' : 'none';
   if($('qe'))$('qe').style.display = which === 'qe' ? 'block' : 'none';
   if($('st'))$('st').style.display = which === 'st' ? 'block' : 'none';
+  if($('ar'))$('ar').style.display = which === 'ar' ? 'block' : 'none';
   if($('fl'))$('fl').style.display = which === 'fl' ? 'block' : 'none';
   if($('fbtn'))$('fbtn').textContent = which === 'fl' ? 'رجوع للنتائج' : 'رفع ملف';
   if($('mbtn'))$('mbtn').textContent = which === 'md' ? 'رجوع للنتايج' : 'طريقة الدخول';
@@ -852,6 +904,143 @@ function stAdd(){
   });
 }
 if($('stbtn'))$('stbtn').onclick=function(){ if($('st').style.display==='none'){stView();} else {showPanel('res');} };
+
+/* ===== الأرشيف ===== */
+var ARG='',AREX='',ARTAB='top',ARROWS=[],AREXS=[],ARQ='';
+function arView(){
+  showPanel('ar');
+  $('ar').innerHTML='<div class="card" style="padding:18px">'
+   +'<h2 style="color:#fff;font-size:1.05rem;margin:0 0 12px">الأرشيف</h2>'
+   +'<div class="ar-tabs"><button class="ar-tab on" id="art1">أرشيف الأوائل</button>'
+   +'<button class="ar-tab" id="art2">الأرشيف العام</button></div>'
+   +'<div class="ar-bar"><select id="arg"><option value="all">كل الصفوف</option></select>'
+   +'<select id="arex"><option value="">كل الامتحانات</option></select>'
+   +'<input id="arq" type="text" placeholder="ابحث باسم الطالب" style="display:none"></div>'
+   +'<div id="arout"><p class="ar-empty">جارٍ التحميل...</p></div></div>';
+  $('art1').onclick=function(){arTab('top');};
+  $('art2').onclick=function(){arTab('all');};
+  $('arg').onchange=function(){ARG=($('arg').value==='all'?'':$('arg').value);AREX='';arExams();};
+  $('arex').onchange=function(){AREX=$('arex').value;arLoad();};
+  $('arq').oninput=function(){ARQ=$('arq').value;arRender();};
+  post('admin_grades',{p_code:ACODE}).then(function(d){
+    if(d&&d.ok&&$('arg')){
+      $('arg').innerHTML='<option value="all">كل الصفوف</option>'+d.rows.map(function(g){return '<option value="'+esc(g)+'">'+esc(g)+'</option>';}).join('');
+      $('arg').value='all';ARG='';
+      arExams();
+    }
+  });
+}
+function arTab(t){
+  ARTAB=t;ARQ='';
+  if($('art1'))$('art1').className='ar-tab'+(t==='top'?' on':'');
+  if($('art2'))$('art2').className='ar-tab'+(t==='all'?' on':'');
+  if($('arq')){$('arq').style.display=t==='all'?'':'none';$('arq').value='';}
+  arRender();
+}
+function arExams(){
+  post('admin_archive_exams',{p_code:ACODE,p_grade:(ARG||null)}).then(function(d){
+    AREXS=(d&&d.ok&&d.rows)?d.rows:[];
+    if($('arex')){
+      $('arex').innerHTML='<option value="">كل الامتحانات</option>'+AREXS.map(function(e){
+        return '<option value="'+esc(e.id)+'">'+esc(e.title||e.id)+'</option>';}).join('');
+      $('arex').value=AREX;
+    }
+    arLoad();
+  });
+}
+function arLoad(){
+  if($('arout'))$('arout').innerHTML='<p class="ar-empty">جارٍ التحميل...</p>';
+  post('admin_archive',{p_code:ACODE,p_grade:(ARG||null),p_exam:(AREX||null)}).then(function(d){
+    ARROWS=(d&&d.ok&&d.rows)?d.rows:[];
+    arRender();
+  });
+}
+function arPct(r){
+  var s=(r.score==null?null:+r.score), t=(r.total==null?null:+r.total);
+  if(s===null||!t)return -1;
+  return Math.round(s*1000/t)/10;
+}
+function arRender(){
+  if(!$('arout'))return;
+  var rows=ARROWS.slice();
+  if(ARTAB==='all'&&ARQ.trim()){
+    var q=ARQ.trim();
+    rows=rows.filter(function(r){return (r.name||'').indexOf(q)>-1;});
+  }
+  if(!rows.length){$('arout').innerHTML='<p class="ar-empty">مفيش نتايج في القسم ده لسه</p>';return;}
+  if(ARTAB==='top'){arRenderTop(rows);}else{arRenderAll(rows);}
+}
+function arRenderTop(rows){
+  var groups={},order=[];
+  rows.forEach(function(r){
+    var k=r.exam;
+    if(!groups[k]){groups[k]={title:r.exam_title||r.exam,grade:r.grade,rows:[]};order.push(k);}
+    groups[k].rows.push(r);
+  });
+  var h='',empty=0;
+  order.forEach(function(k){
+    var g=groups[k];
+    var list=g.rows.slice().sort(function(a,b){
+      var pa=arPct(a),pb=arPct(b);
+      if(pb!==pa)return pb-pa;
+      return (a.name||'').localeCompare(b.name||'','ar');
+    });
+    var fin=list.filter(function(r){return arPct(r)>=0;});
+    if(!fin.length||arPct(fin[0])<=0){empty++;return;}
+    h+='<div class="ar-sect"><h3>'+esc(g.title)+'</h3><span>'+esc(g.grade||'')+' · '+fin.length+' طالب</span></div>';
+    h+='<div class="ar-top">';
+    var show=(AREX?fin:fin.slice(0,3));
+    show.forEach(function(r,i){
+      var med=i===0?'🥇':(i===1?'🥈':(i===2?'🥉':(i+1)));
+      h+='<div class="ar-row'+(i<3?' g'+(i+1):'')+'"><div class="ar-med">'+med+'</div>'
+       +'<div class="ar-nm">'+esc(r.name)+'</div>'
+       +'<div class="ar-sc">'+esc(r.score)+' / '+esc(r.total)+'</div>'
+       +'<div class="ar-pc">'+arPct(r)+'%</div></div>';
+    });
+    h+='</div>';
+    if(!AREX&&fin.length>3)h+='<p class="ar-empty" style="padding:4px 0 0;text-align:right;font-size:.78rem">+ '+(fin.length-3)+' طالب في الامتحان ده — اختار الامتحان من فوق تشوف الترتيب كامل</p>';
+  });
+  if(!h){$('arout').innerHTML='<p class="ar-empty">مفيش أوائل متسجلين في القسم ده لسه</p>';return;}
+  if(empty)h+='<p class="ar-empty" style="padding:10px 0 0;font-size:.76rem">وفيه '+empty+' امتحان لسه مفيهوش درجات</p>';
+  h='<div class="ar-sect" style="margin-top:0"><h3>أوائل الطلبة</h3><button class="ar-csv" id="arcsv">تنزيل Excel/CSV</button></div>'+h;
+  $('arout').innerHTML=h;
+  if($('arcsv'))$('arcsv').onclick=function(){arCsv(rows,'top');};
+}
+function arRenderAll(rows){
+  var list=rows.slice().sort(function(a,b){
+    var pa=arPct(a),pb=arPct(b);
+    if(pb!==pa)return pb-pa;
+    return (a.name||'').localeCompare(b.name||'','ar');
+  });
+  var h='<div class="ar-sect" style="margin-top:0"><h3>كل النتايج</h3>'
+   +'<span>'+list.length+' سجل</span><button class="ar-csv" id="arcsv">تنزيل Excel/CSV</button></div>'
+   +'<table class="ar-tb"><tr><th>#</th><th>الطالب</th><th>الامتحان</th><th>الدرجة</th><th>الحالة</th></tr>';
+  list.forEach(function(r,i){
+    var done=r.state==='done';
+    h+='<tr'+(done?'':' class="open"')+'><td>'+(i+1)+'</td><td>'+esc(r.name)+'</td>'
+     +'<td style="font-size:.74rem">'+esc(r.exam_title||r.exam)+'</td>'
+     +'<td style="direction:ltr;text-align:right;color:'+(done?'var(--gold)':'#cbb8e6')+'">'+(r.score==null?'—':esc(r.score)+' / '+esc(r.total))+'</td>'
+     +'<td style="font-size:.75rem">'+(done?'سلّم':'لسه')+'</td></tr>';
+  });
+  h+='</table>';
+  $('arout').innerHTML=h;
+  if($('arcsv'))$('arcsv').onclick=function(){arCsv(list,'all');};
+}
+function arCsv(rows,kind){
+  var head=(kind==='top'?['الطالب','الصف','الامتحان','الدرجة','من','النسبة','الحالة']:['الطالب','الصف','الامتحان','الدرجة','من','النسبة','الحالة','التاريخ']);
+  var lines=[head.join(',')];
+  rows.forEach(function(r){
+    var pc=arPct(r);
+    var c=[r.name,r.grade,r.exam_title||r.exam,(r.score==null?'':r.score),(r.total==null?'':r.total),(pc<0?'':pc+'%'),(r.state==='done'?'سلّم':'لسه')];
+    if(kind!=='top')c.push(r.submitted?fmtT(r.submitted):'');
+    lines.push(c.map(function(x){return '"'+String(x==null?'':x).replace(/"/g,'""')+'"';}).join(','));
+  });
+  var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='archive-'+kind+'-'+new Date().toISOString().slice(0,10)+'.csv';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+if($('arbtn'))$('arbtn').onclick=function(){ if($('ar').style.display==='none'){arView();} else {showPanel('res');} };
 </script>
 </body>
 </html>
