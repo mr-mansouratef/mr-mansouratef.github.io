@@ -72,7 +72,7 @@ function videoList(id) {
 function onlineList(g) {
   var h = '';
   (g.exams || []).forEach(function (e, i) {
-    if (e.online) h += '<li><a class="exam-link" href="#" data-g="' + g.id + '" data-i="' + i + '" data-online="1" data-ex="' + e.ex + '"><span class="exam-ico">📝</span><span>' + e.title + '</span><em>ابدأ الامتحان ←</em></a></li>';
+    if (e.online) h += '<li><button type="button" class="exam-link" data-g="' + g.id + '" data-i="' + i + '" data-online="1" data-ex="' + e.ex + '"><span class="exam-ico">📝</span><span>' + e.title + '</span><em>ابدأ الامتحان ←</em></button></li>';
   });
   return h ? '<ul class="exam-list">' + h + '</ul>' : '';
 }
@@ -190,7 +190,7 @@ function onlyGrade() {
               stageHtml += '<li><a class="pdf-link" href="' + encodeURI(e.f) + '" download="' + e.f + '" target="_blank" rel="noopener"><span class="exam-ico">📄</span><span>' + e.t + '</span><em style="display:inline-block;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#f3dfa2,#d9b45b);color:#2a1650;font-weight:800;font-size:.8em;white-space:nowrap">⬇ تحميل</em></a></li>';
               return;
             }
-            stageHtml += '<li><a class="exam-link" href="#" data-g="' + g.id + '" data-i="' + i + '"' + (e.online ? ' data-online="1" data-ex="' + e.ex + '"' : '') + (e.closed ? ' data-closed="1"' : '') + '><span class="exam-ico">📝</span><span>' + e.title + '</span><em>' + (e.closed ? 'اتقفل (انتهى وقته)' : 'ابدأ الامتحان ←') + '</em></a></li>';
+            stageHtml += '<li><button type="button" class="exam-link" data-g="' + g.id + '" data-i="' + i + '"' + (e.online ? ' data-online="1" data-ex="' + e.ex + '"' : '') + (e.closed ? ' data-closed="1"' : '') + '><span class="exam-ico">📝</span><span>' + e.title + '</span><em>' + (e.closed ? 'اتقفل (انتهى وقته)' : 'ابدأ الامتحان ←') + '</em></button></li>';
           });
           stageHtml += '</ul>' + (kind === 'exams' && PDFS[g.id] ? '<div class="pdf-links" style="display:none"><h5>ملفات PDF (الأسئلة والإجابات)</h5>' + pdfLinks(g.id, 'pdf-link') + '</div>' : '') + '</div>';
         } else {
@@ -248,7 +248,7 @@ function onlyGrade() {
         if (!box) return;
         var g = findGrade(x.grade_page);
         if (!g) return;
-        if (box.querySelector('a.exam-link[data-ex="' + x.id + '"]')) return;
+        if (box.querySelector('.exam-link[data-ex="' + x.id + '"]')) return;
         g.exams = g.exams || [];
         var i = g.exams.length;
         g.exams.push({ title: x.title, url: 'exam.html', online: true, ex: x.id });
@@ -261,7 +261,7 @@ function onlyGrade() {
         }
         var em = x.state === 'open' ? 'مفتوح الآن، ابدأ ←' : (x.state === 'upcoming' ? ('بيفتح ' + (isTomorrow(x.opens_at) ? 'بكرة ' : '') + 'الساعة ' + t(x.opens_at) + ' (لسه مقفول)') : 'اتقفل (انتهى وقته)');
         var li = document.createElement('li');
-        li.innerHTML = '<a class="exam-link" href="#" data-g="' + x.grade_page + '" data-i="' + i + '" data-online="1" data-ex="' + x.id + '" data-state="' + x.state + '"><span class="exam-ico">📝</span><span>' + x.title + '</span><em>' + em + '</em></a>';
+        li.innerHTML = '<button type="button" class="exam-link" data-g="' + x.grade_page + '" data-i="' + i + '" data-online="1" data-ex="' + x.id + '" data-state="' + x.state + '"><span class="exam-ico">📝</span><span>' + x.title + '</span><em>' + em + '</em></button>';
         ul.appendChild(li);
         if (window.__examSplit) window.__examSplit(box);
       });
@@ -297,9 +297,9 @@ function onlyGrade() {
         by[gid].forEach(function (v) {
           var art = document.createElement('article');
           art.className = 'lesson-card';
-          art.innerHTML = '<a class="lesson-thumb" href="#" data-yt="' + esc2(v.yt_id) + '"><img src="https://img.youtube.com/vi/' + esc2(v.yt_id) + '/hqdefault.jpg" alt="' + esc2(v.title) + '" loading="lazy"></a>' +
+          art.innerHTML = '<button type="button" class="lesson-thumb" data-yt="' + esc2(v.yt_id) + '"><img src="https://img.youtube.com/vi/' + esc2(v.yt_id) + '/hqdefault.jpg" alt="' + esc2(v.title) + '" loading="lazy"></button>' +
             '<div class="lesson-body"><span class="lesson-unit">فيديو شرح</span><h5>' + esc2(v.title) + '</h5>' +
-            '<a class="lesson-btn" href="#" data-yt="' + esc2(v.yt_id) + '">▶ اتفرج على الشرح</a></div>';
+            '<button type="button" class="lesson-btn" data-yt="' + esc2(v.yt_id) + '">▶ اتفرج على الشرح</button></div>';
           grid.appendChild(art);
         });
       });
@@ -383,7 +383,7 @@ function askCode(g, exam) {
   };
 }
 document.addEventListener('click', function (ev) {
-  var a = ev.target.closest && ev.target.closest('a.exam-link');
+  var a = ev.target.closest && ev.target.closest('.exam-link');
   if (!a) return;
   ev.preventDefault();
   var g = findGrade(a.getAttribute('data-g')), exam = g.exams[+a.getAttribute('data-i')];
@@ -436,7 +436,7 @@ document.addEventListener('click', function (ev) {
 
 // ===== Online exam status labels (open / opens at / closed) =====
 (function () {
-  var links = document.querySelectorAll('a.exam-link[data-online]');
+  var links = document.querySelectorAll('.exam-link[data-online]');
   if (!links.length || typeof fetch === 'undefined') return;
   var byG = {}, order = [];
   Array.prototype.forEach.call(links, function (a) {
@@ -471,7 +471,7 @@ document.addEventListener('click', function (ev) {
     if (!lis.length) return;
     var fresh = [], old = [];
     lis.forEach(function (li) {
-      var a = li.querySelector('a.exam-link');
+      var a = li.querySelector('.exam-link');
       if (!a) return;
       var st = a.getAttribute('data-state');
       if (st === 'open' || st === 'upcoming') fresh.push(li);
@@ -585,13 +585,16 @@ document.addEventListener('click', function (ev) {
       if (!list.length) return;
       gradesHtml += '<div class="lesson-grade" id="lessons-' + g.id + '"><h4>' + g.name + '</h4><div class="lesson-grid">';
       list.forEach(function (v) {
+        var _ext = /^https?:/i.test(v.url);
+        var _tag = _ext ? 'a' : 'button';
+        var _attr = _ext ? 'href="' + v.url + '"' : 'type="button" data-href="' + v.url + '"';
         gradesHtml += '<article class="lesson-card">' +
-          '<a class="lesson-thumb" href="' + v.url + '"><img src="' + v.img + '" alt="' + v.title + '" loading="lazy"></a>' +
+          '<' + _tag + ' class="lesson-thumb" ' + _attr + '><img src="' + v.img + '" alt="' + v.title + '" loading="lazy"></' + _tag + '>' +
           '<div class="lesson-body">' +
           '<span class="lesson-unit">' + v.unit + '</span>' +
           '<h5>' + v.title + '</h5>' +
           '<p>' + v.note + '</p>' +
-          '<a class="lesson-btn" href="' + v.url + '">▶ اتفرج على الشرح</a>' +
+          '<' + _tag + ' class="lesson-btn" ' + _attr + '>▶ اتفرج على الشرح</' + _tag + '>' +
           '</div></article>';
       });
       gradesHtml += '</div></div>';
@@ -659,3 +662,5 @@ function mnsOldBanner() {
       .catch(old);
   } catch (e) { old(); }
 })();
+
+(function(){try{var st=document.createElement('style');st.textContent='button.lesson-thumb{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;font:inherit}button.lesson-btn{display:inline-block;cursor:pointer;font:inherit;background:none;border:0;padding:0;text-align:right}button.exam-link{cursor:pointer;font-family:inherit;width:100%;text-align:right}';document.head.appendChild(st);}catch(e){}})();
