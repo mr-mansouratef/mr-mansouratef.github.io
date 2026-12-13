@@ -150,21 +150,22 @@
 .verse-band{padding:26px 20px 18px}
 @media(max-width:640px){.verse-band{padding:24px 14px 14px}}
 </style>
+<style id="mns-btnnav">button[data-href]{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;-webkit-appearance:none;appearance:none;display:inline}nav.links button[data-href]{display:inline-block;color:var(--muted);font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;transition:all .2s ease}nav.links button[data-href]:hover{color:var(--text);background:rgba(123,47,247,.18)}nav.links button[data-href].active{color:#fff;background:linear-gradient(135deg,var(--purple),#5b21b6);box-shadow:0 4px 14px rgba(123,47,247,.35)}.card button.card-link{display:inline-block;margin-top:16px;color:var(--gold-soft);font-weight:800;font-size:.95rem}.card button.card-link:hover{text-decoration:underline}.grade-links button[data-href]{color:var(--purple-soft);font-weight:700}.grade-links button[data-href]:hover{text-decoration:underline}button.gc-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px;border-radius:14px;color:#fff;border:1px solid transparent;min-height:96px;text-align:center}button.gc-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}button.gc-btn:active{transform:scale(.98)}.filter-note button[data-href]{color:var(--gold-soft);font-weight:800;margin-inline-start:6px}button.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}button.exam-link{display:block;width:100%;text-align:right}</style>
 </head>
 <body>
 <div class="geo-bg"></div>
 
 <header>
   <div class="nav">
-    <a class="brand" href="index.html"><img class="brand-img" src="logo-mans.jpg" alt="Mr: MansourAtef Social Studies" style="display:block;height:clamp(42px,6.5vw,58px);width:clamp(42px,6.5vw,58px);border-radius:14px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,.35)"></a>
+    <button type="button" class="brand" data-href="index.html"><img class="brand-img" src="logo-mans.jpg" alt="Mr: MansourAtef Social Studies" style="display:block;height:clamp(42px,6.5vw,58px);width:clamp(42px,6.5vw,58px);border-radius:14px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,.35)"></button>
     <nav class="links">
-      <a href="index.html">الرئيسية</a>
-      <a href="exams.html">الامتحانات</a>
-      <a href="lessons.html">شرح الدروس</a>
-      <a href="reviews.html">المراجعات</a>
-      <a href="student.html">أرشيفي</a>
-      <a href="golden.html">الطلاب الأوائل</a>
-      <a href="ai.html" class="active">Mans</a>
+      <button type="button"  data-href="index.html">الرئيسية</button>
+      <button type="button"  data-href="exams.html">الامتحانات</button>
+      <button type="button"  data-href="lessons.html">شرح الدروس</button>
+      <button type="button"  data-href="reviews.html">المراجعات</button>
+      <button type="button"  data-href="student.html">أرشيفي</button>
+      <button type="button"  data-href="golden.html">الطلاب الأوائل</button>
+      <button type="button" class="active" data-href="ai.html">Mans</button>
     </nav>
   </div>
 </header>
@@ -263,7 +264,7 @@
     <div class="gate-err" id="gateErr"></div>
     <div class="gate-btns">
       <button class="btn btn-gold" id="gateBtn" type="button">دخول</button>
-      <a class="btn btn-ghost" href="index.html">رجوع</a>
+      <button type="button" class="btn btn-ghost" data-href="index.html">رجوع</button>
     </div>
   </div>
 </div>
@@ -545,7 +546,7 @@
           '<div class="dc-row"><span>الأسئلة / الدرجات</span><b>' + d.questions + ' / ' + d.marks_total + '</b></div>' +
           (d.missing_key ? '<div class="dc-warn">⚠️ مفتاح الإجابة ناقص في ' + d.missing_key + ' سؤال</div>' : '') +
           '<p class="dc-note">مش هيظهر في صفحة الامتحانات (' +
-            '<a href="exams.html" target="_blank" rel="noopener">افتح صفحة الامتحانات</a>) ولا في قايمة امتحانات أي طالب، لحد ما تنشره بنفسك.</p>' +
+            '<button type="button"  rel="noopener" data-href="exams.html" data-blank="1">افتح صفحة الامتحانات</button>) ولا في قايمة امتحانات أي طالب، لحد ما تنشره بنفسك.</p>' +
           '<div class="dc-btns"><button type="button" class="btn btn-gold" data-prepare>📄 جهّز النشر على المنصة</button></div>';
         card.__examId = d.exam_id;
       } else {
@@ -628,7 +629,7 @@
           '<div class="dc-row"><span>الصف</span><b>' + esc(panel.__gname || panel.__gid) + '</b></div>' +
           '<div class="dc-row"><span>وقت الفتح</span><b>' + when + '</b></div>' +
           '<div class="dc-row"><span>الكوميت</span><b><a href="' + esc(r.commit_url) + '" target="_blank" rel="noopener">افتح الكوميت على GitHub</a></b></div>' +
-          '<p class="dc-note"><a href="exams.html" target="_blank" rel="noopener">افتح صفحة الامتحانات</a> — السطر بيظهر بعد دقيقة تقريبًا (بناء الصفحات).</p>';
+          '<p class="dc-note"><button type="button"  rel="noopener" data-href="exams.html" data-blank="1">افتح صفحة الامتحانات</button> — السطر بيظهر بعد دقيقة تقريبًا (بناء الصفحات).</p>';
       } else {
         btns.innerHTML = '<button type="button" class="btn btn-gold" data-pub1>حاول تاني</button>';
         showNotice("err", (r && r.message) ? r.message : errText(r));
@@ -1035,5 +1036,6 @@
 
 })();
 </script>
+<script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){var u=t.getAttribute("data-href");if(t.getAttribute("data-blank")==="1"){window.open(u,"_blank");}else{location.href=u;}return;}t=t.parentNode;}});</script>
 </body>
 </html>
