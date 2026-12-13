@@ -34,6 +34,9 @@
   .hint{margin-top:16px;font-size:12px;color:#8a829c;text-align:center;line-height:1.8}
   .foot{margin-top:18px;text-align:center;font-size:12px;color:#a29ab4}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#150826">
 </head>
 <body>
 <div class="card">
@@ -104,5 +107,6 @@ btn.addEventListener("click", async () => {
   btn.textContent = old;
 });
 </script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
