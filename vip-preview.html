@@ -210,93 +210,6 @@
 </footer>
 <script src="grades.js?v=3">
 /* ===== المراجعات النهائية ===== */
-function rvFmt(b){ if(!b)return ''; var mb=b/1048576; return mb>=1? mb.toFixed(1)+' م.ب' : Math.round(b/1024)+' ك.ب'; }
-function rvRender(){
-  var h='<div class="ar-sect"><span style="color:#fff;font-weight:800">المراجعات النهائية</span><span class="muted" style="font-size:.75rem">خاص — لينك تحميل مؤقت</span></div>'
-   +'<div id="rvlist"><p class="ar-empty">جارٍ التحميل...</p></div>'
-   +'<div style="margin-top:18px;border-top:1px dashed rgba(255,255,255,.15);padding-top:14px">'
-   +'<div style="color:#fff;font-weight:800;margin-bottom:10px">رفع مراجعة جديدة</div>'
-   +'<div class="ar-bar" style="margin-bottom:10px">'
-   +'<input id="rvtitle" type="text" placeholder="اسم المراجعة">'
-   +'<input id="rvgrade" type="text" placeholder="الصف (مثال: الصف الأول الإعدادي)">'
-   +'<input id="rvterm" type="text" placeholder="الترم (مثال: الترم الأول)"></div>'
-   +'<input id="rvfile" type="file" accept="application/pdf" style="color:#cbb8e6;margin-bottom:10px;width:100%">'
-   +'<button class="btn btn-gold" id="rvgo" style="width:100%">ارفع المراجعة</button>'
-   +'<div id="rvprog" style="display:none;margin-top:10px"><div style="height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden"><div id="rvbar" style="height:100%;width:0;background:var(--gold);transition:width .2s"></div></div><div id="rvptxt" class="muted" style="font-size:.75rem;margin-top:6px">0%</div></div>'
-   +'<div id="rvmsg" class="muted" style="font-size:.8rem;margin-top:8px"></div></div>';
-  $('arout').innerHTML=h;
-  if($('rvgo'))$('rvgo').onclick=rvUpload;
-  rvLoad();
-}
-function rvLoad(){
-  post('final_reviews_list',{p_code:ACODE}).then(function(d){
-    if(!$('rvlist'))return;
-    if(!d||!d.ok){$('rvlist').innerHTML='<p class="ar-empty">مش قادر أجيب القائمة.</p>';return;}
-    if(!d.rows.length){$('rvlist').innerHTML='<p class="ar-empty">مفيش مراجعات مرفوعة لسه.</p>';return;}
-    var h='';
-    d.rows.forEach(function(r){
-      h+='<div class="card" style="padding:14px;margin-bottom:10px">'
-       +'<div style="color:#fff;font-weight:800;margin-bottom:4px">'+esc(r.title)+'</div>'
-       +'<div class="muted" style="font-size:.78rem;margin-bottom:10px">'+esc(r.grade||'')+(r.term?' — '+esc(r.term):'')+(r.pages?' — '+r.pages+' صفحة':'')+(r.size?' — '+rvFmt(r.size):'')+'</div>'
-       +'<div style="display:flex;gap:8px">'
-       +'<button class="btn btn-gold" style="flex:1" data-dl="'+r.id+'" data-path="'+esc(r.path)+'">تحميل PDF</button>'
-       +'<button class="btn btn-ghost" style="flex:0 0 88px" data-del="'+r.id+'">حذف</button></div></div>';
-    });
-    $('rvlist').innerHTML=h;
-    Array.prototype.forEach.call(document.querySelectorAll('[data-dl]'),function(b){b.onclick=function(){rvDownload(b.getAttribute('data-path'));};});
-    Array.prototype.forEach.call(document.querySelectorAll('[data-del]'),function(b){b.onclick=function(){rvDelete(+b.getAttribute('data-del'));};});
-  });
-}
-function rvTicket(){ return post('final_review_ticket',{p_code:ACODE}).then(function(d){ return (d&&d.ok)?d.token:null; }); }
-function rvDownload(path){
-  rvTicket().then(function(t){
-    if(!t){alert('مش قادر أجهز اللينك');return;}
-    fetch(URL_+'/storage/v1/object/sign/final-reviews/'+path,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json','x-ticket':t},body:JSON.stringify({expiresIn:600})})
-      .then(function(r){return r.json();}).then(function(j){
-        if(j&&j.signedURL){window.open(URL_+'/storage/v1'+j.signedURL,'_blank');}
-        else alert('اللينك مش متاح دلوقتي');
-      });
-  });
-}
-function rvDelete(id){
-  if(!confirm('تحذف المراجعة دي نهائي؟'))return;
-  rvTicket().then(function(t){
-    post('final_review_delete',{p_code:ACODE,p_id:id}).then(function(d){
-      if(!d||!d.ok){alert('مش اتحذفت');return;}
-      if(d.path&&t){
-        fetch(URL_+'/storage/v1/object/final-reviews/'+d.path,{method:'DELETE',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'x-ticket':t}}).then(function(){rvLoad();},function(){rvLoad();});
-      } else rvLoad();
-    });
-  });
-}
-function rvUpload(){
-  var f=$('rvfile').files[0];
-  if(!f){$('rvmsg').textContent='اختار ملف PDF الأول';return;}
-  if(f.size>26214400){$('rvmsg').textContent='الملف أكبر من ٢٥ ميجا';return;}
-  var title=($('rvtitle').value||f.name.replace(/\.pdf$/i,'')).trim();
-  var path='rev-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.pdf';
-  $('rvmsg').textContent='';$('rvprog').style.display='';
-  rvTicket().then(function(t){
-    if(!t){$('rvmsg').textContent='الكود مش مقبول';return;}
-    var xhr=new XMLHttpRequest();
-    xhr.open('PUT',URL_+'/storage/v1/object/final-reviews/'+path,true);
-    xhr.setRequestHeader('apikey',KEY);xhr.setRequestHeader('Authorization','Bearer '+KEY);
-    xhr.setRequestHeader('x-ticket',t);xhr.setRequestHeader('Content-Type','application/pdf');
-    xhr.upload.onprogress=function(e){ if(e.lengthComputable){var p=Math.round(e.loaded*100/e.total);$('rvbar').style.width=p+'%';$('rvptxt').textContent=p+'%';} };
-    xhr.onload=function(){
-      if(xhr.status>=200&&xhr.status<300){
-        post('final_review_commit',{p_code:ACODE,p_title:title,p_grade:$('rvgrade').value,p_term:$('rvterm').value,p_path:path,p_size:f.size,p_pages:null,p_order:100}).then(function(d){
-          $('rvprog').style.display='none';$('rvbar').style.width='0';
-          if(d&&d.ok){$('rvmsg').textContent='اترفعت ✔';$('rvfile').value='';$('rvtitle').value='';rvLoad();}
-          else {$('rvmsg').textContent='الملف اترفع بس التسجيل فشل';}
-        });
-      } else { $('rvmsg').textContent='الرفع فشل ('+xhr.status+')'; }
-    };
-    xhr.onerror=function(){$('rvmsg').textContent='الرفع اتقطع، جرب تاني';};
-    xhr.send(f);
-  });
-}
-
 </script>
 <script>
 var URL_='https://hsgwpcoybwtwktkxkvgq.supabase.co',KEY='sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr',SK='vipc',_t=null;
@@ -1234,6 +1147,95 @@ function arCsv(rows,kind){
   document.body.appendChild(a);a.click();document.body.removeChild(a);
 }
 if($('arbtn'))$('arbtn').onclick=function(){ if($('ar').style.display==='none'){arView();} else {showPanel('res');} };
+
+function rvFmt(b){ if(!b)return ''; var mb=b/1048576; return mb>=1? mb.toFixed(1)+' م.ب' : Math.round(b/1024)+' ك.ب'; }
+function rvRender(){
+  var h='<div class="ar-sect"><span style="color:#fff;font-weight:800">المراجعات النهائية</span><span class="muted" style="font-size:.75rem">خاص — لينك تحميل مؤقت</span></div>'
+   +'<div id="rvlist"><p class="ar-empty">جارٍ التحميل...</p></div>'
+   +'<div style="margin-top:18px;border-top:1px dashed rgba(255,255,255,.15);padding-top:14px">'
+   +'<div style="color:#fff;font-weight:800;margin-bottom:10px">رفع مراجعة جديدة</div>'
+   +'<div class="ar-bar" style="margin-bottom:10px">'
+   +'<input id="rvtitle" type="text" placeholder="اسم المراجعة">'
+   +'<input id="rvgrade" type="text" placeholder="الصف (مثال: الصف الأول الإعدادي)">'
+   +'<input id="rvterm" type="text" placeholder="الترم (مثال: الترم الأول)"></div>'
+   +'<input id="rvfile" type="file" accept="application/pdf" style="color:#cbb8e6;margin-bottom:10px;width:100%">'
+   +'<button class="btn btn-gold" id="rvgo" style="width:100%">ارفع المراجعة</button>'
+   +'<div id="rvprog" style="display:none;margin-top:10px"><div style="height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden"><div id="rvbar" style="height:100%;width:0;background:var(--gold);transition:width .2s"></div></div><div id="rvptxt" class="muted" style="font-size:.75rem;margin-top:6px">0%</div></div>'
+   +'<div id="rvmsg" class="muted" style="font-size:.8rem;margin-top:8px"></div></div>';
+  $('arout').innerHTML=h;
+  if($('rvgo'))$('rvgo').onclick=rvUpload;
+  rvLoad();
+}
+function rvLoad(){
+  post('final_reviews_list',{p_code:ACODE}).then(function(d){
+    if(!$('rvlist'))return;
+    if(!d||!d.ok){$('rvlist').innerHTML='<p class="ar-empty">مش قادر أجيب القائمة.</p>';return;}
+    if(!d.rows.length){$('rvlist').innerHTML='<p class="ar-empty">مفيش مراجعات مرفوعة لسه.</p>';return;}
+    var h='';
+    d.rows.forEach(function(r){
+      h+='<div class="card" style="padding:14px;margin-bottom:10px">'
+       +'<div style="color:#fff;font-weight:800;margin-bottom:4px">'+esc(r.title)+'</div>'
+       +'<div class="muted" style="font-size:.78rem;margin-bottom:10px">'+esc(r.grade||'')+(r.term?' — '+esc(r.term):'')+(r.pages?' — '+r.pages+' صفحة':'')+(r.size?' — '+rvFmt(r.size):'')+'</div>'
+       +'<div style="display:flex;gap:8px">'
+       +'<button class="btn btn-gold" style="flex:1" data-dl="'+r.id+'" data-path="'+esc(r.path)+'">تحميل PDF</button>'
+       +'<button class="btn btn-ghost" style="flex:0 0 88px" data-del="'+r.id+'">حذف</button></div></div>';
+    });
+    $('rvlist').innerHTML=h;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-dl]'),function(b){b.onclick=function(){rvDownload(b.getAttribute('data-path'));};});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-del]'),function(b){b.onclick=function(){rvDelete(+b.getAttribute('data-del'));};});
+  });
+}
+function rvTicket(){ return post('final_review_ticket',{p_code:ACODE}).then(function(d){ return (d&&d.ok)?d.token:null; }); }
+function rvDownload(path){
+  rvTicket().then(function(t){
+    if(!t){alert('مش قادر أجهز اللينك');return;}
+    fetch(URL_+'/storage/v1/object/sign/final-reviews/'+path,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json','x-ticket':t},body:JSON.stringify({expiresIn:600})})
+      .then(function(r){return r.json();}).then(function(j){
+        if(j&&j.signedURL){window.open(URL_+'/storage/v1'+j.signedURL,'_blank');}
+        else alert('اللينك مش متاح دلوقتي');
+      });
+  });
+}
+function rvDelete(id){
+  if(!confirm('تحذف المراجعة دي نهائي؟'))return;
+  rvTicket().then(function(t){
+    post('final_review_delete',{p_code:ACODE,p_id:id}).then(function(d){
+      if(!d||!d.ok){alert('مش اتحذفت');return;}
+      if(d.path&&t){
+        fetch(URL_+'/storage/v1/object/final-reviews/'+d.path,{method:'DELETE',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'x-ticket':t}}).then(function(){rvLoad();},function(){rvLoad();});
+      } else rvLoad();
+    });
+  });
+}
+function rvUpload(){
+  var f=$('rvfile').files[0];
+  if(!f){$('rvmsg').textContent='اختار ملف PDF الأول';return;}
+  if(f.size>26214400){$('rvmsg').textContent='الملف أكبر من ٢٥ ميجا';return;}
+  var title=($('rvtitle').value||f.name.replace(/\.pdf$/i,'')).trim();
+  var path='rev-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.pdf';
+  $('rvmsg').textContent='';$('rvprog').style.display='';
+  rvTicket().then(function(t){
+    if(!t){$('rvmsg').textContent='الكود مش مقبول';return;}
+    var xhr=new XMLHttpRequest();
+    xhr.open('PUT',URL_+'/storage/v1/object/final-reviews/'+path,true);
+    xhr.setRequestHeader('apikey',KEY);xhr.setRequestHeader('Authorization','Bearer '+KEY);
+    xhr.setRequestHeader('x-ticket',t);xhr.setRequestHeader('Content-Type','application/pdf');
+    xhr.upload.onprogress=function(e){ if(e.lengthComputable){var p=Math.round(e.loaded*100/e.total);$('rvbar').style.width=p+'%';$('rvptxt').textContent=p+'%';} };
+    xhr.onload=function(){
+      if(xhr.status>=200&&xhr.status<300){
+        post('final_review_commit',{p_code:ACODE,p_title:title,p_grade:$('rvgrade').value,p_term:$('rvterm').value,p_path:path,p_size:f.size,p_pages:null,p_order:100}).then(function(d){
+          $('rvprog').style.display='none';$('rvbar').style.width='0';
+          if(d&&d.ok){$('rvmsg').textContent='اترفعت ✔';$('rvfile').value='';$('rvtitle').value='';rvLoad();}
+          else {$('rvmsg').textContent='الملف اترفع بس التسجيل فشل';}
+        });
+      } else { $('rvmsg').textContent='الرفع فشل ('+xhr.status+')'; }
+    };
+    xhr.onerror=function(){$('rvmsg').textContent='الرفع اتقطع، جرب تاني';};
+    xhr.send(f);
+  });
+}
+
+
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
