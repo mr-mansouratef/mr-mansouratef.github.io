@@ -74,6 +74,8 @@
 #ar .ar-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 #ar .ar-bar select,#ar .ar-bar input{flex:1 1 180px;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3);color:#fff;font-family:inherit;font-size:.9rem}
 #ar .ar-bar select{direction:ltr;text-align:right}
+#ar .ar-bar input::placeholder{color:#9d8bb8;opacity:1}
+#ar .ar-bar input:focus{border-color:rgba(217,180,91,.7);background:rgba(0,0,0,.45)}
 #ar .ar-sect{margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 #ar .ar-sect h3{color:var(--gold);font-size:.95rem;margin:0;font-weight:800}
 #ar .ar-sect span{color:var(--muted);font-size:.78rem}
@@ -1155,15 +1157,25 @@ function rvRender(){
    +'<div style="margin-top:18px;border-top:1px dashed rgba(255,255,255,.15);padding-top:14px">'
    +'<div style="color:#fff;font-weight:800;margin-bottom:10px">رفع مراجعة جديدة</div>'
    +'<div class="ar-bar" style="margin-bottom:10px">'
-   +'<input id="rvtitle" type="text" placeholder="اسم المراجعة">'
-   +'<input id="rvgrade" type="text" placeholder="الصف (مثال: الصف الأول الإعدادي)">'
-   +'<input id="rvterm" type="text" placeholder="الترم (مثال: الترم الأول)"></div>'
-   +'<input id="rvfile" type="file" accept="application/pdf" style="color:#cbb8e6;margin-bottom:10px;width:100%">'
+   +'<input id="rvtitle" type="text" placeholder="اسم المراجعة — مثال: مراجعة نهائية للوحدة الأولى">'
+   +'<input id="rvgrade" type="text" placeholder="الصف — مثال: الصف الأول الإعدادي">'
+   +'<input id="rvterm" type="text" placeholder="الترم — مثال: الترم الأول ٢٠٢٦"></div>'
+   +'<input id="rvfile" type="file" accept="application/pdf" style="display:none">'
+   +'<button class="btn btn-ghost" id="rvpick" style="width:100%;margin-bottom:8px">اختار ملف PDF</button>'
+   +'<div id="rvfname" class="muted" style="font-size:.78rem;margin-bottom:10px">مفيش ملف مختار</div>'
    +'<button class="btn btn-gold" id="rvgo" style="width:100%">ارفع المراجعة</button>'
    +'<div id="rvprog" style="display:none;margin-top:10px"><div style="height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden"><div id="rvbar" style="height:100%;width:0;background:var(--gold);transition:width .2s"></div></div><div id="rvptxt" class="muted" style="font-size:.75rem;margin-top:6px">0%</div></div>'
    +'<div id="rvmsg" class="muted" style="font-size:.8rem;margin-top:8px"></div></div>';
   $('arout').innerHTML=h;
   if($('rvgo'))$('rvgo').onclick=rvUpload;
+  if($('rvpick'))$('rvpick').onclick=function(){$('rvfile').click();};
+  if($('rvfile'))$('rvfile').onchange=function(){
+    var f=this.files[0];
+    if(!f){$('rvfname').textContent='مفيش ملف مختار';return;}
+    var mb=f.size/1048576;
+    $('rvfname').textContent=f.name+' — '+(mb>=1?mb.toFixed(1)+' م.ب':Math.round(f.size/1024)+' ك.ب');
+    if(!$('rvtitle').value)$('rvtitle').value=f.name.replace(/\.pdf$/i,'');
+  };
   rvLoad();
 }
 function rvLoad(){
