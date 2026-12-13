@@ -286,7 +286,7 @@
       gateErr = el("gateErr"), codeInput = el("codeInput"), gateBox = el("gateBox"),
       attBtn = el("attBtn"), attMenu = el("attMenu"), attWrap = el("attWrap"),
       camPick = el("camPick"), filePick = el("filePick");
-  var MAX_IMGS = 10;
+  var MAX_IMGS = 60;
 
   function esc(t){
     return String(t == null ? "" : t)
@@ -691,7 +691,7 @@
       return '<div class="thumb"><img src="' + esc(im.url) + '" alt=""><button type="button" data-rm="' + i + '" aria-label="شيل الصورة">×</button></div>';
     }).join("");
   }
-  function compress(file){
+  function compress(file, target){
     return new Promise(function(resolve, reject){
       var url = URL.createObjectURL(file);
       var img = new Image();
@@ -704,8 +704,9 @@
           var ctx = c.getContext("2d");
           ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
           ctx.drawImage(img, 0, 0, w, h);
+          var tgt = target || 420000;
           var q = 0.72, dataUrl = c.toDataURL("image/jpeg", q), tries = 0;
-          while (dataUrl.length > 420000 && tries < 5){
+          while (dataUrl.length > tgt && tries < 6){
             tries++;
             q = Math.max(0.4, q - 0.12);
             if (tries >= 2 && c.width > 760){
@@ -730,7 +731,10 @@
     var room = MAX_IMGS - state.images.length;
     if (room <= 0){ showNotice("warn", "أقصى " + MAX_IMGS + " صور في الرسالة الواحدة."); return; }
     if (list.length > room) showNotice("warn", "هنرفع " + room + " صور بس (الحد " + MAX_IMGS + ").");
-    Promise.all(list.slice(0, room).map(compress)).then(function(out){
+    var want = list.slice(0, room);
+    var total = state.images.length + want.length;
+    var tgt = Math.max(120000, Math.min(420000, Math.floor(16000000 / Math.max(1, total))));
+    Promise.all(want.map(function(f){ return compress(f, tgt); })).then(function(out){
       out.forEach(function(im){ state.images.push(im); });
       renderAtts();
     }).catch(function(){
@@ -747,21 +751,22 @@
     input.value = ""; input.style.height = "auto";
     state.images = []; renderAtts();
     showTyping();
-    var slowT = setTimeout(function(){
+    var t0 = Date.now();
+    var hintI = setInterval(function(){
       var t = el("typing");
-      if (t && state.sending){
-        t.innerHTML = '<span style="font-size:12px;opacity:.85">بقرا الصور وبشتغل عليها… الصور الكتير بتاخد وقت، استنى شوية</span>';
-      }
-    }, 15000);
+      if (!t || !state.sending) return;
+      var sec = Math.round((Date.now() - t0) / 1000);
+      t.innerHTML = '<span style="font-size:12px;opacity:.85">بشتغل… ' + sec + ' ثانية. الصور الكتير بتاخد وقت، سيب الصفحة مفتوحة</span>';
+    }, 5000);
 
     api("chat", {
       conversation_id: state.convId,
       message: text,
       prompt_slug: state.slug,
       images: imgs.map(function(i){ return { mime: i.mime, data: i.data }; })
-    }, { timeout: 180000 })
+    }, { timeout: 300000 })
       .then(function(d){
-        clearTimeout(slowT);
+        clearInterval(hintI);
         hideTyping();
         if (d && d.reply){
           if (!state.convId && d.conversation_id) state.convId = d.conversation_id;
@@ -775,11 +780,11 @@
         }
       })
       .catch(function(e){
-        clearTimeout(slowT);
+        clearInterval(hintI);
         hideTyping();
         var aborted = e && (e.name === "AbortError" || /abort/i.test(String(e.message || "")));
         pushBubble("bot", "⚠️ " + (aborted
-          ? "الطلب خد وقت أكتر من ٣ دقايق ووقف. الصور كتير على مرة واحدة — ابعتهم ٥ في المرة أو جرّب تاني."
+          ? "الطلب خد وقت أكتر من ٥ دقايق ووقف. جرّب تقسم الصور على رسالتين."
           : "مش قادر أوصل للسيرفر. اتأكد من النت وجرّب تاني."));
       })
       .then(function(){ state.sending = false; sendBtn.disabled = false; input.focus(); });
