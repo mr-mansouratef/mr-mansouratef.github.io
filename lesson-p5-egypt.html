@@ -84,6 +84,9 @@
 .verse-band{padding:26px 20px 18px}
 @media(max-width:640px){.verse-band{padding:24px 14px 14px}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#150826">
 </head>
 <body>
 <div class='geo-bg'></div>
@@ -175,5 +178,6 @@
 <script>window.LESSON_VIEW={id:'p5-egypt-u2l1',grade:'p5',title:'عوامل قيام الحضارة المصرية القديمة'};</script>
 <script src="views.js?v=2"></script>
 <script src="grades.js?v=30" defer></script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
