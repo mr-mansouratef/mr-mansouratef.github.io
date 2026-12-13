@@ -90,6 +90,7 @@
 .verse-band{padding:26px 20px 18px}
 @media(max-width:640px){.verse-band{padding:24px 14px 14px}}
 </style>
+<meta name="theme-color" content="#150826">
 </head>
 <body>
 <div class='geo-bg'></div>
@@ -262,5 +263,6 @@ $('go').onclick=function(){code=$('code').value.trim();if(!code){$('lmsg').textC
 (function(){var s='';try{s=localStorage.getItem('teacher-code')||'';}catch(e){}if(s){code=s;$('code').value=s;refresh();}})();
 </script>
 <script src="date-line.js?v=1" defer></script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
