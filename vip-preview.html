@@ -68,14 +68,12 @@
 #st .st-err{background:rgba(255,120,120,.1);border:1px solid rgba(255,120,120,.4);color:#ffb3b3;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:.85rem}
 </style>
 <style>
-#ar .ar-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#ar .ar-tabs{display:flex;gap:8px;margin:0 0 14px}
 #ar .ar-tab{flex:1;padding:11px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);color:#cbb8e6;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
 #ar .ar-tab.on{background:linear-gradient(160deg,rgba(217,180,91,.22),rgba(217,180,91,.06));border-color:rgba(217,180,91,.65);color:var(--gold)}
 #ar .ar-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 #ar .ar-bar select,#ar .ar-bar input{flex:1 1 180px;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3);color:#fff;font-family:inherit;font-size:.9rem}
 #ar .ar-bar select{direction:ltr;text-align:right}
-#ar .ar-bar input::placeholder{color:#9d8bb8;opacity:1}
-#ar .ar-bar input:focus{border-color:rgba(217,180,91,.7);background:rgba(0,0,0,.45)}
 #ar .ar-sect{margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 #ar .ar-sect h3{color:var(--gold);font-size:.95rem;margin:0;font-weight:800}
 #ar .ar-sect span{color:var(--muted);font-size:.78rem}
@@ -123,29 +121,27 @@
   #ar .ar-nm{font-size:.86rem}
 }
 </style>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#150826">
+<style id="mns-btnnav">button[data-href]{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;-webkit-appearance:none;appearance:none;display:inline}nav.links button[data-href]{display:inline-block;color:var(--muted);font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;transition:all .2s ease}nav.links button[data-href]:hover{color:var(--text);background:rgba(123,47,247,.18)}nav.links button[data-href].active{color:#fff;background:linear-gradient(135deg,var(--purple),#5b21b6);box-shadow:0 4px 14px rgba(123,47,247,.35)}.card button.card-link{display:inline-block;margin-top:16px;color:var(--gold-soft);font-weight:800;font-size:.95rem}.card button.card-link:hover{text-decoration:underline}.grade-links button[data-href]{color:var(--purple-soft);font-weight:700}.grade-links button[data-href]:hover{text-decoration:underline}button.gc-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px;border-radius:14px;color:#fff;border:1px solid transparent;min-height:96px;text-align:center}button.gc-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}button.gc-btn:active{transform:scale(.98)}.filter-note button[data-href]{color:var(--gold-soft);font-weight:800;margin-inline-start:6px}button.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}button.exam-link{display:block;width:100%;text-align:right}</style>
 </head>
 <body>
 <div class="geo-bg"></div>
 
 <header>
   <div class="nav">
-    <a class="brand" href="index.html">
+    <button type="button" class="brand" data-href="index.html">
       <span class="logo">🏛️</span>
       <span>
         <span class="name" dir="ltr">Mr: MansourAtef Social Studies</span><br>
         <span class="sub">دراسات اجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا)</span>
       </span>
-    </a>
+    </button>
     <nav class="links">
-      <a href="index.html">الرئيسية</a>
-      <a href="exams.html">الامتحانات</a>
-      <a href="reviews.html">المراجعات</a>
-      <a href="student.html">أرشيفي</a>
-      <a href="vip.html" class="active" aria-label="VIP" style="display:inline-flex;align-items:center;padding:8px 10px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 26" width="86" height="34" role="img" aria-hidden="true" style="display:block"><defs><linearGradient id="vipg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfa2"/><stop offset=".55" stop-color="#d9b45b"/><stop offset="1" stop-color="#b8903a"/></linearGradient></defs><rect x="1" y="1" width="64" height="24" rx="12" fill="rgba(217,180,91,.14)" stroke="url(#vipg)" stroke-width="1.5"/><path d="M11 18.5 12.4 9.5 17 13.2 20.5 7.8 24 13.2 28.6 9.5 30 18.5Z" fill="url(#vipg)"/><rect x="11" y="19.6" width="19" height="1.8" rx=".9" fill="url(#vipg)"/><text x="48" y="18.4" text-anchor="middle" font-family="Cairo,Segoe UI,Tahoma,sans-serif" font-weight="900" font-size="13" letter-spacing=".5" fill="url(#vipg)">VIP</text></svg></a>
-      <a href="login.html">تسجيل الدخول</a>
+      <button type="button"  data-href="index.html">الرئيسية</button>
+      <button type="button"  data-href="exams.html">الامتحانات</button>
+      <button type="button"  data-href="reviews.html">المراجعات</button>
+      <button type="button"  data-href="student.html">أرشيفي</button>
+      <button type="button" class="active" aria-label="VIP" style="display:inline-flex;align-items:center;padding:8px 10px" data-href="vip.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 26" width="86" height="34" role="img" aria-hidden="true" style="display:block"><defs><linearGradient id="vipg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfa2"/><stop offset=".55" stop-color="#d9b45b"/><stop offset="1" stop-color="#b8903a"/></linearGradient></defs><rect x="1" y="1" width="64" height="24" rx="12" fill="rgba(217,180,91,.14)" stroke="url(#vipg)" stroke-width="1.5"/><path d="M11 18.5 12.4 9.5 17 13.2 20.5 7.8 24 13.2 28.6 9.5 30 18.5Z" fill="url(#vipg)"/><rect x="11" y="19.6" width="19" height="1.8" rx=".9" fill="url(#vipg)"/><text x="48" y="18.4" text-anchor="middle" font-family="Cairo,Segoe UI,Tahoma,sans-serif" font-weight="900" font-size="13" letter-spacing=".5" fill="url(#vipg)">VIP</text></svg></button>
+      <button type="button"  data-href="login.html">تسجيل الدخول</button>
     </nav>
   </div>
 </header>
@@ -210,9 +206,7 @@
 <footer>
   <span class="foot-brand">Mr: MansourAtef Social Studies</span> — الدراسات الاجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا)
 </footer>
-<script src="grades.js?v=3">
-/* ===== المراجعات النهائية ===== */
-</script>
+<script src="grades.js?v=3"></script>
 <script>
 var URL_='https://hsgwpcoybwtwktkxkvgq.supabase.co',KEY='sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr',SK='vipc',_t=null;
 function $(i){return document.getElementById(i);}
@@ -939,7 +933,7 @@ function arView(){
   $('ar').innerHTML='<div class="card" style="padding:18px">'
    +'<h2 style="color:#fff;font-size:1.05rem;margin:0 0 12px">الأرشيف</h2>'
    +'<div class="ar-tabs"><button class="ar-tab on" id="art1">أرشيف الأوائل</button>'
-   +'<button class="ar-tab" id="art2">الأرشيف العام</button><button class="ar-tab" id="art3">أرشيف شخصي</button><button class="ar-tab" id="art4">المراجعات النهائية</button></div>'
+   +'<button class="ar-tab" id="art2">الأرشيف العام</button><button class="ar-tab" id="art3">أرشيف شخصي</button></div>'
    +'<div class="ar-bar"><select id="arg"><option value="all">كل الصفوف</option></select>'
    +'<select id="arex"><option value="">كل الامتحانات</option></select>'
    +'<input id="arq" type="text" placeholder="ابحث باسم الطالب" style="display:none"></div>'
@@ -947,7 +941,6 @@ function arView(){
   $('art1').onclick=function(){arTab('top');};
   $('art2').onclick=function(){arTab('all');};
   $('art3').onclick=function(){arTab('me');};
-  if($('art4'))$('art4').onclick=function(){arTab('rv');};
   $('arg').onchange=function(){ARG=($('arg').value==='all'?'':$('arg').value);AREX='';arExams();};
   $('arex').onchange=function(){AREX=$('arex').value;arLoad();};
   $('arq').oninput=function(){ARQ=$('arq').value;arRender();};
@@ -964,7 +957,6 @@ function arTab(t){
   if($('art1'))$('art1').className='ar-tab'+(t==='top'?' on':'');
   if($('art2'))$('art2').className='ar-tab'+(t==='all'?' on':'');
   if($('art3'))$('art3').className='ar-tab'+(t==='me'?' on':'');
-  if($('art4'))$('art4').className='ar-tab'+(t==='rv'?' on':'');
   if($('arg'))$('arg').style.display=(t==='me'?'none':'');
   if($('arex'))$('arex').style.display=(t==='me'?'none':'');
   if($('arq')){
@@ -972,7 +964,6 @@ function arTab(t){
     $('arq').value='';
     $('arq').placeholder=(t==='me'?'اكتب اسم الطالب':'ابحث باسم الطالب');
   }
-  if(t==='rv'){if($('arg'))$('arg').style.display='none';if($('arex'))$('arex').style.display='none';if($('arq'))$('arq').style.display='none';rvRender();return;}
   if(t==='me'&&!ARPROWS){arLoadAll();return;}
   arRender();
 }
@@ -1149,106 +1140,7 @@ function arCsv(rows,kind){
   document.body.appendChild(a);a.click();document.body.removeChild(a);
 }
 if($('arbtn'))$('arbtn').onclick=function(){ if($('ar').style.display==='none'){arView();} else {showPanel('res');} };
-
-function rvFmt(b){ if(!b)return ''; var mb=b/1048576; return mb>=1? mb.toFixed(1)+' م.ب' : Math.round(b/1024)+' ك.ب'; }
-function rvRender(){
-  var h='<div class="ar-sect"><span style="color:#fff;font-weight:800">المراجعات النهائية</span><span class="muted" style="font-size:.75rem">خاص — لينك تحميل مؤقت</span></div>'
-   +'<div id="rvlist"><p class="ar-empty">جارٍ التحميل...</p></div>'
-   +'<div style="margin-top:18px;border-top:1px dashed rgba(255,255,255,.15);padding-top:14px">'
-   +'<div style="color:#fff;font-weight:800;margin-bottom:10px">رفع مراجعة جديدة</div>'
-   +'<div class="ar-bar" style="margin-bottom:10px">'
-   +'<input id="rvtitle" type="text" placeholder="اسم المراجعة — مثال: مراجعة نهائية للوحدة الأولى">'
-   +'<input id="rvgrade" type="text" placeholder="الصف — مثال: الصف الأول الإعدادي">'
-   +'<input id="rvterm" type="text" placeholder="الترم — مثال: الترم الأول ٢٠٢٦"></div>'
-   +'<input id="rvfile" type="file" accept="application/pdf" style="display:none">'
-   +'<button class="btn btn-ghost" id="rvpick" style="width:100%;margin-bottom:8px">اختار ملف PDF</button>'
-   +'<div id="rvfname" class="muted" style="font-size:.78rem;margin-bottom:10px">مفيش ملف مختار</div>'
-   +'<button class="btn btn-gold" id="rvgo" style="width:100%">ارفع المراجعة</button>'
-   +'<div id="rvprog" style="display:none;margin-top:10px"><div style="height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden"><div id="rvbar" style="height:100%;width:0;background:var(--gold);transition:width .2s"></div></div><div id="rvptxt" class="muted" style="font-size:.75rem;margin-top:6px">0%</div></div>'
-   +'<div id="rvmsg" class="muted" style="font-size:.8rem;margin-top:8px"></div></div>';
-  $('arout').innerHTML=h;
-  if($('rvgo'))$('rvgo').onclick=rvUpload;
-  if($('rvpick'))$('rvpick').onclick=function(){$('rvfile').click();};
-  if($('rvfile'))$('rvfile').onchange=function(){
-    var f=this.files[0];
-    if(!f){$('rvfname').textContent='مفيش ملف مختار';return;}
-    var mb=f.size/1048576;
-    $('rvfname').textContent=f.name+' — '+(mb>=1?mb.toFixed(1)+' م.ب':Math.round(f.size/1024)+' ك.ب');
-    if(!$('rvtitle').value)$('rvtitle').value=f.name.replace(/\.pdf$/i,'');
-  };
-  rvLoad();
-}
-function rvLoad(){
-  post('final_reviews_list',{p_code:ACODE}).then(function(d){
-    if(!$('rvlist'))return;
-    if(!d||!d.ok){$('rvlist').innerHTML='<p class="ar-empty">مش قادر أجيب القائمة.</p>';return;}
-    if(!d.rows.length){$('rvlist').innerHTML='<p class="ar-empty">مفيش مراجعات مرفوعة لسه.</p>';return;}
-    var h='';
-    d.rows.forEach(function(r){
-      h+='<div class="card" style="padding:14px;margin-bottom:10px">'
-       +'<div style="color:#fff;font-weight:800;margin-bottom:4px">'+esc(r.title)+'</div>'
-       +'<div class="muted" style="font-size:.78rem;margin-bottom:10px">'+esc(r.grade||'')+(r.term?' — '+esc(r.term):'')+(r.pages?' — '+r.pages+' صفحة':'')+(r.size?' — '+rvFmt(r.size):'')+'</div>'
-       +'<div style="display:flex;gap:8px">'
-       +'<button class="btn btn-gold" style="flex:1" data-dl="'+r.id+'" data-path="'+esc(r.path)+'">تحميل PDF</button>'
-       +'<button class="btn btn-ghost" style="flex:0 0 88px" data-del="'+r.id+'">حذف</button></div></div>';
-    });
-    $('rvlist').innerHTML=h;
-    Array.prototype.forEach.call(document.querySelectorAll('[data-dl]'),function(b){b.onclick=function(){rvDownload(b.getAttribute('data-path'));};});
-    Array.prototype.forEach.call(document.querySelectorAll('[data-del]'),function(b){b.onclick=function(){rvDelete(+b.getAttribute('data-del'));};});
-  });
-}
-function rvTicket(){ return post('final_review_ticket',{p_code:ACODE}).then(function(d){ return (d&&d.ok)?d.token:null; }); }
-function rvDownload(path){
-  rvTicket().then(function(t){
-    if(!t){alert('مش قادر أجهز اللينك');return;}
-    fetch(URL_+'/storage/v1/object/sign/final-reviews/'+path,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json','x-ticket':t},body:JSON.stringify({expiresIn:600})})
-      .then(function(r){return r.json();}).then(function(j){
-        if(j&&j.signedURL){window.open(URL_+'/storage/v1'+j.signedURL,'_blank');}
-        else alert('اللينك مش متاح دلوقتي');
-      });
-  });
-}
-function rvDelete(id){
-  if(!confirm('تحذف المراجعة دي نهائي؟'))return;
-  rvTicket().then(function(t){
-    post('final_review_delete',{p_code:ACODE,p_id:id}).then(function(d){
-      if(!d||!d.ok){alert('مش اتحذفت');return;}
-      if(d.path&&t){
-        fetch(URL_+'/storage/v1/object/final-reviews/'+d.path,{method:'DELETE',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'x-ticket':t}}).then(function(){rvLoad();},function(){rvLoad();});
-      } else rvLoad();
-    });
-  });
-}
-function rvUpload(){
-  var f=$('rvfile').files[0];
-  if(!f){$('rvmsg').textContent='اختار ملف PDF الأول';return;}
-  if(f.size>26214400){$('rvmsg').textContent='الملف أكبر من ٢٥ ميجا';return;}
-  var title=($('rvtitle').value||f.name.replace(/\.pdf$/i,'')).trim();
-  var path='rev-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.pdf';
-  $('rvmsg').textContent='';$('rvprog').style.display='';
-  rvTicket().then(function(t){
-    if(!t){$('rvmsg').textContent='الكود مش مقبول';return;}
-    var xhr=new XMLHttpRequest();
-    xhr.open('PUT',URL_+'/storage/v1/object/final-reviews/'+path,true);
-    xhr.setRequestHeader('apikey',KEY);xhr.setRequestHeader('Authorization','Bearer '+KEY);
-    xhr.setRequestHeader('x-ticket',t);xhr.setRequestHeader('Content-Type','application/pdf');
-    xhr.upload.onprogress=function(e){ if(e.lengthComputable){var p=Math.round(e.loaded*100/e.total);$('rvbar').style.width=p+'%';$('rvptxt').textContent=p+'%';} };
-    xhr.onload=function(){
-      if(xhr.status>=200&&xhr.status<300){
-        post('final_review_commit',{p_code:ACODE,p_title:title,p_grade:$('rvgrade').value,p_term:$('rvterm').value,p_path:path,p_size:f.size,p_pages:null,p_order:100}).then(function(d){
-          $('rvprog').style.display='none';$('rvbar').style.width='0';
-          if(d&&d.ok){$('rvmsg').textContent='اترفعت ✔';$('rvfile').value='';$('rvtitle').value='';rvLoad();}
-          else {$('rvmsg').textContent='الملف اترفع بس التسجيل فشل';}
-        });
-      } else { $('rvmsg').textContent='الرفع فشل ('+xhr.status+')'; }
-    };
-    xhr.onerror=function(){$('rvmsg').textContent='الرفع اتقطع، جرب تاني';};
-    xhr.send(f);
-  });
-}
-
-
 </script>
-<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){var u=t.getAttribute("data-href");if(t.getAttribute("data-blank")==="1"){window.open(u,"_blank");}else{location.href=u;}return;}t=t.parentNode;}});</script>
 </body>
 </html>
