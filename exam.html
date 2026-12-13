@@ -33,6 +33,7 @@
 .ex-big{font-size:2.2rem;font-weight:900;color:var(--gold);margin:8px 0}
 </style>
 <meta name="theme-color" content="#150826">
+<style id="mns-btnnav">button[data-href]{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;-webkit-appearance:none;appearance:none;display:inline}nav.links button[data-href]{display:inline-block;color:var(--muted);font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;transition:all .2s ease}nav.links button[data-href]:hover{color:var(--text);background:rgba(123,47,247,.18)}nav.links button[data-href].active{color:#fff;background:linear-gradient(135deg,var(--purple),#5b21b6);box-shadow:0 4px 14px rgba(123,47,247,.35)}.card button.card-link{display:inline-block;margin-top:16px;color:var(--gold-soft);font-weight:800;font-size:.95rem}.card button.card-link:hover{text-decoration:underline}.grade-links button[data-href]{color:var(--purple-soft);font-weight:700}.grade-links button[data-href]:hover{text-decoration:underline}button.gc-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px;border-radius:14px;color:#fff;border:1px solid transparent;min-height:96px;text-align:center}button.gc-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}button.gc-btn:active{transform:scale(.98)}.filter-note button[data-href]{color:var(--gold-soft);font-weight:800;margin-inline-start:6px}button.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}button.exam-link{display:block;width:100%;text-align:right}</style>
 </head>
 <body>
 <div class='geo-bg'></div>
@@ -68,7 +69,7 @@ var S={code:'',name:'',examId:'',token:'',qs:[],ans:{},closes:0,off:0,timer:null
 function rpc(fn,body){return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()});}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 function cairo(t){return new Date(t).toLocaleTimeString('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit'});}
-var ERR={bad_code:'كود الصف غير صحيح.',bad_name:'اكتب اسمك الكامل (كلمتين على الأقل).',locked:'محاولات كثيرة، استنى دقيقة وجرب تاني.',
+var ERR={bad_code:'كود الصف غير صحيح.',bad_name:'اكتب اسمك الكامل (كلمتين على الأقل).',locked:'محاولات كتير غلط. استنى ٣ دقايق وحاول تاني.',
  taken:'الاسم ده سلّم الامتحان قبل كده. لو في غلط في الاسم كلم أ. منصور.',started:'الاسم ده بدأ الامتحان قبل كده من جهاز تاني أو متصفح تاني. كلم أ. منصور.',
  closed:'الامتحان اتقفل. وقته كان من ٦ المغرب لـ ١٠ بالليل.',not_started:'لازم تبدأ الامتحان الأول.',bad_answers:'حصلت مشكلة في الإجابات، حاول تاني.'};
 try{var _c=localStorage.getItem('exam-code');if(_c)document.getElementById('code').value=_c;}catch(e){}
@@ -135,7 +136,7 @@ function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣
 function leftMsg(sd){var s='الكود غلط، اتأكد منه أو اسأل أ. منصور';if(sd&&typeof sd.left==='number'&&sd.left>0){var L=sd.left;s+=' — فاضل لك '+(L===1?'محاولة واحدة':(L===2?'محاولتين':arNum(L)+' محاولات'));}return s;}
 function classPath(c,n){
   rpc('exam_info',{p_code:c}).then(function(d){
-    if(d&&d.locked){msg(d.message||ERR.locked);return;}
+    if(d&&d.locked){msg(ERR.locked);return;}
     if(!d||!d.exams){S.nameMode=false;$('nmw').style.display='none';msg(leftMsg(d));return;}
     if(!S.nameMode||n.length<6||n.indexOf(' ')<0){S.nameMode=true;$('nmw').style.display='';msg(n?'اكتب اسمك كامل (كلمتين على الأقل) وادخل تاني.':'اكتب اسمك كامل وادخل تاني.');return;}
     showExams(c,n,d);
@@ -146,7 +147,7 @@ function normalFlow(c,n){
     if(S.stu&&S.stu.exams){showExams(null,n||S.stu.name,S.stu);return;}
     if(m==='class'){S.nameMode=true;$('nmw').style.display='';classPath(c,n);return;}
     rpc('exam_info_student',{p_code:c}).then(function(sd){
-      if(sd&&sd.locked){msg(sd.message||ERR.locked);return;}
+      if(sd&&sd.locked){msg(ERR.locked);return;}
       if(sd&&sd.ok&&sd.name){
         S.stu={name:sd.name,grade:sd.grade,exams:sd.exams||[]};
         $('nm').value=sd.name;$('nmw').style.display='none';showStu(sd.name,sd.grade);
@@ -375,5 +376,6 @@ function pvFinish(){
 }
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){var u=t.getAttribute("data-href");if(t.getAttribute("data-blank")==="1"){window.open(u,"_blank");}else{location.href=u;}return;}t=t.parentNode;}});</script>
 </body>
 </html>
