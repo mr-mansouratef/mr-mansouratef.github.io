@@ -66,20 +66,20 @@
 
 <header>
   <div class="nav">
-    <a class="brand" href="index.html">
+    <button type="button" class="brand" data-href="index.html">
       <span class="logo">🏛️</span>
       <span>
         <span class="name" dir="ltr">Mr: MansourAtef Social Studies</span><br>
         <span class="sub">دراسات اجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا)</span>
       </span>
-    </a>
+    </button>
     <nav class="links">
-      <a href="index.html" class="active">الرئيسية</a> <a href="top.html">الأوائل</a>
-      <a href="exams.html">الامتحانات</a> <a href="taqyeem.html">تقييم الطالب</a>
-      <a href="reviews.html">المراجعات</a>
-      <a href="student.html">أرشيفي</a>
-      <a href="vip.html" aria-label="VIP" style="display:inline-flex;align-items:center;padding:8px 10px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 26" width="86" height="34" role="img" aria-hidden="true" style="display:block"><defs><linearGradient id="vipg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfa2"/><stop offset=".55" stop-color="#d9b45b"/><stop offset="1" stop-color="#b8903a"/></linearGradient></defs><rect x="1" y="1" width="64" height="24" rx="12" fill="rgba(217,180,91,.14)" stroke="url(#vipg)" stroke-width="1.5"/><path d="M11 18.5 12.4 9.5 17 13.2 20.5 7.8 24 13.2 28.6 9.5 30 18.5Z" fill="url(#vipg)"/><rect x="11" y="19.6" width="19" height="1.8" rx=".9" fill="url(#vipg)"/><text x="48" y="18.4" text-anchor="middle" font-family="Cairo,Segoe UI,Tahoma,sans-serif" font-weight="900" font-size="13" letter-spacing=".5" fill="url(#vipg)">VIP</text></svg></a>
-      <a href="login.html">الدردشة</a>
+      <button type="button" class="active" data-href="index.html">الرئيسية</button> <button type="button"  data-href="top.html">الأوائل</button>
+      <button type="button"  data-href="exams.html">الامتحانات</button> <button type="button"  data-href="taqyeem.html">تقييم الطالب</button>
+      <button type="button"  data-href="reviews.html">المراجعات</button>
+      <button type="button"  data-href="student.html">أرشيفي</button>
+      <button type="button" aria-label="VIP" style="display:inline-flex;align-items:center;padding:8px 10px" data-href="vip.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 26" width="86" height="34" role="img" aria-hidden="true" style="display:block"><defs><linearGradient id="vipg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfa2"/><stop offset=".55" stop-color="#d9b45b"/><stop offset="1" stop-color="#b8903a"/></linearGradient></defs><rect x="1" y="1" width="64" height="24" rx="12" fill="rgba(217,180,91,.14)" stroke="url(#vipg)" stroke-width="1.5"/><path d="M11 18.5 12.4 9.5 17 13.2 20.5 7.8 24 13.2 28.6 9.5 30 18.5Z" fill="url(#vipg)"/><rect x="11" y="19.6" width="19" height="1.8" rx=".9" fill="url(#vipg)"/><text x="48" y="18.4" text-anchor="middle" font-family="Cairo,Segoe UI,Tahoma,sans-serif" font-weight="900" font-size="13" letter-spacing=".5" fill="url(#vipg)">VIP</text></svg></button>
+      <button type="button"  data-href="login.html">الدردشة</button>
     </nav>
   </div>
 </header>
@@ -126,9 +126,9 @@
       <h1 dir="ltr">Mr: MansourAtef Social Studies</h1>
       <p>امتحانات إلكترونية ومراجعات شاملة في الدراسات الاجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا) — تاريخ وجغرافيا بأسلوب عصري مبسط.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="exams.html">الامتحانات</a>
-        <a class="btn btn-gold" href="reviews.html">المراجعات</a>
-        <a class="btn btn-ghost" href="login.html">الدردشة 💬</a>
+        <button type="button" class="btn btn-primary" data-href="exams.html">الامتحانات</button>
+        <button type="button" class="btn btn-gold" data-href="reviews.html">المراجعات</button>
+        <button type="button" class="btn btn-ghost" data-href="login.html">الدردشة 💬</button>
       </div>
     </div>
     <figure class="teacher">
@@ -177,19 +177,19 @@
       <div class="icon">📝</div>
       <h3>امتحانات إلكترونية</h3>
       <p>امتحانات على كل وحدة بأسئلة متنوعة وتصحيح فوري، لتتدرب على نظام الامتحان الحقيقي.</p>
-      <a class="card-link" href="exams.html">ادخل صفحة الامتحانات ←</a>
+      <button type="button" class="card-link" data-href="exams.html">ادخل صفحة الامتحانات ←</button>
     </div>
     <div class="card">
       <div class="icon">📚</div>
       <h3>مراجعات شاملة</h3>
       <p>ملخصات ومراجعات منظمة لدروس التاريخ والجغرافيا، تساعدك على المذاكرة بتركيز.</p>
-      <a class="card-link" href="reviews.html">ادخل صفحة المراجعات ←</a>
+      <button type="button" class="card-link" data-href="reviews.html">ادخل صفحة المراجعات ←</button>
     </div>
     <div class="card">
       <div class="icon">👤</div>
       <h3>حسابك الخاص</h3>
       <p>سجل دخولك بحسابك لتتابع امتحاناتك ومراجعاتك بسهولة من أي مكان.</p>
-      <a class="card-link" href="login.html">ادخل الدردشة ←</a>
+      <button type="button" class="card-link" data-href="login.html">ادخل الدردشة ←</button>
     </div>
   </div>
 </main>
@@ -200,5 +200,6 @@
 <script src="grades.js?v=99" defer></script>
 <script src="date-line.js?v=1" defer></script>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){var u=t.getAttribute("data-href");if(t.getAttribute("data-blank")==="1"){window.open(u,"_blank");}else{location.href=u;}return;}t=t.parentNode;}});</script>
 </body>
 </html>
