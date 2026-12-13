@@ -32,6 +32,7 @@
 .ex-err{color:#ff8a8a;font-weight:700;margin-top:10px;line-height:1.8}
 .ex-big{font-size:2.2rem;font-weight:900;color:var(--gold);margin:8px 0}
 </style>
+<meta name="theme-color" content="#150826">
 </head>
 <body>
 <div class='geo-bg'></div>
@@ -373,5 +374,6 @@ function pvFinish(){
   window.scrollTo(0,0);
 }
 </script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
