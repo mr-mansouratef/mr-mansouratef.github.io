@@ -97,7 +97,11 @@ function tryCode(){
     }).catch(function(){});
   },450);
 }
-function normDig(v){return String(v||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632);}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776);});}
+function normDig(v){return String(v||'')
+  .replace(/[\u200B-\u200F\uFEFF\u00A0\u2028\u2029]/g,'')
+  .replace(/[\s\-_.]/g,'')
+  .replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632);})
+  .replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776);});}
 $('code').addEventListener('input',function(){var v=this.value,n=normDig(v);if(n!==v){var q=this.selectionStart;this.value=n;try{this.setSelectionRange(q,q);}catch(e){}}});
 $('code').addEventListener('input',tryCode);
 $('code').addEventListener('change',tryCode);
@@ -168,6 +172,7 @@ function begin(id,tok){
     if(!d||d.error||!d.ok){
       if(d&&d.error==='not_open'){msg('لسه يا عم، مستعجل ليه؟ الامتحان بيفتح الساعة '+cairo(d.opens_at)+' (بتوقيت القاهرة).');return;}
       if(d&&d.error==='taken'){msg('الاسم ده سلّم الامتحان ده خلاص. لو عايز نتيجتك اكتب كودك الشخصي، أو كلم أ. منصور.');return;}
+      if(d&&d.locked){msg(d.message||'محاولات كثيرة غلط. استنى دقيقة وجرب تاني.');return;}
       msg((d&&ERR[d.error])||'حصلت مشكلة، حاول تاني.');return;}
     S.token=d.token;S.qs=d.questions;if(d.answers){for(var _k in d.answers){if(!(_k in S.ans))S.ans[_k]=d.answers[_k];}}S.closes=new Date(d.closes_at).getTime();S.off=new Date(d.now).getTime()-Date.now();S.name=d.name||S.name;
     msg('');save();render(d.title);
