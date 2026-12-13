@@ -67,7 +67,7 @@ tr.saved td:first-child{color:#bfe6c0}
   <div class="card gate" id="gate">
     <h1>تقييم الطالب</h1>
     <p class="muted">اكتب كود الأدمن</p>
-    <input id="cd" type="text" inputmode="numeric" placeholder="272727" autocomplete="off">
+    <input id="cd" type="password" inputmode="numeric" placeholder="الكود" autocomplete="off">
     <p id="gm" class="muted" style="min-height:20px"></p>
     <button class="btn" id="go">دخول</button>
   </div>
@@ -100,7 +100,7 @@ function login(){
   if(c.length<4){$('gm').textContent='اكتب الكود';return;}
   $('gm').textContent='جارٍ التحقق...';
   post('admin_grades',{p_code:c}).then(function(d){
-    if(d&&d.ok){ACODE=c;sessionStorage.setItem('tq',c);$('gate').style.display='none';$('app').style.display='';load();}
+    if(d&&d.ok){ACODE=c;$('gate').style.display='none';$('app').style.display='';load();}
     else{$('gm').textContent='الكود مش صح';}
   }).catch(function(){$('gm').textContent='مشكلة في الاتصال';});
 }
@@ -177,7 +177,7 @@ $('prAll').onclick=function(){
   $('sheet').innerHTML=list.map(sheetFor).join('');
   window.print();
 };
-if(sessionStorage.getItem('tq')){ACODE=sessionStorage.getItem('tq');$('gate').style.display='none';$('app').style.display='';load();}
+
 </script>
 </body>
 </html>
