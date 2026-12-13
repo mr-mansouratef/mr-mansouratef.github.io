@@ -89,6 +89,7 @@
 .verse-band{padding:26px 20px 18px}
 @media(max-width:640px){.verse-band{padding:24px 14px 14px}}
 </style>
+<meta name="theme-color" content="#150826">
 </head>
 <body>
 <div class='geo-bg'></div>
@@ -206,6 +207,7 @@ fetch(SB+'/rest/v1/rpc/golden_auto',{method:'POST',headers:{'apikey':AK,'Authori
    el.innerHTML=h;
  }).catch(function(){document.getElementById('list').innerHTML="<li class='gs-empty'>مش قادرين نحمّل القائمة دلوقتي، جرب تحدّث الصفحة.</li>";});
 </script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
 
