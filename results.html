@@ -80,6 +80,7 @@
 .verse-band{padding:26px 20px 18px}
 @media(max-width:640px){.verse-band{padding:24px 14px 14px}}
 </style>
+<meta name="theme-color" content="#150826">
 </head>
 <body>
 <div class='geo-bg'></div>
@@ -313,5 +314,6 @@ document.getElementById('pr').addEventListener('click',function(){window.print()
 })();
 </script>
 <script src="date-line.js?v=1" defer></script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
