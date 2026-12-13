@@ -318,8 +318,15 @@ function onlyGrade() {
 
 // ===== Class-code gate =====
 function normCode(v) {
-  return String(v || '').replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; })
-    .replace(/[\s\-_]/g, '').toUpperCase();
+  return String(v || '')
+    .replace(/[\u200B-\u200F\uFEFF\u00A0]/g, '')
+    .replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; })
+    .replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 1776; })
+    .replace(/[\s\-_.]/g, '').toUpperCase();
+}
+function gradeKey(x) {
+  return String(x || '').replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/[\u064B-\u0652\u0640]/g, '').replace(/\s+/g, '').toUpperCase();
 }
 function findGrade(id) {
   for (var a = 0; a < STAGES.length; a++) for (var b = 0; b < STAGES[a].grades.length; b++)
@@ -334,14 +341,17 @@ var PERSONAL_GATE = { m2: 1, m3: 1, m3g: 1, m3b: 1, p6: 1 };
 var PERSONAL_NOTE = 'اكتب الكود الشخصي اللي معاك، ولو مش معاك هتلاقيه مع أ. منصور';
 var PERSONAL_GRADES = { p6: ['الصف السادس الابتدائي', 'السادس الابتدائي', 'سادسة ابتدائي'], m2: ['تانية إعدادي', 'الصف الثاني الإعدادي'], m3: ['تالتة إعدادي', 'الثالث الإعدادي', 'الصف الثالث الإعدادي'], m3g: ['تالتة إعدادي', 'الثالث الإعدادي', 'الصف الثالث الإعدادي'], m3b: ['تالتة إعدادي', 'الثالث الإعدادي', 'الصف الثالث الإعدادي'] };
 function personalCheck(gid, raw, cb) {
-  var c = String(raw || '').trim();
+  var c = normCode(raw);
   if (c.length < 4) { cb('bad'); return; }
   try {
     fetch('https://hsgwpcoybwtwktkxkvgq.supabase.co/rest/v1/rpc/exam_info_student', { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': 'sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr', 'Authorization': 'Bearer sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr' }, body: JSON.stringify({ p_code: c }) })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (d && d.locked) { cb('locked'); return; }
-        if (d && d.ok && d.name && (PERSONAL_GRADES[gid] || []).indexOf(d.grade) >= 0) { cb('ok', c); } else { cb('bad'); }
+        if (d && d.locked) { cb('locked', d.wait_sec); return; }
+        if (d && d.ok && d.name) {
+          var same = (PERSONAL_GRADES[gid] || []).some(function (x) { return gradeKey(x) === gradeKey(d.grade); });
+          cb('ok', c, same);
+        } else { cb('bad'); }
       })
       .catch(function () { cb('net'); });
   } catch (e) { cb('net'); }
@@ -372,7 +382,7 @@ function askCode(g, exam) {
         if (res === 'ok') {
           try { sessionStorage.setItem('ok-' + g.id, '1'); localStorage.setItem('exam-code', code); } catch (x) {}
           close(); openExam(exam.url, g.id);
-        } else if (res === 'locked') { err.textContent = 'محاولات كتير غلط. استنى 15 دقيقة وحاول تاني.'; }
+        } else if (res === 'locked') { err.textContent = 'محاولات كثيرة غلط. استنى ' + (code > 0 ? code + ' ثانية' : 'دقيقة') + ' وجرب تاني.'; }
         else if (res === 'net') { err.textContent = 'حصلت مشكلة في الاتصال، حاول تاني.'; }
         else { err.textContent = 'الكود ده مش صح. اتأكد منه وجرّب تاني، أو اسأل مستر منصور.'; input.select(); }
       });
