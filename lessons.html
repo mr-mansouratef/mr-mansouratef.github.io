@@ -72,6 +72,9 @@
 .verse-band{padding:26px 20px 18px}
 @media(max-width:640px){.verse-band{padding:24px 14px 14px}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#150826">
 </head>
 <body>
 <div class="geo-bg"></div>
@@ -138,5 +141,6 @@
   <span class="foot-brand">Mr: MansourAtef Social Studies</span> — الدراسات الاجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا)
 </footer>
 <script src="grades.js?v=4" defer></script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
