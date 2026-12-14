@@ -66,7 +66,7 @@ var LESSONS = {
 };
 function videoList(id) {
   var a = VIDEOS[id] || [], h = '';
-  a.forEach(function (v) { h += '<a class="pdf-link" href="' + v.u + '">🎬 ' + v.t + '</a>'; });
+  a.forEach(function (v) { h += '<button type="button" class="pdf-link" data-href="' + v.u + '">🎬 ' + v.t + '</button>'; });
   return h;
 }
 function onlineList(g) {
@@ -78,7 +78,7 @@ function onlineList(g) {
 }
 function pdfLinks(id, cls) {
   var a = PDFS[id] || [], h = '';
-  a.forEach(function (p) { h += '<a class="' + cls + '" href="' + encodeURI(p.f) + '" download="' + p.f + '" target="_blank" rel="noopener">📄 ' + p.t + ' <span style="display:inline-block;margin-right:8px;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#f3dfa2,#d9b45b);color:#2a1650;font-weight:800;font-size:.8em;white-space:nowrap">⬇ تحميل</span></a>'; });
+  a.forEach(function (p) { h += '<button type="button" class="' + cls + '" data-dl="' + p.f + '" data-url="' + encodeURI(p.f) + '">📄 ' + p.t + ' <span style="display:inline-block;margin-right:8px;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#f3dfa2,#d9b45b);color:#2a1650;font-weight:800;font-size:.8em;white-space:nowrap">⬇ تحميل</span></button>'; });
   return h;
 }
 var REVIEWS = {
@@ -126,7 +126,7 @@ var STAGES = [
   try{
     var nav=document.querySelector('header .links');
     if(nav&&!nav.querySelector('a[href="lessons.html"]')){
-      var l=document.createElement('a'); l.href='lessons.html'; l.textContent='شرح الدروس';
+      var l=document.createElement('button'); l.type='button'; l.setAttribute('data-href','lessons.html'); l.textContent='شرح الدروس';
       var after=nav.querySelector('a[href="exams.html"]');
       if(after&&after.nextSibling) nav.insertBefore(l,after.nextSibling); else nav.appendChild(l);
     }
@@ -148,7 +148,7 @@ var CW = {
 };
 function gcBtn(kind, gid, n, ico, label) {
   if (!n) return '<span class="gc-btn gc-off"><span class="gc-ico">' + ico + '</span><span class="gc-lbl">' + label + '</span><span class="gc-count">قريب</span></span>';
-  return '<a class="gc-btn gc-' + kind + '" href="' + kind + '.html?g=' + gid + '">' +
+  return '<button type="button" class="gc-btn gc-' + kind + '" data-href="' + kind + '.html?g=' + gid + '">' +
     '<span class="gc-ico">' + ico + '</span><span class="gc-lbl">' + label + '</span>' +
     '<span class="gc-count">' + arCount(n, CW[kind]) + '</span></a>';
 }
@@ -171,7 +171,7 @@ function onlyGrade() {
   var kind = el.getAttribute('data-kind'); // 'home', 'exams' or 'reviews'
   var html = '';
   var only = onlyGrade();
-  if (only) html += '<p class="filter-note">بتشوف <strong>' + ((findGrade(only) || {}).name || only) + '</strong> بس — <a href="' + location.pathname + '">عرض كل الصفوف</a></p>';
+  if (only) html += '<p class="filter-note">بتشوف <strong>' + ((findGrade(only) || {}).name || only) + '</strong> بس — <button type="button" data-href="' + location.pathname + '">عرض كل الصفوف</button></p>';
   STAGES.forEach(function (s) {
     var stageHtml = '';
     s.grades.forEach(function (g) {
@@ -187,7 +187,7 @@ function onlyGrade() {
             '<ul class="exam-list">';
           items.forEach(function (e, i) {
             if (kind === 'reviews') {
-              stageHtml += '<li><a class="pdf-link" href="' + encodeURI(e.f) + '" download="' + e.f + '" target="_blank" rel="noopener"><span class="exam-ico">📄</span><span>' + e.t + '</span><em style="display:inline-block;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#f3dfa2,#d9b45b);color:#2a1650;font-weight:800;font-size:.8em;white-space:nowrap">⬇ تحميل</em></a></li>';
+              stageHtml += '<li><button type="button" class="pdf-link" data-dl="' + e.f + '" data-url="' + encodeURI(e.f) + '"><span class="exam-ico">📄</span><span>' + e.t + '</span><em style="display:inline-block;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#f3dfa2,#d9b45b);color:#2a1650;font-weight:800;font-size:.8em;white-space:nowrap">⬇ تحميل</em></button></li>';
               return;
             }
             stageHtml += '<li><button type="button" class="exam-link" data-g="' + g.id + '" data-i="' + i + '"' + (e.online ? ' data-online="1" data-ex="' + e.ex + '"' : '') + (e.closed ? ' data-closed="1"' : '') + '><span class="exam-ico">📝</span><span>' + e.title + '</span><em>' + (e.closed ? 'اتقفل (انتهى وقته)' : 'ابدأ الامتحان ←') + '</em></button></li>';
@@ -225,7 +225,7 @@ function onlyGrade() {
         }
         var li = document.createElement('li');
         var url = U + '/storage/v1/object/public/' + f.path.split('/').map(encodeURIComponent).join('/');
-        li.innerHTML = '<a class="pdf-link" href="' + url + '" download="' + f.filename + '" target="_blank" rel="noopener"><span class="exam-ico">📄</span><span>' + f.title + '</span><em style="display:inline-block;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#f3dfa2,#d9b45b);color:#2a1650;font-weight:800;font-size:.8em;white-space:nowrap">⬇ تحميل</em></a>';
+        li.innerHTML = '<button type="button" class="pdf-link" data-dl="' + f.filename + '" data-url="' + url + '"><span class="exam-ico">📄</span><span>' + f.title + '</span><em style="display:inline-block;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#f3dfa2,#d9b45b);color:#2a1650;font-weight:800;font-size:.8em;white-space:nowrap">⬇ تحميل</em></button>';
         ul.appendChild(li);
       });
     }).catch(function () {});
@@ -586,7 +586,7 @@ document.addEventListener('click', function (ev) {
   var html = '';
   var onlyL = onlyGrade();
   var lead = '';
-  if (onlyL) lead = '<p class="filter-note">بتشوف <strong>' + ((findGrade(onlyL) || {}).name || onlyL) + '</strong> بس — <a href="' + location.pathname + '">عرض كل الصفوف</a></p>';
+  if (onlyL) lead = '<p class="filter-note">بتشوف <strong>' + ((findGrade(onlyL) || {}).name || onlyL) + '</strong> بس — <button type="button" data-href="' + location.pathname + '">عرض كل الصفوف</button></p>';
   STAGES.forEach(function (st) {
     var gradesHtml = '';
     st.grades.forEach(function (g) {
@@ -674,3 +674,17 @@ function mnsOldBanner() {
 })();
 
 (function(){try{var st=document.createElement('style');st.textContent='button.lesson-thumb{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;font:inherit}button.lesson-btn{display:inline-block;cursor:pointer;font:inherit;background:none;border:0;padding:0;text-align:right}button.exam-link{cursor:pointer;font-family:inherit;width:100%;text-align:right}';document.head.appendChild(st);}catch(e){}})();
+
+/* mns: download buttons (no <a> elements anywhere) */
+document.addEventListener('click', function (e) {
+  var t = e.target;
+  while (t && t !== document && !(t.getAttribute && t.getAttribute('data-dl'))) t = t.parentNode;
+  if (!t || t === document) return;
+  e.preventDefault(); e.stopPropagation();
+  var u = t.getAttribute('data-url'), f = t.getAttribute('data-dl');
+  if (!u) return;
+  var a = document.createElement('a');
+  a.href = u; if (f) a.download = f; a.rel = 'noopener'; a.style.display = 'none';
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 0);
+}, true);
