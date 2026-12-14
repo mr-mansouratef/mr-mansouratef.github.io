@@ -90,9 +90,9 @@ function arPaint(all){
   var rows=all.filter(function(r){ return (!gv||r.grade===gv)&&(!ev||r.exam===ev)&&(!qv||(r.name||'').indexOf(qv)>-1); });
   if(!rows.length){o.innerHTML='<p style="color:var(--muted)">مفيش نتايج مطابقة</p>';return;}
   var h='<p style="color:var(--muted);font-size:.85rem;margin-bottom:6px">'+rows.length+' سطر</p>';
-  h+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr style="color:var(--gold)"><th style="text-align:right;padding:8px">الاسم</th><th style="padding:8px">الصف</th><th style="padding:8px">الامتحان</th><th style="padding:8px">الدرجة</th><th style="padding:8px">التاريخ</th></tr>';
+  h+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr style="color:var(--gold)"><th style="text-align:right;padding:8px">الاسم</th><th style="padding:8px">الصف</th><th style="padding:8px">الامتحان</th><th style="padding:8px">الدرجة</th><th style="padding:8px">الحالة</th></tr>';
   rows.forEach(function(r){
-   h+='<tr style="border-top:1px solid rgba(255,255,255,.12)"><td style="padding:8px">'+esc(r.name)+'</td><td style="padding:8px;text-align:center">'+esc(r.grade)+'</td><td style="padding:8px">'+esc(r.exam_title||r.exam)+'</td><td style="padding:8px;text-align:center">'+esc(r.score)+' / '+esc(r.total)+'</td><td style="padding:8px;text-align:center">'+esc(r.date||'')+'</td></tr>';
+   h+='<tr style="border-top:1px solid rgba(255,255,255,.12)"><td style="padding:8px">'+esc(r.name)+'</td><td style="padding:8px;text-align:center">'+esc(r.grade)+'</td><td style="padding:8px">'+esc(r.exam_title||r.exam)+'</td><td style="padding:8px;text-align:center">'+esc(r.score)+' / '+esc(r.total)+'</td><td style="padding:8px;text-align:center">'+esc(r.state||'')+'</td></tr>';
   });
   h+='</table></div>';
   o.innerHTML=h;
