@@ -2,3 +2,6 @@
 .ex-sec{margin-top:10px}.ex-sec:first-child{margin-top:0}.ex-sec-h{margin:0 0 4px;font-size:.95rem;color:var(--gold);font-weight:700}
 
 @media(min-width:720px){ul.exam-list:has(>li:nth-child(2)):not(:has(>li:nth-child(3))){display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}ul.exam-list:has(>li:nth-child(2)):not(:has(>li:nth-child(3)))>li{margin:0}}
+
+button.pdf-link{width:100%;text-align:right;border:0;font-family:inherit;cursor:pointer;font-size:.92rem;font-weight:700;line-height:1.5}
+button.pdf-link:hover{background:rgba(255,255,255,.12);text-decoration:underline}
