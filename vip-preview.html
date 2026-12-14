@@ -526,7 +526,7 @@ function flList(){
       h+='<div class="card" style="margin:8px 0;padding:10px">'+
          '<div style="font-weight:700">'+esc(f.title)+'</div>'+
          '<div style="color:var(--muted);font-size:.8rem;margin-top:4px">'+(GRADES.filter(function(g){return g[0]===f.grade_id;})[0]||[f.grade_id])[1]+' — '+Math.round((f.size||0)/1048576*10)/10+' ميجا</div>'+
-         '<div style="margin-top:6px"><a class="btn-s" href="'+esc(SUPBASE_PUBLIC+f.path)+'" target="_blank" rel="noopener" style="text-decoration:none">فتح</a>'+
+         '<div style="margin-top:6px"><button type="button" class="btn-s" data-href="'+esc(SUPBASE_PUBLIC+f.path)+'" data-blank="1" style="text-decoration:none">فتح</button>'+
          '<button class="btn-s" data-del="'+f.id+'" data-path="'+esc(f.path)+'">حذف</button></div></div>';
     });
     box.innerHTML=h;
