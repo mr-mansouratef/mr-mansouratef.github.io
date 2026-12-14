@@ -98,7 +98,7 @@
     var nm = ls('lw-name').trim();
     if (nm) {
       host.innerHTML = '<div class="lw-ok">✓ المشاهدة بتتسجل باسم <b>' + esc(nm) + '</b>'
-        + ' <a href="#" id="lw-chg">تغيير الاسم</a></div>';
+        + ' <button type="button" id="lw-chg">تغيير الاسم</button></div>';
       document.getElementById('lw-chg').onclick = function (e) {
         e.preventDefault(); lsd('lw-name'); render();
       };
