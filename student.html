@@ -66,15 +66,58 @@
 function _l1(n){return n===1?'محاولة واحدة':(n===2?'محاولتين':String(n).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x];})+' محاولات');}
 var URL_='https://hsgwpcoybwtwktkxkvgq.supabase.co',KEY='sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr';
 function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML;}
+function post(fn,body){
+ return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json();});
+}
+function arTable(rows){
+ var h='<div class="card"><h3 style="margin-bottom:4px">أرشيف الطلاب</h3>';
+ h+='<p style="color:var(--muted);margin-bottom:14px">كل الطلبة وكل الدرجات — '+rows.length+' سطر</p>';
+ h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">';
+ h+='<select id="arg" class="ar-sel" style="flex:1;min-width:140px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.07);color:var(--text);border:1px solid rgba(255,255,255,.16);font:inherit"></select>';
+ h+='<select id="arex" class="ar-sel" style="flex:1;min-width:140px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.07);color:var(--text);border:1px solid rgba(255,255,255,.16);font:inherit"></select>';
+ h+='<input id="arq" placeholder="ابحث باسم الطالب" style="flex:1;min-width:140px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.07);color:var(--text);border:1px solid rgba(255,255,255,.16);font:inherit">';
+ h+='</div><div id="arout"></div></div>';
+ return h;
+}
+function arPaint(all){
+ var g=document.getElementById('arg'), e=document.getElementById('arex'), q=document.getElementById('arq'), o=document.getElementById('arout');
+ var gs=[], es=[];
+ all.forEach(function(r){ if(gs.indexOf(r.grade)<0)gs.push(r.grade); if(es.indexOf(r.exam)<0)es.push(r.exam); });
+ g.innerHTML='<option value="">كل الصفوف</option>'+gs.map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+'</option>';}).join('');
+ e.innerHTML='<option value="">كل الامتحانات</option>'+es.map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+'</option>';}).join('');
+ function paint(){
+  var gv=g.value, ev=e.value, qv=q.value.trim();
+  var rows=all.filter(function(r){ return (!gv||r.grade===gv)&&(!ev||r.exam===ev)&&(!qv||(r.name||'').indexOf(qv)>-1); });
+  if(!rows.length){o.innerHTML='<p style="color:var(--muted)">مفيش نتايج مطابقة</p>';return;}
+  var h='<p style="color:var(--muted);font-size:.85rem;margin-bottom:6px">'+rows.length+' سطر</p>';
+  h+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr style="color:var(--gold)"><th style="text-align:right;padding:8px">الاسم</th><th style="padding:8px">الصف</th><th style="padding:8px">الامتحان</th><th style="padding:8px">الدرجة</th><th style="padding:8px">التاريخ</th></tr>';
+  rows.forEach(function(r){
+   h+='<tr style="border-top:1px solid rgba(255,255,255,.12)"><td style="padding:8px">'+esc(r.name)+'</td><td style="padding:8px;text-align:center">'+esc(r.grade)+'</td><td style="padding:8px">'+esc(r.exam_title||r.exam)+'</td><td style="padding:8px;text-align:center">'+esc(r.score)+' / '+esc(r.total)+'</td><td style="padding:8px;text-align:center">'+esc(r.date||'')+'</td></tr>';
+  });
+  h+='</table></div>';
+  o.innerHTML=h;
+ }
+ g.onchange=paint; e.onchange=paint; q.oninput=paint;
+ paint();
+}
 document.getElementById('go').onclick=function(){
- var useE=false;
- var e='',c=document.getElementById('code').value.trim(),m=document.getElementById('msg'),o=document.getElementById('out');
- o.innerHTML='';if(useE&&!e){m.textContent='اكتب الإيميل والكود';return;}if(!c){m.textContent='اكتب كودك';return;}
+ var c=document.getElementById('code').value.trim(),m=document.getElementById('msg'),o=document.getElementById('out');
+ o.innerHTML='';
+ if(!c){m.textContent='اكتب كودك';return;}
  m.textContent='جارٍ التحميل...';
- fetch(URL_+'/rest/v1/rpc/'+(useE?'get_archive':'get_archive_code'),{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(useE?{p_email:e,p_code:c}:{p_code:c})})
+ post('admin_archive',{p_code:c,p_grade:null,p_exam:null}).then(function(d){
+  if(d&&d.ok&&d.rows&&d.rows.length){
+   m.textContent='';o.innerHTML=arTable(d.rows);arPaint(d.rows);return;
+  }
+  studentView(c,m,o);
+ }).catch(function(){studentView(c,m,o);});
+};
+function studentView(c,m,o){
+ m.textContent='جارٍ التحميل...';
+ fetch(URL_+'/rest/v1/rpc/get_archive_code',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:c})})
  .then(function(r){return r.json();}).then(function(d){
   if(d&&d.locked){m.textContent='محاولات كتير غلط. استنى ٣ دقايق وحاول تاني.';return;}
-  if(!d||!d.name){var _l=(d&&typeof d.left==='number'&&d.left>0)?(' — فاضل لك '+(_l1(d.left))):'';m.textContent=(useE?'الإيميل أو الكود غير صحيح':'الكود غلط، اتأكد منه أو اسأل أ. منصور')+_l;return;}
+  if(!d||!d.name){var _l=(d&&typeof d.left==='number'&&d.left>0)?(' — فاضل لك '+(_l1(d.left))):'';m.textContent='الكود غلط، اتأكد منه أو اسأل أ. منصور'+_l;return;}
   m.textContent='';
   var h='<div class="card"><h3>'+esc(d.name)+'</h3><p>'+esc(d.grade)+'</p>';
   if(!d.results.length)h+='<p>لا توجد درجات مسجلة بعد.</p>';
@@ -82,7 +125,7 @@ document.getElementById('go').onclick=function(){
    d.results.forEach(function(x){h+='<tr style="border-top:1px solid rgba(255,255,255,.12)"><td style="padding:8px">'+esc(x.exam)+'</td><td style="padding:8px;text-align:center">'+esc(x.score)+'</td><td style="padding:8px;text-align:center">'+esc(x.date)+'</td></tr>';});h+='</table>';}
   o.innerHTML=h+'</div>';
  }).catch(function(){m.textContent='حدث خطأ، حاول مرة أخرى';});
-};
+}
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 <script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){var u=t.getAttribute("data-href");if(t.getAttribute("data-blank")==="1"){window.open(u,"_blank");}else{location.href=u;}return;}t=t.parentNode;}});</script>
