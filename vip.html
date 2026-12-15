@@ -722,7 +722,9 @@ function mtView(examId) {
       var rows = (a && a.ok && a.rows) ? a.rows : [];
       var done = rows.filter(function (r) { return r.state === 'done'; }).sort(function (x, y) { return (+y.score || 0) - (+x.score || 0); });
       var inside = rows.filter(function (r) { return r.state !== 'done'; });
-      var absent = d.absent_names || [];
+      var startedNames = {};
+      rows.forEach(function (r) { startedNames[(r.name || '').replace(/\s+/g, ' ').trim()] = 1; });
+      var absent = (d.absent_names || []).filter(function (n) { return !startedNames[(n || '').replace(/\s+/g, ' ').trim()]; });
       var stt = { open: 'مفتوح', closed: 'مقفول', upcoming: 'لسه مفتوحش' };
       var chip = 'display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 14px;font-size:.9em;font-weight:700';
       var h = '<div class="card">';
