@@ -173,6 +173,7 @@ function begin(id,tok){
       if(d&&d.error==='not_open'){msg('لسه يا عم، مستعجل ليه؟ الامتحان بيفتح الساعة '+cairo(d.opens_at)+' (بتوقيت القاهرة).');return;}
       if(d&&d.error==='taken'){msg('الاسم ده سلّم الامتحان ده خلاص. لو عايز نتيجتك اكتب كودك الشخصي، أو كلم أ. منصور.');return;}
       if(d&&d.locked){msg(d.message||'محاولات كثيرة غلط. استنى دقيقة وجرب تاني.');return;}
+      if(d&&d.error==='bad_code'){rpc('exam_info_student',{p_code:S.code}).then(function(si){msg((si&&si.ok&&si.name)?'الامتحان متاح للطلاب فقط.':ERR.bad_code);}).catch(function(){msg(ERR.bad_code);});return;}
       msg((d&&ERR[d.error])||'حصلت مشكلة، حاول تاني.');return;}
     S.token=d.token;S.qs=d.questions;if(d.answers){for(var _k in d.answers){if(!(_k in S.ans))S.ans[_k]=d.answers[_k];}}S.closes=new Date(d.closes_at).getTime();S.off=new Date(d.now).getTime()-Date.now();S.name=d.name||S.name;
     msg('');save();render(d.title);
