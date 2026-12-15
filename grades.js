@@ -150,7 +150,7 @@ function gcBtn(kind, gid, n, ico, label) {
   if (!n) return '<span class="gc-btn gc-off"><span class="gc-ico">' + ico + '</span><span class="gc-lbl">' + label + '</span><span class="gc-count">قريب</span></span>';
   return '<button type="button" class="gc-btn gc-' + kind + '" data-href="' + kind + '.html?g=' + gid + '">' +
     '<span class="gc-ico">' + ico + '</span><span class="gc-lbl">' + label + '</span>' +
-    '<span class="gc-count">' + arCount(n, CW[kind]) + '</span></a>';
+    '<span class="gc-count">' + arCount(n, CW[kind]) + '</span></button>';
 }
 function gradeCard(stageName, g) {
   var nv = (LESSONS[g.id] || []).length, ne = (g.exams || []).length, np = (PDFS[g.id] || []).length;
