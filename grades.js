@@ -146,11 +146,31 @@ var CW = {
   exams: { one: 'امتحان واحد', two: 'امتحانين', few: 'امتحانات', many: 'امتحان' },
   reviews: { one: 'مراجعة واحدة', two: 'مراجعتين', few: 'مراجعات', many: 'مراجعة' }
 };
+/* مكوّن كارت واحد لكل أنواع كروت الصفوف — حالتين بس: متاح أو قريب */
 function gcBtn(kind, gid, n, ico, label) {
-  if (!n) return '<span class="gc-btn gc-off"><span class="gc-ico">' + ico + '</span><span class="gc-lbl">' + label + '</span><span class="gc-count">قريب</span></span>';
-  return '<button type="button" class="gc-btn gc-' + kind + '" data-href="' + kind + '.html?g=' + gid + '">' +
-    '<span class="gc-ico">' + ico + '</span><span class="gc-lbl">' + label + '</span>' +
-    '<span class="gc-count">' + arCount(n, CW[kind]) + '</span></button>';
+  var soon = !n, tag = soon ? 'span' : 'button';
+  var cls = 'gc-btn gc-' + kind + (soon ? ' gc-soon' : '');
+  var attrs = soon ? '' : ' type="button" data-href="' + kind + '.html?g=' + gid + '"';
+  return '<' + tag + attrs + ' class="' + cls + '">' +
+    '<span class="gc-ico">' + ico + '</span>' +
+    '<span class="gc-lbl">' + label + '</span>' +
+    '<span class="gc-count">' + (soon ? 'قريب' : arCount(n, CW[kind])) + '</span></' + tag + '>';
+}
+function gcSetCount(gid, kind, n) {
+  var card = document.getElementById('home-' + gid);
+  if (!card) return;
+  var cur = card.querySelector('.gc-' + kind);
+  if (!cur) return;
+  var wants = !!n;
+  var isSoon = cur.classList.contains('gc-soon') || cur.tagName !== 'BUTTON';
+  if (wants === !isSoon) {
+    var chip = cur.querySelector('.gc-count');
+    if (chip) chip.textContent = wants ? arCount(n, CW[kind]) : 'قريب';
+    return;
+  }
+  var tmp = document.createElement('div');
+  tmp.innerHTML = gcBtn(kind, gid, n, cur.querySelector('.gc-ico').textContent, cur.querySelector('.gc-lbl').textContent);
+  cur.parentNode.replaceChild(tmp.firstChild, cur);
 }
 function gradeCard(stageName, g) {
   var nv = (LESSONS[g.id] || []).length, ne = (g.exams || []).length, np = (PDFS[g.id] || []).length;
@@ -202,6 +222,28 @@ function onlyGrade() {
     if (stageHtml) html += '<h3 class="stage-title"><span>' + s.icon + '</span> ' + s.name + '</h3><div class="grade-grid">' + stageHtml + '</div>';
   });
   el.innerHTML = html;
+})();
+
+// ===== Home cards: counts come from the data (static list + DB), never hardcoded =====
+(function () {
+  var el = document.getElementById('grades');
+  if (!el || el.getAttribute('data-kind') !== 'home' || typeof fetch === 'undefined') return;
+  var U = 'https://hsgwpcoybwtwktkxkvgq.supabase.co', K = 'sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr';
+  fetch(U + '/rest/v1/rpc/exams_public', { method: 'POST', headers: { 'apikey': K, 'Authorization': 'Bearer ' + K, 'Content-Type': 'application/json' }, body: '{}' })
+    .then(function (r) { return r.json(); })
+    .then(function (list) {
+      if (!Array.isArray(list) || !list.length) return;
+      var db = {};
+      list.forEach(function (x) { (db[x.grade_page] = db[x.grade_page] || []).push(x.id); });
+      STAGES.forEach(function (st) {
+        st.grades.forEach(function (g) {
+          var uniq = {}, staticIds = (g.exams || []).map(function (e) { return e.ex; }).filter(Boolean);
+          staticIds.concat(db[g.id] || []).forEach(function (id) { uniq[id] = 1; });
+          var n = Object.keys(uniq).length || (g.exams || []).length;
+          gcSetCount(g.id, 'exams', n);
+        });
+      });
+    }).catch(function () {});
 })();
 
 // ===== Reviews from DB (files uploaded from VIP) =====
