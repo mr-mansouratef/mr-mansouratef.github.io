@@ -37,4 +37,4 @@ button.gc-btn:active{transform:scale(.98)}
 .gc-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;flex-wrap:nowrap!important;min-width:0}
 .gc-head h4{margin:0!important;min-width:0;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gc-head .gc-stage{flex:0 0 auto;white-space:nowrap}
-@media (max-width:420px){.gc-head{gap:6px!important}.gc-head h4{font-size:14.5px!important}.gc-head .gc-stage{font-size:11px!important;padding:4px 8px!important}}
+@media (max-width:420px){.gc-head{gap:5px!important}.gc-head h4{font-size:12.5px!important;letter-spacing:-.2px}.gc-head .gc-stage{font-size:9.5px!important;padding:3px 7px!important}}
