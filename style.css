@@ -15,3 +15,20 @@ button.gc-btn.gc-off{background:rgba(255,255,255,.05);border:1px dashed rgba(255
 button.gc-btn.gc-exams .gc-count{color:#231038;font-weight:800}
 button.gc-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 button.gc-btn:active{transform:scale(.98)}
+
+/* ===== كروت الصفوف: مكوّن واحد، حالتين بس (متاح / قريب) ===== */
+.gc-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important}
+.gc-actions .gc-btn{box-sizing:border-box;width:100%;height:104px;min-height:104px;max-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 8px;border-radius:14px;border:1px solid transparent;margin:0;font-family:inherit;text-align:center;overflow:hidden;transition:transform .12s ease,filter .12s ease;cursor:pointer}
+.gc-actions .gc-btn .gc-ico{font-size:22px;line-height:1;display:block}
+.gc-actions .gc-btn .gc-lbl{font-weight:800;font-size:15px;line-height:1.15;display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit}
+.gc-actions .gc-btn .gc-count{font-weight:700;font-size:12px;line-height:1.15;display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(255,255,255,.92)}
+.gc-actions .gc-btn.gc-lessons{background:linear-gradient(160deg,#7b2ff7,#5b21b6);border-color:rgba(157,107,255,.65);color:#fff}
+.gc-actions .gc-btn.gc-exams{background:linear-gradient(160deg,#c79a3e,#9a7429);border-color:rgba(217,180,91,.85);color:#fff}
+.gc-actions .gc-btn.gc-reviews{background:linear-gradient(160deg,#2ea08c,#1c6f61);border-color:rgba(46,160,140,.8);color:#fff}
+.gc-actions .gc-btn.gc-soon,.gc-actions .gc-btn.gc-off{background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.22);color:var(--muted);cursor:not-allowed}
+.gc-actions .gc-btn.gc-soon .gc-count,.gc-actions .gc-btn.gc-off .gc-count{color:var(--gold-soft)}
+.gc-actions .gc-btn.gc-soon .gc-lbl,.gc-actions .gc-btn.gc-off .gc-lbl{color:var(--muted)}
+.gc-actions .gc-btn:not(.gc-soon):hover{transform:translateY(-2px);filter:brightness(1.06)}
+.gc-actions .gc-btn:not(.gc-soon):active{transform:scale(.98)}
+@media (max-width:420px){.gc-actions{gap:6px!important}.gc-actions .gc-btn{height:92px;min-height:92px;max-height:92px;padding:8px 4px;border-radius:12px;gap:4px}.gc-actions .gc-btn .gc-ico{font-size:18px}.gc-actions .gc-btn .gc-lbl{font-size:12.5px}.gc-actions .gc-btn .gc-count{font-size:10.5px}}
+@media (min-width:900px){.gc-actions .gc-btn{height:110px;min-height:110px;max-height:110px}}
