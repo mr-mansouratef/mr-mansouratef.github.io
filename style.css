@@ -32,3 +32,9 @@ button.gc-btn:active{transform:scale(.98)}
 .gc-actions .gc-btn:not(.gc-soon):active{transform:scale(.98)}
 @media (max-width:420px){.gc-actions{gap:6px!important}.gc-actions .gc-btn{height:92px;min-height:92px;max-height:92px;padding:8px 4px;border-radius:12px;gap:4px}.gc-actions .gc-btn .gc-ico{font-size:18px}.gc-actions .gc-btn .gc-lbl{font-size:12.5px}.gc-actions .gc-btn .gc-count{font-size:10.5px}}
 @media (min-width:900px){.gc-actions .gc-btn{height:110px;min-height:110px;max-height:110px}}
+
+/* رأس كارت الصف: العنوان والشارة في سطر واحد دايماً */
+.gc-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;flex-wrap:nowrap!important;min-width:0}
+.gc-head h4{margin:0!important;min-width:0;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-head .gc-stage{flex:0 0 auto;white-space:nowrap}
+@media (max-width:420px){.gc-head{gap:6px!important}.gc-head h4{font-size:14.5px!important}.gc-head .gc-stage{font-size:11px!important;padding:4px 8px!important}}
