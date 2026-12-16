@@ -1,19 +1,19 @@
+<!DOCTYPE html>
+<html lang='ar' dir='rtl'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>الامتحان الإلكتروني | Mr: MansourAtef Social Studies</title>
+<meta name='robots' content='noindex, nofollow'>
+<link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap' rel='stylesheet'>
+<link rel='stylesheet' href='style.css'>
+<link rel='icon' href='icon-180.png' sizes='180x180' type='image/png'>
+<link rel='apple-touch-icon' href='icon-180.png' sizes='180x180'>
+<link rel='manifest' href='manifest.webmanifest'>
 
- 
- 
- 
- 
- الامتحان الإلكتروني | Mr: MansourAtef Social Studies 
- 
- 
- 
- 
- 
- 
- 
- 
-
- 
+<style>
 .ex-wrap{max-width:820px;margin:0 auto}
 .ex-q{background:var(--panel);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;margin:12px 0}
 .ex-q .qt{font-weight:700;line-height:1.8;margin-bottom:8px}
@@ -31,48 +31,51 @@
 .ex-note{color:var(--muted);line-height:1.8}
 .ex-err{color:#ff8a8a;font-weight:700;margin-top:10px;line-height:1.8}
 .ex-big{font-size:2.2rem;font-weight:900;color:var(--gold);margin:8px 0}
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- الامتحان الإلكتروني 
- 
- اكتب كودك اللي معاك من أ. منصور. معاك محاولة واحدة بس، ومش هتقدر تدخل الامتحان تاني بعد التسليم. 
- 
- 
- 
- دخول الامتحان 
- 
- لو مش معاك كود، هتلاقيه مع أ. منصور 
- 
- 
- 
- 
- 
- 
- 
- Mr: MansourAtef Social Studies — الدراسات الاجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا)
- 
- 
+</style>
+<meta name="theme-color" content="#150826">
+<style id="mns-btnnav">button[data-href]{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;-webkit-appearance:none;appearance:none;display:inline}nav.links button[data-href]{display:inline-block;color:var(--muted);font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;transition:all .2s ease}nav.links button[data-href]:hover{color:var(--text);background:rgba(123,47,247,.18)}nav.links button[data-href].active{color:#fff;background:linear-gradient(135deg,var(--purple),#5b21b6);box-shadow:0 4px 14px rgba(123,47,247,.35)}.card button.card-link{display:inline-block;margin-top:16px;color:var(--gold-soft);font-weight:800;font-size:.95rem}.card button.card-link:hover{text-decoration:underline}.grade-links button[data-href]{color:var(--purple-soft);font-weight:700}.grade-links button[data-href]:hover{text-decoration:underline}button.gc-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px;border-radius:14px;color:#fff;border:1px solid transparent;min-height:96px;text-align:center}button.gc-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}button.gc-btn:active{transform:scale(.98)}.filter-note button[data-href]{color:var(--gold-soft);font-weight:800;margin-inline-start:6px}button.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}button.exam-link{display:block;width:100%;text-align:right}</style>
+</head>
+<body>
+<div class='geo-bg'></div>
+<header>
+  <div class='nav'>
+    <button type="button" class="brand" data-href="index.html"><img class='brand-img' src='logo-mans.jpg' alt='Mr: MansourAtef Social Studies' style='display:block;height:clamp(42px,6.5vw,58px);width:clamp(42px,6.5vw,58px);border-radius:14px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,.35)'></button>
+  </div>
+</header>
+<main>
+  <div class='ex-wrap'>
+    <h1 class='section-title'>الامتحان الإلكتروني</h1>
+    <div id='login' class='card' style='max-width:520px;margin:0 auto 24px;'>
+      <p id='cnote' class='ex-note' style='margin-bottom:12px'>اكتب كودك اللي معاك من أ. منصور. معاك محاولة واحدة بس، ومش هتقدر تدخل الامتحان تاني بعد التسليم.</p>
+      <div class='field'><input id='code' type='text' dir='ltr' placeholder='كودك' autocomplete='off' autocapitalize='characters'></div>
+      <p id='stu' class='ex-note' style='display:none;margin-top:8px'></p>
+      <div class='field' id='nmw' style='margin-top:10px;display:none;'><input id='nm' type='text' placeholder='الاسم (اسمك الأول والثاني على الأقل)' autocomplete='off'></div>
+      <button class='btn btn-gold' id='go' style='margin-top:12px;'>دخول الامتحان</button>
+      <p id='msg' class='ex-err'></p>
+      <p id='cnote2' style='margin-top:10px;font-size:.9em;color:var(--muted)'>لو مش معاك كود، هتلاقيه مع أ. منصور</p>
+      <div id='list'></div>
+    </div>
+    <div id='exam' style='display:none'></div>
+    <div id='done' class='card' style='display:none;text-align:center;max-width:560px;margin:0 auto 24px;'></div>
+  </div>
+</main>
+<footer>
+  <span class='foot-brand'>Mr: MansourAtef Social Studies</span> — الدراسات الاجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا)
+</footer>
+<script>
 var URL_='https://hsgwpcoybwtwktkxkvgq.supabase.co',KEY='sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr';
 var $=function(i){return document.getElementById(i)};
 var S={code:'',name:'',examId:'',token:'',qs:[],ans:{},closes:0,off:0,timer:null,submitting:false,finished:false,stu:null};
 function rpc(fn,body){return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()});}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 function cairo(t){return new Date(t).toLocaleTimeString('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit'});}
-var ERR={bad_code:'كود الصف غير صحيح.',bad_name:'اكتب اسمك الكامل (كلمتين على الأقل).',locked:'محاولات كتير غلط. استنى 15 دقيقة وحاول تاني.',
+var ERR={bad_code:'كود الصف غير صحيح.',bad_name:'اكتب اسمك الكامل (كلمتين على الأقل).',locked:'محاولات كثيرة غلط. استنى دقيقة وجرب تاني.',
  taken:'الاسم ده سلّم الامتحان قبل كده. لو في غلط في الاسم كلم أ. منصور.',started:'الاسم ده بدأ الامتحان قبل كده من جهاز تاني أو متصفح تاني. كلم أ. منصور.',
  closed:'الامتحان اتقفل. وقته كان من ٦ المغرب لـ ١٠ بالليل.',not_started:'لازم تبدأ الامتحان الأول.',bad_answers:'حصلت مشكلة في الإجابات، حاول تاني.'};
 try{var _c=localStorage.getItem('exam-code');if(_c)document.getElementById('code').value=_c;}catch(e){}
-var PN='اكتب الكود الشخصي اللي معاك، ولو مش معاك هتلاقيه مع أ. منصور';var PG=false;try{PG=/^(m2|m3|m3g|m3b)$/.test(new URLSearchParams(location.search).get('g')||'');}catch(e){}
+var PN='اكتب الكود الشخصي اللي معاك، ولو مش معاك هتلاقيه مع أ. منصور';var PG=false;try{PG=/^(m2|m3|m3g|m3b|p6)$/.test(new URLSearchParams(location.search).get('g')||'');}catch(e){}
 if(PG){var _n=document.getElementById('cnote'),_n2=document.getElementById('cnote2');if(_n)_n.textContent=_n.textContent.replace('اكتب كودك اللي معاك من أ. منصور.',PN+'.');if(_n2)_n2.style.display='none';}
+var MODE_P=rpc('entry_mode',{p_grade:(function(){try{return new URLSearchParams(location.search).get('g')||'';}catch(e){return '';}})()}).then(function(d){var m=(d&&d.mode)||'both';PG=(m==='personal');return m;}).catch(function(){return PG?'personal':'both';});
 function msg(t){$('msg').textContent=t||'';}
 function save(){try{localStorage.setItem('exam-'+S.examId,JSON.stringify({code:S.code,name:S.name,token:S.token,ans:S.ans}));}catch(e){}autosave();}
 var _sv=0;
@@ -82,287 +85,303 @@ function showStu(n,g){var st=$('stu');if(!st)return;st.textContent='هتدخل �
 function hideStu(){var st=$('stu');if(st)st.style.display='none';}
 var _rc=0,_rt=null;
 function tryCode(){
- var c=$('code').value.trim();
- if(_rt)clearTimeout(_rt);
- if(c.length<8){S.stu=null;$('nmw').style.display=S.nameMode?'':'none';hideStu();return;}
- _rt=setTimeout(function(){
- var my=++_rc;
- rpc('exam_info_student',{p_code:c}).then(function(d){
- if(my!==_rc)return;
- if(d&&d.ok&&d.name){S.stu={name:d.name,grade:d.grade,exams:d.exams||[]};$('nm').value=d.name;$('nmw').style.display='none';showStu(d.name,d.grade);}
- else{S.stu=null;$('nmw').style.display=S.nameMode?'':'none';hideStu();}
- }).catch(function(){});
- },450);
+  var c=$('code').value.trim();
+  if(_rt)clearTimeout(_rt);
+  if(c.length<8&&!/^[A-Za-z]\d{3}$/.test(c)){S.stu=null;$('nmw').style.display=S.nameMode?'':'none';hideStu();return;}
+  _rt=setTimeout(function(){
+    var my=++_rc;
+    rpc('exam_info_student',{p_code:c}).then(function(d){
+      if(my!==_rc)return;
+      if(d&&d.ok&&d.name){S.stu={name:d.name,grade:d.grade,exams:d.exams||[]};$('nm').value=d.name;$('nmw').style.display='none';showStu(d.name,d.grade);}
+      else{S.stu=null;$('nmw').style.display=S.nameMode?'':'none';hideStu();}
+    }).catch(function(){});
+  },450);
 }
-function normDig(v){return String(v||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632);}).replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776);});}
+function normDig(v){return String(v||'')
+  .replace(/[\u200B-\u200F\uFEFF\u00A0\u2028\u2029]/g,'')
+  .replace(/[\s\-_.]/g,'')
+  .replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632);})
+  .replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776);});}
 $('code').addEventListener('input',function(){var v=this.value,n=normDig(v);if(n!==v){var q=this.selectionStart;this.value=n;try{this.setSelectionRange(q,q);}catch(e){}}});
 $('code').addEventListener('input',tryCode);
 $('code').addEventListener('change',tryCode);
 function pick(x){var _v=(document.getElementById('code')||{}).value||'';S.code=_v.trim()||S.code||x.grade_code;begin(x.id,'');}
 function findResultAny(exs,name,i){
- if(i>=exs.length){msg('مفيش نتيجة متسجلة بالكود ده.');return;}
- rpc('exam_result',{p_code:exs[i].grade_code||S.code,p_exam:exs[i].id,p_name:name}).then(function(r){
- if(r&&r.ok){msg('');showResult(r);return;}
- findResultAny(exs,name,i+1);
- }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
+  if(i>=exs.length){msg('مفيش نتيجة متسجلة بالكود ده.');return;}
+  rpc('exam_result',{p_code:exs[i].grade_code||S.code,p_exam:exs[i].id,p_name:name}).then(function(r){
+    if(r&&r.ok){msg('');showResultNew(r);return;}
+    findResultAny(exs,name,i+1);
+  }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
 }
 function showExams(c,n,d){
- var exs=(d.exams||[]).map(function(x){x.grade_code=x.grade_code||c;return x;});
- S.name=n;msg('');
- var open=exs.filter(function(x){return x.state==='open'});
- if(open.length===1){pick(open[0]);return;}
- if(!open.length){
- var up=exs.filter(function(x){return x.state==='upcoming'})[0];
- var cl=exs.filter(function(x){return x.state==='closed'})[0];
- if(up){msg('لسه يا عم، مستعجل ليه؟ الامتحان بيفتح الساعة '+cairo(up.opens_at)+' (بتوقيت القاهرة).');return;}
- if(cl){msg('جارٍ عرض نتيجتك...');findResultAny(exs,n,0);return;}
- msg('مفيش امتحانات متاحة دلوقتي.');return;
- }
- open.forEach(function(x){var b=el('button','btn btn-gold',x.title);b.style.marginTop='10px';b.onclick=function(){pick(x)};$('list').appendChild(b);});
+  var exs=(d.exams||[]).map(function(x){x.grade_code=x.grade_code||c;return x;});
+  S.name=n;msg('');
+  var open=exs.filter(function(x){return x.state==='open'});
+  if(open.length===1){pick(open[0]);return;}
+  if(!open.length){
+    var up=exs.filter(function(x){return x.state==='upcoming'})[0];
+    var cl=exs.filter(function(x){return x.state==='closed'})[0];
+    if(up){msg('لسه يا عم، مستعجل ليه؟ الامتحان بيفتح الساعة '+cairo(up.opens_at)+' (بتوقيت القاهرة).');return;}
+    if(cl){msg('جارٍ عرض نتيجتك...');findResultAny(exs,n,0);return;}
+    msg('مفيش امتحانات متاحة دلوقتي.');return;
+  }
+  open.forEach(function(x){var b=el('button','btn btn-gold',x.title);b.style.marginTop='10px';b.onclick=function(){pick(x)};$('list').appendChild(b);});
 }
 $('go').onclick=function(){
- var c=$('code').value.trim(),n=$('nm').value.trim().replace(/\s+/g,' ');
- if(!c){msg(PG?PN:'اكتب كودك');return;}
- msg('جارٍ التحميل...');$('list').innerHTML='';
- rpc('exam_preview',{p_code:c}).then(function(pv){
- if(pv&&pv.ok&&pv.exams){PVCODE=c;pvList(pv.exams);return;}
- normalFlow(c,n);
- }).catch(function(){normalFlow(c,n);});
+  var c=$('code').value.trim(),n=$('nm').value.trim().replace(/\s+/g,' ');
+  if(!c){msg(PG?PN:'اكتب كودك');return;}
+  msg('جارٍ التحميل...');$('list').innerHTML='';
+  rpc('exam_preview',{p_code:c}).then(function(pv){
+    if(pv&&pv.ok&&pv.exams){PVCODE=c;pvList(pv.exams);return;}
+    normalFlow(c,n);
+  }).catch(function(){normalFlow(c,n);});
 };
+function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+function leftMsg(sd){var s='الكود غلط، اتأكد منه أو اسأل أ. منصور';if(sd&&typeof sd.left==='number'&&sd.left>0){var L=sd.left;s+=' — فاضل لك '+(L===1?'محاولة واحدة':(L===2?'محاولتين':arNum(L)+' محاولات'));}return s;}
+function classPath(c,n){
+  rpc('exam_info',{p_code:c}).then(function(d){
+    if(d&&d.locked){msg(d.message||ERR.locked);return;}
+    if(!d||!d.exams){S.nameMode=false;$('nmw').style.display='none';msg(leftMsg(d));return;}
+    if(!S.nameMode||n.length<6||n.indexOf(' ')<0){S.nameMode=true;$('nmw').style.display='';msg(n?'اكتب اسمك كامل (كلمتين على الأقل) وادخل تاني.':'اكتب اسمك كامل وادخل تاني.');return;}
+    showExams(c,n,d);
+  }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
+}
 function normalFlow(c,n){
- if(S.stu&&S.stu.exams){showExams(null,n||S.stu.name,S.stu);return;}
- rpc('exam_info_student',{p_code:c}).then(function(sd){
- if(sd&&sd.locked){msg(ERR.locked);return;}
- if(sd&&sd.ok&&sd.name){
- S.stu={name:sd.name,grade:sd.grade,exams:sd.exams||[]};
- $('nm').value=sd.name;$('nmw').style.display='none';showStu(sd.name,sd.grade);
- showExams(null,sd.name,S.stu);return;
- }
- S.stu=null;
- rpc('exam_info',{p_code:c}).then(function(d){
- if(d&&d.locked){msg(ERR.locked);return;}
- if(!d||!d.exams){S.nameMode=false;$('nmw').style.display='none';msg('الكود مش صح، راجع الكود مع مدرسك');return;}
- if(!S.nameMode||n.length<6||n.indexOf(' ')<0){S.nameMode=true;$('nmw').style.display='';msg(n?'اكتب اسمك كامل (كلمتين على الأقل) وادخل تاني.':'اكتب اسمك كامل وادخل تاني.');return;}
- showExams(c,n,d);
- }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
- }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
+  MODE_P.then(function(m){
+    if(S.stu&&S.stu.exams){showExams(null,n||S.stu.name,S.stu);return;}
+    if(m==='class'){S.nameMode=true;$('nmw').style.display='';classPath(c,n);return;}
+    rpc('exam_info_student',{p_code:c}).then(function(sd){
+      if(sd&&sd.locked){msg(sd.message||ERR.locked);return;}
+      if(sd&&sd.ok&&sd.name){
+        S.stu={name:sd.name,grade:sd.grade,exams:sd.exams||[]};
+        $('nm').value=sd.name;$('nmw').style.display='none';showStu(sd.name,sd.grade);
+        showExams(null,sd.name,S.stu);return;
+      }
+      S.stu=null;
+      if(m==='personal'){S.nameMode=false;$('nmw').style.display='none';msg(leftMsg(sd));return;}
+      classPath(c,n);
+    }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
+  });
 }
 function begin(id,tok){
- S.examId=id;
- var sv=null;try{sv=JSON.parse(localStorage.getItem('exam-'+id)||'null');}catch(e){}
- if(sv&&sv.token&&sv.name&&sv.code&&sv.code.toUpperCase()===S.code.toUpperCase()&&sv.name.replace(/\s+/g,' ')===S.name){tok=sv.token;S.ans=sv.ans||{};}
- msg('جارٍ فتح الامتحان...');
- rpc('exam_start',{p_code:S.code,p_exam:id,p_name:S.name,p_token:tok||''}).then(function(d){
- if(!d||d.error||!d.ok){
- if(d&&d.error==='not_open'){msg('لسه يا عم، مستعجل ليه؟ الامتحان بيفتح الساعة '+cairo(d.opens_at)+' (بتوقيت القاهرة).');return;}
- if(d&&d.error==='taken'){msg('جارٍ عرض نتيجتك...');findResult(S.code,S.name,[{id:id}],0);return;}
- msg((d&&ERR[d.error])||'حصلت مشكلة، حاول تاني.');return;}
- S.token=d.token;S.qs=d.questions;if(d.answers){for(var _k in d.answers){if(!(_k in S.ans))S.ans[_k]=d.answers[_k];}}S.closes=new Date(d.closes_at).getTime();S.off=new Date(d.now).getTime()-Date.now();S.name=d.name||S.name;
- msg('');save();render(d.title);
- }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
+  S.examId=id;
+  var sv=null;try{sv=JSON.parse(localStorage.getItem('exam-'+id)||'null');}catch(e){}
+  if(sv&&sv.token&&sv.name&&sv.code&&sv.code.toUpperCase()===S.code.toUpperCase()&&sv.name.replace(/\s+/g,' ')===S.name){tok=sv.token;S.ans=sv.ans||{};}
+  msg('جارٍ فتح الامتحان...');
+  rpc('exam_start',{p_code:S.code,p_exam:id,p_name:S.name,p_token:tok||''}).then(function(d){
+    if(!d||d.error||!d.ok){
+      if(d&&d.error==='not_open'){msg('لسه يا عم، مستعجل ليه؟ الامتحان بيفتح الساعة '+cairo(d.opens_at)+' (بتوقيت القاهرة).');return;}
+      if(d&&d.error==='taken'){msg('الاسم ده سلّم الامتحان ده خلاص. لو عايز نتيجتك اكتب كودك الشخصي، أو كلم أ. منصور.');return;}
+      if(d&&d.locked){msg(d.message||'محاولات كثيرة غلط. استنى دقيقة وجرب تاني.');return;}
+      if(d&&d.error==='bad_code'){rpc('exam_info_student',{p_code:S.code}).then(function(si){msg((si&&si.ok&&si.name)?'الامتحان متاح للطلاب فقط.':ERR.bad_code);}).catch(function(){msg(ERR.bad_code);});return;}
+      msg((d&&ERR[d.error])||'حصلت مشكلة، حاول تاني.');return;}
+    S.token=d.token;S.qs=d.questions;if(d.answers){for(var _k in d.answers){if(!(_k in S.ans))S.ans[_k]=d.answers[_k];}}S.closes=new Date(d.closes_at).getTime();S.off=new Date(d.now).getTime()-Date.now();S.name=d.name||S.name;
+    msg('');save();render(d.title);
+  }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
 }
 function answered(){var n=0;S.qs.forEach(function(q){var v=S.ans[q.n];if(v!==undefined&&v!==''&&v!==null)n++;});return n;}
 function setAns(n,v){S.ans[n]=v;save();$('cnt').textContent='تم حل '+answered()+' من '+S.qs.length;}
 function render(title){
- $('login').style.display='none';var box=$('exam');box.style.display='block';box.innerHTML='';
- var bar=el('div','ex-bar');var l=el('div');l.appendChild(el('div',null,title));l.appendChild(el('div','ex-note','الطالب: '+S.name));
- var r=el('div');r.style.textAlign='left';var tm=el('div','ex-timer','--:--');tm.id='tm';var cn=el('div','ex-note','');cn.id='cnt';r.appendChild(tm);r.appendChild(cn);bar.appendChild(l);bar.appendChild(r);box.appendChild(bar);
- var lastG='',lastImg='';
- S.qs.forEach(function(q){
- if(q.g!==lastG){box.appendChild(el('div','ex-sec',q.g));lastG=q.g;}
- var c=el('div','ex-q');
- if(q.img&&q.img!==lastImg){var im=el('img','ex-img');im.src=q.img;im.alt='خريطة';c.appendChild(im);}
- lastImg=q.img||'';
- var t=el('div','qt');t.appendChild(el('span','qn',(q.d||q.n)+' -'));t.appendChild(document.createTextNode(q.q));c.appendChild(t);
- if(q.u){c.appendChild(el('div','ex-note','صحح ما تحته خط: '+q.u));}
- var saved=S.ans[q.n];
- if(q.o){
- var opts=[];
- q.o.forEach(function(o,i){
- var lab=el('label','ex-opt');var inp=document.createElement('input');inp.type='radio';inp.name='q'+q.n;
- if(saved===i){inp.checked=true;lab.className+=' sel';}
- inp.onchange=function(){opts.forEach(function(x){x.className='ex-opt'});lab.className='ex-opt sel';setAns(q.n,i);if(q.c){cw.style.display=(o==='خطأ')?'block':'none';}};
- lab.appendChild(inp);lab.appendChild(el('span',null,o));c.appendChild(lab);opts.push(lab);
- });
- if(q.c){var cw=el('div');cw.style.display=(saved===1)?'block':'none';cw.style.marginTop='8px';var ci=el('input','ex-in');ci.placeholder='لو الإجابة خطأ، اكتب الصواب (اختياري)';ci.value=S.ans[q.n+'c']||'';ci.oninput=function(){S.ans[q.n+'c']=ci.value;save();};cw.appendChild(ci);c.appendChild(cw);}
- }else if(q.t==='explain'||q.t==='results'||q.t==='prove'||q.t==='essay'){
- var ta=el('textarea','ex-ta');ta.placeholder='اكتب إجابتك هنا';ta.value=saved||'';ta.oninput=function(){setAns(q.n,ta.value);};c.appendChild(ta);
- }else{
- var ip=el('input','ex-in');ip.placeholder='اكتب إجابتك';ip.value=saved||'';ip.oninput=function(){setAns(q.n,ip.value.trim()===''?'':ip.value);};c.appendChild(ip);
- }
- box.appendChild(c);
- });
- var sb=el('button','btn btn-gold','تسليم الامتحان');sb.style.margin='18px 0 40px';sb.onclick=function(){if(confirm('هتسلّم الامتحان؟ مش هتقدر تعدّل بعد كده.'))submit(false);};box.appendChild(sb);
- $('cnt').textContent='تم حل '+answered()+' من '+S.qs.length;
- window.onbeforeunload=function(){return S.finished?undefined:'الامتحان لسه مش متسلّم';};
- tick();S.timer=setInterval(tick,1000);window.scrollTo(0,0);
+  $('login').style.display='none';var box=$('exam');box.style.display='block';box.innerHTML='';
+  var bar=el('div','ex-bar');var l=el('div');l.appendChild(el('div',null,title));l.appendChild(el('div','ex-note','الطالب: '+S.name));
+  var r=el('div');r.style.textAlign='left';var tm=el('div','ex-timer','--:--');tm.id='tm';var cn=el('div','ex-note','');cn.id='cnt';r.appendChild(tm);r.appendChild(cn);bar.appendChild(l);bar.appendChild(r);box.appendChild(bar);
+  var lastG='',lastImg='';
+  S.qs.forEach(function(q){
+    if(q.g!==lastG){box.appendChild(el('div','ex-sec',q.g));lastG=q.g;}
+    var c=el('div','ex-q');
+    if(q.img&&q.img!==lastImg){var im=el('img','ex-img');im.src=q.img;im.alt='خريطة';c.appendChild(im);}
+    lastImg=q.img||'';
+    var t=el('div','qt');t.appendChild(el('span','qn',(q.d||q.n)+' -'));t.appendChild(document.createTextNode(q.q));c.appendChild(t);
+    if(q.u){c.appendChild(el('div','ex-note','صحح ما تحته خط: '+q.u));}
+    var saved=S.ans[q.n];
+    if(q.o){
+      var opts=[];
+      q.o.forEach(function(o,i){
+        var lab=el('label','ex-opt');var inp=document.createElement('input');inp.type='radio';inp.name='q'+q.n;
+        if(saved===i){inp.checked=true;lab.className+=' sel';}
+        inp.onchange=function(){opts.forEach(function(x){x.className='ex-opt'});lab.className='ex-opt sel';setAns(q.n,i);if(q.c){cw.style.display=(o==='خطأ')?'block':'none';}};
+        lab.appendChild(inp);lab.appendChild(el('span',null,o));c.appendChild(lab);opts.push(lab);
+      });
+      if(q.c){var cw=el('div');cw.style.display=(saved===1)?'block':'none';cw.style.marginTop='8px';var ci=el('input','ex-in');ci.placeholder='لو الإجابة خطأ، اكتب الصواب (اختياري)';ci.value=S.ans[q.n+'c']||'';ci.oninput=function(){S.ans[q.n+'c']=ci.value;save();};cw.appendChild(ci);c.appendChild(cw);}
+    }else if(q.t==='explain'||q.t==='results'||q.t==='prove'||q.t==='essay'){
+      var ta=el('textarea','ex-ta');ta.placeholder='اكتب إجابتك هنا';ta.value=saved||'';ta.oninput=function(){setAns(q.n,ta.value);};c.appendChild(ta);
+    }else{
+      var ip=el('input','ex-in');ip.placeholder='اكتب إجابتك';ip.value=saved||'';ip.oninput=function(){setAns(q.n,ip.value.trim()===''?'':ip.value);};c.appendChild(ip);
+    }
+    box.appendChild(c);
+  });
+  var sb=el('button','btn btn-gold','تسليم الامتحان');sb.style.margin='18px 0 40px';sb.onclick=function(){if(confirm('هتسلّم الامتحان؟ مش هتقدر تعدّل بعد كده.'))submit(false);};box.appendChild(sb);
+  $('cnt').textContent='تم حل '+answered()+' من '+S.qs.length;
+  window.onbeforeunload=function(){return S.finished?undefined:'الامتحان لسه مش متسلّم';};
+  tick();S.timer=setInterval(tick,1000);window.scrollTo(0,0);
 }
 function tick(){
- var left=S.closes-(Date.now()+S.off),tm=$('tm');if(!tm)return;
- if(left<=0){tm.textContent='00:00';clearInterval(S.timer);return;}
- var s=Math.floor(left/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
- tm.textContent=(h?h+':':'')+('0'+m).slice(-2)+':'+('0'+x).slice(-2);tm.className='ex-timer'+(left<300000?' low':'');
+  var left=S.closes-(Date.now()+S.off),tm=$('tm');if(!tm)return;
+  if(left<=0){tm.textContent='00:00';clearInterval(S.timer);if(!S.finished&&!S.submitting)submit(true);return;}
+  var s=Math.floor(left/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+  tm.textContent=(h?h+':':'')+('0'+m).slice(-2)+':'+('0'+x).slice(-2);tm.className='ex-timer'+(left<300000?' low':'');
 }
 function legacyDone(d){
- var dn=$('done');dn.style.display='block';dn.innerHTML='';
- dn.appendChild(el('h2',null,'تم تسليم الامتحان ✅'));
- dn.appendChild(el('div','ex-note','الدرجة'));
- dn.appendChild(el('div','ex-big',d.auto+' من '+d.auto_total));
- if(d.manual_total>0)dn.appendChild(el('div','ex-note','وفيه '+d.manual_total+' درجة أسئلة مقالية هتتصحح بمعرفة أ. منصور.'));
- if(d.in_archive)dn.appendChild(el('div','ex-note','النتيجة اتسجلت في أرشيفك.'));
- var a=el('a','btn btn-ghost','الصفحة الرئيسية');a.href='index.html';a.style.marginTop='14px';dn.appendChild(a);window.scrollTo(0,0);
+  var dn=$('done');dn.style.display='block';dn.innerHTML='';
+  dn.appendChild(el('h2',null,'تم تسليم الامتحان ✅'));
+  dn.appendChild(el('div','ex-note','الدرجة'));
+  dn.appendChild(el('div','ex-big',d.auto+' من '+d.auto_total));
+  if(d.manual_total>0)dn.appendChild(el('div','ex-note','وفيه '+d.manual_total+' درجة أسئلة مقالية هتتصحح بمعرفة أ. منصور.'));
+  if(d.in_archive)dn.appendChild(el('div','ex-note','النتيجة اتسجلت في أرشيفك.'));
+  var a=el('a','btn btn-ghost','الصفحة الرئيسية');a.href='index.html';a.style.marginTop='14px';dn.appendChild(a);window.scrollTo(0,0);
 }
-function showResult(d){
- $('login').style.display='none';$('exam').style.display='none';
- var dn=$('done');dn.style.display='block';dn.innerHTML='';
- dn.appendChild(el('h2',null,'تم تسليم الامتحان ✅'));
- if(d.name)dn.appendChild(el('div','ex-note','الاسم: '+d.name));
- dn.appendChild(el('div','ex-note','درجتك'));
- dn.appendChild(el('div','ex-big',d.auto+' من '+d.auto_total));
- var wr=(d.wrong||[]);
- if(wr.length){
- dn.appendChild(el('div','ex-note','الأسئلة اللي غلطت فيها ('+wr.length+'): '+wr.map(function(w){return w.g?(w.g+' — '+w.d):('سؤال '+w.d);}).join(' ، ')));
- }else{
- dn.appendChild(el('div','ex-note','كل الإجابات صح 👏'));
- }
- if(d.correct&&d.correct.length){
- dn.appendChild(el('h3',null,'الإجابات الصحيحة للأسئلة اللي غلطت فيها'));
- d.correct.forEach(function(c){
- var b=el('div','ex-q');
- b.appendChild(el('div','qt',(c.g?c.g+' — '+c.d:('سؤال '+c.d))+': '+(c.q||'')));
- b.appendChild(el('div','ex-note','الإجابة الصحيحة: '+(c.a||'')));
- dn.appendChild(b);
- });
- }else if(wr.length){
- dn.appendChild(el('div','ex-note','الإجابات الصحيحة هتظهر هنا بعد ما الامتحان يقفل'+(d.closes_at?(' الساعة '+cairo(d.closes_at)):'')+' بتوقيت القاهرة.'));
- }
- var a=el('a','btn btn-ghost','الصفحة الرئيسية');a.href='index.html';a.style.marginTop='14px';dn.appendChild(a);window.scrollTo(0,0);
+function showResultNew(d){
+  $('login').style.display='none';$('exam').style.display='none';
+  var dn=$('done');dn.style.display='block';dn.innerHTML='';
+  dn.appendChild(el('h2',null,'تم تسليم الامتحان ✅'));
+  if(d.name)dn.appendChild(el('div','ex-note','الطالب: '+d.name));
+  dn.appendChild(el('div','ex-note','درجتك'));
+  dn.appendChild(el('div','ex-big',d.auto+' من '+d.auto_total));
+  var wr=(d.wrong||[]);
+  if(wr.length){
+    dn.appendChild(el('div','ex-note','الأسئلة اللي غلطت فيها ('+wr.length+'): '+wr.map(function(w){return w.g?(w.g+' — '+w.d):('سؤال '+w.d);}).join(' ، ')));
+  }else{
+    dn.appendChild(el('div','ex-note','كل الإجابات صح 👏'));
+  }
+  if(d.correct&&d.correct.length){
+    dn.appendChild(el('h3',null,'الإجابات الصحيحة للأسئلة اللي غلطت فيها'));
+    d.correct.forEach(function(c){
+      var b=el('div','ex-q');
+      b.appendChild(el('div','qt',(c.g?c.g+' — '+c.d:('سؤال '+c.d))+': '+(c.q||'')));
+      b.appendChild(el('div','ex-note','الإجابة الصحيحة: '+(c.a||'')));
+      dn.appendChild(b);
+    });
+  }else if(wr.length){
+    dn.appendChild(el('div','ex-note','الإجابات الصحيحة هتظهر هنا بعد ما الامتحان يقفل'+(d.closes_at?(' الساعة '+cairo(d.closes_at)):'')+' بتوقيت القاهرة.'));
+  }
+  var a=el('a','btn btn-ghost','الصفحة الرئيسية');a.href='index.html';a.style.marginTop='14px';dn.appendChild(a);window.scrollTo(0,0);
 }
 function findResult(code,name,exams,i){
- if(i>=exams.length){msg('الامتحان اتقفل. مفيش نتيجة متسجلة بالاسم ده.');return;}
- rpc('exam_result',{p_code:code,p_exam:exams[i].id,p_name:name}).then(function(r){
- if(r&&r.ok){msg('');showResult(r);return;}
- findResult(code,name,exams,i+1);
- }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
+  if(i>=exams.length){msg('الامتحان اتقفل. مفيش نتيجة متسجلة بالاسم ده.');return;}
+  rpc('exam_result',{p_code:code,p_exam:exams[i].id,p_name:name}).then(function(r){
+    if(r&&r.ok){msg('');showResultNew(r);return;}
+    findResult(code,name,exams,i+1);
+  }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
 }
 function submit(auto){
- if(S.submitting||S.finished)return;S.submitting=true;
- var b=document.querySelector('#exam .btn');if(b){b.disabled=true;b.textContent='جارٍ التسليم...';}
- rpc('exam_submit',{p_code:S.code,p_exam:S.examId,p_name:S.name,p_token:S.token,p_answers:S.ans}).then(function(d){
- S.submitting=false;
- if(!d||!d.ok){if(b){b.disabled=false;b.textContent='تسليم الامتحان';}
- alert((d&&ERR[d.error])||'حصلت مشكلة في التسليم. إجاباتك محفوظة على الجهاز، جرب تاني.');return;}
- S.finished=true;window.onbeforeunload=null;clearInterval(S.timer);try{localStorage.removeItem('exam-'+S.examId);}catch(e){}
- $('exam').style.display='none';
- rpc('exam_result',{p_code:S.code,p_exam:S.examId,p_name:S.name}).then(function(r){if(r&&r.ok){showResult(r);}else{legacyDone(d);}}).catch(function(){legacyDone(d);});}).catch(function(){S.submitting=false;if(b){b.disabled=false;b.textContent='تسليم الامتحان';}alert('مفيش اتصال بالإنترنت. إجاباتك محفوظة، جرب تاني.');});
+  if(S.submitting||S.finished)return;S.submitting=true;
+  var b=document.querySelector('#exam .btn');if(b){b.disabled=true;b.textContent='جارٍ التسليم...';}
+  rpc('exam_submit',{p_code:S.code,p_exam:S.examId,p_name:S.name,p_token:S.token,p_answers:S.ans}).then(function(d){
+    S.submitting=false;
+    if(!d||!d.ok){if(b){b.disabled=false;b.textContent='تسليم الامتحان';}
+      alert((d&&ERR[d.error])||'حصلت مشكلة في التسليم. إجاباتك محفوظة على الجهاز، جرب تاني.');return;}
+    S.finished=true;window.onbeforeunload=null;clearInterval(S.timer);try{localStorage.removeItem('exam-'+S.examId);}catch(e){}
+        $('exam').style.display='none';
+    rpc('exam_result',{p_code:S.code,p_exam:S.examId,p_name:S.name}).then(function(r){if(r&&r.ok){showResultNew(r);}else{legacyDone(d);}}).catch(function(){legacyDone(d);});}).catch(function(){S.submitting=false;if(b){b.disabled=false;b.textContent='تسليم الامتحان';}alert('مفيش اتصال بالإنترنت. إجاباتك محفوظة، جرب تاني.');});
 }
 var P={id:'',title:'',qs:[],key:{},ans:{}},PVCODE='';
 function pvNorm(t){
- if(t==null)return'';
- var s=String(t).toLowerCase(),map={'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ى':'ي','ة':'ه','ؤ':'و','ئ':'ي','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','،':'.','٫':'.','٪':'.','%':'.'};
- s=s.replace(/[أإآٱىةؤئ٠-٩،٫٪%]/g,function(ch){return map[ch]||ch;});
- s=s.replace(/[\u064B-\u065F\u0670\u0640]/g,'');
- s=s.replace(/(^|\s)ال/g,'$1');
- s=s.replace(/[\s\-_:؛؟?!"«»()\[\]]/g,'');
- return s;
+  if(t==null)return'';
+  var s=String(t).toLowerCase(),map={'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ى':'ي','ة':'ه','ؤ':'و','ئ':'ي','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','،':'.','٫':'.','٪':'.','%':'.'};
+  s=s.replace(/[أإآٱىةؤئ٠-٩،٫٪%]/g,function(ch){return map[ch]||ch;});
+  s=s.replace(/[\u064B-\u065F\u0670\u0640]/g,'');
+  s=s.replace(/(^|\s)ال/g,'$1');
+  s=s.replace(/[\s\-_:؛؟?!"«»()\[\]]/g,'');
+  return s;
 }
 function pvList(exs){
- msg('');
- var box=$('list');box.innerHTML='';
- if(!exs.length){msg('مفيش امتحانات متاحة.');return;}
- exs.forEach(function(x){
- var b=el('button','btn btn-gold',x.title);
- b.style.marginTop='10px';b.style.display='block';b.style.width='100%';b.style.textAlign='right';
- var st=(x.state==='open')?'مفتوح':((x.state==='upcoming')?'لسه ما فتحش':'مقفول');
- var sp=el('span',null,' — '+st);sp.style.display='block';sp.style.fontWeight='700';sp.style.fontSize='.82em';sp.style.color='#5a4413';sp.style.opacity='.95';
- b.appendChild(sp);
- b.onclick=function(){pvOpen(x.id);};
- box.appendChild(b);
- });
+  msg('');
+  var box=$('list');box.innerHTML='';
+  if(!exs.length){msg('مفيش امتحانات متاحة.');return;}
+  exs.forEach(function(x){
+    var b=el('button','btn btn-gold',x.title);
+    b.style.marginTop='10px';b.style.display='block';b.style.width='100%';b.style.textAlign='right';
+    var st=(x.state==='open')?'مفتوح':((x.state==='upcoming')?'لسه ما فتحش':'مقفول');
+    var sp=el('span',null,' — '+st);sp.style.display='block';sp.style.fontWeight='700';sp.style.fontSize='.82em';sp.style.color='#5a4413';sp.style.opacity='.95';
+    b.appendChild(sp);
+    b.onclick=function(){pvOpen(x.id);};
+    box.appendChild(b);
+  });
 }
 function pvOpen(id){
- msg('جارٍ فتح الامتحان...');
- rpc('exam_preview_questions',{p_code:PVCODE,p_exam:id}).then(function(d){
- if(!d||!d.ok){msg('حصلت مشكلة، حاول تاني.');return;}
- P.id=d.id;P.title=d.title;P.qs=d.questions||[];P.key=d.key||{};P.ans={};
- msg('');pvRender();
- }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
+  msg('جارٍ فتح الامتحان...');
+  rpc('exam_preview_questions',{p_code:PVCODE,p_exam:id}).then(function(d){
+    if(!d||!d.ok){msg('حصلت مشكلة، حاول تاني.');return;}
+    P.id=d.id;P.title=d.title;P.qs=d.questions||[];P.key=d.key||{};P.ans={};
+    msg('');pvRender();
+  }).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
 }
 function pvSet(n,v){P.ans[n]=v;pvCnt();}
 function pvCnt(){var n=0;P.qs.forEach(function(q){var v=P.ans[q.n];if(v!==undefined&&v!==null&&v!=='')n++;});var c=$('cnt');if(c)c.textContent='تم حل '+n+' من '+P.qs.length;}
 function pvRender(){
- $('login').style.display='none';var box=$('exam');box.style.display='block';box.innerHTML='';
- var bar=el('div','ex-bar');var l=el('div');l.appendChild(el('div',null,P.title));
- var r=el('div');r.style.textAlign='left';var cn=el('div','ex-note','');cn.id='cnt';r.appendChild(cn);bar.appendChild(l);bar.appendChild(r);box.appendChild(bar);
- var lastG='',lastImg='';
- P.qs.forEach(function(q){
- if(q.g!==lastG){box.appendChild(el('div','ex-sec',q.g));lastG=q.g;}
- var c=el('div','ex-q');
- if(q.img&&q.img!==lastImg){var im=el('img','ex-img');im.src=q.img;im.alt='خريطة';c.appendChild(im);}
- lastImg=q.img||'';
- var t=el('div','qt');t.appendChild(el('span','qn',(q.d||q.n)+' -'));t.appendChild(document.createTextNode(q.q));c.appendChild(t);
- if(q.u){c.appendChild(el('div','ex-note','صحح ما تحته خط: '+q.u));}
- var saved=P.ans[q.n];
- if(q.o){
- var opts=[];
- q.o.forEach(function(o,i){
- var lab=el('label','ex-opt');var inp=document.createElement('input');inp.type='radio';inp.name='p'+q.n;
- if(saved===i){inp.checked=true;lab.className+=' sel';}
- inp.onchange=function(){opts.forEach(function(x){x.className='ex-opt';});lab.className='ex-opt sel';pvSet(q.n,i);};
- lab.appendChild(inp);lab.appendChild(el('span',null,o));c.appendChild(lab);opts.push(lab);
- });
- }else if(q.t==='explain'||q.t==='results'||q.t==='prove'||q.t==='essay'){
- var ta=el('textarea','ex-ta');ta.placeholder='اكتب إجابتك هنا';ta.value=saved||'';ta.oninput=function(){pvSet(q.n,ta.value);};c.appendChild(ta);
- }else{
- var ip=el('input','ex-in');ip.placeholder='اكتب إجابتك';ip.value=saved||'';ip.oninput=function(){pvSet(q.n,ip.value);};c.appendChild(ip);
- }
- box.appendChild(c);
- });
- var sb=el('button','btn btn-gold','عرض النتيجة');sb.style.margin='18px 0 40px';sb.onclick=pvFinish;box.appendChild(sb);
- pvCnt();window.scrollTo(0,0);
+  $('login').style.display='none';var box=$('exam');box.style.display='block';box.innerHTML='';
+  var bar=el('div','ex-bar');var l=el('div');l.appendChild(el('div',null,P.title));
+  var r=el('div');r.style.textAlign='left';var cn=el('div','ex-note','');cn.id='cnt';r.appendChild(cn);bar.appendChild(l);bar.appendChild(r);box.appendChild(bar);
+  var lastG='',lastImg='';
+  P.qs.forEach(function(q){
+    if(q.g!==lastG){box.appendChild(el('div','ex-sec',q.g));lastG=q.g;}
+    var c=el('div','ex-q');
+    if(q.img&&q.img!==lastImg){var im=el('img','ex-img');im.src=q.img;im.alt='خريطة';c.appendChild(im);}
+    lastImg=q.img||'';
+    var t=el('div','qt');t.appendChild(el('span','qn',(q.d||q.n)+' -'));t.appendChild(document.createTextNode(q.q));c.appendChild(t);
+    if(q.u){c.appendChild(el('div','ex-note','صحح ما تحته خط: '+q.u));}
+    var saved=P.ans[q.n];
+    if(q.o){
+      var opts=[];
+      q.o.forEach(function(o,i){
+        var lab=el('label','ex-opt');var inp=document.createElement('input');inp.type='radio';inp.name='p'+q.n;
+        if(saved===i){inp.checked=true;lab.className+=' sel';}
+        inp.onchange=function(){opts.forEach(function(x){x.className='ex-opt';});lab.className='ex-opt sel';pvSet(q.n,i);};
+        lab.appendChild(inp);lab.appendChild(el('span',null,o));c.appendChild(lab);opts.push(lab);
+      });
+    }else if(q.t==='explain'||q.t==='results'||q.t==='prove'||q.t==='essay'){
+      var ta=el('textarea','ex-ta');ta.placeholder='اكتب إجابتك هنا';ta.value=saved||'';ta.oninput=function(){pvSet(q.n,ta.value);};c.appendChild(ta);
+    }else{
+      var ip=el('input','ex-in');ip.placeholder='اكتب إجابتك';ip.value=saved||'';ip.oninput=function(){pvSet(q.n,ip.value);};c.appendChild(ip);
+    }
+    box.appendChild(c);
+  });
+  var sb=el('button','btn btn-gold','عرض النتيجة');sb.style.margin='18px 0 40px';sb.onclick=pvFinish;box.appendChild(sb);
+  pvCnt();window.scrollTo(0,0);
 }
 function pvFinish(){
- var sc=0,at=0,mt=0,rows=[];
- P.qs.forEach(function(q){
- var v=P.key[q.n];if(!v)return;
- var m=Number(v.m||1);
- if(v.k==='x'){mt+=m;rows.push({q:q,v:v,ok:null});return;}
- at+=m;
- var a=P.ans[q.n],ok=false;
- if(v.k==='i'){ok=(a!==undefined&&a!==null&&a!==''&&Number(a)===Number(v.i));}
- else if(v.k==='t'){var nv=pvNorm(a);ok=!!nv&&(v.a||[]).some(function(x){return pvNorm(x)===nv;});}
- if(ok)sc+=m;
- rows.push({q:q,v:v,ok:ok});
- });
- $('login').style.display='none';$('exam').style.display='none';
- var dn=$('done');dn.style.display='block';dn.innerHTML='';
- dn.appendChild(el('h2',null,'النتيجة'));
- dn.appendChild(el('div','ex-big',sc+' من '+at));
- if(mt>0)dn.appendChild(el('div','ex-note','وفيه '+mt+' درجة أسئلة مقالية مش داخلة في التصحيح التلقائي.'));
- dn.appendChild(el('div','ex-note','النتيجة دي للعرض بس وماتسجلتش في أي نتائج.'));
- dn.appendChild(el('h3',null,'الإجابات الصحيحة'));
- rows.forEach(function(r){
- var b=el('div','ex-q');
- b.appendChild(el('div','qt',((r.q.d||r.q.n)+' - '+r.q.q)));
- var ansTxt='';
- if(r.v.k==='i'){ansTxt=(r.q.o&&r.q.o[Number(r.v.i)]!=null)?r.q.o[Number(r.v.i)]:('اختيار '+(Number(r.v.i)+1));}
- else if(r.v.k==='t'){ansTxt=(r.v.a||[]).join(' / ');}
- else{ansTxt='مقالي — تصحيح يدوي';}
- b.appendChild(el('div','ex-note','الإجابة الصحيحة: '+ansTxt));
- if(r.ok===true)b.appendChild(el('div','ex-note','إجابتك: صح ✓'));
- else if(r.ok===false)b.appendChild(el('div','ex-note','إجابتك: غلط'));
- dn.appendChild(b);
- });
- var bk=el('button','btn btn-ghost','رجوع لقائمة الامتحانات');bk.style.marginTop='14px';
- bk.onclick=function(){
- $('done').style.display='none';$('done').innerHTML='';$('exam').style.display='none';$('login').style.display='block';
- msg('جارٍ التحميل...');
- rpc('exam_preview',{p_code:PVCODE}).then(function(d){if(d&&d.ok){pvList(d.exams||[]);}else{msg('حصلت مشكلة، حاول تاني.');}}).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
- };
- dn.appendChild(bk);
- window.scrollTo(0,0);
+  var sc=0,at=0,mt=0,rows=[];
+  P.qs.forEach(function(q){
+    var v=P.key[q.n];if(!v)return;
+    var m=Number(v.m||1);
+    if(v.k==='x'){mt+=m;rows.push({q:q,v:v,ok:null});return;}
+    at+=m;
+    var a=P.ans[q.n],ok=false;
+    if(v.k==='i'){ok=(a!==undefined&&a!==null&&a!==''&&Number(a)===Number(v.i));}
+    else if(v.k==='t'){var nv=pvNorm(a);ok=!!nv&&(v.a||[]).some(function(x){return pvNorm(x)===nv;});}
+    if(ok)sc+=m;
+    rows.push({q:q,v:v,ok:ok});
+  });
+  $('login').style.display='none';$('exam').style.display='none';
+  var dn=$('done');dn.style.display='block';dn.innerHTML='';
+  dn.appendChild(el('h2',null,'النتيجة'));
+  dn.appendChild(el('div','ex-big',sc+' من '+at));
+  if(mt>0)dn.appendChild(el('div','ex-note','وفيه '+mt+' درجة أسئلة مقالية مش داخلة في التصحيح التلقائي.'));
+  dn.appendChild(el('div','ex-note','النتيجة دي للعرض بس وماتسجلتش في أي نتائج.'));
+  dn.appendChild(el('h3',null,'الإجابات الصحيحة'));
+  rows.forEach(function(r){
+    var b=el('div','ex-q');
+    b.appendChild(el('div','qt',((r.q.d||r.q.n)+' - '+r.q.q)));
+    var ansTxt='';
+    if(r.v.k==='i'){ansTxt=(r.q.o&&r.q.o[Number(r.v.i)]!=null)?r.q.o[Number(r.v.i)]:('اختيار '+(Number(r.v.i)+1));}
+    else if(r.v.k==='t'){ansTxt=(r.v.a||[]).join(' / ');}
+    else{ansTxt='مقالي — تصحيح يدوي';}
+    b.appendChild(el('div','ex-note','الإجابة الصحيحة: '+ansTxt));
+    if(r.ok===true)b.appendChild(el('div','ex-note','إجابتك: صح ✓'));
+    else if(r.ok===false)b.appendChild(el('div','ex-note','إجابتك: غلط'));
+    dn.appendChild(b);
+  });
+  var bk=el('button','btn btn-ghost','رجوع لقائمة الامتحانات');bk.style.marginTop='14px';
+  bk.onclick=function(){
+    $('done').style.display='none';$('done').innerHTML='';$('exam').style.display='none';$('login').style.display='block';
+    msg('جارٍ التحميل...');
+    rpc('exam_preview',{p_code:PVCODE}).then(function(d){if(d&&d.ok){pvList(d.exams||[]);}else{msg('حصلت مشكلة، حاول تاني.');}}).catch(function(){msg('حصلت مشكلة في الاتصال، حاول تاني.');});
+  };
+  dn.appendChild(bk);
+  window.scrollTo(0,0);
 }
- 
- 
- 
-
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){var u=t.getAttribute("data-href");if(t.getAttribute("data-blank")==="1"){window.open(u,"_blank");}else{location.href=u;}return;}t=t.parentNode;}});</script>
+<style>@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap");#done{max-width:720px;margin:0 auto;padding:14px;font-family:"Cairo",system-ui,Tahoma,sans-serif;direction:rtl}.rr-card{background:linear-gradient(180deg,#141c36,#0d1225);border:1px solid rgba(217,180,91,.3);border-radius:24px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5);color:#eef3ff}.rr-brand{display:flex;align-items:center;gap:10px;padding:13px 15px 11px}.rr-logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(150deg,#e3c06a,#b98f2e);display:flex;align-items:center;justify-content:center;color:#1b1400;font-weight:900;font-size:1.1rem;flex:none}.rr-bname{font-weight:900;font-size:.98rem;line-height:1.3;color:#fff}.rr-bsub{font-size:.7rem;color:#9fb0d4;font-weight:600;margin-top:2px}.rr-pill{margin-inline-start:auto;font-size:.68rem;font-weight:800;color:#e3c06a;border:1px solid rgba(227,192,106,.45);padding:5px 10px;border-radius:999px;white-space:nowrap}.rr-sep{height:1px;background:linear-gradient(90deg,transparent,rgba(217,180,91,.35),transparent);margin:0 15px}.rr-msg{margin:13px 15px 0;border-radius:16px;padding:11px 13px;text-align:center;line-height:1.65}.m-perfect{background:linear-gradient(135deg,#e3c06a,#f6e6b4);color:#231a00;border:1px solid rgba(255,255,255,.35)}.m-bottom2{background:linear-gradient(135deg,#5e1a1a,#8e2b2b);color:#ffeaea;border:1px solid rgba(255,160,160,.35)}.m-bottom5{background:linear-gradient(135deg,#5c3a0a,#8a5a12);color:#fff3dd;border:1px solid rgba(255,205,140,.32)}.m-low10{background:linear-gradient(135deg,#20263f,#2f3757);color:#e9eeff;border:1px solid rgba(180,200,255,.22)}.rr-m1{font-size:1.18rem;font-weight:900}.rr-m2{font-size:.92rem;font-weight:700;margin-top:3px;opacity:.95}.rr-score{text-align:center;padding:14px 15px 2px}.rr-line1{font-size:2.5rem;font-weight:900;color:#e9c46a;line-height:1.15;white-space:nowrap}.rr-line1 small{font-size:1.15rem;font-weight:800;color:#c9d3ea}.rr-pct{font-size:.95rem;color:#9fb0d4;font-weight:700;margin-top:4px}.rr-chips{display:flex;gap:8px;justify-content:center;margin:11px 0 14px}.rr-chip{font-size:.84rem;font-weight:800;padding:6px 13px;border-radius:999px}.rr-cok{background:rgba(94,227,154,.14);color:#8ff0bb;border:1px solid rgba(94,227,154,.4)}.rr-cno{background:rgba(255,138,138,.14);color:#ffb3b3;border:1px solid rgba(255,138,138,.4)}.rr-q{background:#121a31;border:1px solid rgba(255,255,255,.1);border-right:4px solid #8ff0bb;border-radius:16px;padding:12px;margin:9px 0}.rr-q.bad{border-right-color:#ff8f8f;background:rgba(255,107,107,.07)}.rr-qt{font-weight:800;color:#fff;font-size:.97rem;line-height:1.85;margin-bottom:8px}.rr-ln{display:flex;gap:8px;align-items:flex-start;font-size:.92rem;line-height:1.8;padding:6px 9px;border-radius:11px;margin-top:5px;font-weight:600}.rr-mine{background:rgba(255,255,255,.06);color:#e9efff}.rr-right{background:rgba(94,227,154,.12);color:#b6f2d2}.rr-exp{background:rgba(217,180,91,.1);color:#f0dfb6;border:1px dashed rgba(217,180,91,.35);border-radius:11px;padding:7px 9px;margin-top:6px;font-size:.88rem;line-height:1.75;font-weight:600}.rr-tag{font-weight:800;flex:none;min-width:70px;color:#aebbd8}.rr-foot{border-top:1px solid rgba(255,255,255,.08);margin-top:10px;padding:11px 15px 13px;text-align:center;color:#8c9cbe;font-size:.74rem;font-weight:600;line-height:1.7}@media(max-width:480px){.rr-line1{font-size:2.1rem}.rr-ln{font-size:.88rem}.rr-qt{font-size:.93rem}}</style><script>function showResultNew(d){var _l=document.getElementById("login");if(_l)_l.style.display="none";var _e=document.getElementById("exam");if(_e)_e.style.display="none";/*hideLogin*/var dn=document.getElementById("done");dn.style.display="block";var it=d.items||[],tot=d.auto_total||0,sc=d.auto||0;var pct=(d.pct!=null)?d.pct:(tot?Math.round(sc*1000/tot)/10:0);var right=it.length?it.filter(function(x){return x.ok}).length:sc;var wrong=it.length?(it.length-right):((d.wrong||[]).length);var M={perfect:["براڤو ⭐️⭐️⭐️","شطور، ادعي للمستر منصور"],bottom2:["مش بتذاكر ليه؟","هتتنفخ دلوقتي من المستر منصور"],bottom5:["حاول تهرب","عشان لو المستر شافك هيعملك بطاطا على الفحم"],low10:["مش هعلق على درجتك","أنا هعلقك انت شخصياً من ودانك"]};var t=d.tier||(tot>0&&sc>=tot?"perfect":""),m=M[t];var h='<div class="rr-card"><div class="rr-brand"><div class="rr-logo">م</div><div><div class="rr-bname">أ. منصور عاطف</div><div class="rr-bsub">منصة الدراسات الاجتماعية</div></div><div class="rr-pill">الدراسات الاجتماعية</div></div><div class="rr-sep"></div>';if(m){h+='<div class="rr-msg m-'+t+'"><div class="rr-m1">'+m[0]+'</div><div class="rr-m2">'+m[1]+'</div></div>';}h+='<div class="rr-score"><div class="rr-line1">'+arNum(sc)+' <small>من</small> '+arNum(tot)+'</div><div class="rr-pct">'+arNum(pct)+'٪</div></div>';h+='<div class="rr-chips"><div class="rr-chip rr-cok">✓ صح '+arNum(right)+'</div><div class="rr-chip rr-cno">✗ غلط '+arNum(wrong)+'</div></div>';if(it.length){it.forEach(function(x){var ok=x.ok;h+='<div class="rr-q'+(ok?'':' bad')+'"><div class="rr-qt">'+(ok?'<span style="color:#8ff0bb">✓ </span>':'<span style="color:#ff8f8f">✗ </span>')+'سؤال '+arNum(x.d||x.n)+': '+(x.q||'')+'</div>'+'<div class="rr-ln rr-mine"><span class="rr-tag">إجابتك:</span><span'+(x.mine?'':' style="color:#ff9b9b;font-style:italic"')+'>'+(x.mine||'مفيش إجابة')+'</span></div>'+(ok?'':'<div class="rr-ln rr-right"><span class="rr-tag">الإجابة الصح:</span><span>'+(x.right||'')+'</span></div>')+(x.note?'<div class="rr-exp">'+x.note+'</div>':'')+'</div>';});}h+='<div class="rr-foot">منصة أ. منصور عاطف — الدراسات الاجتماعية<br>mr-mansouratef.github.io</div></div>';dn.innerHTML=h;try{window.scrollTo(0,0);}catch(e){}}</script></body>
+</html>
