@@ -217,7 +217,7 @@ function render(title){
 }
 function tick(){
   var left=S.closes-(Date.now()+S.off),tm=$('tm');if(!tm)return;
-  if(left<=0){tm.textContent='00:00';clearInterval(S.timer);if(!S.finished&&!S.submitting)submit(true);return;}
+  if(left<=0){tm.textContent='00:00';clearInterval(S.timer);return;}
   var s=Math.floor(left/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
   tm.textContent=(h?h+':':'')+('0'+m).slice(-2)+':'+('0'+x).slice(-2);tm.className='ex-timer'+(left<300000?' low':'');
 }
