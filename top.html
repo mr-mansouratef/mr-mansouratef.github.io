@@ -187,10 +187,10 @@
     gs.forEach(function(g){
       var sub=(g.section_label?(' — '+g.section_label):'');
       h+='<p class="top-lesson" style="margin-top:18px"><b>'+esc(g.grade)+esc(sub)+'</b><br>'+esc(g.title)+'</p>';
-      var by={}; (g.rows||[]).forEach(function(r){ (by[r.score]=by[r.score]||[]).push(r.name); });
-      var ks=Object.keys(by).sort(function(a,b){return Number(b)-Number(a);}).slice(0,3);
+      var by={}; (g.rows||[]).forEach(function(r){ var k=(r.score==null?'-':String(r.score)); (by[k]=by[k]||[]).push(r.name); });
+      var ks=Object.keys(by).sort(function(a,b){ if(a==='-')return 1; if(b==='-')return -1; return Number(b)-Number(a);}).slice(0,3);
       ks.forEach(function(k,i){
-        h+='<div class="lv lv'+(i+1)+'"><div class="lv-head"><span class="lv-rank">'+POS[i]+'</span><span class="lv-score">'+ar(k)+' / '+ar(g.total)+'</span><span class="lv-count">'+ar(by[k].length)+' طالب</span></div><ul class="lv-names">'+by[k].map(function(n){return '<li>'+esc(n)+'</li>';}).join('')+'</ul></div>';
+        h+='<div class="lv lv'+(i+1)+'"><div class="lv-head"><span class="lv-rank">'+POS[i]+'</span><span class="lv-score">'+(k==='-'?'':ar(k)+' / '+ar(g.total||''))+'</span><span class="lv-count">'+ar(by[k].length)+' طالب</span></div><ul class="lv-names">'+by[k].map(function(n){return '<li>'+esc(n)+'</li>';}).join('')+'</ul></div>';
       });
     });
     el.innerHTML=h;
