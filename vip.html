@@ -1211,5 +1211,93 @@ if($('arbtn'))$('arbtn').onclick=function(){ if($('ar').style.display==='none'){
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 <script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){var u=t.getAttribute("data-href");if(t.getAttribute("data-blank")==="1"){window.open(u,"_blank");}else{location.href=u;}return;}t=t.parentNode;}});</script>
+<script>
+/* ===== أداة الأوائل — إضافة يدوية ===== */
+(function(){
+  function E(id){return document.getElementById(id);}
+  function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function gradeLabel(k){var L={}; (window.GRADES||[]).forEach(function(g){L[g[0]]=g[1];}); return L[k]||k;}
+  function gdView(){
+    if(typeof showPanel==='function') showPanel('gd');
+    var opts=(window.GRADES||[]).map(function(g){return '<option value="'+g[0]+'">'+g[1]+'</option>';}).join('');
+    var inp='width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:inherit;font:inherit';
+    E('gd').innerHTML='<div class="card" style="margin:10px 0">'
+      +'<div style="font-weight:800;margin-bottom:8px">أوائل — إضافة يدوية</div>'
+      +'<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">الصف</label>'
+      +'<select id="gdg" class="btn" style="'+inp+'">'+opts+'</select>'
+      +'<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">الأسماء (كل اسم في سطر، أو مفصولين بفاصلة)</label>'
+      +'<textarea id="gdn" rows="3" placeholder="مثال: محمد أحمد&#10;سارة علي" style="'+inp+'"></textarea>'
+      +'<label style="display:block;font-size:.85rem;color:var(--muted);margin:8px 0 4px">الدرجة (اختياري)</label>'
+      +'<input id="gdm" type="number" inputmode="numeric" placeholder="مثال: 30" style="'+inp+'">'
+      +'<button class="btn btn-gold" id="gdadd" style="margin-top:12px;width:100%">أضيف</button>'
+      +'<p id="gdmsg" style="margin-top:10px;font-weight:800;line-height:1.8"></p>'
+      +'</div><div id="gdlist"></div>';
+    E('gdadd').onclick=gdAdd;
+    gdList();
+  }
+  function gdList(){
+    post('admin_golden_list',{p_code:window.ACODE}).then(function(d){
+      var el=E('gdlist'); if(!el) return;
+      if(!d||!d.ok||!d.rows||!d.rows.length){el.innerHTML='<p style="color:var(--muted)">مفيش أسماء مضافة يدوي.</p>';return;}
+      el.innerHTML='<div class="card">'+d.rows.map(function(r){
+        return '<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.1);padding:8px 0">'
+          +'<div><b>'+esc(r.name)+'</b><div style="font-size:.8rem;color:var(--muted)">'+esc(gradeLabel(r.grade))+(r.mark!=null?(' — '+esc(r.mark)):'')+'</div></div>'
+          +'<button class="btn" data-gddel="'+r.id+'" style="padding:6px 12px">حذف</button></div>';
+      }).join('')+'</div>';
+      [].slice.call(el.querySelectorAll('[data-gddel]')).forEach(function(btn){
+        btn.onclick=function(){ gdDel(btn.getAttribute('data-gddel')); };
+      });
+    }).catch(function(){});
+  }
+  function gdAdd(){
+    var g=E('gdg').value, n=E('gdn').value.trim(), m=E('gdm').value.trim(), msg=E('gdmsg');
+    if(!n){ msg.style.color='#ff8a8a'; msg.textContent='اكتب اسم واحد على الأقل'; return; }
+    msg.style.color='var(--muted)'; msg.textContent='بيتحفظ...';
+    post('admin_golden_add',{p_code:window.ACODE,p_grade:g,p_name:n,p_mark:(m===''?null:Number(m)),p_rank:null}).then(function(d){
+      if(d&&d.ok){ msg.style.color='#7bdcb5'; msg.textContent='اتضاف '+d.added+' اسم ✓'; E('gdn').value=''; E('gdm').value=''; gdList(); }
+      else { msg.style.color='#ff8a8a'; msg.textContent='مش اتحفظ، جرب تاني.'; }
+    }).catch(function(){ msg.style.color='#ff8a8a'; msg.textContent='مشكلة في الاتصال.'; });
+  }
+  function gdDel(id){
+    post('admin_golden_del',{p_code:window.ACODE,p_id:Number(id)}).then(function(d){ if(d&&d.ok) gdList(); });
+  }
+  function boot(){
+    var rows=document.querySelectorAll('#vbtns .vb-row');
+    var row=rows[rows.length-1];
+    if(row && !E('gdbtn')){
+      var b=document.createElement('button');
+      b.className='btn btn-gold'; b.id='gdbtn'; b.style.display='none'; b.textContent='الأوائل';
+      var out=E('out_');
+      row.insertBefore(b, out||null);
+      b.onclick=function(){ if(E('gd').style.display==='none'){ gdView(); } else { showPanel('res'); } };
+    }
+    var app=E('app');
+    if(app && !E('gd')){
+      var p=document.createElement('div'); p.id='gd';
+      p.style.cssText='display:none;max-width:720px;margin:0 auto;';
+      app.appendChild(p);
+    }
+    var _sp=window.showPanel;
+    window.showPanel=function(w){
+      _sp(w);
+      var pp=E('gd'); if(pp) pp.style.display=(w==='gd')?'block':'none';
+      var bb=E('gdbtn'); if(bb) bb.textContent=(w==='gd')?'رجوع للنتايج':'الأوائل';
+    };
+    var _en=window.enter;
+    window.enter=function(c,first){
+      _en(c,first);
+      var t=setInterval(function(){ if(window.ADMIN){ clearInterval(t); var bb=E('gdbtn'); if(bb) bb.style.display='inline-block'; } },300);
+      setTimeout(function(){clearInterval(t);},8000);
+    };
+    var _lk=window.lock;
+    window.lock=function(){
+      _lk();
+      var bb=E('gdbtn'); if(bb) bb.style.display='none';
+      var pp=E('gd'); if(pp) pp.style.display='none';
+    };
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+</script>
 </body>
 </html>
