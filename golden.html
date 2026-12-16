@@ -198,8 +198,8 @@ fetch(SB+'/rest/v1/rpc/golden_auto',{method:'POST',headers:{'apikey':AK,'Authori
        h+="<li class='gs-r r"+cur+"'><div class='gs-b'>"+cur+"</div><div><div class='gs-sc'>المركز "+rname(cur)+(mark?' — '+mark:'')+"</div><div class='gs-nm'>"+inner+"</div></div></li>";
      }
      rows.forEach(function(r){
-       var sc=Number(r.score);
-       if(cur===null || sc!==prev){ no++; if(no>3) return; flush(); cur=no; names=[]; mark=scoreTxt(G.grade,sc,G.total); prev=sc; }
+       var sc=(r.score==null?null:Number(r.score));
+       if(cur===null || sc!==prev){ no++; if(no>3) return; flush(); cur=no; names=[]; mark=(sc==null?'':scoreTxt(G.grade,sc,G.total)); prev=sc; }
        names.push(r.name);
      });
      flush();
