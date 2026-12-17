@@ -728,3 +728,50 @@ document.addEventListener('click', function (e) {
   document.body.appendChild(a); a.click();
   setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 0);
 }, true);
+
+// ===== __closedFix: closed exams only in "previous", never look clickable =====
+(function () {
+  if (window.__closedFix) return;
+  window.__closedFix = 1;
+  function closeCard(a) {
+    a.setAttribute('data-state', 'closed');
+    try { a.onclick = null; } catch (e) {}
+    a.setAttribute('disabled', 'disabled');
+    a.style.pointerEvents = 'none';
+    a.style.opacity = '.55';
+    a.style.cursor = 'default';
+    var em = a.querySelector('em');
+    if (em) { em.textContent = 'مقفول — انتهى وقته 🔒'; em.style.opacity = '.95'; }
+    var ico = a.querySelector('.exam-ico');
+    if (ico) ico.textContent = '🔒';
+  }
+  function fixBox(box) {
+    if (!box || !box.querySelector) return;
+    var host = box.querySelector('.ex-sections');
+    if (!host) return;
+    var panels = [].slice.call(host.querySelectorAll('.ex-sec'));
+    if (panels.length < 2) return;
+    var nowPanel = panels[0], oldPanel = panels[1];
+    var oldUl = oldPanel.querySelector('ul');
+    if (!oldUl) { oldUl = document.createElement('ul'); oldUl.className = 'exam-list'; oldPanel.appendChild(oldUl); }
+    [].slice.call(host.querySelectorAll('.exam-link')).forEach(function (a) {
+      if (a.getAttribute('data-state') === 'closed') {
+        closeCard(a);
+        var li = a.closest ? a.closest('li') : null;
+        if (li && li.parentNode !== oldUl) oldUl.appendChild(li);
+      }
+    });
+    var nowUl = nowPanel.querySelector('ul');
+    var hasNow = nowUl && nowUl.querySelectorAll('li').length > 0;
+    if (!hasNow && !nowPanel.querySelector('.soon-tag')) {
+      var p = document.createElement('p');
+      p.className = 'soon-tag';
+      p.textContent = 'مفيش امتحانات شغالة دلوقتي';
+      nowPanel.appendChild(p);
+    }
+  }
+  function run() { [].slice.call(document.querySelectorAll('.grade-box')).forEach(fixBox); }
+  window.__closedFixRun = run;
+  window.addEventListener('load', function () { setTimeout(run, 1200); setTimeout(run, 2600); });
+  setTimeout(run, 2000);
+})();
