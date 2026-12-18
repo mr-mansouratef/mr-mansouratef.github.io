@@ -141,7 +141,7 @@
     <h1 class='section-title'>السبورة — إعلانات أ. منصور عاطف</h1>
     <div id='login' class='card' style='max-width:520px;margin:0 auto 24px'>
       <p class='rs-sub' style='color:var(--muted)'>الصفحة دي للأستاذ بس. اكتب نفس كود النتائج.</p>
-      <div class='field'><input id='code' type='text' dir='ltr' placeholder='كود النتائج' autocomplete='off'></div>
+      <div class='field'><input id='board-access-code' type='password' dir='ltr' placeholder='كود النتائج' aria-label='كود النتائج' autocomplete='new-password' autocorrect='off' autocapitalize='none' spellcheck='false'></div>
       <button class='btn btn-gold' id='go' style='margin-top:12px'>فتح السبورة</button>
       <p id='lmsg' class='bd-msg er'></p>
     </div>
@@ -255,13 +255,29 @@ function edit(a){editId=a.id;$('bdText').value=a.body;setAud(a.aud);if(a.aud==='
 function del(id){api('ann_delete',{p_code:code,p_id:id}).then(function(r){if(r&&r.ok){msg('السبورة — اتمسح ✓','ok');if(editId===id)resetForm(true);refresh();}else msg('مش اتمسح، جرب تاني.','er');}).catch(function(){msg('مشكلة في الاتصال.','er');});}
 function refresh(){
   return api('ann_list',{p_code:code}).then(function(d){
-    if(!d||d.error){$('lmsg').textContent='الكود مش صح. اتأكد منه وجرب تاني.';$('panel').style.display='none';$('login').style.display='';return false;}
+    if(!d||d.error||!Array.isArray(d.items)){code='';$('lmsg').textContent=d&&d.error==='bad_code'?'الكود مش صح. استخدم كود صفحة النتائج.':'مش قادرين نفتح السبورة دلوقتي. جرّب تاني.';$('panel').style.display='none';$('login').style.display='';return false;}
     $('login').style.display='none';$('panel').style.display='block';items=d.items||[];renderList(new Date(d.now));
     return api('ann_active',{}).then(function(act){var o=$('bdLive');o.innerHTML='';if(Array.isArray(act)&&act.length)o.appendChild(MNSBoard.render(act));else{var e=document.createElement('div');e.className='bd-empty';e.textContent='مفيش إعلان شغال على السبورة دلوقتي، فالطلبة بيشوفوا البانر النصي القديم (لو لسه ما اتقفلش).';o.appendChild(e);}return true;});
   }).catch(function(){$('lmsg').textContent='مشكلة في الاتصال. جرب تاني.';});
 }
-$('go').onclick=function(){code=$('code').value.trim();if(!code){$('lmsg').textContent='اكتب الكود.';return;}$('lmsg').textContent='';try{localStorage.setItem('teacher-code',code);}catch(e){}refresh();};
-(function(){var s='';try{s=localStorage.getItem('teacher-code')||'';}catch(e){}if(s){code=s;$('code').value=s;refresh();}})();
+var codeField=$('board-access-code');
+function resetBoardCodeField(){codeField.value='';}
+resetBoardCodeField();
+window.addEventListener('pageshow',resetBoardCodeField);
+try {
+  if(localStorage.getItem('board-no-saved-code-v1')!=='1'){
+    localStorage.removeItem('teacher-code');
+    localStorage.setItem('board-no-saved-code-v1','1');
+  }
+} catch(e){}
+$('go').onclick=function(){
+  var entered=codeField.value.trim().replace(/[٠-٩۰-۹]/g,function(c){return String(c.charCodeAt(0)&15);});
+  resetBoardCodeField();
+  if(!entered){$('lmsg').textContent='اكتب الكود.';return;}
+  code=entered;$('lmsg').textContent='';$('go').disabled=true;
+  refresh().then(function(){$('go').disabled=false;});
+};
+codeField.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('go').click();}});
 </script>
 <script src="date-line.js?v=1" defer></script>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
