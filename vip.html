@@ -1299,5 +1299,131 @@ if($('arbtn'))$('arbtn').onclick=function(){ if($('ar').style.display==='none'){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
+
+<style id="mns-set-css">#mns-set #mns-set {color-scheme:dark;--bg:#190f2b;--surface:#2b1945;--border:#4c3667;--text:#fbf3ff;--sub:#d7c6e7;--gold:#f0d37a;--ink:#291d12}#mns-set * {box-sizing:border-box}#mns-set body {margin:0;background:radial-gradient(ellipse at 85% 2%,#362051,transparent 40%),var(--bg);font-family:'Noto Kufi Arabic','Noto Sans Arabic',sans-serif;color:var(--text);line-height:1.6}#mns-set .shell {max-width:1000px;margin:auto;padding:22px 18px 40px}#mns-set header {display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:16px}#mns-set .brand {font-size:14px;font-weight:700;color:var(--gold)}#mns-set .tag {font-size:12px;font-weight:700;background:#322546;border:1px solid var(--border);padding:4px 9px;border-radius:6px}#mns-set h1 {font-size:26px;margin:0 0 6px}#mns-set h2 {font-size:18px;margin:0 0 4px}#mns-set p {margin:0}#mns-set .sub {font-size:13px;color:var(--sub)}#mns-set .card {background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}#mns-set label {display:block;font-size:13px;font-weight:700;margin:10px 0 5px}#mns-set input,select {width:100%;border:1px solid #654b82;background:#201333;color:#fff;padding:9px 11px;border-radius:8px;font:inherit;font-size:14px;min-height:40px}#mns-set button {border:1px solid transparent;background:var(--gold);color:var(--ink);font-family:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:8px;min-height:40px;cursor:pointer}#mns-set button.q {background:transparent;color:var(--gold);border-color:#7a6540}#mns-set button.d {background:transparent;color:#ffb4b4;border-color:#7a3b3b;padding:6px 10px;min-height:0;font-size:12px}#mns-set .row {display:flex;gap:8px;flex-wrap:wrap;align-items:end}#mns-set .row>* {flex:1 1 150px}#mns-set .row .fx {flex:0 0 auto}#mns-set .msg {font-size:13px;margin-top:8px;min-height:18px}#mns-set .ok {color:#8be0a4}#mns-set .bad {color:#ffb4b4}#mns-set table {width:100%;border-collapse:collapse;font-size:13px}#mns-set th,td {text-align:right;padding:7px 6px;border-bottom:1px solid var(--border);vertical-align:top}#mns-set th {color:var(--gold);font-size:12px}#mns-set .hide {display:none}#mns-set .pill {display:inline-block;font-size:12px;background:#322546;border:1px solid var(--border);border-radius:6px;padding:2px 7px;margin-inline-start:6px}
+</style>
+<section id="mns-set" class="card" style="margin:18px auto;max-width:1000px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2 style="margin:0">إعدادات رئيسية</h2><button id="mns-set-toggle" type="button" style="font:inherit;font-weight:700;background:transparent;color:#f0d37a;border:1px solid #7a6540;border-radius:8px;padding:6px 12px;cursor:pointer">فتح / قفل</button></div>
+<div id="mns-set-body" style="display:none"><section id="mns-gate" class="card">
+  <h1>إعدادات رئيسية</h1>
+  <p class="sub">اكتب كود المسؤول للدخول. الكود بيتشيّك على السيرفر ومش بيتحفظ على الجهاز.</p>
+  <label for="s0">كود المسؤول</label>
+  <div class="row"><input id="s0" type="password" autocomplete="off" placeholder="كود المسؤول"><button id="sgo" class="fx">دخول</button></div>
+  <div id="sm0" class="msg"></div>
+</section>
+
+<div id="mns-app" class="hide">
+  <section class="card">
+    <h2>تعديل كود المسؤول <span class="pill">الدخول</span></h2>
+    <p class="sub">الكود الجديد بيحل محل القديم في كل بوابات الإدارة. اكتبه بنفسك، وما حدش يقدر يقراه بعد كده.</p>
+    <label for="s1">الكود الحالي</label><input id="s1" type="password" autocomplete="off">
+    <label for="s2">الكود الجديد</label><input id="s2" type="password" autocomplete="off">
+    <label for="s3">تأكيد الكود الجديد</label><input id="s3" type="password" autocomplete="off">
+    <div class="row" style="margin-top:12px"><button id="scodebtn" class="fx">تغيير الكود</button></div>
+    <div id="sm1" class="msg"></div>
+  </section>
+
+  <section class="card">
+    <h2>تعديل تصميم المنصة <span class="pill">الشكل</span></h2>
+    <p class="sub">الألوان والخط واللوجو بيتطبقوا على صفحات المنصة بعد الحفظ.</p>
+    <div class="row">
+      <div><label for="sbg">لون الخلفية</label><input id="sbg" type="color" value="#190f2b"></div>
+      <div><label for="sac">اللون الذهبي</label><input id="sac" type="color" value="#f0d37a"></div>
+      <div><label for="stx">لون النص</label><input id="stx" type="color" value="#fbf3ff"></div>
+    </div>
+    <label for="sft">الخط</label>
+    <select id="sft"><option value="">خط المنصة الحالي</option><option value="Noto Kufi Arabic">كوفي</option><option value="Noto Naskh Arabic">نسخ</option><option value="Tahoma">Tahoma</option></select>
+    <label for="slg">رابط اللوجو أو صورة الهيدر</label><input id="slg" type="url" placeholder="https://...">
+    <div class="row" style="margin-top:12px"><button id="slookbtn" class="fx">حفظ التصميم</button><button id="slookreset" class="q fx">رجوع للافتراضي</button></div>
+    <div id="sm2" class="msg"></div>
+  </section>
+
+  <section class="card">
+    <h2>خانات القائمة العلوية <span class="pill">القائمة</span></h2>
+    <p class="sub">ضيف أو عدّل أو شيل خانة. الرابط يقدر يكون صفحة داخل المنصة أو لينك خارجي.</p>
+    <table><thead><tr><th>الاسم</th><th>الرابط</th><th></th></tr></thead><tbody id="snavrows"></tbody></table>
+    <div class="row" style="margin-top:12px">
+      <div><label for="snt">اسم الخانة</label><input id="snt" placeholder="مثال: الجدول"></div>
+      <div><label for="snu">الرابط</label><input id="snu" placeholder="exams.html أو https://..."></div>
+      <div class="fx"><label for="snx">خارجي</label><input id="snx" type="checkbox" style="width:auto;min-height:0"></div>
+      <div class="fx"><button id="snavadd">إضافة</button></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button id="snavsave" class="fx">حفظ القائمة</button><button id="snavreset" class="q fx">رجوع للافتراضي</button></div>
+    <div id="sm3" class="msg"></div>
+  </section>
+
+  <section class="card">
+    <h2>سجل التعديلات</h2>
+    <p class="sub">كل تعديل بيتسجل بالوقت ونوع التغيير والقيمة قبله وبعده.</p>
+    <table><thead><tr><th>الوقت</th><th>النوع</th><th>التفاصيل</th></tr></thead><tbody id="slogrows"></tbody></table>
+    <div id="sm4" class="msg"></div>
+  </section>
+</div>
+</div>
+</section>
+<script>(function(){var T=document.getElementById("mns-set-toggle"),B=document.getElementById("mns-set-body");if(T&&B){T.onclick=function(){B.style.display=(B.style.display==="none"?"":"none");};}
+
+var API='https://hsgwpcoybwtwktkxkvgq.supabase.co/rest/v1/rpc/',KEY='sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr';
+var CODE='';
+function rpc(fn,body){return fetch(API+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(function(r){return r.json();});}
+function $(i){return document.getElementById(i);}
+function say(el,txt,bad){var e=$(el);e.textContent=txt||'';e.className='msg '+(txt?(bad?'bad':'ok'):'');}
+var LOOK={bg:'#190f2b',ac:'#f0d37a',tx:'#fbf3ff',ft:'',lg:''};
+var NAV=[];
+function paint(){
+  var l=LOOK||{};$('sbg').value=l.bg||'#190f2b';$('sac').value=l.ac||'#f0d37a';$('stx').value=l.tx||'#fbf3ff';$('sft').value=l.ft||'';$('slg').value=l.lg||'';
+  var tb=$('snavrows');tb.innerHTML='';
+  (NAV||[]).forEach(function(it,i){
+    var tr=document.createElement('tr');
+    var a=document.createElement('td');a.textContent=it.t||'';
+    var b=document.createElement('td');b.textContent=it.u||'';
+    var c=document.createElement('td');
+    var d=document.createElement('button');d.className='d';d.textContent='إزالة';d.onclick=function(){NAV.splice(i,1);paint();};
+    c.appendChild(d);tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);tb.appendChild(tr);
+  });
+}
+function load(){
+  rpc('admin_cfg_get',{p_code:CODE}).then(function(r){
+    if(!r||r.ok!==true){$('app').classList.add('hide');$('gate').classList.remove('hide');say('m0','الكود مش مقبول.',1);return;}
+    LOOK=r.look||{};NAV=Array.isArray(r.nav)?r.nav:[];
+    $('gate').classList.add('hide');$('app').classList.remove('hide');paint();
+    var tb=$('slogrows');tb.innerHTML='';
+    (r.log||[]).forEach(function(x){
+      var tr=document.createElement('tr');
+      var a=document.createElement('td');a.textContent=new Date(x.at).toLocaleString('ar-EG');
+      var b=document.createElement('td');b.textContent=x.act||'';
+      var c=document.createElement('td');var s=JSON.stringify(x.detail||{});c.textContent=s.length>160?s.slice(0,160)+'…':s;
+      tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);tb.appendChild(tr);
+    });
+    if(!(r.log||[]).length){var tr=document.createElement('tr');var td=document.createElement('td');td.colSpan=3;td.className='sub';td.textContent='مفيش تعديلات مسجلة.';tr.appendChild(td);tb.appendChild(tr);}
+  });
+}
+$('sgo').onclick=function(){var v=$('s0').value.trim();if(!v){say('m0','اكتب الكود.',1);return;}CODE=v;say('m0','');load();};
+$('scodebtn').onclick=function(){
+  var a=$('s1').value.trim(),b=$('s2').value.trim(),c=$('s3').value.trim();
+  if(!a||!b){say('m1','اكتب الكود الحالي والجديد.',1);return;}
+  if(b.length<6){say('m1','الكود الجديد لازم ٦ حروف أو أرقام على الأقل.',1);return;}
+  if(b!==c){say('m1','التأكيد مش مطابق.',1);return;}
+  rpc('admin_code_set',{p_old:a,p_new:b}).then(function(r){
+    if(r&&r.ok===true){say('m1','اتغيّر الكود. استخدم الكود الجديد من دلوقتي.',0);$('s1').value='';$('s2').value='';$('s3').value='';}
+    else say('m1','الكود الحالي مش صح.',1);
+  });
+};
+function lookSave(){
+  var v={bg:$('sbg').value,ac:$('sac').value,tx:$('stx').value,ft:$('sft').value,lg:$('slg').value.trim()};
+  rpc('admin_cfg_save',{p_code:CODE,p_kind:'look',p_val:v}).then(function(r){say('m2',r&&r.ok?'اتحفظ التصميم.':'مش اتحفظ، جرب تاني.',!(r&&r.ok));if(r&&r.ok){LOOK=v;load();}});
+}
+$('slookbtn').onclick=lookSave;
+$('slookreset').onclick=function(){rpc('admin_cfg_reset',{p_code:CODE,p_kind:'look'}).then(function(r){say('m2',r&&r.ok?'رجع للافتراضي.':'مش اتم، جرب تاني.',!(r&&r.ok));if(r&&r.ok){LOOK={};load();}});};
+$('snavadd').onclick=function(){
+  var t=$('snt').value.trim(),u=$('snu').value.trim();
+  if(!t||!u){say('m3','اكتب اسم الخانة والرابط.',1);return;}
+  if(!/^(https?:\/\/|\/|[A-Za-z0-9_\-]+\.html)/.test(u)){say('m3','الرابط لازم يبدأ بـ http أو صفحة داخل المنصة.',1);return;}
+  NAV.push({t:t,u:u,ext:$('snx').checked});$('snt').value='';$('snu').value='';$('snx').checked=false;say('m3','');paint();
+};
+$('snavsave').onclick=function(){rpc('admin_cfg_save',{p_code:CODE,p_kind:'nav',p_val:NAV}).then(function(r){say('m3',r&&r.ok?'اتحفظت القائمة.':'مش اتحفظت، جرب تاني.',!(r&&r.ok));if(r&&r.ok)load();});};
+$('snavreset').onclick=function(){rpc('admin_cfg_reset',{p_code:CODE,p_kind:'nav'}).then(function(r){say('m3',r&&r.ok?'رجع للافتراضي.':'مش اتم، جرب تاني.',!(r&&r.ok));if(r&&r.ok){NAV=[];load();}});};
+
+})();</script>
 </body>
 </html>
