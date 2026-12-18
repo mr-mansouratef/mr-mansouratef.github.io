@@ -106,6 +106,20 @@ $('code').addEventListener('input',function(){var v=this.value,n=normDig(v);if(n
 $('code').addEventListener('input',tryCode);
 $('code').addEventListener('change',tryCode);
 function pick(x){var _v=(document.getElementById('code')||{}).value||'';S.code=_v.trim()||S.code||x.grade_code;begin(x.id,'');}
+function showMiddleKingdomStatus(c){
+  var dn=$('done');$('login').style.display='none';$('exam').style.display='none';dn.style.display='block';dn.textContent='';
+  dn.appendChild(el('h2',null,'الدرجة النهائية'));
+  var line=el('p','ex-note','قيد التصحيح');dn.appendChild(line);
+  var a=el('a','btn btn-ghost','أرشيفي');a.href='student.html';dn.appendChild(a);
+  rpc('get_archive_code',{p_code:c}).then(function(d){
+    if(!d||!d.name||!Array.isArray(d.results)){line.textContent='مش قادرين نجيب الدرجة دلوقتي. جرّب من أرشيفك.';return;}
+    var hit=d.results.find(function(r){return r.exam==='امتحان إلكتروني — عصر الدولة الوسطى (عصر الرخاء الاقتصادي) — أولى إعدادي';});
+    if(!hit){line.textContent='مفيش نتيجة متسجلة للكود ده.';return;}
+    var m=String(hit.score||'').match(/^(\d{1,2})\s*\/\s*40$/);
+    if(m&&Number(m[1])<=40){line.className='ex-big';line.textContent=arNum(m[1])+' من ٤٠';}
+  }).catch(function(){line.textContent='مش قادرين نجيب الدرجة دلوقتي. جرّب من أرشيفك.';});
+  window.scrollTo(0,0);
+}
 function findResultAny(exs,name,i){
   if(i>=exs.length){msg('مفيش نتيجة متسجلة بالكود ده.');return;}
   rpc('exam_result',{p_code:exs[i].grade_code||S.code,p_exam:exs[i].id,p_name:name}).then(function(r){
@@ -171,6 +185,7 @@ function begin(id,tok){
   rpc('exam_start',{p_code:S.code,p_exam:id,p_name:S.name,p_token:tok||''}).then(function(d){
     if(!d||d.error||!d.ok){
       if(d&&d.error==='not_open'){msg('لسه يا عم، مستعجل ليه؟ الامتحان بيفتح الساعة '+cairo(d.opens_at)+' (بتوقيت القاهرة).');return;}
+      if(d&&(d.error==='taken'||d.error==='closed')&&id==='m1-middle-kingdom'){showMiddleKingdomStatus(S.code);return;}
       if(d&&d.error==='taken'){msg('الاسم ده سلّم الامتحان ده خلاص. لو عايز نتيجتك اكتب كودك الشخصي، أو كلم أ. منصور.');return;}
       if(d&&d.locked){msg(d.message||'محاولات كثيرة غلط. استنى دقيقة وجرب تاني.');return;}
       if(d&&d.error==='bad_code'){rpc('exam_info_student',{p_code:S.code}).then(function(si){msg((si&&si.ok&&si.name)?'الامتحان متاح للطلاب فقط.':ERR.bad_code);}).catch(function(){msg(ERR.bad_code);});return;}
@@ -272,6 +287,7 @@ function submit(auto){
       alert((d&&ERR[d.error])||'حصلت مشكلة في التسليم. إجاباتك محفوظة على الجهاز، جرب تاني.');return;}
     S.finished=true;window.onbeforeunload=null;clearInterval(S.timer);try{localStorage.removeItem('exam-'+S.examId);}catch(e){}
         $('exam').style.display='none';
+    if(S.examId==='m1-middle-kingdom'){showMiddleKingdomStatus(S.code);return;}
     rpc('exam_result',{p_code:S.code,p_exam:S.examId,p_name:S.name}).then(function(r){if(r&&r.ok){showResultNew(r);}else{legacyDone(d);}}).catch(function(){legacyDone(d);});}).catch(function(){S.submitting=false;if(b){b.disabled=false;b.textContent='تسليم الامتحان';}alert('مفيش اتصال بالإنترنت. إجاباتك محفوظة، جرب تاني.');});
 }
 var P={id:'',title:'',qs:[],key:{},ans:{}},PVCODE='';

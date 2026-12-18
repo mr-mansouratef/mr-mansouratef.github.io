@@ -750,7 +750,7 @@ function mtView(examId) {
       }
       if (done.length) {
         h += '<h4 style="color:#d9b45b;margin:6px 0 6px">خلصوا</h4><ol style="padding-inline-start:22px;line-height:1.9;margin:0 0 14px">';
-        done.forEach(function (r) { h += '<li>' + esc(r.name) + ' — <b>' + esc(r.score) + ' / ' + esc(r.total) + '</b></li>'; });
+        done.forEach(function (r) { h += '<li>' + esc(r.name) + ' — <b>' + (r.pending_manual?'قيد التصحيح':'<bdi dir="ltr">'+esc(r.score)+' / '+esc(r.total)+'</bdi>') + '</b></li>'; });
         h += '</ol>';
       }
       if (absent.length) {

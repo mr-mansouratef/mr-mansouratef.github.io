@@ -198,7 +198,7 @@
     if (!list || !list.length){ $("grades").innerHTML = '<span class="muted-note">مفيش درجات متسجلة لسه.</span>'; return; }
     $("grades").innerHTML = list.map(function(g){
       return '<div class="row"><span class="t">' + esc(g.exam) + '</span>' +
-             '<span class="v"><b>' + esc(g.score) + '</b><span class="d">' + esc(fmtDate(g.exam_date)) + "</span></span></div>";
+             '<span class="v"><b>' + esc(String(g.exam||'').includes('عصر الدولة الوسطى (عصر الرخاء الاقتصادي)')&&!/^\d{1,2}\s*\/\s*40$/.test(String(g.score||''))?'قيد التصحيح':g.score) + '</b><span class="d">' + esc(fmtDate(g.exam_date)) + "</span></span></div>";
     }).join("");
   }
 

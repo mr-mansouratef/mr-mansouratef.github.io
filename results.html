@@ -207,7 +207,7 @@ function render(d){
       var man=(a.manual==null?'':a.manual);
       var totc;
       if(!mmax){totc="<span class='rs-sc'>"+(a.auto||0)+' / '+a.auto_total+"</span>";}
-      else if(man===''){totc="<span class='rs-in'>لسه</span>";}
+      else if(man===''){totc="<span class='rs-in'>قيد التصحيح</span>";}
       else {totc="<span class='rs-sc'>"+((a.auto||0)+Number(a.manual))+' / '+(a.auto_total+mmax)+"</span>";}
       h+="<tr class='sub'><td>"+rank+"</td><td>"+esc(a.name)+(a.matched&&a.matched!==a.name?"<br><small class='rs-in'>في السجلات: "+esc(a.matched)+"</small>":'')+"</td><td>سلّم</td><td>"+totc+"</td><td>"+(mmax?"<button class='rs-b' data-a='"+a.id+"'>الإجابات المقالية</button>":'')+"</td></tr>";
     });

@@ -302,6 +302,7 @@ function onlyGrade() {
         var em = x.state === 'open' ? 'مفتوح الآن، ابدأ ←' : (x.state === 'upcoming' ? ('بيفتح ' + (isTomorrow(x.opens_at) ? 'بكرة ' : '') + 'الساعة ' + t(x.opens_at) + ' (لسه مقفول)') : 'اتقفل (انتهى وقته)');
         var li = document.createElement('li');
         li.innerHTML = '<button type="button" class="exam-link" data-g="' + x.grade_page + '" data-i="' + i + '" data-online="1" data-ex="' + x.id + '" data-state="' + x.state + '"><span class="exam-ico">📝</span><span>' + x.title + '</span><em>' + em + '</em></button>';
+        if(x.id==='m1-middle-kingdom'){li.querySelector('.exam-link > span:nth-child(2)').appendChild(document.createTextNode(' (٤٠ سؤال / ٤٠ درجة)'));}
         ul.appendChild(li);
         if (window.__examSplit) window.__examSplit(box);
       });
