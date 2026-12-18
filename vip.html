@@ -1299,5 +1299,31 @@ if($('arbtn'))$('arbtn').onclick=function(){ if($('ar').style.display==='none'){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
+
+<style id="mns-vip-groups-css">
+#vbtns .vb-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#vbtns .vb-row .btn{width:100%;min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px}
+#vbtns .vb-grp{margin-bottom:14px}
+#vbtns .vb-h{font-weight:800;color:var(--gold);margin-bottom:8px}
+</style>
+<script id="mns-vip-groups-js">
+document.addEventListener('DOMContentLoaded',function(){
+  var box=document.getElementById('vbtns'); if(!box) return;
+  var grps=box.querySelectorAll('.vb-grp');
+  if(grps.length>2 && grps[2].querySelector('.vb-h')){
+    var h=grps[2].querySelector('.vb-h');
+    if(h.textContent.trim()==='أدوات') h.textContent='الأدوات';
+  }
+  if(!document.getElementById('mns-vip-settings-grp')){
+    var g=document.createElement('div'); g.className='vb-grp'; g.id='mns-vip-settings-grp';
+    var hh=document.createElement('div'); hh.className='vb-h'; hh.textContent='الإعدادات';
+    var row=document.createElement('div'); row.className='vb-row';
+    var a=document.createElement('a'); a.href='settings.html';
+    a.className='btn btn-gold'; a.textContent='إعدادات رئيسية';
+    a.style.cssText='text-decoration:none;color:#291d12';
+    row.appendChild(a); g.appendChild(hh); g.appendChild(row); box.appendChild(g);
+  }
+});
+</script>
 </body>
 </html>
