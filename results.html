@@ -258,7 +258,6 @@ document.getElementById('go').addEventListener('click',function(){
   code=document.getElementById('code').value.trim();
   if(!code){document.getElementById('msg').textContent='اكتب الكود.';return;}
   document.getElementById('msg').textContent='';
-  try{localStorage.setItem('teacher-code',code);}catch(e){}
   load();
 });
 
@@ -310,9 +309,7 @@ document.getElementById('gsadd').addEventListener('click',function(){
 });
 
 document.getElementById('pr').addEventListener('click',function(){window.print();});
-(function(){var s='';try{s=localStorage.getItem('teacher-code')||'';}catch(e){}
-  if(s){code=s;document.getElementById('code').value=s;load();}
-})();
+(function(){try{localStorage.removeItem('teacher-code');}catch(e){}})();
 </script>
 <script src="date-line.js?v=1" defer></script>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
