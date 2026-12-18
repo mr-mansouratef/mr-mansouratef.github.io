@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إعدادات رئيسية — منصة أ. منصور عاطف</title>
+<style>
+:root{color-scheme:dark;--bg:#190f2b;--surface:#2b1945;--border:#4c3667;--text:#fbf3ff;--sub:#d7c6e7;--gold:#f0d37a;--ink:#291d12}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% 2%,#362051,transparent 40%),var(--bg);font-family:'Noto Kufi Arabic','Noto Sans Arabic',sans-serif;color:var(--text);line-height:1.6}
+.shell{max-width:1000px;margin:auto;padding:22px 18px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:16px}
+.brand{font-size:14px;font-weight:700;color:var(--gold)}
+.tag{font-size:12px;font-weight:700;background:#322546;border:1px solid var(--border);padding:4px 9px;border-radius:6px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin:0 0 4px}
+p{margin:0}
+.sub{font-size:13px;color:var(--sub)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
+input,select{width:100%;border:1px solid #654b82;background:#201333;color:#fff;padding:9px 11px;border-radius:8px;font:inherit;font-size:14px;min-height:40px}
+button{border:1px solid transparent;background:var(--gold);color:var(--ink);font-family:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:8px;min-height:40px;cursor:pointer}
+button.q{background:transparent;color:var(--gold);border-color:#7a6540}
+button.d{background:transparent;color:#ffb4b4;border-color:#7a3b3b;padding:6px 10px;min-height:0;font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1 1 150px}
+.row .fx{flex:0 0 auto}
+.msg{font-size:13px;margin-top:8px;min-height:18px}
+.ok{color:#8be0a4}.bad{color:#ffb4b4}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--gold);font-size:12px}
+.hide{display:none}
+.pill{display:inline-block;font-size:12px;background:#322546;border:1px solid var(--border);border-radius:6px;padding:2px 7px;margin-inline-start:6px}
+</style>
+</head>
+<body>
+<main class="shell">
+<header><div class="brand">منصة أ. منصور عاطف · VIP</div><div class="tag">إعدادات رئيسية</div></header>
+
+<section id="gate" class="card">
+  <h1>إعدادات رئيسية</h1>
+  <p class="sub">اكتب كود المسؤول للدخول. الكود بيتشيّك على السيرفر ومش بيتحفظ على الجهاز.</p>
+  <label for="c0">كود المسؤول</label>
+  <div class="row"><input id="c0" type="password" autocomplete="off" placeholder="كود المسؤول"><button id="go" class="fx">دخول</button></div>
+  <div id="m0" class="msg"></div>
+</section>
+
+<div id="app" class="hide">
+  <section class="card">
+    <h2>تعديل كود المسؤول <span class="pill">الدخول</span></h2>
+    <p class="sub">الكود الجديد بيحل محل القديم في كل بوابات الإدارة. اكتبه بنفسك، وما حدش يقدر يقراه بعد كده.</p>
+    <label for="c1">الكود الحالي</label><input id="c1" type="password" autocomplete="off">
+    <label for="c2">الكود الجديد</label><input id="c2" type="password" autocomplete="off">
+    <label for="c3">تأكيد الكود الجديد</label><input id="c3" type="password" autocomplete="off">
+    <div class="row" style="margin-top:12px"><button id="codebtn" class="fx">تغيير الكود</button></div>
+    <div id="m1" class="msg"></div>
+  </section>
+
+  <section class="card">
+    <h2>تعديل تصميم المنصة <span class="pill">الشكل</span></h2>
+    <p class="sub">الألوان والخط واللوجو بيتطبقوا على صفحات المنصة بعد الحفظ.</p>
+    <div class="row">
+      <div><label for="bg">لون الخلفية</label><input id="bg" type="color" value="#190f2b"></div>
+      <div><label for="ac">اللون الذهبي</label><input id="ac" type="color" value="#f0d37a"></div>
+      <div><label for="tx">لون النص</label><input id="tx" type="color" value="#fbf3ff"></div>
+    </div>
+    <label for="ft">الخط</label>
+    <select id="ft"><option value="">خط المنصة الحالي</option><option value="Noto Kufi Arabic">كوفي</option><option value="Noto Naskh Arabic">نسخ</option><option value="Tahoma">Tahoma</option></select>
+    <label for="lg">رابط اللوجو أو صورة الهيدر</label><input id="lg" type="url" placeholder="https://...">
+    <div class="row" style="margin-top:12px"><button id="lookbtn" class="fx">حفظ التصميم</button><button id="lookreset" class="q fx">رجوع للافتراضي</button></div>
+    <div id="m2" class="msg"></div>
+  </section>
+
+  <section class="card">
+    <h2>خانات القائمة العلوية <span class="pill">القائمة</span></h2>
+    <p class="sub">ضيف أو عدّل أو شيل خانة. الرابط يقدر يكون صفحة داخل المنصة أو لينك خارجي.</p>
+    <table><thead><tr><th>الاسم</th><th>الرابط</th><th></th></tr></thead><tbody id="navrows"></tbody></table>
+    <div class="row" style="margin-top:12px">
+      <div><label for="nt">اسم الخانة</label><input id="nt" placeholder="مثال: الجدول"></div>
+      <div><label for="nu">الرابط</label><input id="nu" placeholder="exams.html أو https://..."></div>
+      <div class="fx"><label for="nx">خارجي</label><input id="nx" type="checkbox" style="width:auto;min-height:0"></div>
+      <div class="fx"><button id="navadd">إضافة</button></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button id="navsave" class="fx">حفظ القائمة</button><button id="navreset" class="q fx">رجوع للافتراضي</button></div>
+    <div id="m3" class="msg"></div>
+  </section>
+
+  <section class="card">
+    <h2>سجل التعديلات</h2>
+    <p class="sub">كل تعديل بيتسجل بالوقت ونوع التغيير والقيمة قبله وبعده.</p>
+    <table><thead><tr><th>الوقت</th><th>النوع</th><th>التفاصيل</th></tr></thead><tbody id="logrows"></tbody></table>
+    <div id="m4" class="msg"></div>
+  </section>
+</div>
+</main>
+<script>
+var API='https://hsgwpcoybwtwktkxkvgq.supabase.co/rest/v1/rpc/',KEY='sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr';
+var CODE='';
+function rpc(fn,body){return fetch(API+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(function(r){return r.json();});}
+function $(i){return document.getElementById(i);}
+function say(el,txt,bad){var e=$(el);e.textContent=txt||'';e.className='msg '+(txt?(bad?'bad':'ok'):'');}
+var LOOK={bg:'#190f2b',ac:'#f0d37a',tx:'#fbf3ff',ft:'',lg:''};
+var NAV=[];
+function paint(){
+  var l=LOOK||{};$('bg').value=l.bg||'#190f2b';$('ac').value=l.ac||'#f0d37a';$('tx').value=l.tx||'#fbf3ff';$('ft').value=l.ft||'';$('lg').value=l.lg||'';
+  var tb=$('navrows');tb.innerHTML='';
+  (NAV||[]).forEach(function(it,i){
+    var tr=document.createElement('tr');
+    var a=document.createElement('td');a.textContent=it.t||'';
+    var b=document.createElement('td');b.textContent=it.u||'';
+    var c=document.createElement('td');
+    var d=document.createElement('button');d.className='d';d.textContent='إزالة';d.onclick=function(){NAV.splice(i,1);paint();};
+    c.appendChild(d);tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);tb.appendChild(tr);
+  });
+}
+function load(){
+  rpc('admin_cfg_get',{p_code:CODE}).then(function(r){
+    if(!r||r.ok!==true){$('app').classList.add('hide');$('gate').classList.remove('hide');say('m0','الكود مش مقبول.',1);return;}
+    LOOK=r.look||{};NAV=Array.isArray(r.nav)?r.nav:[];
+    $('gate').classList.add('hide');$('app').classList.remove('hide');paint();
+    var tb=$('logrows');tb.innerHTML='';
+    (r.log||[]).forEach(function(x){
+      var tr=document.createElement('tr');
+      var a=document.createElement('td');a.textContent=new Date(x.at).toLocaleString('ar-EG');
+      var b=document.createElement('td');b.textContent=x.act||'';
+      var c=document.createElement('td');var s=JSON.stringify(x.detail||{});c.textContent=s.length>160?s.slice(0,160)+'…':s;
+      tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);tb.appendChild(tr);
+    });
+    if(!(r.log||[]).length){var tr=document.createElement('tr');var td=document.createElement('td');td.colSpan=3;td.className='sub';td.textContent='مفيش تعديلات مسجلة.';tr.appendChild(td);tb.appendChild(tr);}
+  });
+}
+$('go').onclick=function(){var v=$('c0').value.trim();if(!v){say('m0','اكتب الكود.',1);return;}CODE=v;say('m0','');load();};
+$('codebtn').onclick=function(){
+  var a=$('c1').value.trim(),b=$('c2').value.trim(),c=$('c3').value.trim();
+  if(!a||!b){say('m1','اكتب الكود الحالي والجديد.',1);return;}
+  if(b.length<6){say('m1','الكود الجديد لازم ٦ حروف أو أرقام على الأقل.',1);return;}
+  if(b!==c){say('m1','التأكيد مش مطابق.',1);return;}
+  rpc('admin_code_set',{p_old:a,p_new:b}).then(function(r){
+    if(r&&r.ok===true){say('m1','اتغيّر الكود. استخدم الكود الجديد من دلوقتي.',0);$('c1').value='';$('c2').value='';$('c3').value='';}
+    else say('m1','الكود الحالي مش صح.',1);
+  });
+};
+function lookSave(){
+  var v={bg:$('bg').value,ac:$('ac').value,tx:$('tx').value,ft:$('ft').value,lg:$('lg').value.trim()};
+  rpc('admin_cfg_save',{p_code:CODE,p_kind:'look',p_val:v}).then(function(r){say('m2',r&&r.ok?'اتحفظ التصميم.':'مش اتحفظ، جرب تاني.',!(r&&r.ok));if(r&&r.ok){LOOK=v;load();}});
+}
+$('lookbtn').onclick=lookSave;
+$('lookreset').onclick=function(){rpc('admin_cfg_reset',{p_code:CODE,p_kind:'look'}).then(function(r){say('m2',r&&r.ok?'رجع للافتراضي.':'مش اتم، جرب تاني.',!(r&&r.ok));if(r&&r.ok){LOOK={};load();}});};
+$('navadd').onclick=function(){
+  var t=$('nt').value.trim(),u=$('nu').value.trim();
+  if(!t||!u){say('m3','اكتب اسم الخانة والرابط.',1);return;}
+  if(!/^(https?:\/\/|\/|[A-Za-z0-9_\-]+\.html)/.test(u)){say('m3','الرابط لازم يبدأ بـ http أو صفحة داخل المنصة.',1);return;}
+  NAV.push({t:t,u:u,ext:$('nx').checked});$('nt').value='';$('nu').value='';$('nx').checked=false;say('m3','');paint();
+};
+$('navsave').onclick=function(){rpc('admin_cfg_save',{p_code:CODE,p_kind:'nav',p_val:NAV}).then(function(r){say('m3',r&&r.ok?'اتحفظت القائمة.':'مش اتحفظت، جرب تاني.',!(r&&r.ok));if(r&&r.ok)load();});};
+$('navreset').onclick=function(){rpc('admin_cfg_reset',{p_code:CODE,p_kind:'nav'}).then(function(r){say('m3',r&&r.ok?'رجع للافتراضي.':'مش اتم، جرب تاني.',!(r&&r.ok));if(r&&r.ok){NAV=[];load();}});};
+</script>
+</body>
+</html>
