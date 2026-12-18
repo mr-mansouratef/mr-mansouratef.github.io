@@ -1386,7 +1386,7 @@ function paint(){
 }
 function load(){
   rpc('admin_cfg_get',{p_code:CODE}).then(function(r){
-    if(!r||r.ok!==true){$('mns-app').classList.add('hide');$('mns-gate').classList.remove('hide');say('m0','الكود مش مقبول.',1);return;}
+    if(!r||r.ok!==true){$('mns-app').classList.add('hide');$('mns-gate').classList.remove('hide');say('sm0','الكود مش مقبول.',1);return;}
     LOOK=r.look||{};NAV=Array.isArray(r.nav)?r.nav:[];
     $('mns-gate').classList.add('hide');$('mns-app').classList.remove('hide');var _tg=document.getElementById('mns-set-toggle');if(_tg)_tg.style.display='flex';paint();
     var tb=$('slogrows');tb.innerHTML='';
@@ -1400,31 +1400,31 @@ function load(){
     if(!(r.log||[]).length){var tr=document.createElement('tr');var td=document.createElement('td');td.colSpan=3;td.className='sub';td.textContent='مفيش تعديلات مسجلة.';tr.appendChild(td);tb.appendChild(tr);}
   });
 }
-$('sgo').onclick=function(){var v=$('s0').value.trim();if(!v){say('m0','اكتب الكود.',1);return;}CODE=v;say('m0','');load();};
+$('sgo').onclick=function(){var v=$('s0').value.trim();if(!v){say('sm0','اكتب الكود.',1);return;}CODE=v;say('sm0','');load();};
 $('scodebtn').onclick=function(){
   var a=$('s1').value.trim(),b=$('s2').value.trim(),c=$('s3').value.trim();
-  if(!a||!b){say('m1','اكتب الكود الحالي والجديد.',1);return;}
-  if(b.length<6){say('m1','الكود الجديد لازم ٦ حروف أو أرقام على الأقل.',1);return;}
-  if(b!==c){say('m1','التأكيد مش مطابق.',1);return;}
+  if(!a||!b){say('sm1','اكتب الكود الحالي والجديد.',1);return;}
+  if(b.length<6){say('sm1','الكود الجديد لازم ٦ حروف أو أرقام على الأقل.',1);return;}
+  if(b!==c){say('sm1','التأكيد مش مطابق.',1);return;}
   rpc('admin_code_set',{p_old:a,p_new:b}).then(function(r){
-    if(r&&r.ok===true){say('m1','اتغيّر الكود. استخدم الكود الجديد من دلوقتي.',0);$('s1').value='';$('s2').value='';$('s3').value='';}
-    else say('m1','الكود الحالي مش صح.',1);
+    if(r&&r.ok===true){say('sm1','اتغيّر الكود. استخدم الكود الجديد من دلوقتي.',0);$('s1').value='';$('s2').value='';$('s3').value='';}
+    else say('sm1','الكود الحالي مش صح.',1);
   });
 };
 function lookSave(){
   var v={bg:$('sbg').value,ac:$('sac').value,tx:$('stx').value,ft:$('sft').value,lg:$('slg').value.trim()};
-  rpc('admin_cfg_save',{p_code:CODE,p_kind:'look',p_val:v}).then(function(r){say('m2',r&&r.ok?'اتحفظ التصميم.':'مش اتحفظ، جرب تاني.',!(r&&r.ok));if(r&&r.ok){LOOK=v;load();}});
+  rpc('admin_cfg_save',{p_code:CODE,p_kind:'look',p_val:v}).then(function(r){say('sm2',r&&r.ok?'اتحفظ التصميم.':'مش اتحفظ، جرب تاني.',!(r&&r.ok));if(r&&r.ok){LOOK=v;load();}});
 }
 $('slookbtn').onclick=lookSave;
-$('slookreset').onclick=function(){rpc('admin_cfg_reset',{p_code:CODE,p_kind:'look'}).then(function(r){say('m2',r&&r.ok?'رجع للافتراضي.':'مش اتم، جرب تاني.',!(r&&r.ok));if(r&&r.ok){LOOK={};load();}});};
+$('slookreset').onclick=function(){rpc('admin_cfg_reset',{p_code:CODE,p_kind:'look'}).then(function(r){say('sm2',r&&r.ok?'رجع للافتراضي.':'مش اتم، جرب تاني.',!(r&&r.ok));if(r&&r.ok){LOOK={};load();}});};
 $('snavadd').onclick=function(){
   var t=$('snt').value.trim(),u=$('snu').value.trim();
-  if(!t||!u){say('m3','اكتب اسم الخانة والرابط.',1);return;}
-  if(!/^(https?:\/\/|\/|[A-Za-z0-9_\-]+\.html)/.test(u)){say('m3','الرابط لازم يبدأ بـ http أو صفحة داخل المنصة.',1);return;}
-  NAV.push({t:t,u:u,ext:$('snx').checked});$('snt').value='';$('snu').value='';$('snx').checked=false;say('m3','');paint();
+  if(!t||!u){say('sm3','اكتب اسم الخانة والرابط.',1);return;}
+  if(!/^(https?:\/\/|\/|[A-Za-z0-9_\-]+\.html)/.test(u)){say('sm3','الرابط لازم يبدأ بـ http أو صفحة داخل المنصة.',1);return;}
+  NAV.push({t:t,u:u,ext:$('snx').checked});$('snt').value='';$('snu').value='';$('snx').checked=false;say('sm3','');paint();
 };
-$('snavsave').onclick=function(){rpc('admin_cfg_save',{p_code:CODE,p_kind:'nav',p_val:NAV}).then(function(r){say('m3',r&&r.ok?'اتحفظت القائمة.':'مش اتحفظت، جرب تاني.',!(r&&r.ok));if(r&&r.ok)load();});};
-$('snavreset').onclick=function(){rpc('admin_cfg_reset',{p_code:CODE,p_kind:'nav'}).then(function(r){say('m3',r&&r.ok?'رجع للافتراضي.':'مش اتم، جرب تاني.',!(r&&r.ok));if(r&&r.ok){NAV=[];load();}});};
+$('snavsave').onclick=function(){rpc('admin_cfg_save',{p_code:CODE,p_kind:'nav',p_val:NAV}).then(function(r){say('sm3',r&&r.ok?'اتحفظت القائمة.':'مش اتحفظت، جرب تاني.',!(r&&r.ok));if(r&&r.ok)load();});};
+$('snavreset').onclick=function(){rpc('admin_cfg_reset',{p_code:CODE,p_kind:'nav'}).then(function(r){say('sm3',r&&r.ok?'رجع للافتراضي.':'مش اتم، جرب تاني.',!(r&&r.ok));if(r&&r.ok){NAV=[];load();}});};
 
 })();</script>
 </body>
