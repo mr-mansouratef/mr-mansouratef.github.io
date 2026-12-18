@@ -292,7 +292,7 @@ function toISO(v){
   var m=tz.match(/GMT([+-])(\d+)(?::(\d+))?/);var off=m?((m[1]==='-'?-1:1)*(parseInt(m[2],10)*60+(m[3]?parseInt(m[3],10):0))):120;
   return new Date(asUTC.getTime()-off*60000).toISOString();
 }
-function lock(){try{sessionStorage.removeItem(SK);}catch(e){}$('mns-app').style.display='none';$('mns-gate').style.display='';$('code').value='';$('res').innerHTML='';}
+function lock(){$('app').style.display='none';$('gate').style.display='';$('code').value='';$('res').innerHTML='';}
 var TH='<tr style="color:var(--gold)"><th style="text-align:right;padding:8px">الامتحان</th><th style="padding:8px">الصف</th><th style="padding:8px">الدرجة</th><th style="padding:8px">التاريخ</th></tr>';
 function row(x,nm){return '<tr style="border-top:1px solid rgba(255,255,255,.12)">'+(nm?'<td style="padding:8px">'+esc(x.name)+'</td>':'')+'<td style="padding:8px">'+esc(x.exam)+'</td><td style="padding:8px;text-align:center">'+esc(x.grade)+'</td><td style="padding:8px;text-align:center">'+esc(x.score)+'</td><td style="padding:8px;text-align:center">'+esc(x.date)+'</td></tr>';}
 function render(d){
@@ -315,22 +315,22 @@ function render(d){
 function load(c,q,first){
   if(ADMIN){
     return post('admin_vip_rows',{p_code:c,p_q:q}).then(function(d){
-      if(d&&d.ok){$('mns-gate').style.display='none';$('mns-app').style.display='';$('msg').textContent='';render(d);}
+      if(d&&d.ok){$('gate').style.display='none';$('app').style.display='';$('msg').textContent='';render(d);}
       else if(first){$('msg').textContent='الكود مش صح';}
     }).catch(function(){$('msg').textContent='حدث خطأ، حاول مرة أخرى';});
   }
   return rpc(c,q).then(function(d){
     if(d&&d.locked){lock();$('msg').textContent='محاولات كتير غلط. استنى 15 دقيقة وحاول تاني.';return;}
     if(!d||!d.ok){lock();$('msg').textContent=first?'الكود مش صح':'';return;}
-    try{sessionStorage.setItem(SK,c);}catch(e){}
-    $('mns-gate').style.display='none';$('mns-app').style.display='';$('msg').textContent='';render(d);
+    
+    $('gate').style.display='none';$('app').style.display='';$('msg').textContent='';render(d);
   }).catch(function(){$('msg').textContent='حدث خطأ، حاول مرة أخرى';});
 }
 function enter(c,first){
   $('msg').textContent='جارٍ التحميل...';
   post('admin_exams',{p_code:c}).then(function(d){
     if(d&&d.ok){
-      ADMIN=true;ACODE=c;try{sessionStorage.setItem(SK,c);}catch(e){}
+      ADMIN=true;ACODE=c;
       $('admbtn').style.display='inline-block';$('qbtn').style.display='inline-block';$('gbtn').style.display='inline-block';$('bbtn').style.display='inline-block';if($('mbtn'))$('mbtn').style.display='inline-block';if($('fbtn'))$('fbtn').style.display='inline-block';if($('sbtn'))$('sbtn').style.display='inline-block';if($('qebtn'))$('qebtn').style.display='inline-block';if($('stbtn'))$('stbtn').style.display='inline-block';if($('arbtn'))$('arbtn').style.display='inline-block';if($('mtbtn'))$('mtbtn').style.display='inline-block';
       $('adm').style.display='none';$('pv').style.display='none';$('res').style.display='';
       load(c,'',first);
@@ -342,7 +342,7 @@ function enter(c,first){
 }
 $('go').onclick=function(){var c=$('code').value.trim();if(!c){$('msg').textContent='اكتب الكود';return;}enter(c,true);};
 $('code').addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click();});
-$('q').addEventListener('input',function(){clearTimeout(_t);_t=setTimeout(function(){var c=null;try{c=sessionStorage.getItem(SK);}catch(e){}if(c)load(c,$('q').value.trim(),false);},350);});
+$('q').addEventListener('input',function(){clearTimeout(_t);_t=setTimeout(function(){if(ACODE)load(ACODE,$('q').value.trim(),false);},350);});
 $('out_').onclick=function(){ADMIN=false;ACODE='';$('admbtn').style.display='none';$('qbtn').style.display='none';$('gbtn').style.display='none';$('bbtn').style.display='none';$('bd').style.display='none';if($('mbtn'))$('mbtn').style.display='none';if($('md'))$('md').style.display='none';if($('fbtn'))$('fbtn').style.display='none';if($('sbtn'))$('sbtn').style.display='none';if($('sb'))$('sb').style.display='none';if($('qebtn'))$('qebtn').style.display='none';if($('qe'))$('qe').style.display='none';if($('stbtn'))$('stbtn').style.display='none';if($('st'))$('st').style.display='none';if($('arbtn'))$('arbtn').style.display='none';if($('mtbtn'))$('mtbtn').style.display='none';if($('mt'))$('mt').style.display='none';if($('ar'))$('ar').style.display='none';if($('fl'))$('fl').style.display='none';$('adm').style.display='none';$('pv').style.display='none';$('ab').style.display='none';$('res').style.display='';lock();};
 $('admbtn').onclick=function(){
   if($('adm').style.display==='none'){admView();$('admbtn').textContent='رجوع للنتايج';$('qbtn').textContent='معاينة الامتحانات';}
@@ -774,7 +774,7 @@ $('qbtn').onclick = function () {
   else { showPanel('res'); }
 };
 
-var sc=null;try{sc=sessionStorage.getItem(SK);}catch(e){}
+var sc=ACODE;
 if(sc)enter(sc,false);
 
 function sView(){
@@ -1299,133 +1299,5 @@ if($('arbtn'))$('arbtn').onclick=function(){ if($('ar').style.display==='none'){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
-
-<style id="mns-set-css">
-#mns-set{position:relative;z-index:2147483000}
-#mns-set-toggle{display:none;position:fixed;top:12px;left:12px;z-index:9999;width:52px;height:52px;border-radius:50%;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;background:#2b1945;color:#f0d37a;border:1px solid #7a6540;box-shadow:0 4px 14px rgba(0,0,0,.45);padding:0}#mns-set #mns-set {color-scheme:dark;--bg:#190f2b;--surface:#2b1945;--border:#4c3667;--text:#fbf3ff;--sub:#d7c6e7;--gold:#f0d37a;--ink:#291d12}#mns-set * {box-sizing:border-box}#mns-set body {margin:0;background:radial-gradient(ellipse at 85% 2%,#362051,transparent 40%),var(--bg);font-family:'Noto Kufi Arabic','Noto Sans Arabic',sans-serif;color:var(--text);line-height:1.6}#mns-set .shell {max-width:1000px;margin:auto;padding:22px 18px 40px}#mns-set header {display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:16px}#mns-set .brand {font-size:14px;font-weight:700;color:var(--gold)}#mns-set .tag {font-size:12px;font-weight:700;background:#322546;border:1px solid var(--border);padding:4px 9px;border-radius:6px}#mns-set h1 {font-size:26px;margin:0 0 6px}#mns-set h2 {font-size:18px;margin:0 0 4px}#mns-set p {margin:0}#mns-set .sub {font-size:13px;color:var(--sub)}#mns-set .card {background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}#mns-set label {display:block;font-size:13px;font-weight:700;margin:10px 0 5px}#mns-set input,select {width:100%;border:1px solid #654b82;background:#201333;color:#fff;padding:9px 11px;border-radius:8px;font:inherit;font-size:14px;min-height:40px}#mns-set button {border:1px solid transparent;background:var(--gold);color:var(--ink);font-family:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:8px;min-height:40px;cursor:pointer}#mns-set button.q {background:transparent;color:var(--gold);border-color:#7a6540}#mns-set button.d {background:transparent;color:#ffb4b4;border-color:#7a3b3b;padding:6px 10px;min-height:0;font-size:12px}#mns-set .row {display:flex;gap:8px;flex-wrap:wrap;align-items:end}#mns-set .row>* {flex:1 1 150px}#mns-set .row .fx {flex:0 0 auto}#mns-set .msg {font-size:13px;margin-top:8px;min-height:18px}#mns-set .ok {color:#8be0a4}#mns-set .bad {color:#ffb4b4}#mns-set table {width:100%;border-collapse:collapse;font-size:13px}#mns-set th,td {text-align:right;padding:7px 6px;border-bottom:1px solid var(--border);vertical-align:top}#mns-set th {color:var(--gold);font-size:12px}#mns-set .hide {display:none}#mns-set .pill {display:inline-block;font-size:12px;background:#322546;border:1px solid var(--border);border-radius:6px;padding:2px 7px;margin-inline-start:6px}
-</style>
-<section id="mns-set" class="card" style="margin:18px auto;max-width:1000px">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2 style="margin:0">إعدادات رئيسية</h2><button id="mns-set-toggle" type="button" style="font:inherit;font-weight:700;background:transparent;color:#f0d37a;border:1px solid #7a6540;border-radius:8px;padding:6px 12px;cursor:pointer">☰</button></div>
-<div id="mns-set-body" style="display:none"><section id="mns-gate" class="card">
-  <h1>إعدادات رئيسية</h1>
-  <p class="sub">اكتب كود المسؤول للدخول. الكود بيتشيّك على السيرفر ومش بيتحفظ على الجهاز.</p>
-  <label for="s0">كود المسؤول</label>
-  <div class="row"><input id="s0" type="password" autocomplete="off" placeholder="كود المسؤول"><button id="sgo" class="fx">دخول</button></div>
-  <div id="sm0" class="msg"></div>
-</section>
-
-<div id="mns-app" class="hide">
-  <section class="card">
-    <h2>تعديل كود المسؤول <span class="pill">الدخول</span></h2>
-    <p class="sub">الكود الجديد بيحل محل القديم في كل بوابات الإدارة. اكتبه بنفسك، وما حدش يقدر يقراه بعد كده.</p>
-    <label for="s1">الكود الحالي</label><input id="s1" type="password" autocomplete="off">
-    <label for="s2">الكود الجديد</label><input id="s2" type="password" autocomplete="off">
-    <label for="s3">تأكيد الكود الجديد</label><input id="s3" type="password" autocomplete="off">
-    <div class="row" style="margin-top:12px"><button id="scodebtn" class="fx">تغيير الكود</button></div>
-    <div id="sm1" class="msg"></div>
-  </section>
-
-  <section class="card">
-    <h2>تعديل تصميم المنصة <span class="pill">الشكل</span></h2>
-    <p class="sub">الألوان والخط واللوجو بيتطبقوا على صفحات المنصة بعد الحفظ.</p>
-    <div class="row">
-      <div><label for="sbg">لون الخلفية</label><input id="sbg" type="color" value="#190f2b"></div>
-      <div><label for="sac">اللون الذهبي</label><input id="sac" type="color" value="#f0d37a"></div>
-      <div><label for="stx">لون النص</label><input id="stx" type="color" value="#fbf3ff"></div>
-    </div>
-    <label for="sft">الخط</label>
-    <select id="sft"><option value="">خط المنصة الحالي</option><option value="Noto Kufi Arabic">كوفي</option><option value="Noto Naskh Arabic">نسخ</option><option value="Tahoma">Tahoma</option></select>
-    <label for="slg">رابط اللوجو أو صورة الهيدر</label><input id="slg" type="url" placeholder="https://...">
-    <div class="row" style="margin-top:12px"><button id="slookbtn" class="fx">حفظ التصميم</button><button id="slookreset" class="q fx">رجوع للافتراضي</button></div>
-    <div id="sm2" class="msg"></div>
-  </section>
-
-  <section class="card">
-    <h2>خانات القائمة العلوية <span class="pill">القائمة</span></h2>
-    <p class="sub">ضيف أو عدّل أو شيل خانة. الرابط يقدر يكون صفحة داخل المنصة أو لينك خارجي.</p>
-    <table><thead><tr><th>الاسم</th><th>الرابط</th><th></th></tr></thead><tbody id="snavrows"></tbody></table>
-    <div class="row" style="margin-top:12px">
-      <div><label for="snt">اسم الخانة</label><input id="snt" placeholder="مثال: الجدول"></div>
-      <div><label for="snu">الرابط</label><input id="snu" placeholder="exams.html أو https://..."></div>
-      <div class="fx"><label for="snx">خارجي</label><input id="snx" type="checkbox" style="width:auto;min-height:0"></div>
-      <div class="fx"><button id="snavadd">إضافة</button></div>
-    </div>
-    <div class="row" style="margin-top:10px"><button id="snavsave" class="fx">حفظ القائمة</button><button id="snavreset" class="q fx">رجوع للافتراضي</button></div>
-    <div id="sm3" class="msg"></div>
-  </section>
-
-  <section class="card">
-    <h2>سجل التعديلات</h2>
-    <p class="sub">كل تعديل بيتسجل بالوقت ونوع التغيير والقيمة قبله وبعده.</p>
-    <table><thead><tr><th>الوقت</th><th>النوع</th><th>التفاصيل</th></tr></thead><tbody id="slogrows"></tbody></table>
-    <div id="sm4" class="msg"></div>
-  </section>
-</div>
-</div>
-</section>
-<script>(function(){var T=document.getElementById("mns-set-toggle"),B=document.getElementById("mns-set-body");if(T&&B){T.onclick=function(){B.style.display=(B.style.display==="none"?"":"none");};}
-
-var API='https://hsgwpcoybwtwktkxkvgq.supabase.co/rest/v1/rpc/',KEY='sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr';
-var CODE='';
-function rpc(fn,body){return fetch(API+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(function(r){return r.json();});}
-function $(i){return document.getElementById(i);}
-function say(el,txt,bad){var e=$(el);e.textContent=txt||'';e.className='msg '+(txt?(bad?'bad':'ok'):'');}
-var LOOK={bg:'#190f2b',ac:'#f0d37a',tx:'#fbf3ff',ft:'',lg:''};
-var NAV=[];
-function paint(){
-  var l=LOOK||{};$('sbg').value=l.bg||'#190f2b';$('sac').value=l.ac||'#f0d37a';$('stx').value=l.tx||'#fbf3ff';$('sft').value=l.ft||'';$('slg').value=l.lg||'';
-  var tb=$('snavrows');tb.innerHTML='';
-  (NAV||[]).forEach(function(it,i){
-    var tr=document.createElement('tr');
-    var a=document.createElement('td');a.textContent=it.t||'';
-    var b=document.createElement('td');b.textContent=it.u||'';
-    var c=document.createElement('td');
-    var d=document.createElement('button');d.className='d';d.textContent='إزالة';d.onclick=function(){NAV.splice(i,1);paint();};
-    c.appendChild(d);tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);tb.appendChild(tr);
-  });
-}
-function load(){
-  rpc('admin_cfg_get',{p_code:CODE}).then(function(r){
-    if(!r||r.ok!==true){$('mns-app').classList.add('hide');$('mns-gate').classList.remove('hide');say('sm0','الكود مش مقبول.',1);return;}
-    LOOK=r.look||{};NAV=Array.isArray(r.nav)?r.nav:[];
-    $('mns-gate').classList.add('hide');$('mns-app').classList.remove('hide');var _tg=document.getElementById('mns-set-toggle');if(_tg)_tg.style.display='flex';paint();
-    var tb=$('slogrows');tb.innerHTML='';
-    (r.log||[]).forEach(function(x){
-      var tr=document.createElement('tr');
-      var a=document.createElement('td');a.textContent=new Date(x.at).toLocaleString('ar-EG');
-      var b=document.createElement('td');b.textContent=x.act||'';
-      var c=document.createElement('td');var s=JSON.stringify(x.detail||{});c.textContent=s.length>160?s.slice(0,160)+'…':s;
-      tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);tb.appendChild(tr);
-    });
-    if(!(r.log||[]).length){var tr=document.createElement('tr');var td=document.createElement('td');td.colSpan=3;td.className='sub';td.textContent='مفيش تعديلات مسجلة.';tr.appendChild(td);tb.appendChild(tr);}
-  });
-}
-$('sgo').onclick=function(){var v=$('s0').value.trim();if(!v){say('sm0','اكتب الكود.',1);return;}CODE=v;say('sm0','');load();};
-$('scodebtn').onclick=function(){
-  var a=$('s1').value.trim(),b=$('s2').value.trim(),c=$('s3').value.trim();
-  if(!a||!b){say('sm1','اكتب الكود الحالي والجديد.',1);return;}
-  if(b.length<6){say('sm1','الكود الجديد لازم ٦ حروف أو أرقام على الأقل.',1);return;}
-  if(b!==c){say('sm1','التأكيد مش مطابق.',1);return;}
-  rpc('admin_code_set',{p_old:a,p_new:b}).then(function(r){
-    if(r&&r.ok===true){say('sm1','اتغيّر الكود. استخدم الكود الجديد من دلوقتي.',0);$('s1').value='';$('s2').value='';$('s3').value='';}
-    else say('sm1','الكود الحالي مش صح.',1);
-  });
-};
-function lookSave(){
-  var v={bg:$('sbg').value,ac:$('sac').value,tx:$('stx').value,ft:$('sft').value,lg:$('slg').value.trim()};
-  rpc('admin_cfg_save',{p_code:CODE,p_kind:'look',p_val:v}).then(function(r){say('sm2',r&&r.ok?'اتحفظ التصميم.':'مش اتحفظ، جرب تاني.',!(r&&r.ok));if(r&&r.ok){LOOK=v;load();}});
-}
-$('slookbtn').onclick=lookSave;
-$('slookreset').onclick=function(){rpc('admin_cfg_reset',{p_code:CODE,p_kind:'look'}).then(function(r){say('sm2',r&&r.ok?'رجع للافتراضي.':'مش اتم، جرب تاني.',!(r&&r.ok));if(r&&r.ok){LOOK={};load();}});};
-$('snavadd').onclick=function(){
-  var t=$('snt').value.trim(),u=$('snu').value.trim();
-  if(!t||!u){say('sm3','اكتب اسم الخانة والرابط.',1);return;}
-  if(!/^(https?:\/\/|\/|[A-Za-z0-9_\-]+\.html)/.test(u)){say('sm3','الرابط لازم يبدأ بـ http أو صفحة داخل المنصة.',1);return;}
-  NAV.push({t:t,u:u,ext:$('snx').checked});$('snt').value='';$('snu').value='';$('snx').checked=false;say('sm3','');paint();
-};
-$('snavsave').onclick=function(){rpc('admin_cfg_save',{p_code:CODE,p_kind:'nav',p_val:NAV}).then(function(r){say('sm3',r&&r.ok?'اتحفظت القائمة.':'مش اتحفظت، جرب تاني.',!(r&&r.ok));if(r&&r.ok)load();});};
-$('snavreset').onclick=function(){rpc('admin_cfg_reset',{p_code:CODE,p_kind:'nav'}).then(function(r){say('sm3',r&&r.ok?'رجع للافتراضي.':'مش اتم، جرب تاني.',!(r&&r.ok));if(r&&r.ok){NAV=[];load();}});};
-
-})();</script>
 </body>
 </html>
