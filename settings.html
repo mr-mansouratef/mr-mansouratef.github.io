@@ -86,6 +86,37 @@ th{color:var(--gold);font-size:12px}
     <div id="m3" class="msg"></div>
   </section>
 
+  <section class="card" id="sec-exam">
+    <h2>إضافة نص امتحان <span class="pill">امتحان</span></h2>
+    <p class="sub">الصق نص الامتحان كامل: رقم السؤال، الاختيارات، وسطر الإجابة. الصفحة تفككه وتعرضه للمعاينة قبل النشر، وما ينشرش غير لما الخمس شروط كلها تبقى سليمة.</p>
+    <label for="exraw">نص الامتحان</label>
+    <textarea id="exraw" rows="12" dir="auto" placeholder="مثال:&#10;١) عاصمة مصر هي ........&#10;أ) الإسكندرية  ب) القاهرة  ج) أسوان  د) طنطا&#10;الإجابة: ب&#10;٢) اشرح أهمية قناة السويس." style="width:100%;border:1px solid #654b82;background:#201333;color:#fff;padding:9px 11px;border-radius:8px;font:inherit;font-size:14px;line-height:1.9"></textarea>
+    <div class="row" style="margin-top:10px">
+      <div><label for="exgrade">الصف</label>
+        <select id="exgrade">
+          <option value="">اختر الصف</option>
+          <option value="p4">رابعة ابتدائي</option>
+          <option value="p5">خامسة ابتدائي</option>
+          <option value="p6">الصف السادس الابتدائي</option>
+          <option value="m1">أولى إعدادي</option>
+          <option value="m2">الصف الثاني الإعدادي</option>
+          <option value="m3g">الصف الثالث الإعدادي</option>
+          <option value="m3b">الصف الثالث الإعدادي (ب)</option>
+        </select>
+      </div>
+      <div><label for="extitle">عنوان الامتحان</label><input id="extitle" placeholder="مثال: امتحان درس محمد علي"></div>
+    </div>
+    <div class="row">
+      <div><label for="exopen">يفتح</label><input id="exopen" type="datetime-local"></div>
+      <div><label for="exclose">يقفل</label><input id="exclose" type="datetime-local"></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button id="exparse" class="fx">معاينة</button><button id="expub" class="fx" disabled style="opacity:.5">انشر الامتحان</button></div>
+    <div id="m5" class="msg"></div>
+    <div id="exsum" class="sub" style="margin-top:8px"></div>
+    <div id="exlist" style="margin-top:10px"></div>
+    <div id="exchk" style="margin-top:10px"></div>
+  </section>
+
   <section class="card">
     <h2>سجل التعديلات</h2>
     <p class="sub">كل تعديل بيتسجل بالوقت ونوع التغيير والقيمة قبله وبعده.</p>
@@ -155,6 +186,136 @@ $('navadd').onclick=function(){
 };
 $('navsave').onclick=function(){rpc('admin_cfg_save',{p_code:CODE,p_kind:'nav',p_val:NAV}).then(function(r){say('m3',r&&r.ok?'اتحفظت القائمة.':'مش اتحفظت، جرب تاني.',!(r&&r.ok));if(r&&r.ok)load();});};
 $('navreset').onclick=function(){rpc('admin_cfg_reset',{p_code:CODE,p_kind:'nav'}).then(function(r){say('m3',r&&r.ok?'رجع للافتراضي.':'مش اتم، جرب تاني.',!(r&&r.ok));if(r&&r.ok){NAV=[];load();}});};
+</script>
+<script id="mns-exam-import">
+(function(){
+  var LET='أاإآبتثجحخدذرزسشصضطظعغفقكلمنهويabcde';
+  function norm1(c){ if('اأإآ'.indexOf(c)>=0) return 'ا'; if(c==='ى') return 'ي'; if(c==='ة') return 'ه'; return c.toLowerCase(); }
+  function num(s){return s.replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-0x660);}).replace(/[\u06f0-\u06f9]/g,function(d){return String(d.charCodeAt(0)-0x6f0);});}
+  function clean(s){return num(String(s||'')).replace(/\u0640/g,'').replace(/\s+/g,' ').trim();}
+  var OPTRE=/^[\(\[]?\s*([أاإآبتثجحخدذرزسشصضطظعغفقكلمنهويa-eA-E])\s*[\)\].\-–]\s*\S/;
+  function isOpt(t){return OPTRE.test(clean(t));}
+  function optMark(t){var m=clean(t).match(/^[\(\[]?\s*([أاإآبتثجحخدذرزسشصضطظعغفقكلمنهويa-eA-E])\s*[\)\].\-–]\s*/);return m?m[1]:'';}
+  function optBody(t){return clean(t).replace(/^[\(\[]?\s*[أاإآبتثجحخدذرزسشصضطظعغفقكلمنهويa-eA-E]\s*[\)\].\-–]\s*/,'').trim();}
+  function splitInline(t){
+    var parts=clean(t).split(/\s+(?=[أاإآبتثجحخدذرزسشصضطظعغفقكلمنهويa-eA-E]\s*[\)\].\-–]\s)/);
+    return parts.length>1?parts:null;
+  }
+  function keyVal(t){
+    var m=clean(t).match(/^(?:الإجابة|الاجابة|الجواب|الإجابة الصحيحة|الاجابة الصحيحة|answer)\s*[:\-–]?\s*(.+)$/i);
+    return m?m[1].trim():null;
+  }
+  function parse(raw){
+    var lines=num(raw||'').split(/\r?\n/), out=[], cur=null, warns=[];
+    function pushOpt(mark,body){cur.o.push({l:mark,t:body});}
+    lines.forEach(function(L){
+      var t=clean(L); if(!t) return;
+      var qm=t.match(/^[\(\[]?\s*(\d{1,3})\s*[\)\].\-–]\s*(.*)$/);
+      if(qm){
+        if(cur) out.push(cur);
+        cur={n:parseInt(qm[1],10),q:qm[2].trim(),o:[],key:null};
+        var inl=splitInline(qm[2]);
+        if(inl&&isOpt(inl[1])){cur.q=clean(inl[0]);inl.slice(1).forEach(function(x){pushOpt(optMark(x),optBody(x));});}
+        return;
+      }
+      if(!cur) return;
+      var kv=keyVal(t);
+      if(kv!==null){cur.key=kv;return;}
+      if(isOpt(t)){
+        var parts=splitInline(t);
+        if(parts){parts.forEach(function(x){pushOpt(optMark(x),optBody(x));});}
+        else pushOpt(optMark(t),optBody(t));
+        return;
+      }
+      if(cur.o.length){ cur.o[cur.o.length-1].t=clean(cur.o[cur.o.length-1].t+' '+t); }
+      else cur.q=clean(cur.q+' '+t);
+    });
+    if(cur) out.push(cur);
+    out.forEach(function(it){
+      it.essay=(it.o.length<2);
+      it.s=null;
+      if(it.key!==null&&it.key!==''){
+        var k=clean(it.key), l=norm1(k.charAt(0)), found=-1;
+        it.o.forEach(function(o,i){ if(found<0 && norm1(o.l)===l) found=i; });
+        if(found<0){ it.o.forEach(function(o,i){ if(found<0 && clean(o.t)===k) found=i; }); }
+        if(found<0 && /^[1-9]$/.test(k)){ var ix=parseInt(k,10)-1; if(ix<it.o.length) found=ix; }
+        it.s=found>=0?found:null;
+      }
+      it.opts=it.o.map(function(x){return x.t;});
+      if(!it.q) warns.push('السؤال '+it.n+': نص السؤال فاضي.');
+      if(!it.essay&&it.s===null) warns.push('السؤال '+it.n+': مفيش إجابة صحيحة واضحة.');
+    });
+    var seen={};
+    out.forEach(function(it){ var c=clean(it.q); if(seen[c]!==undefined) warns.push('السؤال '+it.n+': مكرر مع سؤال '+seen[c]+'.'); else seen[c]=it.n; });
+    out.forEach(function(it,i){ if(it.n!==i+1) warns.push('الترقيم مش متسلسل: متوقع '+(i+1)+' ولقي '+it.n+'.'); });
+    return {qs:out,warns:warns};
+  }
+  window.MNS_PARSE=parse;
+  var P={qs:[],warns:[]};
+  function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function checks(){
+    var g=$('exgrade').value, t=$('extitle').value.trim(), o=$('exopen').value, c=$('exclose').value;
+    var mcq=P.qs.filter(function(q){return !q.essay;});
+    var c1=P.qs.length>=1 && P.qs.every(function(q){return !!q.q;});
+    var c2=mcq.every(function(q){return q.o.length>=2;});
+    var c3=mcq.every(function(q){return q.s!==null && q.s>=0 && q.s<q.o.length;});
+    var c4=!!g && !!t && !!o && !!c && (new Date(c)>new Date(o));
+    var c5=P.warns.length===0;
+    return [{ok:c1,t:'الأسئلة: فيه '+P.qs.length+' سؤال وكل سؤال له نص.'},
+            {ok:c2,t:'الاختيارات: كل سؤال اختياري عنده اختيارين على الأقل.'},
+            {ok:c3,t:'مفتاح الإجابة: كل سؤال اختياري له إجابة صحيحة من اختياراته.'},
+            {ok:c4,t:'الصف والعنوان والميعاد: محددين والنهاية بعد البداية.'},
+            {ok:c5,t:'المراجعة: مفيش تحذيرات (تكرار / ترقيم / نص ناقص).'}];
+  }
+  function paint(){
+    var sum=$('exsum'), list=$('exlist'), chk=$('exchk');
+    sum.textContent=''; list.innerHTML=''; chk.innerHTML='';
+    if(!P.qs.length) return;
+    var mcq=P.qs.filter(function(q){return !q.essay;}).length, es=P.qs.length-mcq;
+    sum.textContent='اتقرأ '+P.qs.length+' سؤال — '+mcq+' اختياري + '+es+' مقالي — الدرجة الكلية '+P.qs.length+'.';
+    var tb=document.createElement('table');
+    tb.innerHTML='<thead><tr><th>#</th><th>السؤال</th><th>الاختيارات</th><th>الإجابة</th><th>النوع</th></tr></thead>';
+    var body=document.createElement('tbody');
+    P.qs.forEach(function(q){
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td>'+q.n+'</td><td>'+esc(q.q)+'</td><td>'+esc(q.opts.join(' / ')||'—')+'</td><td>'+(q.essay?'يدوي':(q.s===null?'✗':esc(q.opts[q.s])))+'</td><td>'+(q.essay?'مقالي':'اختياري')+'</td>';
+      body.appendChild(tr);
+    });
+    tb.appendChild(body); list.appendChild(tb);
+    var cs=checks(), all=true;
+    cs.forEach(function(c,i){
+      var d=document.createElement('div'); d.className='sub'; d.style.color=c.ok?'#8be0a4':'#ffb4b4';
+      d.textContent=(c.ok?'✓ ':'✗ ')+'('+(i+1)+') '+c.t; chk.appendChild(d); if(!c.ok) all=false;
+    });
+    P.warns.forEach(function(w){var d=document.createElement('div');d.className='sub';d.style.color='#ffb4b4';d.textContent='• '+w;chk.appendChild(d);});
+    var b=$('expub'); b.disabled=!all; b.style.opacity=all?1:.5;
+  }
+  $('exparse').onclick=function(){
+    var r=parse($('exraw').value); P=r;
+    if(!r.qs.length){say('m5','مفيش أسئلة مقروءة. اتأكد إن كل سؤال بيبدأ برقم.',1);$('exsum').textContent='';$('exlist').innerHTML='';$('exchk').innerHTML='';$('expub').disabled=true;$('expub').style.opacity=.5;return;}
+    say('m5','اتفكك. راجع المعاينة تحت.');paint();
+  };
+  ['exgrade','extitle','exopen','exclose'].forEach(function(id){
+    $(id).addEventListener('input',function(){if(P.qs.length)paint();});
+    $(id).addEventListener('change',function(){if(P.qs.length)paint();});
+  });
+  $('expub').onclick=function(){
+    var cs=checks(); if(cs.some(function(c){return !c.ok;})){say('m5','لسه فيه شرط ناقص.',1);return;}
+    if(!confirm('هينشر الامتحان فعلاً على الصف ده. متأكد؟')) return;
+    var qs=[],key={};
+    P.qs.forEach(function(q){
+      if(q.essay){qs.push({n:q.n,d:String(q.n),g:'اكتب إجابتك',q:q.q,o:[],t:'explain'});key[q.n]={k:'x',m:1};}
+      else{qs.push({n:q.n,d:String(q.n),g:'اختر الإجابة الصحيحة',q:q.q,o:q.opts,t:'mc',s:q.s});key[q.n]={k:'i',i:q.s,m:1};}
+    });
+    say('m5','جاري النشر…');
+    rpc('admin_import_exam',{p_code:CODE,p_page:$('exgrade').value,p_title:$('extitle').value.trim(),
+      p_opens:new Date($('exopen').value).toISOString(),p_closes:new Date($('exclose').value).toISOString(),
+      p_questions:qs,p_key:key}).then(function(r){
+        if(r&&r.ok===true){say('m5','اتنشر الامتحان. رقمه: '+r.id+' — '+r.nq+' سؤال و'+r.nk+' مفتاح.');$('expub').disabled=true;$('expub').style.opacity=.5;}
+        else say('m5','مش اتنشر: '+((r&&r.error)||'جرب تاني')+'.',1);
+      });
+  };
+})();
 </script>
 </body>
 </html>
