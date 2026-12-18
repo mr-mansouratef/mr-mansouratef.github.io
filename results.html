@@ -197,7 +197,7 @@ function render(d){
     h+="<div class='rs-ex'>"+esc(e.grade)+' — '+esc(e.title)+"</div>";
     var dt=fmtDate(e.closes_at);
     h+="<div class='rs-sub'>"+(dt?dt+' · ':'')+"دخل "+rows.length+' · سلّم '+s.length+' · لسه جوه '+inside.length+'</div>';
-    h+="<table class='rs-t'><thead><tr><th>#</th><th>الاسم</th><th>الحالة</th><th>الآلي</th><th>المقالي</th><th>الإجمالي</th><th></th></tr></thead><tbody>";
+    h+="<table class='rs-t'><thead><tr><th>#</th><th>الاسم</th><th>الحالة</th><th>الدرجة</th><th></th></tr></thead><tbody>";
     var i=0,rank=0,prevTot=null;
     function totOf(x){return (x.auto||0)+(x.manual==null?0:Number(x.manual));}
     s.sort(function(a,b){var d=totOf(b)-totOf(a);if(d)return d;return String(a.name||'').localeCompare(String(b.name||''),'ar');});
@@ -209,10 +209,10 @@ function render(d){
       if(!mmax){totc="<span class='rs-sc'>"+(a.auto||0)+' / '+a.auto_total+"</span>";}
       else if(man===''){totc="<span class='rs-in'>لسه</span>";}
       else {totc="<span class='rs-sc'>"+((a.auto||0)+Number(a.manual))+' / '+(a.auto_total+mmax)+"</span>";}
-      h+="<tr class='sub'><td>"+rank+"</td><td>"+esc(a.name)+(a.matched&&a.matched!==a.name?"<br><small class='rs-in'>في السجلات: "+esc(a.matched)+"</small>":'')+"</td><td>سلّم</td><td class='rs-sc'>"+a.auto+' / '+a.auto_total+"</td><td>"+(mmax?(man===''?'—':man+' / '+mmax):'—')+"</td><td>"+totc+"</td><td>"+(mmax?"<button class='rs-b' data-a='"+a.id+"'>الإجابات المقالية</button>":'')+"</td></tr>";
+      h+="<tr class='sub'><td>"+rank+"</td><td>"+esc(a.name)+(a.matched&&a.matched!==a.name?"<br><small class='rs-in'>في السجلات: "+esc(a.matched)+"</small>":'')+"</td><td>سلّم</td><td>"+totc+"</td><td>"+(mmax?"<button class='rs-b' data-a='"+a.id+"'>الإجابات المقالية</button>":'')+"</td></tr>";
     });
     inside.forEach(function(a){i++;
-      h+="<tr><td>—</td><td>"+esc(a.name)+"</td><td class='rs-in'>لسه جوه</td><td>—</td><td>—</td><td>—</td><td></td></tr>";
+      h+="<tr><td>—</td><td>"+esc(a.name)+"</td><td class='rs-in'>لسه جوه</td><td>—</td><td></td></tr>";
     });
     h+='</tbody></table><div id="p-'+e.id+'"></div>';
   });
