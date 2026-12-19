@@ -308,12 +308,24 @@ $('navreset').onclick=function(){rpc('admin_cfg_reset',{p_code:CODE,p_kind:'nav'
       else{qs.push({n:q.n,d:String(q.n),g:'اختر الإجابة الصحيحة',q:q.q,o:q.opts,t:'mc',s:q.s});key[q.n]={k:'i',i:q.s,m:1};}
     });
     say('m5','جاري النشر…');
-    rpc('admin_import_exam',{p_code:CODE,p_page:$('exgrade').value,p_title:$('extitle').value.trim(),
+    var body={p_code:CODE,p_page:$('exgrade').value,p_title:$('extitle').value.trim(),
       p_opens:new Date($('exopen').value).toISOString(),p_closes:new Date($('exclose').value).toISOString(),
-      p_questions:qs,p_key:key}).then(function(r){
-        if(r&&r.ok===true){say('m5','اتنشر الامتحان. رقمه: '+r.id+' — '+r.nq+' سؤال و'+r.nk+' مفتاح.');$('expub').disabled=true;$('expub').style.opacity=.5;}
-        else say('m5','مش اتنشر: '+((r&&r.error)||'جرب تاني')+'.',1);
-      });
+      p_questions:qs,p_key:key};
+    rpc('admin_cfg_get',{p_code:CODE}).then(function(c){
+      if(!c||c.ok!==true){say('m5','الكود اللي في الصفحة مش مقبول دلوقتي (ممكن يكون اتغيّر). اعمل دخول تاني بالكود الحالي وجرب.',1);return null;}
+      return fetch(API+'admin_import_exam',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
+        .then(function(res){return res.text().then(function(txt){return {s:res.status,t:txt};});});
+    }).then(function(res){
+      if(!res) return;
+      var r=null; try{ r=JSON.parse(res.t); }catch(e){}
+      if(r&&r.ok===true){
+        say('m5','اتنشر الامتحان. رقمه: '+r.id+' — '+r.nq+' سؤال و'+r.nk+' مفتاح.');
+        $('expub').disabled=true;$('expub').style.opacity=.5;
+      }else{
+        var why=(r&&(r.error||r.message))||('HTTP '+res.s+' — '+(res.t||'').slice(0,160));
+        say('m5','مش اتنشر: '+why+'.',1);
+      }
+    }).catch(function(e){say('m5','مش اتنشر: مشكلة اتصال — '+((e&&e.message)||'')+'.',1);});
   };
 })();
 </script>
