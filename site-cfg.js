@@ -11,10 +11,13 @@
     if (look.bg) css += '--bg:' + look.bg + ';';
     if (look.ac) css += '--gold:' + look.ac + ';--gold-soft:' + look.ac + ';';
     if (look.tx) css += '--text:' + look.tx + ';';
-    if (css) {
+    var extra = '';
+    if (look.bg) extra += 'html,body{background-color:' + look.bg + ' !important;background-image:none !important}';
+    if (look.tx) extra += 'body{color:' + look.tx + ' !important}';
+    if (css || extra) {
       var st = document.getElementById('mns-cfg-css');
       if (!st) { st = document.createElement('style'); st.id = 'mns-cfg-css'; document.head.appendChild(st); }
-      st.textContent = ':root{' + css + '}';
+      st.textContent = (css ? ':root{' + css + '}' : '') + extra;
     }
     if (look.ft) document.body.style.fontFamily = "'" + look.ft + "','Cairo',Tahoma,sans-serif";
     if (look.lg) { var im = document.querySelector('header img'); if (im && im.getAttribute('src') !== look.lg) im.setAttribute('src', look.lg); }
