@@ -1,0 +1,44 @@
+/* ===== حركة موحّدة للمنصة (mns-motion) — الحركة بس، مفيش أي تغيير في الشكل أو الألوان ===== */
+:root{
+  --m-ease:cubic-bezier(.22,.68,.24,1);
+  --m-ease-out:cubic-bezier(.45,0,.9,.4);
+  --m-t:360ms;
+  --m-t-card:330ms;
+  --m-t-out:170ms;
+  --m-rise:12px;
+  --m-step:50ms;
+  --m-step-card:40ms;
+}
+
+@keyframes mns-rise{from{opacity:0;transform:translate3d(0,var(--m-rise),0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes mns-out{from{opacity:1;transform:translate3d(0,0,0)}to{opacity:0;transform:translate3d(0,calc(var(--m-rise) * -0.6),0)}}
+@keyframes mns-tab{from{opacity:.45;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+
+/* دخول الأقسام واحد ورا التاني */
+.mns-in{animation:mns-rise var(--m-t) var(--m-ease) backwards;animation-delay:calc(var(--m-i,0) * var(--m-step))}
+/* دخول الكروت والأيقونات جوه القسم */
+.mns-in-card{animation:mns-rise var(--m-t-card) var(--m-ease) backwards;animation-delay:calc(var(--m-base,0ms) + var(--m-i,0) * var(--m-step-card))}
+
+/* الخروج عند الانتقال لخانة تانية: المحتوى بس هو اللي بيمشي، الهيدر ثابت */
+html.mns-leaving main{animation:mns-out var(--m-t-out) var(--m-ease-out) both}
+
+/* الخانة المختارة بتستقر في مكانها */
+nav.links .active{animation:mns-tab 400ms var(--m-ease) backwards}
+
+/* ضغط/اختيار: تأثير واضح وهادي */
+main button:not([disabled]):active,
+main a:active,
+header nav button:active,
+header .brand:active,
+#mns-settings-btn:active{transform:scale(.97)}
+
+main button,main a,header nav button,header .brand,.gc,.card,.exam-link{
+  transition:transform 150ms var(--m-ease),opacity 150ms var(--m-ease),filter 150ms var(--m-ease),background-color .2s ease,color .2s ease,box-shadow .2s ease,border-color .2s ease
+}
+
+/* احترام إعداد تقليل الحركة */
+@media (prefers-reduced-motion:reduce){
+  .mns-in,.mns-in-card,html.mns-leaving main,nav.links .active{animation:none!important}
+  main button,main a,header nav button,header .brand,.gc,.card,.exam-link{transition:none!important}
+  main button:not([disabled]):active,main a:active,header nav button:active,header .brand:active,#mns-settings-btn:active{transform:none!important}
+}
