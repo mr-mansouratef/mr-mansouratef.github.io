@@ -177,7 +177,7 @@ function render(){
     var btn=$('save');btn.disabled=true;btn.textContent='جارٍ الحفظ...';
     post('nb_tt_save',{p_code:ACODE,p_items:items}).then(function(r){
       btn.disabled=false;btn.textContent='حفظ الجدول';
-      if(r&&r.ok){toast('اتحفظ الجدول');load();}else{toast('مشكلة في الحفظ');}
+      if(r&&r.ok){toast('اتحفظ الجدول');load();}else{toast('مشكلة في الحفظ: '+(r&&(r.message||r.error||r.hint)||'?'));}
     }).catch(function(){btn.disabled=false;btn.textContent='حفظ الجدول';toast('مشكلة في الاتصال');});
   };
 }
