@@ -273,7 +273,8 @@
     a.classList.add('is-cracking');
     setTimeout(function(){ if(w.parentNode) w.parentNode.removeChild(w); a.classList.remove('is-cracking'); }, 620);
   }
-  pyr.addEventListener('click', function(e){
+  /* window-capture: يسبق motion.js عشان الكسر يشتغل والانتقال يفضل مضمون */
+  window.addEventListener('click', function(e){
     var a=(e.target&&e.target.closest)?e.target.closest('.stone'):null;
     if(!a) return;
     var href=a.getAttribute('href'); if(!href) return;
@@ -282,6 +283,7 @@
     if(busy){ location.href=href; return; }
     busy=a;
     if(e.preventDefault) e.preventDefault();
+    if(e.stopPropagation) e.stopPropagation();
     var done=false;
     function go(){ if(done) return; done=true; try{ location.href=href; }catch(err){} }
     try{ fx(a); }catch(err){ go(); return; }
