@@ -95,6 +95,8 @@
   <div id="pvwrap">
     <h1 class="section-title">جدول الحصص</h1>
     <div class="pvnote">معاينة — الأسبوع كامل باللي كتبته. الأحد اجازة. مفيش أي حاجة بتتحفظ على المنصة، ومفيش نشر.</div>
+    <div id="days" class="pvchips" style="gap:6px"></div>
+    <div id="daydate" style="font-weight:900;font-size:1.05rem;color:var(--gold-soft);margin:4px 0 10px;text-align:center"></div>
     <div class="pvbar">
       <select id="flt"></select>
     </div>
@@ -119,7 +121,7 @@ var TT={
   'الخميس':[{t:'15:00',c:'m3g'},{t:'16:00',c:'p6'},{t:'17:00',c:'m2'},{t:'18:00',c:'p4'}],
   'الجمعة':[{t:'09:00',c:'m3b'},{t:'12:00',c:'m1'},{t:'13:00',c:'p5'},{t:'15:00',c:'p4'}]
 };
-var PEND=null,FILTER='';
+var PEND=null,FILTER='',DAYSEL='';
 function $(i){return document.getElementById(i);}
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML;}
 function toast(t){var el=$('toast');el.textContent=t;el.className='toast show';clearTimeout(el._t);el._t=setTimeout(function(){el.className='toast';},1600);}
@@ -136,8 +138,9 @@ function conflicts(d){
 function render(){
   var d=data(),box=$('tt');
   box.innerHTML='';
-  DAYS.forEach(function(day){
-    var slots=d[day]||[];
+  var list=DAYSEL?[DAYSEL]:DAYS;
+  list.forEach(function(day){
+    var slots=(d[day]||[]).filter(function(sl){return !FILTER||sl.c===FILTER;});
     var row=document.createElement('div');
     row.className='tday '+(OFF[day]?'off':'');
     var head=document.createElement('div');head.className='dh';
@@ -162,11 +165,44 @@ function render(){
   });
   var conf=conflicts(d);
   $('conf').innerHTML=conf.length?('<b style="color:#ffb3b3">فيه تعارض:</b> '+conf.join(' · ')):'<b style="color:#8df0b6">مفيش أي تعارض في المواعيد</b> — كل حصة في وقت مختلف.';
+  renderDays();
+  $('daydate').textContent=dayLabel();
   $('bar').innerHTML='<div class="pvfoot" style="margin-top:14px"><button class="btn btn-gold" id="save" style="padding:11px 26px;font-size:.9rem">حفظ الجدول</button><span class="small" style="align-self:center">'+(PEND?'فيه تغييرات لسه ما اتحفظتش':'كل حاجة متحفظة')+'</span></div>';
   $('save').onclick=function(){TT=data();PEND=null;toast('اتحفظ الجدول (معاينة)');render();};
 }
+var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+function dateFor(dayName){
+  var now=new Date(),idx=DAYS.indexOf(dayName);
+  var off=(now.getDay()+1)%7; // Saturday-first
+  var sat=new Date(now.getFullYear(),now.getMonth(),now.getDate()-off);
+  return new Date(sat.getFullYear(),sat.getMonth(),sat.getDate()+idx);
+}
+function fmtFull(dt,withDay,dayName){
+  return (withDay?(dayName+' '):'')+arNum(dt.getDate())+' '+MONTHS[dt.getMonth()]+' '+arNum(dt.getFullYear());
+}
+function dayLabel(){
+  if(!DAYSEL){
+    var a=dateFor(DAYS[0]),b=dateFor(DAYS[6]);
+    return 'الأسبوع كله — من '+fmtFull(a,false)+' إلى '+fmtFull(b,false);
+  }
+  return fmtFull(dateFor(DAYSEL),true,DAYSEL);
+}
+function renderDays(){
+  var box=$('days');
+  box.innerHTML='';
+  var mk=function(label,val){
+    var b=document.createElement('button');b.type='button';b.textContent=label;
+    b.style.cssText='flex:1 1 auto;min-width:74px;padding:9px 6px;border-radius:12px;font-family:inherit;font-weight:800;font-size:.82rem;cursor:pointer;border:1px solid '+(DAYSEL===val?'transparent':'rgba(157,107,255,.35)')+';background:'+(DAYSEL===val?'linear-gradient(135deg,var(--gold-soft),var(--gold))':'rgba(255,255,255,.04)')+';color:'+(DAYSEL===val?'#2a1a05':'var(--muted)');
+    b.onclick=function(){DAYSEL=val;render();};
+    return b;
+  };
+  box.appendChild(mk('كل الأيام',''));
+  DAYS.forEach(function(d){box.appendChild(mk(d,d));});
+}
 $('flt').innerHTML='<option value="">كل الصفوف</option>'+CLASSES.map(function(c){return '<option value="'+c[0]+'">'+esc(c[1])+'</option>';}).join('');
-$('flt').onchange=function(){FILTER=this.value;toast(FILTER?('بتعرض '+cname(FILTER)):'كل الصفوف');};
+$('flt').onchange=function(){FILTER=this.value;render();};
+(function(){var dn=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][new Date().getDay()];DAYSEL=DAYS.indexOf(dn)>=0?dn:DAYS[0];})();
 $('notes').innerHTML='';
 render();
 </script>
