@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جدول الحصص | Mr: MansourAtef Social Studies</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+#pvwrap{max-width:900px;margin:0 auto}
+.pvnote{background:rgba(217,180,91,.1);border:1px dashed rgba(217,180,91,.55);border-radius:16px;padding:12px 16px;color:var(--gold-soft);font-weight:700;font-size:.9rem;line-height:1.8;margin-bottom:20px}
+.pvtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 18px}
+.pvtabs button{font-family:inherit;font-size:.92rem;font-weight:800;padding:12px 6px;border-radius:14px;border:1px solid rgba(157,107,255,.35);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer}
+.pvtabs button.on{background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:#2a1a05;border-color:transparent;box-shadow:0 8px 22px rgba(217,180,91,.22)}
+.pvbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pvbar select,.pvbar input{flex:1 1 160px;padding:11px 12px;border-radius:12px;border:1px solid rgba(157,107,255,.3);background:rgba(0,0,0,.3);color:var(--text);font-family:inherit;font-size:.92rem}
+.pvchips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{flex:1 1 90px;text-align:center;background:rgba(255,255,255,.04);border:1px solid rgba(157,107,255,.2);border-radius:12px;padding:9px 8px}
+.chip b{display:block;font-size:1.25rem;font-weight:900;color:var(--gold)}
+.chip span{font-size:.74rem;color:var(--muted)}
+.chip.ok b{color:#5ee39a}.chip.no b{color:#ff9b9b}
+.prow{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;border-radius:14px;background:rgba(21,8,38,.5);border:1px solid rgba(157,107,255,.18);margin-bottom:7px;cursor:pointer;font-family:inherit;text-align:right;color:var(--text);transition:background .12s,border-color .12s,transform .08s}
+.prow:active{transform:scale(.99)}
+.prow .ic{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:.95rem;font-weight:900;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:var(--muted)}
+.prow .nm{flex:1 1 auto;font-weight:700;font-size:.95rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .st{flex:none;font-size:.78rem;font-weight:800;color:var(--muted)}
+.prow.ok{background:rgba(94,227,154,.1);border-color:rgba(94,227,154,.45)}
+.prow.ok .ic{background:rgba(94,227,154,.22);border-color:rgba(94,227,154,.55);color:#8df0b6}
+.prow.ok .st{color:#8df0b6}
+.prow.no{background:rgba(255,90,90,.09);border-color:rgba(255,90,90,.4)}
+.prow.no .ic{background:rgba(255,90,90,.2);border-color:rgba(255,90,90,.5);color:#ffb3b3}
+.prow.no .st{color:#ffb3b3}
+.hint{font-size:.8rem;color:var(--muted);line-height:1.8;margin:0 0 12px}
+.hint b{color:var(--gold-soft)}
+.pvfoot{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.lslot{background:rgba(21,8,38,.45);border:1px solid rgba(157,107,255,.18);border-radius:14px;padding:12px;text-align:center}
+.lslot.done{border-color:rgba(94,227,154,.45);background:rgba(94,227,154,.07)}
+.lslot .n{font-weight:900;color:var(--gold);font-size:.95rem}
+.lslot .d{font-size:.8rem;color:var(--muted);margin:4px 0 8px;min-height:1.4em}
+.lslot .d.has{color:var(--text);font-weight:700}
+.lslot button{font-family:inherit;font-size:.76rem;font-weight:800;padding:6px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--text);cursor:pointer}
+.lslot.done button{background:rgba(255,255,255,.08)}
+.bigcount{display:flex;align-items:baseline;gap:8px;justify-content:center;margin:6px 0 16px}
+.bigcount b{font-size:2.4rem;font-weight:900;color:var(--gold);line-height:1}
+.bigcount span{color:var(--muted);font-weight:700}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:#2a1a05;font-weight:800;font-size:.9rem;padding:11px 22px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+.hist{margin-top:18px}
+.hist h4{font-size:.9rem;color:var(--gold-soft);margin:0 0 8px}
+.hist div{display:flex;justify-content:space-between;font-size:.84rem;padding:7px 10px;border-top:1px solid rgba(255,255,255,.08);color:var(--muted)}
+.hist div b{color:var(--text);font-weight:700}
+.small{font-size:.8rem;color:var(--muted);line-height:1.8}
+@media(max-width:560px){.pvrow{flex-wrap:wrap}.pvrow .nm{flex:1 1 100%}.seg{width:100%}.seg button{flex:1}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#150826">
+<style id="mns-btnnav">button[data-href]{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;-webkit-appearance:none;appearance:none;display:inline}nav.links button[data-href]{display:inline-block;color:var(--muted);font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;transition:all .2s ease}nav.links button[data-href]:hover{color:var(--text);background:rgba(123,47,247,.18)}nav.links button[data-href].active{color:#fff;background:linear-gradient(135deg,var(--purple),#5b21b6);box-shadow:0 4px 14px rgba(123,47,247,.35)}button.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}</style>
+</head><style>
+.tt{display:flex;flex-direction:column;gap:8px}
+.tday{display:flex;align-items:flex-start;gap:10px;background:rgba(21,8,38,.5);border:1px solid rgba(157,107,255,.18);border-radius:14px;padding:11px 12px}
+.tday .dn{flex:0 0 76px;font-weight:800;font-size:.92rem;color:var(--gold-soft);padding-top:6px}
+.tday .ts{flex:1 1 auto;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.ttime{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:1px solid rgba(157,107,255,.3);border-radius:10px;padding:4px 6px}
+.ttime input{border:0;background:transparent;color:#fff;font-family:inherit;font-size:.9rem;direction:ltr;width:96px}
+.ttime button{border:0;background:transparent;color:#ff9b9b;font-weight:900;cursor:pointer;font-size:1rem;line-height:1}
+.tadd{border:1px dashed rgba(217,180,91,.55);background:rgba(217,180,91,.08);color:var(--gold-soft);border-radius:10px;padding:6px 12px;font-family:inherit;font-weight:800;font-size:.8rem;cursor:pointer}
+.tday.empty .ts::after{content:"مفيش مواعيد";color:var(--muted);font-size:.8rem}
+</style>
+
+<body>
+<div class="geo-bg"></div>
+<header>
+  <div class="nav">
+    <button type="button" class="brand" data-href="index.html">
+      <span class="logo">🏛️</span>
+      <span><span class="name" dir="ltr">Mr: MansourAtef Social Studies</span><br><span class="sub">دراسات اجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا)</span></span>
+    </button>
+    <nav class="links">
+      <button type="button" data-href="notebook-preview.html" dir="ltr">Note Book</button>
+      <button type="button" class="active" data-href="timetable-preview.html">جدول الحصص</button>
+      <button type="button" data-href="index.html">الرئيسية</button>
+      <button type="button" data-href="exams.html">الامتحانات</button>
+      <button type="button" data-href="reviews.html">المراجعات</button>
+      <button type="button" data-href="vip.html">VIP</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <div id="pvwrap">
+    <h1 class="section-title">جدول الحصص</h1>
+    <div class="pvnote">نسخة معاينة — المواعيد اللي هنا تجريبية ومفيش أي حاجة بتتحفظ على المنصة. في النسخة النهائية الصفحة بتفتح بكوده، وكل صف ليه جدوله لوحده محفوظ في قاعدة البيانات.</div>
+    <div class="pvbar"><select id="gr"></select></div>
+    <div id="tt" class="tt"></div>
+    <div id="bar"></div>
+    <p class="small" style="margin-top:18px">الجدول ده أسبوعي وثابت لكل صف. تعديل أي يوم أو وقت بيتحفظ لما تدوس «حفظ الجدول».</p>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<footer><span class="foot-brand">Mr: MansourAtef Social Studies</span> — الدراسات الاجتماعية لجميع المراحل</footer>
+<script>
+var GRADES=[['p4','الصف الرابع الابتدائي'],['p5','الصف الخامس الابتدائي'],['p6','الصف السادس الابتدائي'],['m1','الصف الأول الإعدادي'],['m2b','الصف الثاني الإعدادي — طلاب'],['m2g','الصف الثاني الإعدادي — طالبات'],['m3b','الصف الثالث الإعدادي — طلاب'],['m3g','الصف الثالث الإعدادي — طالبات'],['s1','الصف الأول بكالوريا'],['s2','الصف الثاني بكالوريا'],['s3','الصف الثالث بكالوريا']];
+var DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+var GID='m3b',DB={},PEND=null;
+function $(i){return document.getElementById(i);}
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML;}
+function toast(t){var el=$('toast');el.textContent=t;el.className='toast show';clearTimeout(el._t);el._t=setTimeout(function(){el.className='toast';},1600);}
+try{var raw=localStorage.getItem('mns-tt-demo');if(raw)DB=JSON.parse(raw)||{};}catch(e){DB={};}
+(function(){
+  if(DB.__init)return;
+  DB['m3b']={'السبت':['16:00','18:00'],'الاثنين':['17:00'],'الأربعاء':['16:00'],'الخميس':['18:30']};
+  DB['m3g']={'الأحد':['16:00'],'الثلاثاء':['17:30'],'الخميس':['16:00']};
+  DB['m1']={'السبت':['14:00'],'الثلاثاء':['15:00']};
+  DB['p6']={'الأحد':['13:00'],'الأربعاء':['13:00']};
+  DB.__init=1;
+  try{localStorage.setItem('mns-tt-demo',JSON.stringify(DB));}catch(e){}
+})();
+function data(){if(PEND)return PEND;var d=DB[GID]||{},o={};DAYS.forEach(function(x){o[x]=(d[x]||[]).slice();});return o;}
+function touch(){if(!PEND){var d=DB[GID]||{};PEND={};DAYS.forEach(function(x){PEND[x]=(d[x]||[]).slice();});}}
+function render(){
+  var d=data(),box=$('tt');
+  box.innerHTML='';
+  DAYS.forEach(function(day){
+    var times=d[day]||[];
+    var row=document.createElement('div');
+    row.className='tday '+(times.length?'':'empty');
+    var dn=document.createElement('div');dn.className='dn';dn.textContent=day;row.appendChild(dn);
+    var ts=document.createElement('div');ts.className='ts';
+    times.forEach(function(t,idx){
+      var wrap=document.createElement('span');wrap.className='ttime';
+      var inp=document.createElement('input');inp.type='time';inp.value=t;
+      inp.onchange=function(){touch();PEND[day][idx]=inp.value;render();};
+      var del=document.createElement('button');del.type='button';del.textContent='×';
+      del.onclick=function(){touch();PEND[day].splice(idx,1);render();};
+      wrap.appendChild(inp);wrap.appendChild(del);ts.appendChild(wrap);
+    });
+    var add=document.createElement('button');add.type='button';add.className='tadd';add.textContent='+ وقت';
+    add.onclick=function(){touch();PEND[day]=PEND[day]||[];PEND[day].push('16:00');render();};
+    ts.appendChild(add);row.appendChild(ts);box.appendChild(row);
+  });
+  $('bar').innerHTML='<div class="pvfoot" style="margin-top:14px"><button class="btn btn-gold" id="save" style="padding:11px 26px;font-size:.9rem">حفظ الجدول</button><span class="small" style="align-self:center">'+(PEND?'فيه تغييرات لسه ما اتحفظتش':'كل حاجة متحفظة')+'</span></div>';
+  $('save').onclick=function(){
+    DB[GID]=data();
+    try{localStorage.setItem('mns-tt-demo',JSON.stringify(DB));}catch(e){}
+    PEND=null;toast('اتحفظ الجدول');render();
+  };
+}
+$('gr').innerHTML=GRADES.map(function(g){return '<option value="'+g[0]+'">'+esc(g[1])+'</option>';}).join('');
+$('gr').value=GID;
+$('gr').onchange=function(){GID=this.value;PEND=null;render();};
+render();
+</script>
+<script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){location.href=t.getAttribute("data-href");return;}t=t.parentNode;}});</script>
+</body></html>
