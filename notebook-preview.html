@@ -109,143 +109,157 @@
 <footer><span class="foot-brand">Mr: MansourAtef Social Studies</span> — الدراسات الاجتماعية لجميع المراحل</footer>
 
 <script>
-var GRADES=[['p4','الصف الرابع الابتدائي'],['p5','الصف الخامس الابتدائي'],['p6','الصف السادس الابتدائي'],['m1','الصف الأول الإعدادي'],['m2','الصف الثاني الإعدادي'],['m3g','الصف الثالث الإعدادي — طالبات'],['m3b','الصف الثالث الإعدادي — طلاب'],['s1','الصف الأول بكالوريا'],['s2','الصف الثاني بكالوريا'],['s3','الصف الثالث بكالوريا']];
+var GRADES=[['p4','الصف الرابع الابتدائي'],['p5','الصف الخامس الابتدائي'],['p6','الصف السادس الابتدائي'],['m1','الصف الأول الإعدادي'],['m2b','الصف الثاني الإعدادي — طلاب'],['m2g','الصف الثاني الإعدادي — طالبات'],['m3b','الصف الثالث الإعدادي — طلاب'],['m3g','الصف الثالث الإعدادي — طالبات'],['s1','الصف الأول بكالوريا'],['s2','الصف الثاني بكالوريا'],['s3','الصف الثالث بكالوريا']];
 var FIRST_M=['أحمد','محمد','محمود','يوسف','عمر','كريم','حسن','زياد','أنس','خالد','طه','سيف','عبد الرحمن','إسلام','مصطفى','حاتم','شريف','عمرو','أيمن','جمال'];
 var FIRST_F=['مريم','سلمى','حبيبة','ملك','فاطمة','رقية','جنى','آية','مروة','هبة الله','دينا','ياسمين','ندى','سارة','نور','إيمان','أمنية','شروق','بسنت','ريم'];
 var FAM=['محمود سيد','خالد عبد الله','عمرو حسن','إبراهيم فتحي','أشرف علي','مصطفى كامل','طارق سعيد','ياسر عبد العال','حسام الدين','وليد سمير','أحمد جابر','عادل شعبان','أيمن فؤاد','صبري محمد','ماهر السيد','شريف عبد الحميد','هشام رمضان','نبيل أنور','مجدي رشدي','سامح فوزي','وائل حمدي','رضا عبد الفتاح','إيهاب لطفي','فتحي محروس','حاتم رشدي','سيد الطيب','جمال عبد الناصر','علاء الدين مسعود'];
-var MONTH='2026-12',GID='m3b',TAB='att',DAY='2026-12-21';
-var DB={}; // demo store
+var MONTH='2026-12',GID='m3b',TAB='att',DAY='';
+var MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var DB={},PEND={att:{},les:{},sub:{}};
 function $(i){return document.getElementById(i);}
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML;}
-function gname(id){for(var i=0;i<GRADES.length;i++)if(GRADES[i][0]===id)return GRADES[i][1];return '';}
-function seed(g){
-  var ALL=FIRST_M.concat(FIRST_F),n=16+(g.charCodeAt(0)+g.length*3)%8,out=[];
-  for(var i=0;i<n;i++){
-    var f=ALL[i%40];
-    var fam=FAM[(i*3+g.charCodeAt(0)+g.length)%FAM.length];
-    out.push(f+' '+fam);
-  }
-  return out;
-}
-function students(){return seed(GID);}
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function fmtD(iso){if(!iso)return '—';var p=String(iso).split('-');return ar(+p[2])+' '+MON[(+p[1])-1];}
+function fmtM(m){var p=String(m).split('-');return MON[(+p[1])-1]+' '+ar(p[0]);}
 function key(k){return GID+'|'+k;}
 function get(k,def){return DB[key(k)]===undefined?def:DB[key(k)];}
 function set(k,v){DB[key(k)]=v;try{localStorage.setItem('mns-att-demo',JSON.stringify(DB));}catch(e){}}
+function seed(g){var ALL=FIRST_M.concat(FIRST_F),n=16+(g.charCodeAt(0)+g.length*3)%8,out=[];for(var i=0;i<n;i++){out.push(ALL[i%40]+' '+FAM[(i*3+g.charCodeAt(0)+g.length)%FAM.length]);}return out;}
+function students(){return seed(GID);}
+function toast(t){var el=$('toast');el.textContent=t;el.className='toast show';clearTimeout(el._t);el._t=setTimeout(function(){el.className='toast';},1600);}
+
 try{var raw=localStorage.getItem('mns-att-demo');if(raw)DB=JSON.parse(raw)||{};}catch(e){DB={};}
 function initDemo(){
   if(DB.__init)return;
   GRADES.forEach(function(g){
     var st=seed(g[0]);
-    // حصص ديسمبر: ٤ حصص مسجلة
     DB[g[0]+'|les|2026-12']=['2026-12-03','2026-12-07','2026-12-10','2026-12-14'];
-    // حضور آخر ٣ حصص
     var hist={};
-    ['2026-12-07','2026-12-10','2026-12-14'].forEach(function(d,di){
-      var r={};st.forEach(function(n,i){r[n]=((i+di*3)%11===0)?'a':'p';});hist[d]=r;
-    });
-    hist['2026-12-21']=(function(){var r={};st.forEach(function(n,i){r[n]=(i===3||i===11)?'a':(i===7?'':'p');});return r;})();
+    ['2026-12-07','2026-12-10','2026-12-14'].forEach(function(d,di){var r={};st.forEach(function(n,i){r[n]=((i+di*3)%11===0)?'a':'p';});hist[d]=r;});
     DB[g[0]+'|hist']=hist;
-    // اشتراكات: حوالي ٧٠٪ دفعوا
-    var sub={};st.forEach(function(n,i){if((i*3+di0(g[0]))%10<7)sub[n]={p:1,d:'2026-12-0'+((i%8)+1)};});
+    var sub={};st.forEach(function(n,i){if((i*3+g[0].charCodeAt(0))%10<7)sub[n]={p:1,d:'2026-12-0'+((i%8)+1)};});
     DB[g[0]+'|sub|2026-12']=sub;
-      });
+  });
   DB.__init=1;
   try{localStorage.setItem('mns-att-demo',JSON.stringify(DB));}catch(e){}
 }
-function di0(g){return g.charCodeAt(0)%7;}
 initDemo();
-function toast(t){var el=$('toast');el.textContent=t;el.className='toast show';clearTimeout(el._t);el._t=setTimeout(function(){el.className='toast';},1800);}
-function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
-function fmtD(iso){if(!iso)return '—';var p=iso.split('-');var m=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];return ar(+p[2])+' '+m[(+p[1])-1];}
 
-/* ---------- الحضور والغياب ---------- */
-function attData(){var h=get('hist',{});if(h[DAY])return h[DAY];return get('att|'+MONTH+'_'+DAY,{});}
+function lesSaved(){return get('les|'+MONTH,[]);}
+function attSaved(date){var h=get('hist',{});return h[date]||{};}
+function subSaved(){return get('sub|'+MONTH,{});}
+function dirty(t){return Object.keys(PEND[t]).length;}
+function clearPend(){PEND={att:{},les:{},sub:{}};}
+function pendBar(t,label){
+  var n=dirty(t);
+  return '<div class="pvfoot" style="margin:14px 0 4px"><button class="btn btn-gold" id="savebtn" style="padding:11px 26px;font-size:.9rem">'+label+'</button>'
+    +'<span class="small" style="align-self:center" id="dirty">'+(n?'فيه '+ar(n)+' تغيير لسه ما اتحفظش':'كل حاجة متحفظة')+'</span></div>';
+}
+
+/* ===== الحضور والغياب ===== */
 function renderAtt(){
-  var st=students(),d=attData(),h='';
+  var st=students(),h='',dates=lesSaved().slice().sort();
+  if(!DAY)DAY=today();
+  var saved=attSaved(DAY),pend=PEND.att[DAY]||{};
   var p=0,a=0,l=0;
-  st.forEach(function(n){var v=d[n];if(v==='p')p++;else if(v==='a')a++;else l++;});
-  var L=lesData();
-  if(L.indexOf(DAY)<0&&DAY!==today())DAY=L.length?L[L.length-1]:today();
-  if(!L.length||(L.indexOf(today())<0)){}
-  var opts=L.slice().sort();
-  if(opts.indexOf(today())<0)opts.push(today());
-  h+='<div class="pvbar" style="margin-bottom:10px"><select id="lday">'+opts.map(function(dd){var i=L.indexOf(dd);return '<option value="'+dd+'"'+(dd===DAY?' selected':'')+'>'+(i>=0?'الحصة '+ar(i+1)+' — ':'')+esc(fmtD(dd))+'</option>';}).join('')+'</select></div>';
-  h+='<p class="hint">دوس على الاسم: <b>أول دوسة حاضر</b> — <b>تاني دوسة غايب</b> — <b>تالتة تمسح</b>. مفيش كتابة خالص.</p>';
-  h+='<div class="pvchips"><div class="chip ok"><b>'+ar(p)+'</b><span>حاضر</span></div><div class="chip no"><b>'+ar(a)+'</b><span>غايب</span></div><div class="chip"><b>'+ar(l)+'</b><span>لسه ما تسجلش</span></div></div>';
-  h+='<div class="pvfoot"><button class="btn btn-gold" id="allP" style="padding:9px 18px;font-size:.85rem">الكل حاضر</button><button class="btn btn-ghost" id="allA" style="padding:9px 18px;font-size:.85rem">الكل غايب</button><span class="small" style="align-self:center" id="sv">كل دوسة بتتحفظ لوحدها</span></div>';
+  st.forEach(function(n){var v=pend[n]!==undefined?pend[n]:saved[n];if(v==='p')p++;else if(v==='a')a++;else l++;});
+  h+='<div class="pvbar" style="margin-bottom:8px"><input id="day" type="date" value="'+DAY+'" style="direction:ltr;text-align:right"></div>';
+  if(dates.length){h+='<div class="pvchips" style="margin-bottom:10px">'+dates.map(function(d){var sl=lesSaved().indexOf(d)+1;return '<button type="button" class="chip" style="cursor:pointer" onclick="pickDay(\''+d+'\')"><b style="font-size:.95rem">'+esc(fmtD(d))+'</b><span>الحصة '+ar(sl)+'</span></button>';}).join('')+'</div>';}
+  h+='<p class="hint">دوس على الاسم: <b>أول دوسة حاضر</b> — <b>تاني دوسة غايب</b> — <b>تالتة تمسح</b>. وتقدر ترجع لأي تاريخ قديم من فوق وتعدّل فيه.</p>';
+  h+='<div class="pvchips"><div class="chip ok"><b>'+ar(p)+'</b><span>حاضر</span></div><div class="chip no"><b>'+ar(a)+'</b><span>غايب</span></div><div class="chip"><b>'+ar(l)+'</b><span>لسه</span></div></div>';
+  h+='<div class="pvfoot"><button class="btn btn-ghost" id="allP" style="padding:9px 16px;font-size:.84rem">الكل حاضر</button><button class="btn btn-ghost" id="allA" style="padding:9px 16px;font-size:.84rem">الكل غايب</button></div>';
   st.forEach(function(n){
-    var v=d[n]||'';
+    var v=pend[n]!==undefined?pend[n]:saved[n]||'';
     h+='<button type="button" class="prow '+(v==='p'?'ok':(v==='a'?'no':''))+'" onclick="cycle(\''+n.replace(/'/g,"\\'")+'\')">'
       +'<span class="ic">'+(v==='p'?'✓':(v==='a'?'✕':'—'))+'</span>'
       +'<span class="nm">'+esc(n)+'</span>'
       +'<span class="st">'+(v==='p'?'حاضر':(v==='a'?'غايب':'لسه'))+'</span></button>';
   });
-  var hist=get('hist',{});
-  var days=Object.keys(hist).sort().reverse().slice(0,5);
-  if(days.length){h+='<div class="hist"><h4>آخر أيام سجّلت فيها</h4>';days.forEach(function(dd){var r=hist[dd]||{};var pc=0,ac=0;Object.keys(r).forEach(function(k){if(r[k]==='p')pc++;if(r[k]==='a')ac++;});h+='<div><b>'+esc(fmtD(dd))+'</b><span>حاضر '+ar(pc)+' — غايب '+ar(ac)+'</span></div>';});h+='</div>';}
+  h+=pendBar('att','حفظ حضور '+fmtD(DAY));
   $('att').innerHTML=h;
-  $('lday').onchange=function(){DAY=this.value;renderAtt();};
-  $('allP').onclick=function(){var d2=attData();students().forEach(function(n){d2[n]='p';});set('hist',patchHist(DAY,d2));renderAtt();};
-  $('allA').onclick=function(){var d2=attData();students().forEach(function(n){d2[n]='a';});set('hist',patchHist(DAY,d2));renderAtt();};
+  $('day').onchange=function(){DAY=this.value;renderAtt();};
+  $('allP').onclick=function(){var o=PEND.att[DAY]=PEND.att[DAY]||{};students().forEach(function(n){o[n]='p';});renderAtt();};
+  $('allA').onclick=function(){var o=PEND.att[DAY]=PEND.att[DAY]||{};students().forEach(function(n){o[n]='a';});renderAtt();};
+  $('savebtn').onclick=function(){
+    var hist=get('hist',{});
+    Object.keys(PEND.att).forEach(function(d){var base=hist[d]||{},o=PEND.att[d];Object.keys(o).forEach(function(n){if(o[n])base[n]=o[n];else delete base[n];});hist[d]=base;});
+    set('hist',hist);PEND.att={};toast('اتحفظ الحضور');renderAtt();
+  };
 }
-function patchHist(day,val){var h=get('hist',{});h[day]=val;return h;}
+function pickDay(d){DAY=d;renderAtt();}
 function cycle(n){
-  var d=attData(),v=d[n]||'';
+  var saved=attSaved(DAY),pend=PEND.att[DAY]||{};
+  var v=pend[n]!==undefined?pend[n]:(saved[n]||'');
   var nx=v===''?'p':(v==='p'?'a':'');
-  if(nx)d[n]=nx;else delete d[n];
-  set('hist',patchHist(DAY,d));
-  var el=document.getElementById('sv');if(el){el.textContent='✓ اتحفظ';el.style.color='#8df0b6';setTimeout(function(){if(el){el.textContent='كل دوسة بتتحفظ لوحدها';el.style.color='';}},1200);}
+  if(saved[n]&&nx===''){pend[n]='';}else if(!saved[n]&&nx===''){delete pend[n];}else{pend[n]=nx;}
+  if(!Object.keys(pend).length)delete PEND.att[DAY];else PEND.att[DAY]=pend;
   renderAtt();
 }
-function mark(n,v){var d=attData();if(v)d[n]=v;else delete d[n];set('att|'+MONTH+'_'+DAY,d);renderAtt();}
 
-/* ---------- الحصص ---------- */
-function lesData(){return get('les|'+MONTH,[]);}
+/* ===== الحصص ===== */
 function renderLes(){
-  var L=lesData(),h='';
-  h+='<div class="bigcount"><b>'+ar(L.length)+'</b><span>من ٨ حصص — '+esc(fmtM(MONTH))+'</span></div>';
-  h+='<div class="pvfoot" style="justify-content:center;margin-bottom:14px"><button class="btn btn-gold" id="addL" style="padding:10px 20px;font-size:.88rem">سجّل الحصة النهارده ('+esc(fmtD(today()))+')</button></div>';
+  var saved=lesSaved(),h='';
+  var count=saved.length;
+  h+='<div class="bigcount"><b>'+ar(count)+'</b><span>من ٨ حصص — '+esc(fmtM(MONTH))+'</span></div>';
+  h+='<p class="hint">غيّر أي تاريخ — حتى لو حصة قديمة — والداتا اللي بعدها مبتتغيرش. التاريخ الجديد بيتحفظ لما تدوس <b>حفظ الحصص</b>.</p>';
   h+='<div class="lessons">';
-  for(var i=0;i<8;i++){
-    var d=L[i];
-    h+='<div class="lslot '+(d?'done':'')+'"><div class="n">الحصة '+ar(i+1)+'</div><div class="d '+(d?'has':'')+'">'+(d?esc(fmtD(d)):'لسه')+'</div>';
-    if(d){h+='<button onclick="editL('+i+')">تعديل</button> <button onclick="delL('+i+')">مسح</button>';}
-    else{h+='<button onclick="editL('+i+')">سجّل بتاريخ</button>';}
-    h+='</div>';
+  for(var i=1;i<=8;i++){
+    var d=(PEND.les[i]!==undefined)?PEND.les[i]:saved[i-1]||'';
+    h+='<div class="lslot '+(d?'done':'')+'"><div class="n">الحصة '+ar(i)+'</div>'
+      +'<input type="date" value="'+d+'" style="width:100%;margin:6px 0;padding:7px 6px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3);color:#fff;font-family:inherit;font-size:.78rem;direction:ltr" onchange="setLes('+i+',this.value)">'
+      +'<button type="button" onclick="setLes('+i+',\'\')">مسح</button></div>';
   }
   h+='</div>';
-  h+='<p class="small" style="margin-top:14px">كل حصة بتتسجل بتاريخها، والحضور بيتسجل على نفس الحصة (تلاقيها في تاب الحضور والغياب). لما توصل ٨ حصص الشهر يخلص، وأول حصة في الشهر الجديد تبدأ من ١ تاني.</p>';
+  h+=pendBar('les','حفظ الحصص');
   $('les').innerHTML=h;
-  $('addL').onclick=function(){var L2=lesData();if(L2.length>=8){toast('الشهر ده كمل ٨ حصص');return;}L2.push(today());set('les|'+MONTH,L2);toast('اتسجلت الحصة '+ar(L2.length)+' بتاريخ '+fmtD(today()));renderLes();};
+  $('savebtn').onclick=function(){
+    var arr=saved.slice();
+    Object.keys(PEND.les).forEach(function(k){var i=+k;arr[i-1]=PEND.les[k];});
+    arr=arr.map(function(x){return x||'';}).filter(function(x){return x;});
+    set('les|'+MONTH,arr);PEND.les={};toast('اتحفظت الحصص');renderLes();
+  };
 }
-function editL(i){var L=lesData();var v=prompt('تاريخ الحصة '+ar(i+1)+' (سنة-شهر-يوم)',L[i]||today());if(!v)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){alert('اكتب التاريخ بالشكل 2026-12-21');return;}while(L.length<i)L.push('');L[i]=v;L=L.filter(function(x){return x;});set('les|'+MONTH,L);renderLes();}
-function delL(i){var L=lesData();L.splice(i,1);set('les|'+MONTH,L);renderLes();}
-function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function fmtM(m){var p=m.split('-');var n=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];return n[(+p[1])-1]+' '+ar(p[0]);}
+function setLes(i,v){
+  var saved=lesSaved(),cur=saved[i-1]||'';
+  if(v===cur)delete PEND.les[i];else PEND.les[i]=v;
+  renderLes();
+}
 
-/* ---------- الاشتراكات ---------- */
-function subData(){return get('sub|'+MONTH,{});}
+/* ===== الاشتراكات ===== */
 function renderSub(){
-  var st=students(),d=subData(),h='',paid=0;
-  st.forEach(function(n){if(d[n]&&d[n].p)paid++;});
-  h+='<p class="hint">دوس على الاسم عشان تحدد إنه <b>دفع</b> — ودوس تاني عشان ترجعها <b>لم يدفع</b>.</p>';
+  var st=students(),saved=subSaved(),h='',paid=0;
+  st.forEach(function(n){var v=(PEND.sub[n]!==undefined)?PEND.sub[n]:!!(saved[n]&&saved[n].p);if(v)paid++;});
+  h+='<p class="hint">دوس على الاسم: <b>دفع</b> أو <b>لم يدفع</b>. التغييرات بتتحفظ لما تدوس <b>حفظ الاشتراكات</b>.</p>';
   h+='<div class="pvchips"><div class="chip ok"><b>'+ar(paid)+'</b><span>دفع</span></div><div class="chip no"><b>'+ar(st.length-paid)+'</b><span>لم يدفع</span></div></div>';
-  h+='<div class="pvfoot"><button class="btn btn-gold" id="allPaid" style="padding:9px 18px;font-size:.85rem">الكل دفع</button></div>';
+  h+='<div class="pvfoot"><button class="btn btn-ghost" id="allPaid" style="padding:9px 16px;font-size:.84rem">الكل دفع</button></div>';
   st.forEach(function(n){
-    var r=d[n]||{};
-    h+='<button type="button" class="prow '+(r.p?'ok':'')+'" onclick="pay(\''+n.replace(/'/g,"\\'")+'\')">'
-      +'<span class="ic">'+(r.p?'✓':'—')+'</span>'
+    var cur=saved[n]||{},v=(PEND.sub[n]!==undefined)?PEND.sub[n]:!!cur.p;
+    h+='<button type="button" class="prow '+(v?'ok':'')+'" onclick="pay(\''+n.replace(/'/g,"\\'")+'\')">'
+      +'<span class="ic">'+(v?'✓':'—')+'</span>'
       +'<span class="nm">'+esc(n)+'</span>'
-      +'<span class="st">'+(r.p?'دفع':'لم يدفع')+(r.p&&r.d?' · '+esc(fmtD(r.d)):'')+'</span></button>';
+      +'<span class="st">'+(v?'دفع':'لم يدفع')+(v&&cur.d&&cur.p?' · '+esc(fmtD(cur.d)):'')+'</span></button>';
   });
+  h+=pendBar('sub','حفظ الاشتراكات');
   $('sub').innerHTML=h;
-  $('allPaid').onclick=function(){var d2=subData();students().forEach(function(n){if(!d2[n]||!d2[n].p)d2[n]={p:1,d:today()};});set('sub|'+MONTH,d2);renderSub();};
+  $('allPaid').onclick=function(){students().forEach(function(n){PEND.sub[n]=true;});renderSub();};
+  $('savebtn').onclick=function(){
+    var d=subSaved();
+    Object.keys(PEND.sub).forEach(function(n){if(PEND.sub[n])d[n]={p:1,d:today()};else delete d[n];});
+    set('sub|'+MONTH,d);PEND.sub={};toast('اتحفظت الاشتراكات');renderSub();
+  };
 }
-function pay(n){var d=subData();if(d[n]&&d[n].p)delete d[n];else d[n]={p:1,d:today()};set('sub|'+MONTH,d);renderSub();}
+function pay(n){
+  var saved=subSaved(),cur=!!(saved[n]&&saved[n].p);
+  var v=(PEND.sub[n]!==undefined)?PEND.sub[n]:cur;
+  var nx=!v;
+  if(nx===cur)delete PEND.sub[n];else PEND.sub[n]=nx;
+  renderSub();
+}
 
-/* ---------- shell ---------- */
+/* ===== shell ===== */
 function show(t){
-  TAB=t;
+  TAB=t;clearPend();
   Array.prototype.forEach.call(document.querySelectorAll('.pvtabs button'),function(b){b.className=b.getAttribute('data-t')===t?'on':'';});
   $('att').style.display=t==='att'?'':'none';
   $('les').style.display=t==='les'?'':'none';
@@ -255,7 +269,7 @@ function show(t){
 Array.prototype.forEach.call(document.querySelectorAll('.pvtabs button'),function(b){b.onclick=function(){show(b.getAttribute('data-t'));};});
 $('gr').innerHTML=GRADES.map(function(g){return '<option value="'+g[0]+'">'+esc(g[1])+'</option>';}).join('');
 $('gr').value=GID;
-$('gr').onchange=function(){GID=this.value;show(TAB);};
+$('gr').onchange=function(){GID=this.value;DAY='';show(TAB);};
 $('mth').onchange=function(){MONTH=this.value;show(TAB);};
 var h0=(location.hash||'').replace('#','');
 if(h0==='les'||h0==='sub'||h0==='att')show(h0);else show('att');

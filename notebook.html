@@ -116,6 +116,7 @@
 var URL_='https://hsgwpcoybwtwktkxkvgq.supabase.co',KEY='sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr';
 var ACODE='',GID='',TAB='att',DAY='',MONTH='',DATA={lessons:[],students:[]},GRADES=[];
 var MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var PEND={att:{},les:{},sub:{}};
 function $(i){return document.getElementById(i);}
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML;}
 function post(fn,b){return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json();});}
@@ -124,9 +125,10 @@ function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()
 function thisMonth(){return today().slice(0,7);}
 function fmtD(iso){if(!iso)return '—';var p=String(iso).split('-');return ar(+p[2])+' '+MON[(+p[1])-1];}
 function fmtM(m){var p=String(m).split('-');return MON[(+p[1])-1]+' '+ar(p[0]);}
-function toast(t){var el=$('toast');el.textContent=t;el.className='toast show';clearTimeout(el._t);el._t=setTimeout(function(){el.className='toast';},1600);}
+function toast(t){var el=$('toast');el.textContent=t;el.className='toast show';clearTimeout(el._t);el._t=setTimeout(function(){el.className='toast';},1700);}
 function fail(){toast('مشكلة في الحفظ، حاول تاني');}
-
+function dirty(t){return Object.keys(PEND[t]).length;}
+function clearPend(){PEND={att:{},les:{},sub:{}};}
 MONTH=thisMonth();
 
 function clsLabel(c){
@@ -146,12 +148,11 @@ function login(){
   $('gm').textContent='جارٍ التحقق...';
   post('nb_classes',{p_code:c}).then(function(d){
     if(d&&d.ok){
-      ACODE=c;GRADES=(d.classes||[]);
+      ACODE=c;GRADES=(d.classes||[]);clearPend();
       $('gate').style.display='none';$('pvwrap').style.display='';
       $('gr').innerHTML=GRADES.map(function(g){return '<option value="'+esc(g.key)+'">'+esc(clsLabel(g))+' ('+ar(g.n)+')</option>';}).join('');
       GID=GRADES.length?GRADES[0].key:'';
-      $('gr').value=GID;
-      $('mth').value=MONTH;
+      $('gr').value=GID;$('mth').value=MONTH;
       load();
     }else{$('gm').textContent='الكود مش صح';}
   }).catch(function(){$('gm').textContent='مشكلة في الاتصال';});
@@ -161,7 +162,6 @@ $('cd').onkeydown=function(e){if(e.key==='Enter')login();};
 
 function load(){
   if(!GID)return;
-  $('att').innerHTML='<p class="hint">جارٍ التحميل...</p>';
   post('nb_rows',{p_code:ACODE,p_grade:GID,p_month:MONTH}).then(function(d){
     if(d&&d.ok){DATA={lessons:d.lessons||[],students:d.students||[]};render();}
     else if(d&&d.error==='bad_code'){$('pvwrap').style.display='none';$('gate').style.display='';$('gm').textContent='الكود مش صح';}
@@ -169,117 +169,139 @@ function load(){
   }).catch(function(){toast('مشكلة في الاتصال');});
 }
 function render(){if(TAB==='att')renderAtt();else if(TAB==='les')renderLes();else renderSub();}
-
 function lessonDates(){return DATA.lessons.map(function(l){return l.date;}).sort();}
 function slotOf(date){for(var i=0;i<DATA.lessons.length;i++){if(DATA.lessons[i].date===date)return DATA.lessons[i].slot;}return 0;}
+function savedAtt(id,date){for(var i=0;i<DATA.students.length;i++){var s=DATA.students[i];if(s.id===id)return (s.att||{})[date]||'';}return '';}
+function byId(id){for(var i=0;i<DATA.students.length;i++){if(DATA.students[i].id===id)return DATA.students[i];}return null;}
+function pendBar(t,label){
+  var n=dirty(t);
+  return '<div class="pvfoot" style="margin:14px 0 4px"><button class="btn btn-gold" id="savebtn" style="padding:11px 26px;font-size:.9rem">'+label+'</button>'
+    +'<span class="small" style="align-self:center">'+(n?'فيه '+ar(n)+' تغيير لسه ما اتحفظش':'كل حاجة متحفظة')+'</span></div>';
+}
 
+/* ===== الحضور والغياب ===== */
 function renderAtt(){
   var st=DATA.students||[],dates=lessonDates(),h='';
-  if(!DAY||(dates.indexOf(DAY)<0&&DAY!==today()))DAY=dates.length?dates[dates.length-1]:today();
-  var opts=dates.slice();
-  if(opts.indexOf(today())<0)opts.push(today());
+  if(!DAY)DAY=today();
+  var pend=PEND.att[DAY]||{};
   var p=0,a=0,l=0;
-  st.forEach(function(s){var v=(s.att||{})[DAY];if(v==='p')p++;else if(v==='a')a++;else l++;});
-  h+='<div class="pvbar" style="margin-bottom:10px"><select id="lday">'+opts.map(function(dd){var sl=slotOf(dd);return '<option value="'+dd+'"'+(dd===DAY?' selected':'')+'>'+(sl?'الحصة '+ar(sl)+' — ':'')+esc(fmtD(dd))+'</option>';}).join('')+'</select></div>';
-  h+='<p class="hint">دوس على الاسم: <b>أول دوسة حاضر</b> — <b>تاني دوسة غايب</b> — <b>تالتة تمسح</b>.</p>';
-  h+='<div class="pvchips"><div class="chip ok"><b>'+ar(p)+'</b><span>حاضر</span></div><div class="chip no"><b>'+ar(a)+'</b><span>غايب</span></div><div class="chip"><b>'+ar(l)+'</b><span>لسه ما تسجلش</span></div></div>';
-  h+='<div class="pvfoot"><button class="btn btn-gold" id="allP" style="padding:9px 18px;font-size:.85rem">الكل حاضر</button><button class="btn btn-ghost" id="allA" style="padding:9px 18px;font-size:.85rem">الكل غايب</button></div>';
-  if(!st.length)h+='<p class="hint">مفيش طلبة مسجلين في الصف ده.</p>';
+  st.forEach(function(s){var v=(pend[s.id]!==undefined)?pend[s.id]:((s.att||{})[DAY]||'');if(v==='p')p++;else if(v==='a')a++;else l++;});
+  h+='<div class="pvbar" style="margin-bottom:8px"><input id="day" type="date" value="'+DAY+'" style="direction:ltr;text-align:right"></div>';
+  if(dates.length){h+='<div class="pvchips" style="margin-bottom:10px">'+dates.map(function(d){var sl=slotOf(d);return '<button type="button" class="chip" style="cursor:pointer" onclick="pickDay(\''+d+'\')"><b style="font-size:.95rem">'+esc(fmtD(d))+'</b><span>الحصة '+ar(sl)+'</span></button>';}).join('')+'</div>';}
+  h+='<p class="hint">دوس على الاسم: <b>أول دوسة حاضر</b> — <b>تاني دوسة غايب</b> — <b>تالتة تمسح</b>. تقدر ترجع لأي تاريخ قديم من فوق وتعدّله.</p>';
+  h+='<div class="pvchips"><div class="chip ok"><b>'+ar(p)+'</b><span>حاضر</span></div><div class="chip no"><b>'+ar(a)+'</b><span>غايب</span></div><div class="chip"><b>'+ar(l)+'</b><span>لسه</span></div></div>';
+  h+='<div class="pvfoot"><button class="btn btn-ghost" id="allP" style="padding:9px 16px;font-size:.84rem">الكل حاضر</button><button class="btn btn-ghost" id="allA" style="padding:9px 16px;font-size:.84rem">الكل غايب</button></div>';
+  if(!st.length)h+='<p class="hint">مفيش طلبة في الصف ده.</p>';
   st.forEach(function(s){
-    var v=(s.att||{})[DAY]||'';
+    var v=(pend[s.id]!==undefined)?pend[s.id]:((s.att||{})[DAY]||'');
     h+='<button type="button" class="prow '+(v==='p'?'ok':(v==='a'?'no':''))+'" onclick="cycle('+s.id+')">'
       +'<span class="ic">'+(v==='p'?'✓':(v==='a'?'✕':'—'))+'</span>'
       +'<span class="nm">'+esc(s.name)+'</span>'
       +'<span class="st">'+(v==='p'?'حاضر':(v==='a'?'غايب':'لسه'))+'</span></button>';
   });
+  h+=pendBar('att','حفظ حضور '+fmtD(DAY));
   $('att').innerHTML=h;
-  $('lday').onchange=function(){DAY=this.value;renderAtt();};
-  $('allP').onclick=function(){allAtt('p');};
-  $('allA').onclick=function(){allAtt('a');};
+  $('day').onchange=function(){DAY=this.value;renderAtt();};
+  $('allP').onclick=function(){var o=PEND.att[DAY]=PEND.att[DAY]||{};st.forEach(function(s){o[s.id]='p';});renderAtt();};
+  $('allA').onclick=function(){var o=PEND.att[DAY]=PEND.att[DAY]||{};st.forEach(function(s){o[s.id]='a';});renderAtt();};
+  $('savebtn').onclick=function(){
+    var items=[];Object.keys(PEND.att).forEach(function(d){var o=PEND.att[d];Object.keys(o).forEach(function(id){items.push({id:+id,status:o[id],date:d});});});
+    if(!items.length){toast('مفيش تغيير');return;}
+    var byDate={};items.forEach(function(x){(byDate[x.date]=byDate[x.date]||[]).push(x);});
+    var ds=Object.keys(byDate);
+    Promise.all(ds.map(function(d){return post('nb_attend_bulk',{p_code:ACODE,p_date:d,p_items:byDate[d].map(function(x){return {id:x.id,status:x.status};})});}))
+      .then(function(rs){
+        if(rs.every(function(r){return r&&r.ok;})){PEND.att={};toast('اتحفظ الحضور');load();}
+        else fail();
+      }).catch(fail);
+  };
 }
+function pickDay(d){DAY=d;renderAtt();}
 function cycle(id){
-  var s=null;DATA.students.forEach(function(x){if(x.id===id)s=x;});
-  if(!s)return;
-  s.att=s.att||{};
-  var v=s.att[DAY]||'',nx=v===''?'p':(v==='p'?'a':'');
-  if(nx)s.att[DAY]=nx;else delete s.att[DAY];
+  var saved=savedAtt(id,DAY),pend=PEND.att[DAY]||{};
+  var v=(pend[id]!==undefined)?pend[id]:saved;
+  var nx=v===''?'p':(v==='p'?'a':'');
+  if(nx===''&&saved!==''){pend[id]='';}else if(nx===''&&saved===''){delete pend[id];}else{pend[id]=nx;}
+  if(!Object.keys(pend).length)delete PEND.att[DAY];else PEND.att[DAY]=pend;
   renderAtt();
-  post('nb_attend_set',{p_code:ACODE,p_student_id:id,p_date:DAY,p_status:nx}).then(function(d){if(!d||!d.ok){fail();load();}}).catch(fail);
-}
-function allAtt(st){
-  DATA.students.forEach(function(s){s.att=s.att||{};s.att[DAY]=st;});
-  renderAtt();
-  post('nb_attend_all',{p_code:ACODE,p_grade:GID,p_date:DAY,p_status:st}).then(function(d){if(!d||!d.ok){fail();load();}}).catch(fail);
 }
 
+/* ===== الحصص ===== */
 function renderLes(){
   var h='',n=DATA.lessons.length;
   h+='<div class="bigcount"><b>'+ar(n)+'</b><span>من ٨ حصص — '+esc(fmtM(MONTH))+'</span></div>';
-  h+='<div class="pvbar" style="margin-bottom:12px"><input id="ld" type="date" value="'+today()+'" style="direction:ltr;text-align:right"></div>';
-  h+='<div class="pvfoot" style="justify-content:center;margin-bottom:14px"><button class="btn btn-gold" id="addL" style="padding:10px 20px;font-size:.88rem">سجّل الحصة بالتاريخ اللي فوق</button></div>';
+  h+='<p class="hint">غيّر أي تاريخ — حتى حصة قديمة — والحصص اللي بعدها مبتتغيرش. التغيير بيتحفظ لما تدوس <b>حفظ الحصص</b>.</p>';
   h+='<div class="lessons">';
   for(var i=1;i<=8;i++){
-    var d=null;DATA.lessons.forEach(function(l){if(l.slot===i)d=l;});
-    h+='<div class="lslot '+(d?'done':'')+'"><div class="n">الحصة '+ar(i)+'</div><div class="d '+(d?'has':'')+'">'+(d?esc(fmtD(d.date)):'لسه')+'</div>';
-    if(d){h+='<button onclick="setSlot('+i+')">تغيير</button> <button onclick="delSlot('+i+')">مسح</button>';}
-    else{h+='<button onclick="setSlot('+i+')">سجّل</button>';}
-    h+='</div>';
+    var cur='';DATA.lessons.forEach(function(l){if(l.slot===i)cur=l.date;});
+    var d=(PEND.les[i]!==undefined)?PEND.les[i]:cur;
+    h+='<div class="lslot '+(d?'done':'')+'"><div class="n">الحصة '+ar(i)+'</div>'
+      +'<input type="date" value="'+d+'" style="width:100%;margin:6px 0;padding:7px 6px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3);color:#fff;font-family:inherit;font-size:.78rem;direction:ltr" onchange="setLes('+i+',this.value)">'
+      +'<button type="button" onclick="setLes('+i+',\'\')">مسح</button></div>';
   }
   h+='</div>';
-  h+='<p class="small" style="margin-top:14px">كل حصة بتتسجل بتاريخها، والحضور بيتسجل على نفس الحصة من تاب الحضور والغياب.</p>';
+  h+=pendBar('les','حفظ الحصص');
   $('les').innerHTML=h;
-  $('addL').onclick=function(){
-    var dt=$('ld').value;if(!dt){toast('اختار التاريخ');return;}
-    var next=1;while(next<=8&&DATA.lessons.some(function(l){return l.slot===next;}))next++;
-    if(next>8){toast('الشهر ده كمل ٨ حصص');return;}
-    setSlot(next,dt);
+  $('savebtn').onclick=function(){
+    var items=Object.keys(PEND.les).map(function(k){return {slot:+k,date:PEND.les[k]||''};});
+    if(!items.length){toast('مفيش تغيير');return;}
+    post('nb_lessons_bulk',{p_code:ACODE,p_grade:GID,p_month:MONTH,p_items:items}).then(function(r){
+      if(r&&r.ok){PEND.les={};toast('اتحفظت الحصص');load();}else fail();
+    }).catch(fail);
   };
 }
-function setSlot(n,dt){
-  var d=dt||($('ld')?$('ld').value:today());
-  if(!d){toast('اختار التاريخ');return;}
-  post('nb_lesson_set',{p_code:ACODE,p_grade:GID,p_month:MONTH,p_slot:n,p_date:d}).then(function(r){
-    if(r&&r.ok){toast('اتسجلت الحصة '+ar(n)+' بتاريخ '+fmtD(d));load();}else fail();
-  }).catch(fail);
-}
-function delSlot(n){
-  post('nb_lesson_del',{p_code:ACODE,p_grade:GID,p_month:MONTH,p_slot:n}).then(function(r){
-    if(r&&r.ok){toast('اتمسحت');load();}else fail();
-  }).catch(fail);
+function setLes(i,v){
+  var cur='';DATA.lessons.forEach(function(l){if(l.slot===i)cur=l.date;});
+  if(v===cur)delete PEND.les[i];else PEND.les[i]=v;
+  renderLes();
 }
 
+/* ===== الاشتراكات ===== */
 function renderSub(){
   var st=DATA.students||[],h='',paid=0;
-  st.forEach(function(s){if(s.paid)paid++;});
-  h+='<p class="hint">دوس على الاسم عشان تحدد إنه <b>دفع</b> — ودوس تاني عشان ترجعها <b>لم يدفع</b>.</p>';
+  st.forEach(function(s){var v=(PEND.sub[s.id]!==undefined)?PEND.sub[s.id]:!!s.paid;if(v)paid++;});
+  h+='<p class="hint">دوس على الاسم: <b>دفع</b> أو <b>لم يدفع</b>. التغييرات بتتحفظ لما تدوس <b>حفظ الاشتراكات</b>.</p>';
   h+='<div class="pvchips"><div class="chip ok"><b>'+ar(paid)+'</b><span>دفع</span></div><div class="chip no"><b>'+ar(st.length-paid)+'</b><span>لم يدفع</span></div></div>';
-  h+='<div class="pvfoot"><button class="btn btn-gold" id="allPaid" style="padding:9px 18px;font-size:.85rem">الكل دفع</button></div>';
-  if(!st.length)h+='<p class="hint">مفيش طلبة مسجلين في الصف ده.</p>';
+  h+='<div class="pvfoot"><button class="btn btn-ghost" id="allPaid" style="padding:9px 16px;font-size:.84rem">الكل دفع</button></div>';
+  if(!st.length)h+='<p class="hint">مفيش طلبة في الصف ده.</p>';
   st.forEach(function(s){
-    h+='<button type="button" class="prow '+(s.paid?'ok':'')+'" onclick="pay('+s.id+')">'
-      +'<span class="ic">'+(s.paid?'✓':'—')+'</span>'
+    var v=(PEND.sub[s.id]!==undefined)?PEND.sub[s.id]:!!s.paid;
+    h+='<button type="button" class="prow '+(v?'ok':'')+'" onclick="pay('+s.id+')">'
+      +'<span class="ic">'+(v?'✓':'—')+'</span>'
       +'<span class="nm">'+esc(s.name)+'</span>'
-      +'<span class="st">'+(s.paid?'دفع':'لم يدفع')+(s.paid&&s.paid_at?' · '+esc(fmtD(s.paid_at)):'')+'</span></button>';
+      +'<span class="st">'+(v?'دفع':'لم يدفع')+(v&&s.paid_at&&s.paid?' · '+esc(fmtD(s.paid_at)):'')+'</span></button>';
   });
+  h+=pendBar('sub','حفظ الاشتراكات');
   $('sub').innerHTML=h;
-  $('allPaid').onclick=function(){
-    var todo=DATA.students.filter(function(s){return !s.paid;});
-    todo.forEach(function(s){s.paid=true;s.paid_at=today();});
-    renderSub();
-    todo.forEach(function(s){post('nb_sub_set',{p_code:ACODE,p_student_id:s.id,p_month:MONTH,p_paid:true});});
+  $('allPaid').onclick=function(){st.forEach(function(s){PEND.sub[s.id]=true;});renderSub();};
+  $('savebtn').onclick=function(){
+    var items=Object.keys(PEND.sub).map(function(k){return {id:+k,paid:!!PEND.sub[k]};});
+    if(!items.length){toast('مفيش تغيير');return;}
+    post('nb_subs_bulk',{p_code:ACODE,p_month:MONTH,p_items:items}).then(function(r){
+      if(r&&r.ok){PEND.sub={};toast('اتحفظت الاشتراكات');load();}else fail();
+    }).catch(fail);
   };
 }
 function pay(id){
-  var s=null;DATA.students.forEach(function(x){if(x.id===id)s=x;});
-  if(!s)return;
-  s.paid=!s.paid;s.paid_at=s.paid?today():null;
+  var s=byId(id);if(!s)return;
+  var cur=!!s.paid,v=(PEND.sub[id]!==undefined)?PEND.sub[id]:cur,nx=!v;
+  if(nx===cur)delete PEND.sub[id];else PEND.sub[id]=nx;
   renderSub();
-  post('nb_sub_set',{p_code:ACODE,p_student_id:id,p_month:MONTH,p_paid:s.paid}).then(function(d){if(!d||!d.ok){fail();load();}}).catch(fail);
 }
 
-Array.prototype.forEach.call(document.querySelectorAll('.pvtabs button'),function(b){b.onclick=function(){TAB=b.getAttribute('data-t');Array.prototype.forEach.call(document.querySelectorAll('.pvtabs button'),function(x){x.className=x.getAttribute('data-t')===TAB?'on':'';});$('att').style.display=TAB==='att'?'':'none';$('les').style.display=TAB==='les'?'':'none';$('sub').style.display=TAB==='sub'?'':'none';render();};});
-$('gr').onchange=function(){GID=this.value;DAY='';load();};
-$('mth').onchange=function(){MONTH=this.value;DAY='';load();};
+/* ===== shell ===== */
+function show(t){
+  if(dirty(TAB)&&t!==TAB){if(!confirm('فيه تغييرات لسه ما اتحفظتش. تسيبها؟'))return;}
+  TAB=t;clearPend();
+  Array.prototype.forEach.call(document.querySelectorAll('.pvtabs button'),function(b){b.className=b.getAttribute('data-t')===t?'on':'';});
+  $('att').style.display=t==='att'?'':'none';
+  $('les').style.display=t==='les'?'':'none';
+  $('sub').style.display=t==='sub'?'':'none';
+  render();
+}
+Array.prototype.forEach.call(document.querySelectorAll('.pvtabs button'),function(b){b.onclick=function(){show(b.getAttribute('data-t'));};});
+$('gr').onchange=function(){if(dirty(TAB)&&!confirm('فيه تغييرات لسه ما اتحفظتش. تغيّر الصف؟')){this.value=GID;return;}GID=this.value;DAY='';clearPend();load();};
+$('mth').onchange=function(){if(dirty(TAB)&&!confirm('فيه تغييرات لسه ما اتحفظتش. تغيّر الشهر؟')){this.value=MONTH;return;}MONTH=this.value;DAY='';clearPend();load();};
 </script>
 <script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){location.href=t.getAttribute("data-href");return;}t=t.parentNode;}});</script>
 <script src="site-cfg.js?v=1" defer></script>
