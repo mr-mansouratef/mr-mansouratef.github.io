@@ -4,7 +4,7 @@
   --m-ease-out:cubic-bezier(.45,0,.9,.4);
   --m-t:360ms;
   --m-t-card:330ms;
-  --m-t-out:170ms;
+  --m-t-out:200ms;
   --m-rise:12px;
   --m-step:50ms;
   --m-step-card:40ms;
@@ -30,15 +30,15 @@ main button:not([disabled]):active,
 main a:active,
 header nav button:active,
 header .brand:active,
-#mns-settings-btn:active{transform:scale(.97)}
+#mns-settings-btn:active{transform:translateY(1px) scale(.985);filter:brightness(.96)}
 
 main button,main a,header nav button,header .brand,.gc,.card,.exam-link{
-  transition:transform 150ms var(--m-ease),opacity 150ms var(--m-ease),filter 150ms var(--m-ease),background-color .2s ease,color .2s ease,box-shadow .2s ease,border-color .2s ease
+  transition:transform 140ms cubic-bezier(.33,.1,.2,1),opacity 140ms ease-out,filter 140ms ease-out,background-color .2s ease,color .2s ease,box-shadow .2s ease,border-color .2s ease
 }
 
 /* احترام إعداد تقليل الحركة */
 @media (prefers-reduced-motion:reduce){
   .mns-in,.mns-in-card,html.mns-leaving main,nav.links .active{animation:none!important}
   main button,main a,header nav button,header .brand,.gc,.card,.exam-link{transition:none!important}
-  main button:not([disabled]):active,main a:active,header nav button:active,header .brand:active,#mns-settings-btn:active{transform:none!important}
+  main button:not([disabled]):active,main a:active,header nav button:active,header .brand:active,#mns-settings-btn:active{transform:none!important;filter:none!important}
 }

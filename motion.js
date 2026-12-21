@@ -95,8 +95,8 @@
       root.classList.add('mns-leaving');
       var done = false;
       var go = function () { if (done) return; done = true; location.href = href; };
-      setTimeout(go, 165);
-      setTimeout(go, 1000); /* أمان: لو حصل أي حاجة، الانتقال لازم يتم */
+      setTimeout(go, 190);
+      setTimeout(go, 900); /* أمان: لو حصل أي حاجة، الانتقال لازم يتم */
     }
     document.addEventListener('click', function (e) {
       try {

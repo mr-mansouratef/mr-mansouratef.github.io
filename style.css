@@ -38,3 +38,18 @@ button.gc-btn:active{transform:scale(.98)}
 .gc-head h4{margin:0!important;min-width:0;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gc-head .gc-stage{flex:0 0 auto;white-space:nowrap}
 @media (max-width:420px){.gc-head{gap:5px!important}.gc-head h4{font-size:12.5px!important;letter-spacing:-.2px}.gc-head .gc-stage{font-size:9.5px!important;padding:3px 7px!important}}
+
+/* ===== إحساس ضغط ناعم + دخول هادي للصفحة (mns-soft) ===== */
+html{background:#150826}
+*{-webkit-tap-highlight-color:transparent}
+@keyframes mns-pg-in{from{opacity:0}to{opacity:1}}
+body{animation:mns-pg-in 200ms ease-out both}
+button,.btn,.gc-btn,.exam-link,.pdf-link,.lesson-btn,.lesson-thumb,nav.links a,.brand,[data-href],input[type="submit"]{
+  transition:transform 140ms cubic-bezier(.33,.1,.2,1),filter 140ms ease-out,box-shadow 160ms ease-out,background-color 160ms ease-out,color 160ms ease-out,border-color 160ms ease-out}
+button:not([disabled]):active,.btn:active,.gc-btn:active,.exam-link:active,.pdf-link:active,.lesson-btn:active,.lesson-thumb:active,nav.links a:active,.brand:active,[data-href]:active,input[type="submit"]:active{
+  transform:translateY(1px) scale(.985);filter:brightness(.96)}
+@media(prefers-reduced-motion:reduce){
+  body{animation:none}
+  button,.btn,.gc-btn,.exam-link,.pdf-link,.lesson-btn,.lesson-thumb,nav.links a,.brand,[data-href],input[type="submit"]{transition:none}
+  button:not([disabled]):active,.btn:active,.gc-btn:active,.exam-link:active,.pdf-link:active,.lesson-btn:active,.lesson-thumb:active,nav.links a:active,.brand:active,[data-href]:active,input[type="submit"]:active{transform:none;filter:none}
+}
