@@ -94,11 +94,12 @@
 <main>
   <div id="pvwrap">
     <h1 class="section-title">جدول الحصص</h1>
-    <div class="pvnote">معاينة — الأيام اللي بعتها بس هي اللي متسجلة (السبت والاثنين)، والأحد اجازة. باقي الأيام فاضية مستنياك. مفيش أي حاجة بتتحفظ على المنصة.</div>
+    <div class="pvnote">معاينة — الأسبوع كامل باللي كتبته. الأحد اجازة. مفيش أي حاجة بتتحفظ على المنصة، ومفيش نشر.</div>
     <div class="pvbar">
       <select id="flt"></select>
     </div>
     <div id="tt"></div>
+    <div id="conf" class="small2" style="margin:12px 0 0"></div>
     <div id="bar"></div>
     <div id="notes" class="small2" style="margin-top:16px"></div>
   </div>
@@ -106,13 +107,17 @@
 <div class="toast" id="toast"></div>
 <footer><span class="foot-brand">Mr: MansourAtef Social Studies</span> — الدراسات الاجتماعية لجميع المراحل</footer>
 <script>
-var CLASSES=[['m3g','تالتة إعدادي — بنات'],['m3b','تالتة إعدادي — شباب'],['m2','تانية إعدادي (الكل)'],['m1','أولى إعدادي'],['p6','سادسة ابتدائي'],['p4','رابعة ابتدائي']];
+var CLASSES=[['m3g','تالتة إعدادي — بنات'],['m3b','تالتة إعدادي — شباب'],['m2','تانية إعدادي (الكل)'],['m1','أولى إعدادي'],['p6','سادسة ابتدائي'],['p5','خامسة ابتدائي'],['p4','رابعة ابتدائي']];
 var DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
 var OFF={'الأحد':true};
 var TT={
   'السبت':[{t:'10:00',c:'m3g'},{t:'11:00',c:'m2'},{t:'15:00',c:'p6'},{t:'17:00',c:'m1'},{t:'18:00',c:'m3b'}],
+  'الأحد':[],
   'الاثنين':[{t:'09:00',c:'m3b'},{t:'15:00',c:'p4'},{t:'16:00',c:'p6'},{t:'17:00',c:'m1'},{t:'18:00',c:'m2'}],
-  'الثلاثاء':[],'الأربعاء':[],'الخميس':[],'الجمعة':[]
+  'الثلاثاء':[{t:'10:00',c:'m3b'},{t:'17:00',c:'m3g'}],
+  'الأربعاء':[{t:'17:00',c:'p5'}],
+  'الخميس':[{t:'15:00',c:'m3g'},{t:'16:00',c:'p6'},{t:'17:00',c:'m2'},{t:'18:00',c:'p4'}],
+  'الجمعة':[{t:'09:00',c:'m3b'},{t:'12:00',c:'m1'},{t:'13:00',c:'p5'},{t:'15:00',c:'p4'}]
 };
 var PEND=null,FILTER='';
 function $(i){return document.getElementById(i);}
@@ -121,6 +126,13 @@ function toast(t){var el=$('toast');el.textContent=t;el.className='toast show';c
 function cname(k){for(var i=0;i<CLASSES.length;i++)if(CLASSES[i][0]===k)return CLASSES[i][1];return k;}
 function data(){if(PEND)return PEND;var o={};DAYS.forEach(function(d){o[d]=(TT[d]||[]).map(function(x){return {t:x.t,c:x.c};});});return o;}
 function touch(){if(!PEND)PEND=data();}
+function conflicts(d){
+  var out=[];
+  DAYS.forEach(function(day){
+    var seen={};(d[day]||[]).forEach(function(sl){if(!sl.t)return;if(seen[sl.t]){out.push(day+' — '+seen[sl.t]+' و'+cname(sl.c)+' في نفس الوقت');}else{seen[sl.t]=cname(sl.c);}});
+  });
+  return out;
+}
 function render(){
   var d=data(),box=$('tt');
   box.innerHTML='';
@@ -148,12 +160,14 @@ function render(){
     add.onclick=function(){touch();PEND[day].push({t:'16:00',c:''});render();};
     ts.appendChild(add);row.appendChild(ts);box.appendChild(row);
   });
+  var conf=conflicts(d);
+  $('conf').innerHTML=conf.length?('<b style="color:#ffb3b3">فيه تعارض:</b> '+conf.join(' · ')):'<b style="color:#8df0b6">مفيش أي تعارض في المواعيد</b> — كل حصة في وقت مختلف.';
   $('bar').innerHTML='<div class="pvfoot" style="margin-top:14px"><button class="btn btn-gold" id="save" style="padding:11px 26px;font-size:.9rem">حفظ الجدول</button><span class="small" style="align-self:center">'+(PEND?'فيه تغييرات لسه ما اتحفظتش':'كل حاجة متحفظة')+'</span></div>';
   $('save').onclick=function(){TT=data();PEND=null;toast('اتحفظ الجدول (معاينة)');render();};
 }
 $('flt').innerHTML='<option value="">كل الصفوف</option>'+CLASSES.map(function(c){return '<option value="'+c[0]+'">'+esc(c[1])+'</option>';}).join('');
 $('flt').onchange=function(){FILTER=this.value;toast(FILTER?('بتعرض '+cname(FILTER)):'كل الصفوف');};
-$('notes').innerHTML='<b>ملاحظات للمراجعة:</b><br>• «تانية اعدادي» مكتوبة من غير طلاب/بنات، وعندنا في البيانات فصلين (١٢ ولد و١٧ بنت) — محتاج تحديد.<br>• الأيام الثلاثاء/الأربعاء/الخميس/الجمعة لسه فاضية مستنياك.<br>• في الصورة بخط إيدك فيه خانة «٢ ظهراً» مش متأكد منها، ومحطتهاش لحد ما تقول.';
+$('notes').innerHTML='';
 render();
 </script>
 <script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){location.href=t.getAttribute("data-href");return;}t=t.parentNode;}});</script>
