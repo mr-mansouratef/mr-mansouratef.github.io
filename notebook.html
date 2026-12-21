@@ -129,16 +129,27 @@ function fail(){toast('مشكلة في الحفظ، حاول تاني');}
 
 MONTH=thisMonth();
 
+function clsLabel(c){
+  var g=c.grade||c.key||'';
+  if(c.key&&/-boys$/.test(c.key))return g+' — طلاب';
+  if(c.key&&/-girls$/.test(c.key))return g+' — طالبات';
+  if(g==='أولى إعدادي')return 'الصف الأول الإعدادي';
+  if(g==='تانية إعدادي')return 'الصف الثاني الإعدادي';
+  if(g==='تالتة إعدادي')return 'الصف الثالث الإعدادي';
+  if(g==='خامسة ابتدائي')return 'الصف الخامس الابتدائي';
+  if(g==='سادسة ابتدائي')return 'الصف السادس الابتدائي';
+  return g;
+}
 function login(){
   var c=($('cd').value||'').trim();
   if(c.length<4){$('gm').textContent='اكتب الكود';return;}
   $('gm').textContent='جارٍ التحقق...';
-  post('admin_grades',{p_code:c}).then(function(d){
+  post('nb_classes',{p_code:c}).then(function(d){
     if(d&&d.ok){
-      ACODE=c;GRADES=(d.rows||[]);
+      ACODE=c;GRADES=(d.classes||[]);
       $('gate').style.display='none';$('pvwrap').style.display='';
-      $('gr').innerHTML=GRADES.map(function(g){return '<option value="'+esc(g)+'">'+esc(g)+'</option>';}).join('');
-      GID=GRADES[0]||'';
+      $('gr').innerHTML=GRADES.map(function(g){return '<option value="'+esc(g.key)+'">'+esc(clsLabel(g))+' ('+ar(g.n)+')</option>';}).join('');
+      GID=GRADES.length?GRADES[0].key:'';
       $('gr').value=GID;
       $('mth').value=MONTH;
       load();
