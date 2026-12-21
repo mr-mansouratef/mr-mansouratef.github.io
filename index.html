@@ -240,5 +240,58 @@
 <a href="settings.html" id="mns-settings-btn" aria-label="إعدادات رئيسية" style="position:fixed;top:12px;right:12px;z-index:2147483000;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2b1945;color:#f0d37a;border:1px solid #7a6540;text-decoration:none;font-size:22px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.45)">&#9776;</a>
 <script src="site-cfg.js?v=1" defer></script>
 <script src="motion.js?v=1" defer></script>
+<script>
+/* كسر الحجر عند الضغط — التنقل مضمون */
+(function(){
+  var pyr=document.querySelector('.pyr'); if(!pyr||!document.addEventListener) return;
+  var reduce=false;
+  try{ reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
+  if(reduce) return;
+  var busy=null;
+  function fx(a){
+    var r=a.getBoundingClientRect();
+    var w=document.createElement('div'); w.className='pyr-fx';
+    w.style.left=r.left+'px'; w.style.top=r.top+'px';
+    w.style.width=r.width+'px'; w.style.height=r.height+'px';
+    var L=a.cloneNode(true), R=a.cloneNode(true);
+    L.removeAttribute('href'); R.removeAttribute('href');
+    L.className=a.className+' fx-half l'; R.className=a.className+' fx-half r';
+    var dust=document.createElement('i'); dust.className='fx-dust';
+    var crack=document.createElement('i'); crack.className='fx-crack';
+    w.appendChild(dust); w.appendChild(L); w.appendChild(R); w.appendChild(crack);
+    for(var i=0;i<6;i++){
+      var s=document.createElement('i'); s.className='fx-shard';
+      var ang=(i/6)*6.283+0.5, d=16+Math.random()*26;
+      s.style.left=(r.width/2-3)+'px'; s.style.top=(r.height/2-3)+'px';
+      s.style.setProperty('--dx',(Math.cos(ang)*d).toFixed(1)+'px');
+      s.style.setProperty('--dy',(Math.sin(ang)*d+16).toFixed(1)+'px');
+      s.style.setProperty('--rot',(Math.random()*220-110).toFixed(0)+'deg');
+      s.style.animationDelay=(Math.random()*70).toFixed(0)+'ms';
+      w.appendChild(s);
+    }
+    pyr.appendChild(w);
+    a.classList.add('is-cracking');
+    setTimeout(function(){ if(w.parentNode) w.parentNode.removeChild(w); a.classList.remove('is-cracking'); }, 620);
+  }
+  pyr.addEventListener('click', function(e){
+    var a=(e.target&&e.target.closest)?e.target.closest('.stone'):null;
+    if(!a) return;
+    var href=a.getAttribute('href'); if(!href) return;
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    if(e.detail===0) return;
+    if(busy){ location.href=href; return; }
+    busy=a;
+    if(e.preventDefault) e.preventDefault();
+    var done=false;
+    function go(){ if(done) return; done=true; try{ location.href=href; }catch(err){} }
+    try{ fx(a); }catch(err){ go(); return; }
+    setTimeout(go, 460);
+    setTimeout(go, 1000);
+  }, true);
+  window.addEventListener('pageshow', function(){
+    if(busy){ busy.classList.remove('is-cracking'); busy=null; }
+  });
+})();
+</script>
 </body>
 </html>
