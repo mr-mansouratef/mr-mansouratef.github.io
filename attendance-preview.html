@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معاينة: دفتر التحضيري | Mr: MansourAtef Social Studies</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+#pvwrap{max-width:900px;margin:0 auto}
+.pvnote{background:rgba(217,180,91,.1);border:1px dashed rgba(217,180,91,.55);border-radius:16px;padding:12px 16px;color:var(--gold-soft);font-weight:700;font-size:.9rem;line-height:1.8;margin-bottom:20px}
+.pvtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 18px}
+.pvtabs button{font-family:inherit;font-size:.92rem;font-weight:800;padding:12px 6px;border-radius:14px;border:1px solid rgba(157,107,255,.35);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer}
+.pvtabs button.on{background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:#2a1a05;border-color:transparent;box-shadow:0 8px 22px rgba(217,180,91,.22)}
+.pvbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pvbar select,.pvbar input{flex:1 1 160px;padding:11px 12px;border-radius:12px;border:1px solid rgba(157,107,255,.3);background:rgba(0,0,0,.3);color:var(--text);font-family:inherit;font-size:.92rem}
+.pvchips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{flex:1 1 90px;text-align:center;background:rgba(255,255,255,.04);border:1px solid rgba(157,107,255,.2);border-radius:12px;padding:9px 8px}
+.chip b{display:block;font-size:1.25rem;font-weight:900;color:var(--gold)}
+.chip span{font-size:.74rem;color:var(--muted)}
+.chip.ok b{color:#5ee39a}.chip.no b{color:#ff9b9b}
+.pvrow{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:rgba(21,8,38,.45);border:1px solid rgba(157,107,255,.16);margin-bottom:7px}
+.pvrow .nm{flex:1 1 auto;font-weight:700;font-size:.92rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvrow.abs{background:rgba(255,90,90,.07);border-color:rgba(255,90,90,.3)}
+.pvrow.paid{background:rgba(94,227,154,.06);border-color:rgba(94,227,154,.28)}
+.seg{display:flex;gap:4px;flex:none}
+.seg button{font-family:inherit;font-size:.78rem;font-weight:800;padding:7px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer}
+.seg button.on.p{background:rgba(94,227,154,.22);border-color:rgba(94,227,154,.6);color:#8df0b6}
+.seg button.on.a{background:rgba(255,90,90,.2);border-color:rgba(255,90,90,.55);color:#ffb3b3}
+.seg button.on.m{background:rgba(217,180,91,.2);border-color:rgba(217,180,91,.6);color:var(--gold-soft)}
+.pvfoot{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.lslot{background:rgba(21,8,38,.45);border:1px solid rgba(157,107,255,.18);border-radius:14px;padding:12px;text-align:center}
+.lslot.done{border-color:rgba(94,227,154,.45);background:rgba(94,227,154,.07)}
+.lslot .n{font-weight:900;color:var(--gold);font-size:.95rem}
+.lslot .d{font-size:.8rem;color:var(--muted);margin:4px 0 8px;min-height:1.4em}
+.lslot .d.has{color:var(--text);font-weight:700}
+.lslot button{font-family:inherit;font-size:.76rem;font-weight:800;padding:6px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--text);cursor:pointer}
+.lslot.done button{background:rgba(255,255,255,.08)}
+.bigcount{display:flex;align-items:baseline;gap:8px;justify-content:center;margin:6px 0 16px}
+.bigcount b{font-size:2.4rem;font-weight:900;color:var(--gold);line-height:1}
+.bigcount span{color:var(--muted);font-weight:700}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:#2a1a05;font-weight:800;font-size:.9rem;padding:11px 22px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+.hist{margin-top:18px}
+.hist h4{font-size:.9rem;color:var(--gold-soft);margin:0 0 8px}
+.hist div{display:flex;justify-content:space-between;font-size:.84rem;padding:7px 10px;border-top:1px solid rgba(255,255,255,.08);color:var(--muted)}
+.hist div b{color:var(--text);font-weight:700}
+.small{font-size:.8rem;color:var(--muted);line-height:1.8}
+@media(max-width:560px){.pvrow{flex-wrap:wrap}.pvrow .nm{flex:1 1 100%}.seg{width:100%}.seg button{flex:1}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#150826">
+<style id="mns-btnnav">button[data-href]{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;-webkit-appearance:none;appearance:none;display:inline}nav.links button[data-href]{display:inline-block;color:var(--muted);font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;transition:all .2s ease}nav.links button[data-href]:hover{color:var(--text);background:rgba(123,47,247,.18)}nav.links button[data-href].active{color:#fff;background:linear-gradient(135deg,var(--purple),#5b21b6);box-shadow:0 4px 14px rgba(123,47,247,.35)}button.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}</style>
+</head>
+<body>
+<div class="geo-bg"></div>
+<header>
+  <div class="nav">
+    <button type="button" class="brand" data-href="index.html">
+      <span class="logo">🏛️</span>
+      <span>
+        <span class="name" dir="ltr">Mr: MansourAtef Social Studies</span><br>
+        <span class="sub">دراسات اجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا)</span>
+      </span>
+    </button>
+    <nav class="links">
+      <button type="button" data-href="index.html">الرئيسية</button>
+      <button type="button" data-href="exams.html">الامتحانات</button>
+      <button type="button" data-href="reviews.html">المراجعات</button>
+      <button type="button" data-href="vip.html">VIP</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div id="pvwrap">
+    <h1 class="section-title">دفتر التحضيري</h1>
+    <div class="pvnote">«دفتر التحضيري» — نسخة معاينة — البيانات اللي هنا تجريبية ومفيش أي حاجة بتتحفظ على المنصة، ولا اتلمس أي بيانات حقيقية. جرّب فيها براحتك: دوس، سجّل، وغيّر الشهر والصف.</div>
+
+    <div class="pvtabs">
+      <button type="button" data-t="att" class="on">الحضور والغياب</button>
+      <button type="button" data-t="les">الحصص</button>
+      <button type="button" data-t="sub">الاشتراكات</button>
+    </div>
+
+    <div class="pvbar">
+      <select id="gr"></select>
+      <input id="mth" type="month" value="2026-12" style="direction:ltr;text-align:right">
+      <input id="day" type="date" value="2026-12-21" style="direction:ltr;text-align:right">
+    </div>
+
+    <div id="att"></div>
+    <div id="les" style="display:none"></div>
+    <div id="sub" style="display:none"></div>
+
+    <p class="small" style="margin-top:22px">في النسخة النهائية «دفتر التحضيري» هيكون جوه VIP بنفس الكود بتاعك، والبيانات هتتحفظ في قاعدة بيانات المنصة زي درجات الامتحانات بالظبط — ومحدش يشوفها غيرك.</p>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+<footer><span class="foot-brand">Mr: MansourAtef Social Studies</span> — الدراسات الاجتماعية لجميع المراحل</footer>
+
+<script>
+var GRADES=[['p4','الصف الرابع الابتدائي'],['p5','الصف الخامس الابتدائي'],['p6','الصف السادس الابتدائي'],['m1','الصف الأول الإعدادي'],['m2','الصف الثاني الإعدادي'],['m3g','الصف الثالث الإعدادي — طالبات'],['m3b','الصف الثالث الإعدادي — طلاب'],['s1','الصف الأول بكالوريا'],['s2','الصف الثاني بكالوريا'],['s3','الصف الثالث بكالوريا']];
+var FIRST_M=['أحمد','محمد','محمود','يوسف','عمر','كريم','حسن','زياد','أنس','خالد','طه','سيف','عبد الرحمن','إسلام','مصطفى','حاتم','شريف','عمرو','أيمن','جمال'];
+var FIRST_F=['مريم','سلمى','حبيبة','ملك','فاطمة','رقية','جنى','آية','مروة','هبة الله','دينا','ياسمين','ندى','سارة','نور','إيمان','أمنية','شروق','بسنت','ريم'];
+var FAM=['محمود سيد','خالد عبد الله','عمرو حسن','إبراهيم فتحي','أشرف علي','مصطفى كامل','طارق سعيد','ياسر عبد العال','حسام الدين','وليد سمير','أحمد جابر','عادل شعبان','أيمن فؤاد','صبري محمد','ماهر السيد','شريف عبد الحميد','هشام رمضان','نبيل أنور','مجدي رشدي','سامح فوزي','وائل حمدي','رضا عبد الفتاح','إيهاب لطفي','فتحي محروس','حاتم رشدي','سيد الطيب','جمال عبد الناصر','علاء الدين مسعود'];
+var MONTH='2026-12',GID='m3b',TAB='att',DAY='2026-12-21';
+var DB={}; // demo store
+function $(i){return document.getElementById(i);}
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML;}
+function gname(id){for(var i=0;i<GRADES.length;i++)if(GRADES[i][0]===id)return GRADES[i][1];return '';}
+function seed(g){
+  var ALL=FIRST_M.concat(FIRST_F),n=16+(g.charCodeAt(0)+g.length*3)%8,out=[];
+  for(var i=0;i<n;i++){
+    var f=ALL[i%40];
+    var fam=FAM[(i*3+g.charCodeAt(0)+g.length)%FAM.length];
+    out.push(f+' '+fam);
+  }
+  return out;
+}
+function students(){return seed(GID);}
+function key(k){return GID+'|'+k;}
+function get(k,def){return DB[key(k)]===undefined?def:DB[key(k)];}
+function set(k,v){DB[key(k)]=v;try{localStorage.setItem('mns-att-demo',JSON.stringify(DB));}catch(e){}}
+try{var raw=localStorage.getItem('mns-att-demo');if(raw)DB=JSON.parse(raw)||{};}catch(e){DB={};}
+function initDemo(){
+  if(DB.__init)return;
+  GRADES.forEach(function(g){
+    var st=seed(g[0]);
+    // حصص ديسمبر: ٤ حصص مسجلة
+    DB[g[0]+'|les|2026-12']=['2026-12-03','2026-12-07','2026-12-10','2026-12-14'];
+    // حضور آخر ٣ حصص
+    var hist={};
+    ['2026-12-07','2026-12-10','2026-12-14'].forEach(function(d,di){
+      var r={};st.forEach(function(n,i){r[n]=((i+di*3)%11===0)?'a':'p';});hist[d]=r;
+    });
+    hist['2026-12-21']=(function(){var r={};st.forEach(function(n,i){r[n]=(i===3||i===11)?'a':(i===7?'':'p');});return r;})();
+    DB[g[0]+'|hist']=hist;
+    // اشتراكات: حوالي ٧٠٪ دفعوا
+    var sub={};st.forEach(function(n,i){if((i*3+di0(g[0]))%10<7)sub[n]={p:1,d:'2026-12-0'+((i%8)+1)};});
+    DB[g[0]+'|sub|2026-12']=sub;
+    DB[g[0]+'|amt|2026-12']=150;
+  });
+  DB.__init=1;
+  try{localStorage.setItem('mns-att-demo',JSON.stringify(DB));}catch(e){}
+}
+function di0(g){return g.charCodeAt(0)%7;}
+initDemo();
+function toast(t){var el=$('toast');el.textContent=t;el.className='toast show';clearTimeout(el._t);el._t=setTimeout(function(){el.className='toast';},1800);}
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+function fmtD(iso){if(!iso)return '—';var p=iso.split('-');var m=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];return ar(+p[2])+' '+m[(+p[1])-1];}
+
+/* ---------- الحضور والغياب ---------- */
+function attData(){var h=get('hist',{});if(h[DAY])return h[DAY];return get('att|'+MONTH+'_'+DAY,{});}
+function renderAtt(){
+  var st=students(),d=attData(),h='';
+  var p=0,a=0,l=0;
+  st.forEach(function(n){var v=d[n];if(v==='p')p++;else if(v==='a')a++;else l++;});
+  h+='<div class="pvchips"><div class="chip ok"><b>'+ar(p)+'</b><span>حاضر</span></div><div class="chip no"><b>'+ar(a)+'</b><span>غايب</span></div><div class="chip"><b>'+ar(l)+'</b><span>لسه ما تسجلش</span></div></div>';
+  h+='<div class="pvfoot"><button class="btn btn-gold" id="allP" style="padding:9px 18px;font-size:.85rem">الكل حاضر</button><button class="btn btn-ghost" id="allA" style="padding:9px 18px;font-size:.85rem">الكل غايب</button><button class="btn btn-primary" id="saveA" style="padding:9px 18px;font-size:.85rem">حفظ حضور '+esc(fmtD(DAY))+'</button></div>';
+  st.forEach(function(n){
+    var v=d[n]||'';
+    h+='<div class="pvrow '+(v==='a'?'abs':'')+'"><span class="nm">'+esc(n)+'</span><span class="seg">'
+      +'<button class="'+(v==='p'?'on p':'')+'" onclick="mark(\''+n.replace(/'/g,"\\'")+'\',\'p\')">حاضر</button>'
+      +'<button class="'+(v==='a'?'on a':'')+'" onclick="mark(\''+n.replace(/'/g,"\\'")+'\',\'a\')">غايب</button>'
+      +'<button class="" onclick="mark(\''+n.replace(/'/g,"\\'")+'\',\'\')">مسح</button></span></div>';
+  });
+  var hist=get('hist',{});
+  var days=Object.keys(hist).sort().reverse().slice(0,5);
+  if(days.length){h+='<div class="hist"><h4>آخر أيام سجّلت فيها</h4>';days.forEach(function(dd){var r=hist[dd]||{};var pc=0,ac=0;Object.keys(r).forEach(function(k){if(r[k]==='p')pc++;if(r[k]==='a')ac++;});h+='<div><b>'+esc(fmtD(dd))+'</b><span>حاضر '+ar(pc)+' — غايب '+ar(ac)+'</span></div>';});h+='</div>';}
+  $('att').innerHTML=h;
+  $('allP').onclick=function(){var d2=attData();students().forEach(function(n){d2[n]='p';});set('att|'+MONTH+'_'+DAY,d2);renderAtt();};
+  $('allA').onclick=function(){var d2=attData();students().forEach(function(n){d2[n]='a';});set('att|'+MONTH+'_'+DAY,d2);renderAtt();};
+  $('saveA').onclick=function(){var d2=attData(),hist=get('hist',{});hist[DAY]=d2;set('hist',hist);toast('اتحفظ حضور '+fmtD(DAY)+' (معاينة)');renderAtt();};
+}
+function mark(n,v){var d=attData();if(v)d[n]=v;else delete d[n];set('att|'+MONTH+'_'+DAY,d);renderAtt();}
+
+/* ---------- الحصص ---------- */
+function lesData(){return get('les|'+MONTH,[]);}
+function renderLes(){
+  var L=lesData(),h='';
+  h+='<div class="bigcount"><b>'+ar(L.length)+'</b><span>من ٨ حصص — '+esc(fmtM(MONTH))+'</span></div>';
+  h+='<div class="pvfoot" style="justify-content:center;margin-bottom:14px"><button class="btn btn-gold" id="addL" style="padding:10px 20px;font-size:.88rem">سجّل الحصة النهارده ('+esc(fmtD(today()))+')</button></div>';
+  h+='<div class="lessons">';
+  for(var i=0;i<8;i++){
+    var d=L[i];
+    h+='<div class="lslot '+(d?'done':'')+'"><div class="n">الحصة '+ar(i+1)+'</div><div class="d '+(d?'has':'')+'">'+(d?esc(fmtD(d)):'لسه')+'</div>';
+    if(d){h+='<button onclick="editL('+i+')">تعديل</button> <button onclick="delL('+i+')">مسح</button>';}
+    else{h+='<button onclick="editL('+i+')">سجّل بتاريخ</button>';}
+    h+='</div>';
+  }
+  h+='</div>';
+  h+='<p class="small" style="margin-top:14px">كل حصة بتتسجل بتاريخها. لما توصل ٨ حصص الشهر يخلص، وأول حصة في الشهر الجديد تبدأ من ١ تاني.</p>';
+  $('les').innerHTML=h;
+  $('addL').onclick=function(){var L2=lesData();if(L2.length>=8){toast('الشهر ده كمل ٨ حصص');return;}L2.push(today());set('les|'+MONTH,L2);toast('اتسجلت الحصة '+ar(L2.length)+' بتاريخ '+fmtD(today()));renderLes();};
+}
+function editL(i){var L=lesData();var v=prompt('تاريخ الحصة '+ar(i+1)+' (سنة-شهر-يوم)',L[i]||today());if(!v)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){alert('اكتب التاريخ بالشكل 2026-12-21');return;}while(L.length<i)L.push('');L[i]=v;L=L.filter(function(x){return x;});set('les|'+MONTH,L);renderLes();}
+function delL(i){var L=lesData();L.splice(i,1);set('les|'+MONTH,L);renderLes();}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function fmtM(m){var p=m.split('-');var n=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];return n[(+p[1])-1]+' '+ar(p[0]);}
+
+/* ---------- الاشتراكات ---------- */
+function subData(){return get('sub|'+MONTH,{});}
+function renderSub(){
+  var st=students(),d=subData(),h='',paid=0,amt=get('amt|'+MONTH,150);
+  st.forEach(function(n){if(d[n]&&d[n].p)paid++;});
+  h+='<div class="pvbar" style="margin-bottom:12px"><input id="amt" type="number" min="0" value="'+amt+'" style="flex:1 1 120px"><span class="small" style="align-self:center">جنيه — اشتراك الشهر</span></div>';
+  h+='<div class="pvchips"><div class="chip ok"><b>'+ar(paid)+'</b><span>دفع</span></div><div class="chip no"><b>'+ar(st.length-paid)+'</b><span>لسه ما دفعش</span></div><div class="chip"><b>'+ar(paid*amt)+'</b><span>جنيه محصّل</span></div></div>';
+  h+='<div class="pvfoot"><button class="btn btn-gold" id="allPaid" style="padding:9px 18px;font-size:.85rem">الكل دفع</button></div>';
+  st.forEach(function(n){
+    var r=d[n]||{};
+    h+='<div class="pvrow '+(r.p?'paid':'')+'"><span class="nm">'+esc(n)+'</span><span class="small" style="flex:none">'+(r.p?'دفع '+esc(fmtD(r.d)):'')+'</span><span class="seg">'
+      +'<button class="'+(r.p?'on p':'')+'" onclick="pay(\''+n.replace(/'/g,"\\'")+'\',1)">دفع</button>'
+      +'<button class="'+(!r.p?'on a':'')+'" onclick="pay(\''+n.replace(/'/g,"\\'")+'\',0)">ملوش</button></span></div>';
+  });
+  $('sub').innerHTML=h;
+  h=h.replace('</div>','</div>');
+  $('amt').onchange=function(){set('amt|'+MONTH,Math.max(0,parseInt(this.value,10)||0));renderSub();};
+  $('allPaid').onclick=function(){var d2=subData();students().forEach(function(n){if(!d2[n]||!d2[n].p)d2[n]={p:1,d:today()};});set('sub|'+MONTH,d2);toast('اتسجل دفع الكل (معاينة)');renderSub();};
+}
+function pay(n,on){var d=subData();if(on)d[n]={p:1,d:today()};else delete d[n];set('sub|'+MONTH,d);renderSub();}
+
+/* ---------- shell ---------- */
+function show(t){
+  TAB=t;
+  Array.prototype.forEach.call(document.querySelectorAll('.pvtabs button'),function(b){b.className=b.getAttribute('data-t')===t?'on':'';});
+  $('att').style.display=t==='att'?'':'none';
+  $('les').style.display=t==='les'?'':'none';
+  $('sub').style.display=t==='sub'?'':'none';
+  $('day').style.display=t==='att'?'':'none';
+  if(t==='att')renderAtt();else if(t==='les')renderLes();else renderSub();
+}
+Array.prototype.forEach.call(document.querySelectorAll('.pvtabs button'),function(b){b.onclick=function(){show(b.getAttribute('data-t'));};});
+$('gr').innerHTML=GRADES.map(function(g){return '<option value="'+g[0]+'">'+esc(g[1])+'</option>';}).join('');
+$('gr').value=GID;
+$('gr').onchange=function(){GID=this.value;show(TAB);};
+$('mth').onchange=function(){MONTH=this.value;show(TAB);};
+$('day').onchange=function(){DAY=this.value;renderAtt();};
+var h0=(location.hash||'').replace('#','');
+if(h0==='les'||h0==='sub'||h0==='att')show(h0);else show('att');
+</script>
+<script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){location.href=t.getAttribute("data-href");return;}t=t.parentNode;}});</script>
+</body>
+</html>
