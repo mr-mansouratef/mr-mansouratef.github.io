@@ -4,23 +4,20 @@
   filter:drop-shadow(0 -1px 0 rgba(255,255,255,.28)) drop-shadow(0 2px 3px rgba(0,0,0,.45)) drop-shadow(0 0 8px rgba(217,180,91,.22))}
 
 .pyr{
-  --stone-bg:linear-gradient(172deg,#e9dcc2 0%,#d8c3a0 26%,#bfa480 62%,#a18865 100%);
+  --stone-bg:linear-gradient(174deg,#dfc8a0 0%,#cdb185 28%,#b29260 62%,#8a6f47 100%);
   --stone-fg:#3d2a17;
   --stone-edge:rgba(92,64,22,.6);
-  --stone-in:inset 0 0 0 1px rgba(96,66,26,.32),inset 0 2px 0 rgba(255,255,255,.42),
-    inset 0 -5px 0 rgba(88,60,26,.32),inset 4px 0 0 rgba(255,255,255,.14),
-    inset -4px 0 0 rgba(88,60,26,.16),inset 0 0 30px rgba(88,60,26,.16);
+  --stone-in:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(56,34,8,.5),
+    inset 2px 0 2px rgba(255,255,255,.16),inset -2px 0 3px rgba(56,34,8,.42),
+    inset 0 0 0 1px rgba(64,40,10,.34),inset 0 -12px 18px rgba(64,40,10,.20);
   --stone-fx:drop-shadow(0 7px 10px rgba(0,0,0,.45)) drop-shadow(0 1px 0 rgba(255,255,255,.22));
   --stone-fx-h:drop-shadow(0 12px 16px rgba(0,0,0,.5)) drop-shadow(0 0 15px rgba(217,180,91,.5));
-  --stone-tex:radial-gradient(circle at 25% 35%,rgba(104,74,34,.22) 0 1.1px,transparent 1.3px) 0 0/13px 13px,
-    radial-gradient(circle at 70% 60%,rgba(104,74,34,.16) 0 .9px,transparent 1.1px) 4px 6px/17px 17px,
-    radial-gradient(circle at 45% 80%,rgba(255,255,255,.24) 0 .9px,transparent 1.1px) 8px 3px/21px 21px,
-    radial-gradient(circle at 85% 25%,rgba(255,255,255,.16) 0 .8px,transparent 1px) 2px 9px/15px 15px,
-    linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 42%,rgba(88,60,26,.12));
+  --stone-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='240' viewBox='0 0 320 240'%3E%0A%3Cdefs%3E%0A%3ClinearGradient id='g' x1='0' y1='0' x2='.18' y2='1'%3E%0A %3Cstop offset='0' stop-color='%23dfc8a0'/%3E%3Cstop offset='.28' stop-color='%23cdb185'/%3E%0A %3Cstop offset='.62' stop-color='%23b29260'/%3E%3Cstop offset='1' stop-color='%238a6f47'/%3E%3C/linearGradient%3E%0A%3Cfilter id='limestone' x='0' y='0' width='100%25' height='100%25'%3E%0A %3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='4' seed='9' result='n'/%3E%0A %3CfeDiffuseLighting in='n' lighting-color='%23ffffff' surfaceScale='2.6' diffuseConstant='1' result='l'%3E%0A   %3CfeDistantLight azimuth='122' elevation='54'/%3E%3C/feDiffuseLighting%3E%0A %3CfeComponentTransfer in='l' result='l2'%3E%0A   %3CfeFuncR type='linear' slope='.95' intercept='.55'/%3E%3CfeFuncG type='linear' slope='.95' intercept='.55'/%3E%0A   %3CfeFuncB type='linear' slope='.95' intercept='.55'/%3E%3C/feComponentTransfer%3E%0A %3CfeComposite in='l2' in2='SourceGraphic' operator='arithmetic' k1='1' k2='0' k3='0' k4='0' result='m'/%3E%0A %3CfeComposite in='m' in2='SourceAlpha' operator='in'/%3E%3C/filter%3E%0A%3Cfilter id='mottle' x='0' y='0' width='100%25' height='100%25'%3E%0A %3CfeTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='3' seed='17' result='t'/%3E%0A %3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 .38  0 0 0 0 .27  0 0 0 0 .14  .40 0 0 0 0'/%3E%3C/filter%3E%0A%3Cfilter id='pits' x='0' y='0' width='100%25' height='100%25'%3E%0A %3CfeTurbulence type='fractalNoise' baseFrequency='0.14' numOctaves='2' seed='5' result='t'/%3E%0A %3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 .28  0 0 0 0 .19  0 0 0 0 .07  1.2 -1.1 0 0 -.32'/%3E%3C/filter%3E%0A%3Cfilter id='erode' x='0' y='0' width='100%25' height='100%25'%3E%0A %3CfeTurbulence type='fractalNoise' baseFrequency='0.03 0.12' numOctaves='3' seed='31' result='t'/%3E%0A %3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 .34  0 0 0 0 .23  0 0 0 0 .10  .8 -0.62 0 0 -.1'/%3E%3C/filter%3E%0A%3ClinearGradient id='hl' x1='0' y1='0' x2='0' y2='1'%3E%0A %3Cstop offset='0' stop-color='%23ffffff' stop-opacity='.20'/%3E%0A %3Cstop offset='.28' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%0A%3ClinearGradient id='sh' x1='0' y1='0' x2='0' y2='1'%3E%0A %3Cstop offset='.52' stop-color='%232e1c05' stop-opacity='0'/%3E%0A %3Cstop offset='1' stop-color='%232e1c05' stop-opacity='.48'/%3E%3C/linearGradient%3E%0A%3C/defs%3E%0A%3Crect width='320' height='240' fill='url(%23g)' filter='url(%23limestone)'/%3E%0A%3Crect width='320' height='240' filter='url(%23erode)' style='mix-blend-mode:multiply'/%3E%0A%3Crect width='320' height='240' filter='url(%23mottle)' style='mix-blend-mode:multiply'/%3E%0A%3Crect width='320' height='240' filter='url(%23pits)' style='mix-blend-mode:multiply'/%3E%0A%3Crect width='320' height='240' fill='url(%23hl)'/%3E%0A%3Crect width='320' height='240' fill='url(%23sh)'/%3E%0A%3C/svg%3E") 50% 50%/cover no-repeat;
   --stone-ico-fx:drop-shadow(0 1.4px 1.4px rgba(56,34,6,.9)) drop-shadow(0 -1px 0 rgba(255,255,255,.6)) drop-shadow(0 0 7px rgba(217,180,91,.35));
-  --stone-txt:0 1px 0 rgba(255,255,255,.55);
+  --stone-txt:0 1px 0 rgba(255,255,255,.45);
   --gate-bg:radial-gradient(120% 100% at 50% 0%,#3d1f70 0%,#241040 46%,#120720 100%);
   --gate-fg:#f6dfa2;
+  --stone-blend:normal;
 }
 .stone-gate{box-shadow:inset 0 0 0 2px rgba(246,223,162,.35),inset 0 -4px 0 rgba(0,0,0,.5)}
 .stone .s-ico .icA{stroke:rgba(58,36,6,.72);stroke-width:.9}
@@ -33,23 +30,25 @@
 .pyr-wrap::before{content:"";position:absolute;inset:auto 0 0;height:62%;z-index:-1;
   background:radial-gradient(ellipse 62% 100% at 50% 100%,rgba(217,180,91,.20),transparent 72%)}
 .pyr-deco{position:absolute;inset:6px 0 0;width:100%;height:calc(100% - 6px);z-index:-1;pointer-events:none;opacity:.75}
-.pyr{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px 8px;align-items:end}
+.pyr{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;align-items:end}
 
 .stone{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  min-height:92px;padding:14px 6px 12px;text-decoration:none;text-align:center;--ch:16px;cursor:pointer;
+  min-height:92px;padding:14px 6px 12px;text-decoration:none;text-align:center;--ch:8px;cursor:pointer;
   clip-path:polygon(var(--ch) 0,calc(100% - var(--ch)) 0,100% var(--ch),100% calc(100% - var(--ch)),
     calc(100% - var(--ch)) 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch));
-  background:var(--stone-bg);color:var(--stone-fg);box-shadow:var(--stone-in);filter:var(--stone-fx);
+  background:var(--stone-tex),var(--stone-bg);background-blend-mode:var(--stone-blend);color:var(--stone-fg);box-shadow:var(--stone-in);filter:var(--stone-fx);isolation:isolate;
   transition:transform .16s ease,filter .18s ease}
 .stone::before{content:"";position:absolute;inset:3px;pointer-events:none;
   clip-path:polygon(calc(var(--ch) - 3px) 0,calc(100% - var(--ch) + 3px) 0,100% calc(var(--ch) - 3px),
     100% calc(100% - var(--ch) + 3px),calc(100% - var(--ch) + 3px) 100%,calc(var(--ch) - 3px) 100%,
     0 calc(100% - var(--ch) + 3px),0 calc(var(--ch) - 3px));
   box-shadow:inset 0 0 0 1px var(--stone-edge)}
-.stone::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--stone-tex)}
+.stone::after{content:"";position:absolute;inset:0;pointer-events:none}
 .stone .s-ico{display:grid;place-items:center;line-height:0;position:relative;z-index:1}
-.stone .s-ico .icA,.stone .s-ico .icB{width:32px;height:32px;font-size:32px;filter:var(--stone-ico-fx)}
+.stone .s-ico .icA,.stone .s-ico .icB{width:34px;height:34px;font-size:34px;filter:var(--stone-ico-fx)}
 .stone .s-lbl{position:relative;z-index:1;font-size:.8rem;font-weight:800;line-height:1.2;max-width:100%;text-shadow:var(--stone-txt)}
+.stone:nth-of-type(2n){background-size:150% 150%,100% 100%;background-position:28% 62%,0 0}
+.stone:nth-of-type(3n){background-size:128% 128%,100% 100%;background-position:76% 22%,0 0}
 .stone:hover{transform:translateY(-3px);filter:var(--stone-fx-h)}
 .stone:active{transform:translateY(-1px) scale(.985)}
 .stone:focus-visible{outline:2px solid #e8cf8f;outline-offset:3px}
@@ -60,15 +59,15 @@
 
 /* بوابة الهرم = زر الرئيسية */
 .stone-gate{min-height:116px;align-self:end;z-index:2}
-.stone-gate .s-arch{position:absolute;left:6px;right:6px;top:6px;bottom:6px;border-radius:999px 999px 4px 4px;
+.stone-gate .s-arch{position:absolute;left:6px;right:6px;top:6px;bottom:6px;border-radius:999px 999px 4px 4px;z-index:2;
   background:var(--gate-bg);box-shadow:inset 0 0 0 1.5px var(--stone-edge),inset 0 12px 26px rgba(0,0,0,.6);z-index:0}
-.stone-gate .s-ico,.stone-gate .s-lbl{z-index:1}
+.stone-gate .s-ico,.stone-gate .s-lbl{z-index:3}
 .stone-gate .s-lbl{color:var(--gate-fg)}
 
 @media(max-width:760px){
   .pyr-wrap{padding:18px 10px 22px;margin-top:16px}
   .pyr{grid-template-columns:repeat(36,minmax(0,1fr));gap:6px}
-  .stone{min-height:78px;padding:10px 3px 8px;gap:4px;--ch:10px}
+  .stone{min-height:78px;padding:10px 3px 8px;gap:4px;--ch:6px}
   .stone .s-ico .icA,.stone .s-ico .icB{width:24px;height:24px;font-size:24px}
   .stone .s-lbl{font-size:.66rem;line-height:1.15}
   .stone-gate{min-height:96px}
