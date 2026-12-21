@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جدول الحصص | Mr: MansourAtef Social Studies</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+#pvwrap{max-width:900px;margin:0 auto}
+.pvnote{background:rgba(217,180,91,.1);border:1px dashed rgba(217,180,91,.55);border-radius:16px;padding:12px 16px;color:var(--gold-soft);font-weight:700;font-size:.9rem;line-height:1.8;margin-bottom:20px}
+.pvtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 18px}
+.pvtabs button{font-family:inherit;font-size:.92rem;font-weight:800;padding:12px 6px;border-radius:14px;border:1px solid rgba(157,107,255,.35);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer}
+.pvtabs button.on{background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:#2a1a05;border-color:transparent;box-shadow:0 8px 22px rgba(217,180,91,.22)}
+.pvbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pvbar select,.pvbar input{flex:1 1 160px;padding:11px 12px;border-radius:12px;border:1px solid rgba(157,107,255,.3);background:rgba(0,0,0,.3);color:var(--text);font-family:inherit;font-size:.92rem}
+.pvchips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{flex:1 1 90px;text-align:center;background:rgba(255,255,255,.04);border:1px solid rgba(157,107,255,.2);border-radius:12px;padding:9px 8px}
+.chip b{display:block;font-size:1.25rem;font-weight:900;color:var(--gold)}
+.chip span{font-size:.74rem;color:var(--muted)}
+.chip.ok b{color:#5ee39a}.chip.no b{color:#ff9b9b}
+.prow{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;border-radius:14px;background:rgba(21,8,38,.5);border:1px solid rgba(157,107,255,.18);margin-bottom:7px;cursor:pointer;font-family:inherit;text-align:right;color:var(--text);transition:background .12s,border-color .12s,transform .08s}
+.prow:active{transform:scale(.99)}
+.prow .ic{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:.95rem;font-weight:900;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:var(--muted)}
+.prow .nm{flex:1 1 auto;font-weight:700;font-size:.95rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .st{flex:none;font-size:.78rem;font-weight:800;color:var(--muted)}
+.prow.ok{background:rgba(94,227,154,.1);border-color:rgba(94,227,154,.45)}
+.prow.ok .ic{background:rgba(94,227,154,.22);border-color:rgba(94,227,154,.55);color:#8df0b6}
+.prow.ok .st{color:#8df0b6}
+.prow.no{background:rgba(255,90,90,.09);border-color:rgba(255,90,90,.4)}
+.prow.no .ic{background:rgba(255,90,90,.2);border-color:rgba(255,90,90,.5);color:#ffb3b3}
+.prow.no .st{color:#ffb3b3}
+.hint{font-size:.8rem;color:var(--muted);line-height:1.8;margin:0 0 12px}
+.hint b{color:var(--gold-soft)}
+.pvfoot{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.lslot{background:rgba(21,8,38,.45);border:1px solid rgba(157,107,255,.18);border-radius:14px;padding:12px;text-align:center}
+.lslot.done{border-color:rgba(94,227,154,.45);background:rgba(94,227,154,.07)}
+.lslot .n{font-weight:900;color:var(--gold);font-size:.95rem}
+.lslot .d{font-size:.8rem;color:var(--muted);margin:4px 0 8px;min-height:1.4em}
+.lslot .d.has{color:var(--text);font-weight:700}
+.lslot button{font-family:inherit;font-size:.76rem;font-weight:800;padding:6px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--text);cursor:pointer}
+.lslot.done button{background:rgba(255,255,255,.08)}
+.bigcount{display:flex;align-items:baseline;gap:8px;justify-content:center;margin:6px 0 16px}
+.bigcount b{font-size:2.4rem;font-weight:900;color:var(--gold);line-height:1}
+.bigcount span{color:var(--muted);font-weight:700}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:#2a1a05;font-weight:800;font-size:.9rem;padding:11px 22px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+.hist{margin-top:18px}
+.hist h4{font-size:.9rem;color:var(--gold-soft);margin:0 0 8px}
+.hist div{display:flex;justify-content:space-between;font-size:.84rem;padding:7px 10px;border-top:1px solid rgba(255,255,255,.08);color:var(--muted)}
+.hist div b{color:var(--text);font-weight:700}
+.small{font-size:.8rem;color:var(--muted);line-height:1.8}
+@media(max-width:560px){.pvrow{flex-wrap:wrap}.pvrow .nm{flex:1 1 100%}.seg{width:100%}.seg button{flex:1}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#150826">
+<style id="mns-btnnav">button[data-href]{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;-webkit-appearance:none;appearance:none;display:inline}nav.links button[data-href]{display:inline-block;color:var(--muted);font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;transition:all .2s ease}nav.links button[data-href]:hover{color:var(--text);background:rgba(123,47,247,.18)}nav.links button[data-href].active{color:#fff;background:linear-gradient(135deg,var(--purple),#5b21b6);box-shadow:0 4px 14px rgba(123,47,247,.35)}button.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}</style>
+</head><style>
+.tday{background:rgba(21,8,38,.5);border:1px solid rgba(157,107,255,.18);border-radius:14px;padding:11px 12px;margin-bottom:8px}
+.tday .dh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.tday .dn{font-weight:900;font-size:.95rem;color:var(--gold-soft)}
+.tday.off{opacity:.75}
+.tday .ts{display:flex;flex-direction:column;gap:7px}
+.slot{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.05);border:1px solid rgba(157,107,255,.28);border-radius:11px;padding:6px 8px}
+.slot input[type=time]{border:0;background:transparent;color:#fff;font-family:inherit;font-size:.92rem;direction:ltr;width:88px;flex:none}
+.slot select{flex:1 1 auto;min-width:0;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:8px;font-family:inherit;font-size:.82rem;padding:6px 6px}
+.slot button{border:0;background:transparent;color:#ff9b9b;font-weight:900;font-size:1.05rem;cursor:pointer;line-height:1;flex:none}
+.tadd{border:1px dashed rgba(217,180,91,.55);background:rgba(217,180,91,.08);color:var(--gold-soft);border-radius:10px;padding:6px 12px;font-family:inherit;font-weight:800;font-size:.8rem;cursor:pointer;margin-top:7px}
+.small2{font-size:.78rem;color:var(--muted);line-height:1.7}
+</style>
+
+<body>
+<div class="geo-bg"></div>
+<header>
+  <div class="nav">
+    <button type="button" class="brand" data-href="index.html">
+      <span class="logo">🏛️</span>
+      <span><span class="name" dir="ltr">Mr: MansourAtef Social Studies</span><br><span class="sub">دراسات اجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا)</span></span>
+    </button>
+    <nav class="links">
+      <button type="button" data-href="notebook-preview.html" dir="ltr">Note Book</button>
+      <button type="button" class="active" data-href="timetable-preview.html">جدول الحصص</button>
+      <button type="button" data-href="index.html">الرئيسية</button>
+      <button type="button" data-href="exams.html">الامتحانات</button>
+      <button type="button" data-href="reviews.html">المراجعات</button>
+      <button type="button" data-href="vip.html">VIP</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <div id="gate">
+      <h1 class="section-title">جدول الحصص</h1>
+      <p class="section-desc">اكتب الكود</p>
+      <div class="card" style="max-width:520px;margin:0 auto 24px;">
+        <div class="field"><input id="cd" type="password" dir="ltr" placeholder="الكود" autocomplete="off"></div>
+        <button class="btn btn-gold" id="go" style="margin-top:12px;">دخول</button>
+        <p id="gm" style="margin-top:12px;color:var(--muted)"></p>
+      </div>
+    </div>
+    <div id="pvwrap" style="display:none">
+    <h1 class="section-title">جدول الحصص</h1>
+    
+    <div id="days" class="pvchips" style="gap:6px"></div>
+    <div id="daydate" style="font-weight:900;font-size:1.05rem;color:var(--gold-soft);margin:4px 0 10px;text-align:center"></div>
+    <div class="pvbar">
+      <select id="flt"></select>
+    </div>
+    <div id="tt"></div>
+    <div id="conf" class="small2" style="margin:12px 0 0"></div>
+    <div id="bar"></div>
+    <div id="notes" class="small2" style="margin-top:16px"></div>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<footer><span class="foot-brand">Mr: MansourAtef Social Studies</span> — الدراسات الاجتماعية لجميع المراحل</footer>
+<script>
+var CLASSES=[['m3g','تالتة إعدادي — بنات'],['m3b','تالتة إعدادي — شباب'],['m2','تانية إعدادي (الكل)'],['m1','أولى إعدادي'],['p6','سادسة ابتدائي'],['p5','خامسة ابتدائي'],['p4','رابعة ابتدائي']];
+var DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+var OFF={'الأحد':true};
+var TT={'السبت':[],'الأحد':[],'الاثنين':[],'الثلاثاء':[],'الأربعاء':[],'الخميس':[],'الجمعة':[]};
+var URL_='https://hsgwpcoybwtwktkxkvgq.supabase.co',KEY='sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr',ACODE='';
+function post(fn,b){return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json();});}
+var PEND=null,FILTER='',DAYSEL='';
+function $(i){return document.getElementById(i);}
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML;}
+function toast(t){var el=$('toast');el.textContent=t;el.className='toast show';clearTimeout(el._t);el._t=setTimeout(function(){el.className='toast';},1600);}
+function cname(k){for(var i=0;i<CLASSES.length;i++)if(CLASSES[i][0]===k)return CLASSES[i][1];return k;}
+function data(){if(PEND)return PEND;var o={};DAYS.forEach(function(d){o[d]=(TT[d]||[]).map(function(x){return {t:x.t,c:x.c};});});return o;}
+function touch(){if(!PEND)PEND=data();}
+function conflicts(d){
+  var out=[];
+  DAYS.forEach(function(day){
+    var seen={};(d[day]||[]).forEach(function(sl){if(!sl.t)return;if(seen[sl.t]){out.push(day+' — '+seen[sl.t]+' و'+cname(sl.c)+' في نفس الوقت');}else{seen[sl.t]=cname(sl.c);}});
+  });
+  return out;
+}
+function render(){
+  var d=data(),box=$('tt');
+  box.innerHTML='';
+  var list=DAYSEL?[DAYSEL]:DAYS;
+  list.forEach(function(day){
+    var slots=(d[day]||[]).filter(function(sl){return !FILTER||sl.c===FILTER;});
+    var row=document.createElement('div');
+    row.className='tday '+(OFF[day]?'off':'');
+    var head=document.createElement('div');head.className='dh';
+    var dn=document.createElement('div');dn.className='dn';dn.textContent=day+(OFF[day]?' — اجازة':'');head.appendChild(dn);
+    var cnt=document.createElement('div');cnt.className='small2';cnt.textContent=slots.length?slots.length+' حصة':'';head.appendChild(cnt);
+    row.appendChild(head);
+    var ts=document.createElement('div');ts.className='ts';
+    slots.forEach(function(sl,idx){
+      var wrap=document.createElement('div');wrap.className='slot';
+      var inp=document.createElement('input');inp.type='time';inp.value=sl.t;
+      inp.onchange=function(){touch();PEND[day][idx].t=inp.value;render();};
+      var sel=document.createElement('select');
+      sel.innerHTML='<option value="">— اختر الصف —</option>'+CLASSES.map(function(c){return '<option value="'+c[0]+'"'+(c[0]===sl.c?' selected':'')+'>'+esc(c[1])+'</option>';}).join('');
+      sel.onchange=function(){touch();PEND[day][idx].c=sel.value;render();};
+      var del=document.createElement('button');del.type='button';del.textContent='×';
+      del.onclick=function(){touch();PEND[day].splice(idx,1);render();};
+      wrap.appendChild(inp);wrap.appendChild(sel);wrap.appendChild(del);ts.appendChild(wrap);
+    });
+    var add=document.createElement('button');add.type='button';add.className='tadd';add.textContent='+ حصة';
+    add.onclick=function(){touch();PEND[day].push({t:'16:00',c:''});render();};
+    ts.appendChild(add);row.appendChild(ts);box.appendChild(row);
+  });
+  var conf=conflicts(d);
+  $('conf').innerHTML=conf.length?('<b style="color:#ffb3b3">فيه تعارض:</b> '+conf.join(' · ')):'<b style="color:#8df0b6">مفيش أي تعارض في المواعيد</b> — كل حصة في وقت مختلف.';
+  renderDays();
+  $('daydate').textContent=dayLabel();
+  $('bar').innerHTML='<div class="pvfoot" style="margin-top:14px"><button class="btn btn-gold" id="save" style="padding:11px 26px;font-size:.9rem">حفظ الجدول</button><span class="small" style="align-self:center">'+(PEND?'فيه تغييرات لسه ما اتحفظتش':'كل حاجة متحفظة')+'</span></div>';
+  $('save').onclick=function(){
+    var d=data(),items=[];
+    DAYS.forEach(function(day){(d[day]||[]).forEach(function(sl,i){items.push({day:day,slot:i+1,at:sl.t,class_key:sl.c||''});});});
+    var btn=$('save');btn.disabled=true;btn.textContent='جارٍ الحفظ...';
+    post('nb_tt_save',{p_code:ACODE,p_items:items}).then(function(r){
+      btn.disabled=false;btn.textContent='حفظ الجدول';
+      if(r&&r.ok){toast('اتحفظ الجدول');load();}else{toast('مشكلة في الحفظ');}
+    }).catch(function(){btn.disabled=false;btn.textContent='حفظ الجدول';toast('مشكلة في الاتصال');});
+  };
+}
+var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+function dateFor(dayName){
+  var now=new Date(),idx=DAYS.indexOf(dayName);
+  var off=(now.getDay()+1)%7; // Saturday-first
+  var sat=new Date(now.getFullYear(),now.getMonth(),now.getDate()-off);
+  return new Date(sat.getFullYear(),sat.getMonth(),sat.getDate()+idx);
+}
+function fmtFull(dt,withDay,dayName){
+  return (withDay?(dayName+' '):'')+arNum(dt.getDate())+' '+MONTHS[dt.getMonth()]+' '+arNum(dt.getFullYear());
+}
+function dayLabel(){
+  if(!DAYSEL){
+    var a=dateFor(DAYS[0]),b=dateFor(DAYS[6]);
+    return 'الأسبوع كله — من '+fmtFull(a,false)+' إلى '+fmtFull(b,false);
+  }
+  return fmtFull(dateFor(DAYSEL),true,DAYSEL);
+}
+function renderDays(){
+  var box=$('days');
+  box.innerHTML='';
+  var mk=function(label,val){
+    var b=document.createElement('button');b.type='button';b.textContent=label;
+    b.style.cssText='flex:1 1 auto;min-width:74px;padding:9px 6px;border-radius:12px;font-family:inherit;font-weight:800;font-size:.82rem;cursor:pointer;border:1px solid '+(DAYSEL===val?'transparent':'rgba(157,107,255,.35)')+';background:'+(DAYSEL===val?'linear-gradient(135deg,var(--gold-soft),var(--gold))':'rgba(255,255,255,.04)')+';color:'+(DAYSEL===val?'#2a1a05':'var(--muted)');
+    b.onclick=function(){DAYSEL=val;render();};
+    return b;
+  };
+  box.appendChild(mk('كل الأيام',''));
+  DAYS.forEach(function(d){box.appendChild(mk(d,d));});
+}
+$('flt').innerHTML='<option value="">كل الصفوف</option>'+CLASSES.map(function(c){return '<option value="'+c[0]+'">'+esc(c[1])+'</option>';}).join('');
+$('flt').onchange=function(){FILTER=this.value;render();};
+function load(){
+  post('nb_tt_rows',{p_code:ACODE}).then(function(d){
+    if(!d||!d.ok){toast('مشكلة في التحميل');return;}
+    var o={};DAYS.forEach(function(x){o[x]=[];});
+    (d.items||[]).forEach(function(it){(o[it.day]=o[it.day]||[]).push({t:(it.at||'').slice(0,5),c:it.class_key});});
+    TT=o;PEND=null;render();
+  }).catch(function(){toast('مشكلة في الاتصال');});
+}
+function login(){
+  var c=($('cd').value||'').trim();
+  if(c.length<4){$('gm').textContent='اكتب الكود';return;}
+  $('gm').textContent='جارٍ التحقق...';
+  post('nb_tt_rows',{p_code:c}).then(function(d){
+    if(d&&d.ok){ACODE=c;$('gate').style.display='none';$('pvwrap').style.display='';load();}
+    else{$('gm').textContent='الكود مش صح';}
+  }).catch(function(){$('gm').textContent='مشكلة في الاتصال';});
+}
+$('go').onclick=login;
+$('cd').onkeydown=function(e){if(e.key==='Enter')login();};
+(function(){var dn=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][new Date().getDay()];DAYSEL=DAYS.indexOf(dn)>=0?dn:DAYS[0];})();
+$('notes').innerHTML='';
+render();
+</script>
+<script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){location.href=t.getAttribute("data-href");return;}t=t.parentNode;}});</script>
+</body></html>
