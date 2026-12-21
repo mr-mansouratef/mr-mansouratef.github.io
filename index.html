@@ -271,7 +271,16 @@
     }
     pyr.appendChild(w);
     a.classList.add('is-cracking');
-    setTimeout(function(){ if(w.parentNode) w.parentNode.removeChild(w); a.classList.remove('is-cracking'); }, 480);
+    /* دخول سينمائي: الكاميرا تدخل من الشرخ */
+    var de=document.documentElement;
+    de.style.setProperty('--dive-x',(r.left+r.width/2)+'px');
+    de.style.setProperty('--dive-y',(r.top+r.height/2)+'px');
+    var veil=document.createElement('div'); veil.className='dive-veil';
+    var core=document.createElement('div'); core.className='dive-core';
+    de.appendChild(veil); de.appendChild(core);
+    setTimeout(function(){ de.classList.add('mns-dive'); }, 980);
+    setTimeout(function(){ if(veil.parentNode) veil.parentNode.removeChild(veil); if(core.parentNode) core.parentNode.removeChild(core); de.classList.remove('mns-dive'); }, 2600);
+    setTimeout(function(){ if(w.parentNode) w.parentNode.removeChild(w); a.classList.remove('is-cracking'); }, 2000);
   }
   /* window-capture: يسبق motion.js عشان الكسر يشتغل والانتقال يفضل مضمون */
   window.addEventListener('click', function(e){
@@ -287,11 +296,15 @@
     var done=false;
     function go(){ if(done) return; done=true; try{ location.href=href; }catch(err){} }
     try{ fx(a); }catch(err){ go(); return; }
-    setTimeout(go, 360);
-    setTimeout(go, 800);
+    setTimeout(go, 2000);
+    setTimeout(go, 2400);
   }, true);
   window.addEventListener('pageshow', function(){
     if(busy){ busy.classList.remove('is-cracking'); busy=null; }
+    var de=document.documentElement;
+    de.classList.remove('mns-dive');
+    var vs=document.querySelectorAll('.dive-veil,.dive-core');
+    for(var i=0;i<vs.length;i++) if(vs[i].parentNode) vs[i].parentNode.removeChild(vs[i]);
   });
 })();
 </script>
