@@ -53,12 +53,21 @@
 .hist div{display:flex;justify-content:space-between;font-size:.84rem;padding:7px 10px;border-top:1px solid rgba(255,255,255,.08);color:var(--muted)}
 .hist div b{color:var(--text);font-weight:700}
 .small{font-size:.8rem;color:var(--muted);line-height:1.8}
+.sumcard{background:rgba(21,8,38,.6);border:1px solid rgba(217,180,91,.32);border-radius:16px;padding:12px 14px;margin:0 0 14px}
+.sumhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 9px;font-size:.78rem;color:var(--muted);font-weight:700;flex-wrap:wrap}
+.sumrow{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-top:1px dashed rgba(255,255,255,.1)}
+.sumrow:first-of-type{border-top:0;padding-top:0}
+.sumrow .lbl{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:.8rem;color:#ffb3b3;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.38);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.sumrow .lbl b{font-size:.95rem;line-height:1}
+.sumrow.pay .lbl{color:#f0d79a;background:rgba(217,180,91,.12);border-color:rgba(217,180,91,.42)}
+.sumrow .names{flex:1 1 auto;min-width:0;font-size:.9rem;font-weight:700;line-height:1.95;color:var(--text);word-break:break-word}
+.sumrow .names.empty{color:var(--muted);font-weight:600}
 @media(max-width:560px){.pvrow{flex-wrap:wrap}.pvrow .nm{flex:1 1 100%}.seg{width:100%}.seg button{flex:1}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#150826">
-<style id="mns-btnnav">button[data-href]{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;-webkit-appearance:none;appearance:none;display:inline}nav.links button[data-href]{display:inline-block;color:var(--muted);font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;transition:all .2s ease}nav.links button[data-href]:hover{color:var(--text);background:rgba(123,47,247,.18)}nav.links button[data-href].active{color:#fff;background:linear-gradient(135deg,var(--purple),#5b21b6);box-shadow:0 4px 14px rgba(123,47,247,.35)}button.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}</style>
+<style id="mns-btnnav">button[data-href]{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;-webkit-appearance:none;appearance:none;display:inline}nav.links button[data-href]{display:inline-block;color:var(--muted);font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;transition:all .2s ease}nav.links button[data-href]:hover{color:var(--text);background:rgba(123,47,247,.18)}nav.links button[data-href].active{color:#fff;background:linear-gradient(135deg,var(--purple),#5b21b6);box-shadow:0 4px 14px rgba(123,47,247,.35)}button.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}nav.links button.nav-ic{display:inline-flex!important;align-items:center;gap:6px;padding:7px 11px!important;border-radius:999px!important;font-size:.8rem!important;font-weight:800;line-height:1;color:var(--muted,#b9a9d8);background:rgba(255,255,255,.05);border:1px solid rgba(217,180,91,.34)!important;white-space:nowrap;letter-spacing:0}nav.links button.nav-ic svg{flex:0 0 auto;color:var(--gold-soft,#d9b45b)}nav.links button.nav-ic:hover{color:#fff;background:rgba(123,47,247,.22)}nav.links button.nav-ic.active{color:#fff;background:linear-gradient(135deg,var(--purple,#7b2ff7),#5b21b6);border-color:transparent!important}nav.links button.nav-ic.active svg{color:#fff}@media(max-width:700px){nav.links button.nav-ic{padding:6px 9px!important;gap:4px}nav.links button.nav-ic span{font-size:.7rem}}</style>
 </head>
 <body>
 <div class="geo-bg"></div>
@@ -72,8 +81,12 @@
       </span>
     </button>
     <nav class="links">
-      <button type="button" class="active" data-href="notebook-preview.html" dir="ltr">Note Book</button>
+      
+      
+      <button type="button" class="active" data-href="notebook.html" dir="ltr">Note Book</button>
       <button type="button" data-href="index.html">الرئيسية</button>
+      <button type="button" class="nav-ic" data-href="timetable-student.html" title="جدول الحصص" aria-label="جدول الحصص"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14.2h3M13.5 14.2h3M7.5 17.4h3"/></svg><span>جدول الحصص</span></button>
+      <button type="button" class="nav-ic" data-href="timetable.html" title="الجدول (بكود المسؤول)" aria-label="الجدول"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9.4 17.8l4.3-4.3 1.9 1.9-4.3 4.3-2.4.5z"/></svg><span>الجدول</span></button>
       <button type="button" data-href="exams.html">الامتحانات</button>
       <button type="button" data-href="reviews.html">المراجعات</button>
       <button type="button" data-href="vip.html">VIP</button>
@@ -82,26 +95,30 @@
 </header>
 
 <main>
-  <div id="pvwrap">
+  <div id="gate">
     <h1 class="section-title" dir="ltr" style="justify-content:flex-end">Note Book</h1>
-    <div class="pvnote">«Note Book» — نسخة معاينة — البيانات اللي هنا تجريبية ومفيش أي حاجة بتتحفظ على المنصة، ولا اتلمس أي بيانات حقيقية. جرّب فيها براحتك: دوس، سجّل، وغيّر الشهر والصف.</div>
+    <p class="section-desc">اكتب الكود</p>
+    <div class="card" style="max-width:520px;margin:0 auto 24px;">
+      <div class="field"><input id="cd" type="password" dir="ltr" placeholder="الكود" autocomplete="off"></div>
+      <button class="btn btn-gold" id="go" style="margin-top:12px;">دخول</button>
+      <p id="gm" style="margin-top:12px;color:var(--muted)"></p>
+    </div>
+  </div>
 
+  <div id="pvwrap" style="display:none">
+    <h1 class="section-title" dir="ltr" style="justify-content:flex-end">Note Book</h1>
     <div class="pvtabs">
       <button type="button" data-t="att" class="on">الحضور والغياب</button>
       <button type="button" data-t="les">الحصص</button>
       <button type="button" data-t="sub">الاشتراكات</button>
     </div>
-
     <div class="pvbar">
       <select id="gr"></select>
-      <input id="mth" type="month" value="2026-12" style="direction:ltr;text-align:right">
+      <input id="mth" type="month" style="direction:ltr;text-align:right">
     </div>
-
     <div id="att"></div>
     <div id="les" style="display:none"></div>
     <div id="sub" style="display:none"></div>
-
-    <p class="small" style="margin-top:22px">في النسخة النهائية «Note Book» هتكون صفحة مستقلة، أول بند في قايمة التطبيق وأول حاجة في الصفحة الرئيسية، وهتفتح بكودك انت بس — والبيانات هتتحفظ في قاعدة بيانات المنصة زي درجات الامتحانات بالظبط.</p>
   </div>
 </main>
 
@@ -109,103 +126,145 @@
 <footer><span class="foot-brand">Mr: MansourAtef Social Studies</span> — الدراسات الاجتماعية لجميع المراحل</footer>
 
 <script>
-var GRADES=[['p4','الصف الرابع الابتدائي'],['p5','الصف الخامس الابتدائي'],['p6','الصف السادس الابتدائي'],['m1','الصف الأول الإعدادي'],['m2b','الصف الثاني الإعدادي — طلاب'],['m2g','الصف الثاني الإعدادي — طالبات'],['m3b','الصف الثالث الإعدادي — طلاب'],['m3g','الصف الثالث الإعدادي — طالبات'],['s1','الصف الأول بكالوريا'],['s2','الصف الثاني بكالوريا'],['s3','الصف الثالث بكالوريا']];
-var FIRST_M=['أحمد','محمد','محمود','يوسف','عمر','كريم','حسن','زياد','أنس','خالد','طه','سيف','عبد الرحمن','إسلام','مصطفى','حاتم','شريف','عمرو','أيمن','جمال'];
-var FIRST_F=['مريم','سلمى','حبيبة','ملك','فاطمة','رقية','جنى','آية','مروة','هبة الله','دينا','ياسمين','ندى','سارة','نور','إيمان','أمنية','شروق','بسنت','ريم'];
-var FAM=['محمود سيد','خالد عبد الله','عمرو حسن','إبراهيم فتحي','أشرف علي','مصطفى كامل','طارق سعيد','ياسر عبد العال','حسام الدين','وليد سمير','أحمد جابر','عادل شعبان','أيمن فؤاد','صبري محمد','ماهر السيد','شريف عبد الحميد','هشام رمضان','نبيل أنور','مجدي رشدي','سامح فوزي','وائل حمدي','رضا عبد الفتاح','إيهاب لطفي','فتحي محروس','حاتم رشدي','سيد الطيب','جمال عبد الناصر','علاء الدين مسعود'];
-var MONTH='2026-12',GID='m3b',TAB='att',DAY='';
+var URL_='https://hsgwpcoybwtwktkxkvgq.supabase.co',KEY='sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr';
+var ACODE='',GID='',TAB='att',DAY='',MONTH='',DATA={lessons:[],students:[]},GRADES=[];
 var MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-var DB={},PEND={att:{},les:{},sub:{}};
+var PEND={att:{},les:{},sub:{}};
 function $(i){return document.getElementById(i);}
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML;}
+function post(fn,b){return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json();});}
 function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
 function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function thisMonth(){return today().slice(0,7);}
 function fmtD(iso){if(!iso)return '—';var p=String(iso).split('-');return ar(+p[2])+' '+MON[(+p[1])-1];}
 function fmtM(m){var p=String(m).split('-');return MON[(+p[1])-1]+' '+ar(p[0]);}
-function key(k){return GID+'|'+k;}
-function get(k,def){return DB[key(k)]===undefined?def:DB[key(k)];}
-function set(k,v){DB[key(k)]=v;try{localStorage.setItem('mns-att-demo',JSON.stringify(DB));}catch(e){}}
-function seed(g){var ALL=FIRST_M.concat(FIRST_F),n=16+(g.charCodeAt(0)+g.length*3)%8,out=[];for(var i=0;i<n;i++){out.push(ALL[i%40]+' '+FAM[(i*3+g.charCodeAt(0)+g.length)%FAM.length]);}return out;}
-function students(){return seed(GID);}
-function toast(t){var el=$('toast');el.textContent=t;el.className='toast show';clearTimeout(el._t);el._t=setTimeout(function(){el.className='toast';},1600);}
-
-try{var raw=localStorage.getItem('mns-att-demo');if(raw)DB=JSON.parse(raw)||{};}catch(e){DB={};}
-function initDemo(){
-  if(DB.__init)return;
-  GRADES.forEach(function(g){
-    var st=seed(g[0]);
-    DB[g[0]+'|les|2026-12']=['2026-12-03','2026-12-07','2026-12-10','2026-12-14'];
-    var hist={};
-    ['2026-12-07','2026-12-10','2026-12-14'].forEach(function(d,di){var r={};st.forEach(function(n,i){r[n]=((i+di*3)%11===0)?'a':'p';});hist[d]=r;});
-    DB[g[0]+'|hist']=hist;
-    var sub={};st.forEach(function(n,i){if((i*3+g[0].charCodeAt(0))%10<7)sub[n]={p:1,d:'2026-12-0'+((i%8)+1)};});
-    DB[g[0]+'|sub|2026-12']=sub;
-  });
-  DB.__init=1;
-  try{localStorage.setItem('mns-att-demo',JSON.stringify(DB));}catch(e){}
-}
-initDemo();
-
-function lesSaved(){return get('les|'+MONTH,[]);}
-function attSaved(date){var h=get('hist',{});return h[date]||{};}
-function subSaved(){return get('sub|'+MONTH,{});}
+function toast(t){var el=$('toast');el.textContent=t;el.className='toast show';clearTimeout(el._t);el._t=setTimeout(function(){el.className='toast';},1700);}
+function fail(){toast('مشكلة في الحفظ، حاول تاني');}
 function dirty(t){return Object.keys(PEND[t]).length;}
 function clearPend(){PEND={att:{},les:{},sub:{}};}
+MONTH=thisMonth();
+
+function clsLabel(c){
+  var g=c.grade||c.key||'';
+  if(c.key&&/-boys$/.test(c.key))return g+' — طلاب';
+  if(c.key&&/-girls$/.test(c.key))return g+' — طالبات';
+  if(g==='أولى إعدادي')return 'الصف الأول الإعدادي';
+  if(g==='تانية إعدادي')return 'الصف الثاني الإعدادي';
+  if(g==='تالتة إعدادي')return 'الصف الثالث الإعدادي';
+  if(g==='خامسة ابتدائي')return 'الصف الخامس الابتدائي';
+  if(g==='سادسة ابتدائي')return 'الصف السادس الابتدائي';
+  return g;
+}
+function login(){
+  var c=($('cd').value||'').trim();
+  if(c.length<4){$('gm').textContent='اكتب الكود';return;}
+  $('gm').textContent='جارٍ التحقق...';
+  post('nb_classes',{p_code:c}).then(function(d){
+    if(d&&d.ok){
+      ACODE=c;GRADES=(d.classes||[]);clearPend();
+      $('gate').style.display='none';$('pvwrap').style.display='';
+      $('gr').innerHTML=GRADES.map(function(g){return '<option value="'+esc(g.key)+'">'+esc(clsLabel(g))+' ('+ar(g.n)+')</option>';}).join('');
+      GID=GRADES.length?GRADES[0].key:'';
+      $('gr').value=GID;$('mth').value=MONTH;
+      load();
+    }else{$('gm').textContent='الكود مش صح';}
+  }).catch(function(){$('gm').textContent='مشكلة في الاتصال';});
+}
+$('go').onclick=login;
+$('cd').onkeydown=function(e){if(e.key==='Enter')login();};
+
+function load(){
+  if(!GID)return;
+  post('nb_rows',{p_code:ACODE,p_grade:GID,p_month:MONTH}).then(function(d){
+    if(d&&d.ok){DATA={lessons:d.lessons||[],students:d.students||[]};render();}
+    else if(d&&d.error==='bad_code'){$('pvwrap').style.display='none';$('gate').style.display='';$('gm').textContent='الكود مش صح';}
+    else{toast('مشكلة في التحميل');}
+  }).catch(function(){toast('مشكلة في الاتصال');});
+}
+function render(){if(TAB==='att')renderAtt();else if(TAB==='les')renderLes();else renderSub();}
+function lessonDates(){return DATA.lessons.map(function(l){return l.date;}).sort();}
+function slotOf(date){for(var i=0;i<DATA.lessons.length;i++){if(DATA.lessons[i].date===date)return DATA.lessons[i].slot;}return 0;}
+function savedAtt(id,date){for(var i=0;i<DATA.students.length;i++){var s=DATA.students[i];if(s.id===id)return (s.att||{})[date]||'';}return '';}
+function byId(id){for(var i=0;i<DATA.students.length;i++){if(DATA.students[i].id===id)return DATA.students[i];}return null;}
+
+/* ===== ملخص الحصة ===== */
+function absentNames(day){var o=[];(DATA.students||[]).forEach(function(s){var pend=PEND.att[day]||{};var v=(pend[s.id]!==undefined)?pend[s.id]:((s.att||{})[day]||'');if(v==='a')o.push(s.name);});return o;}
+function unpaidNames(){var o=[];(DATA.students||[]).forEach(function(s){var v=(PEND.sub[s.id]!==undefined)?PEND.sub[s.id]:!!s.paid;if(!v)o.push(s.name);});return o;}
+function sumRow(kind,label,names,emptyTxt){
+  var n=names.length;
+  return '<div class="sumrow '+kind+'"><span class="lbl">'+label+' <b>'+ar(n)+'</b></span>'
+    +'<span class="names'+(n?'':' empty')+'">'+(n?names.map(esc).join('، '):emptyTxt)+'</span></div>';
+}
+function sumCard(day){
+  var h='<div class="sumcard"><div class="sumhead"><span>ملخص '+(day?esc(fmtD(day))+' · الحصة '+ar(slotOf(day)):esc(fmtM(MONTH)))+'</span>';
+  h+='<span>'+(dirty('att')+dirty('sub')?'فيه تغييرات لسه ما اتحفظتش':'محفوظ')+'</span></div>';
+  if(day)h+=sumRow('abs','الغياب',absentNames(day),'مفيش غياب');
+  h+=sumRow('pay','لم يدفع',unpaidNames(),'الكل دفع');
+  return h+'</div>';
+}
 function pendBar(t,label){
   var n=dirty(t);
   return '<div class="pvfoot" style="margin:14px 0 4px"><button class="btn btn-gold" id="savebtn" style="padding:11px 26px;font-size:.9rem">'+label+'</button>'
-    +'<span class="small" style="align-self:center" id="dirty">'+(n?'فيه '+ar(n)+' تغيير لسه ما اتحفظش':'كل حاجة متحفظة')+'</span></div>';
+    +'<span class="small" style="align-self:center">'+(n?'فيه '+ar(n)+' تغيير لسه ما اتحفظش':'كل حاجة متحفظة')+'</span></div>';
 }
 
 /* ===== الحضور والغياب ===== */
 function renderAtt(){
-  var st=students(),h='',dates=lesSaved().slice().sort();
+  var st=DATA.students||[],dates=lessonDates(),h='';
   if(!DAY)DAY=today();
-  var saved=attSaved(DAY),pend=PEND.att[DAY]||{};
+  var pend=PEND.att[DAY]||{};
   var p=0,a=0,l=0;
-  st.forEach(function(n){var v=pend[n]!==undefined?pend[n]:saved[n];if(v==='p')p++;else if(v==='a')a++;else l++;});
+  st.forEach(function(s){var v=(pend[s.id]!==undefined)?pend[s.id]:((s.att||{})[DAY]||'');if(v==='p')p++;else if(v==='a')a++;else l++;});
   h+='<div class="pvbar" style="margin-bottom:8px"><input id="day" type="date" value="'+DAY+'" style="direction:ltr;text-align:right"></div>';
-  if(dates.length){h+='<div class="pvchips" style="margin-bottom:10px">'+dates.map(function(d){var sl=lesSaved().indexOf(d)+1;return '<button type="button" class="chip" style="cursor:pointer" onclick="pickDay(\''+d+'\')"><b style="font-size:.95rem">'+esc(fmtD(d))+'</b><span>الحصة '+ar(sl)+'</span></button>';}).join('')+'</div>';}
-  h+='<p class="hint">دوس على الاسم: <b>أول دوسة حاضر</b> — <b>تاني دوسة غايب</b> — <b>تالتة تمسح</b>. وتقدر ترجع لأي تاريخ قديم من فوق وتعدّل فيه.</p>';
+  if(dates.length){h+='<div class="pvchips" style="margin-bottom:10px">'+dates.map(function(d){var sl=slotOf(d);return '<button type="button" class="chip" style="cursor:pointer" onclick="pickDay(\''+d+'\')"><b style="font-size:.95rem">'+esc(fmtD(d))+'</b><span>الحصة '+ar(sl)+'</span></button>';}).join('')+'</div>';}
+  h+='<p class="hint">دوس على الاسم: <b>أول دوسة حاضر</b> — <b>تاني دوسة غايب</b> — <b>تالتة تمسح</b>. تقدر ترجع لأي تاريخ قديم من فوق وتعدّله.</p>';
   h+='<div class="pvchips"><div class="chip ok"><b>'+ar(p)+'</b><span>حاضر</span></div><div class="chip no"><b>'+ar(a)+'</b><span>غايب</span></div><div class="chip"><b>'+ar(l)+'</b><span>لسه</span></div></div>';
+  h+=sumCard(DAY);
   h+='<div class="pvfoot"><button class="btn btn-ghost" id="allP" style="padding:9px 16px;font-size:.84rem">الكل حاضر</button><button class="btn btn-ghost" id="allA" style="padding:9px 16px;font-size:.84rem">الكل غايب</button></div>';
-  st.forEach(function(n){
-    var v=pend[n]!==undefined?pend[n]:saved[n]||'';
-    h+='<button type="button" class="prow '+(v==='p'?'ok':(v==='a'?'no':''))+'" onclick="cycle(\''+n.replace(/'/g,"\\'")+'\')">'
+  if(!st.length)h+='<p class="hint">مفيش طلبة في الصف ده.</p>';
+  st.forEach(function(s){
+    var v=(pend[s.id]!==undefined)?pend[s.id]:((s.att||{})[DAY]||'');
+    h+='<button type="button" class="prow '+(v==='p'?'ok':(v==='a'?'no':''))+'" onclick="cycle('+s.id+')">'
       +'<span class="ic">'+(v==='p'?'✓':(v==='a'?'✕':'—'))+'</span>'
-      +'<span class="nm">'+esc(n)+'</span>'
+      +'<span class="nm">'+esc(s.name)+'</span>'
       +'<span class="st">'+(v==='p'?'حاضر':(v==='a'?'غايب':'لسه'))+'</span></button>';
   });
   h+=pendBar('att','حفظ حضور '+fmtD(DAY));
   $('att').innerHTML=h;
   $('day').onchange=function(){DAY=this.value;renderAtt();};
-  $('allP').onclick=function(){var o=PEND.att[DAY]=PEND.att[DAY]||{};students().forEach(function(n){o[n]='p';});renderAtt();};
-  $('allA').onclick=function(){var o=PEND.att[DAY]=PEND.att[DAY]||{};students().forEach(function(n){o[n]='a';});renderAtt();};
+  $('allP').onclick=function(){var o=PEND.att[DAY]=PEND.att[DAY]||{};st.forEach(function(s){o[s.id]='p';});renderAtt();};
+  $('allA').onclick=function(){var o=PEND.att[DAY]=PEND.att[DAY]||{};st.forEach(function(s){o[s.id]='a';});renderAtt();};
   $('savebtn').onclick=function(){
-    var hist=get('hist',{});
-    Object.keys(PEND.att).forEach(function(d){var base=hist[d]||{},o=PEND.att[d];Object.keys(o).forEach(function(n){if(o[n])base[n]=o[n];else delete base[n];});hist[d]=base;});
-    set('hist',hist);PEND.att={};toast('اتحفظ الحضور');renderAtt();
+    var items=[];Object.keys(PEND.att).forEach(function(d){var o=PEND.att[d];Object.keys(o).forEach(function(id){items.push({id:+id,status:o[id],date:d});});});
+    if(!items.length){toast('مفيش تغيير');return;}
+    var byDate={};items.forEach(function(x){(byDate[x.date]=byDate[x.date]||[]).push(x);});
+    var ds=Object.keys(byDate);
+    Promise.all(ds.map(function(d){return post('nb_attend_bulk',{p_code:ACODE,p_date:d,p_items:byDate[d].map(function(x){return {id:x.id,status:x.status};})});}))
+      .then(function(rs){
+        if(rs.every(function(r){return r&&r.ok;})){PEND.att={};toast('اتحفظ الحضور');load();}
+        else fail();
+      }).catch(fail);
   };
 }
 function pickDay(d){DAY=d;renderAtt();}
-function cycle(n){
-  var saved=attSaved(DAY),pend=PEND.att[DAY]||{};
-  var v=pend[n]!==undefined?pend[n]:(saved[n]||'');
+function cycle(id){
+  var saved=savedAtt(id,DAY),pend=PEND.att[DAY]||{};
+  var v=(pend[id]!==undefined)?pend[id]:saved;
   var nx=v===''?'p':(v==='p'?'a':'');
-  if(saved[n]&&nx===''){pend[n]='';}else if(!saved[n]&&nx===''){delete pend[n];}else{pend[n]=nx;}
+  if(nx===''&&saved!==''){pend[id]='';}else if(nx===''&&saved===''){delete pend[id];}else{pend[id]=nx;}
   if(!Object.keys(pend).length)delete PEND.att[DAY];else PEND.att[DAY]=pend;
   renderAtt();
 }
 
 /* ===== الحصص ===== */
 function renderLes(){
-  var saved=lesSaved(),h='';
-  var count=saved.length;
-  h+='<div class="bigcount"><b>'+ar(count)+'</b><span>من ٨ حصص — '+esc(fmtM(MONTH))+'</span></div>';
-  h+='<p class="hint">غيّر أي تاريخ — حتى لو حصة قديمة — والداتا اللي بعدها مبتتغيرش. التاريخ الجديد بيتحفظ لما تدوس <b>حفظ الحصص</b>.</p>';
+  var h='',n=DATA.lessons.length;
+  h+='<div class="bigcount"><b>'+ar(n)+'</b><span>من ٨ حصص — '+esc(fmtM(MONTH))+'</span></div>';
+  h+='<p class="hint">غيّر أي تاريخ — حتى حصة قديمة — والحصص اللي بعدها مبتتغيرش. التغيير بيتحفظ لما تدوس <b>حفظ الحصص</b>.</p>';
   h+='<div class="lessons">';
   for(var i=1;i<=8;i++){
-    var d=(PEND.les[i]!==undefined)?PEND.les[i]:saved[i-1]||'';
+    var cur='';DATA.lessons.forEach(function(l){if(l.slot===i)cur=l.date;});
+    var d=(PEND.les[i]!==undefined)?PEND.les[i]:cur;
     h+='<div class="lslot '+(d?'done':'')+'"><div class="n">الحصة '+ar(i)+'</div>'
       +'<input type="date" value="'+d+'" style="width:100%;margin:6px 0;padding:7px 6px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3);color:#fff;font-family:inherit;font-size:.78rem;direction:ltr" onchange="setLes('+i+',this.value)">'
       +'<button type="button" onclick="setLes('+i+',\'\')">مسح</button></div>';
@@ -214,66 +273,69 @@ function renderLes(){
   h+=pendBar('les','حفظ الحصص');
   $('les').innerHTML=h;
   $('savebtn').onclick=function(){
-    var arr=saved.slice();
-    Object.keys(PEND.les).forEach(function(k){var i=+k;arr[i-1]=PEND.les[k];});
-    arr=arr.map(function(x){return x||'';}).filter(function(x){return x;});
-    set('les|'+MONTH,arr);PEND.les={};toast('اتحفظت الحصص');renderLes();
+    var items=Object.keys(PEND.les).map(function(k){return {slot:+k,date:PEND.les[k]||''};});
+    if(!items.length){toast('مفيش تغيير');return;}
+    post('nb_lessons_bulk',{p_code:ACODE,p_grade:GID,p_month:MONTH,p_items:items}).then(function(r){
+      if(r&&r.ok){PEND.les={};toast('اتحفظت الحصص');load();}else fail();
+    }).catch(fail);
   };
 }
 function setLes(i,v){
-  var saved=lesSaved(),cur=saved[i-1]||'';
+  var cur='';DATA.lessons.forEach(function(l){if(l.slot===i)cur=l.date;});
   if(v===cur)delete PEND.les[i];else PEND.les[i]=v;
   renderLes();
 }
 
 /* ===== الاشتراكات ===== */
 function renderSub(){
-  var st=students(),saved=subSaved(),h='',paid=0;
-  st.forEach(function(n){var v=(PEND.sub[n]!==undefined)?PEND.sub[n]:!!(saved[n]&&saved[n].p);if(v)paid++;});
+  var st=DATA.students||[],h='',paid=0;
+  st.forEach(function(s){var v=(PEND.sub[s.id]!==undefined)?PEND.sub[s.id]:!!s.paid;if(v)paid++;});
   h+='<p class="hint">دوس على الاسم: <b>دفع</b> أو <b>لم يدفع</b>. التغييرات بتتحفظ لما تدوس <b>حفظ الاشتراكات</b>.</p>';
   h+='<div class="pvchips"><div class="chip ok"><b>'+ar(paid)+'</b><span>دفع</span></div><div class="chip no"><b>'+ar(st.length-paid)+'</b><span>لم يدفع</span></div></div>';
+  h+=sumCard('');
   h+='<div class="pvfoot"><button class="btn btn-ghost" id="allPaid" style="padding:9px 16px;font-size:.84rem">الكل دفع</button></div>';
-  st.forEach(function(n){
-    var cur=saved[n]||{},v=(PEND.sub[n]!==undefined)?PEND.sub[n]:!!cur.p;
-    h+='<button type="button" class="prow '+(v?'ok':'')+'" onclick="pay(\''+n.replace(/'/g,"\\'")+'\')">'
+  if(!st.length)h+='<p class="hint">مفيش طلبة في الصف ده.</p>';
+  st.forEach(function(s){
+    var v=(PEND.sub[s.id]!==undefined)?PEND.sub[s.id]:!!s.paid;
+    h+='<button type="button" class="prow '+(v?'ok':'')+'" onclick="pay('+s.id+')">'
       +'<span class="ic">'+(v?'✓':'—')+'</span>'
-      +'<span class="nm">'+esc(n)+'</span>'
-      +'<span class="st">'+(v?'دفع':'لم يدفع')+(v&&cur.d&&cur.p?' · '+esc(fmtD(cur.d)):'')+'</span></button>';
+      +'<span class="nm">'+esc(s.name)+'</span>'
+      +'<span class="st">'+(v?'دفع':'لم يدفع')+(v&&s.paid_at&&s.paid?' · '+esc(fmtD(s.paid_at)):'')+'</span></button>';
   });
   h+=pendBar('sub','حفظ الاشتراكات');
   $('sub').innerHTML=h;
-  $('allPaid').onclick=function(){students().forEach(function(n){PEND.sub[n]=true;});renderSub();};
+  $('allPaid').onclick=function(){st.forEach(function(s){PEND.sub[s.id]=true;});renderSub();};
   $('savebtn').onclick=function(){
-    var d=subSaved();
-    Object.keys(PEND.sub).forEach(function(n){if(PEND.sub[n])d[n]={p:1,d:today()};else delete d[n];});
-    set('sub|'+MONTH,d);PEND.sub={};toast('اتحفظت الاشتراكات');renderSub();
+    var items=Object.keys(PEND.sub).map(function(k){return {id:+k,paid:!!PEND.sub[k]};});
+    if(!items.length){toast('مفيش تغيير');return;}
+    post('nb_subs_bulk',{p_code:ACODE,p_month:MONTH,p_items:items}).then(function(r){
+      if(r&&r.ok){PEND.sub={};toast('اتحفظت الاشتراكات');load();}else fail();
+    }).catch(fail);
   };
 }
-function pay(n){
-  var saved=subSaved(),cur=!!(saved[n]&&saved[n].p);
-  var v=(PEND.sub[n]!==undefined)?PEND.sub[n]:cur;
-  var nx=!v;
-  if(nx===cur)delete PEND.sub[n];else PEND.sub[n]=nx;
+function pay(id){
+  var s=byId(id);if(!s)return;
+  var cur=!!s.paid,v=(PEND.sub[id]!==undefined)?PEND.sub[id]:cur,nx=!v;
+  if(nx===cur)delete PEND.sub[id];else PEND.sub[id]=nx;
   renderSub();
 }
 
 /* ===== shell ===== */
 function show(t){
+  if(dirty(TAB)&&t!==TAB){if(!confirm('فيه تغييرات لسه ما اتحفظتش. تسيبها؟'))return;}
   TAB=t;clearPend();
   Array.prototype.forEach.call(document.querySelectorAll('.pvtabs button'),function(b){b.className=b.getAttribute('data-t')===t?'on':'';});
   $('att').style.display=t==='att'?'':'none';
   $('les').style.display=t==='les'?'':'none';
   $('sub').style.display=t==='sub'?'':'none';
-  if(t==='att')renderAtt();else if(t==='les')renderLes();else renderSub();
+  render();
 }
 Array.prototype.forEach.call(document.querySelectorAll('.pvtabs button'),function(b){b.onclick=function(){show(b.getAttribute('data-t'));};});
-$('gr').innerHTML=GRADES.map(function(g){return '<option value="'+g[0]+'">'+esc(g[1])+'</option>';}).join('');
-$('gr').value=GID;
-$('gr').onchange=function(){GID=this.value;DAY='';show(TAB);};
-$('mth').onchange=function(){MONTH=this.value;show(TAB);};
-var h0=(location.hash||'').replace('#','');
-if(h0==='les'||h0==='sub'||h0==='att')show(h0);else show('att');
+$('gr').onchange=function(){if(dirty(TAB)&&!confirm('فيه تغييرات لسه ما اتحفظتش. تغيّر الصف؟')){this.value=GID;return;}GID=this.value;DAY='';clearPend();load();};
+$('mth').onchange=function(){if(dirty(TAB)&&!confirm('فيه تغييرات لسه ما اتحفظتش. تغيّر الشهر؟')){this.value=MONTH;return;}MONTH=this.value;DAY='';clearPend();load();};
 </script>
 <script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){location.href=t.getAttribute("data-href");return;}t=t.parentNode;}});</script>
+<script src="site-cfg.js?v=1" defer></script>
+<script src="motion.js?v=1" defer></script>
 </body>
 </html>
