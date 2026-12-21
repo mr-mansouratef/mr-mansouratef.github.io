@@ -60,15 +60,17 @@
 <meta name="theme-color" content="#150826">
 <style id="mns-btnnav">button[data-href]{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;-webkit-appearance:none;appearance:none;display:inline}nav.links button[data-href]{display:inline-block;color:var(--muted);font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;transition:all .2s ease}nav.links button[data-href]:hover{color:var(--text);background:rgba(123,47,247,.18)}nav.links button[data-href].active{color:#fff;background:linear-gradient(135deg,var(--purple),#5b21b6);box-shadow:0 4px 14px rgba(123,47,247,.35)}button.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}</style>
 </head><style>
-.tt{display:flex;flex-direction:column;gap:8px}
-.tday{display:flex;align-items:flex-start;gap:10px;background:rgba(21,8,38,.5);border:1px solid rgba(157,107,255,.18);border-radius:14px;padding:11px 12px}
-.tday .dn{flex:0 0 76px;font-weight:800;font-size:.92rem;color:var(--gold-soft);padding-top:6px}
-.tday .ts{flex:1 1 auto;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-.ttime{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:1px solid rgba(157,107,255,.3);border-radius:10px;padding:4px 6px}
-.ttime input{border:0;background:transparent;color:#fff;font-family:inherit;font-size:.9rem;direction:ltr;width:96px}
-.ttime button{border:0;background:transparent;color:#ff9b9b;font-weight:900;cursor:pointer;font-size:1rem;line-height:1}
-.tadd{border:1px dashed rgba(217,180,91,.55);background:rgba(217,180,91,.08);color:var(--gold-soft);border-radius:10px;padding:6px 12px;font-family:inherit;font-weight:800;font-size:.8rem;cursor:pointer}
-.tday.empty .ts::after{content:"مفيش مواعيد";color:var(--muted);font-size:.8rem}
+.tday{background:rgba(21,8,38,.5);border:1px solid rgba(157,107,255,.18);border-radius:14px;padding:11px 12px;margin-bottom:8px}
+.tday .dh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.tday .dn{font-weight:900;font-size:.95rem;color:var(--gold-soft)}
+.tday.off{opacity:.75}
+.tday .ts{display:flex;flex-direction:column;gap:7px}
+.slot{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.05);border:1px solid rgba(157,107,255,.28);border-radius:11px;padding:6px 8px}
+.slot input[type=time]{border:0;background:transparent;color:#fff;font-family:inherit;font-size:.92rem;direction:ltr;width:88px;flex:none}
+.slot select{flex:1 1 auto;min-width:0;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:8px;font-family:inherit;font-size:.82rem;padding:6px 6px}
+.slot button{border:0;background:transparent;color:#ff9b9b;font-weight:900;font-size:1.05rem;cursor:pointer;line-height:1;flex:none}
+.tadd{border:1px dashed rgba(217,180,91,.55);background:rgba(217,180,91,.08);color:var(--gold-soft);border-radius:10px;padding:6px 12px;font-family:inherit;font-weight:800;font-size:.8rem;cursor:pointer;margin-top:7px}
+.small2{font-size:.78rem;color:var(--muted);line-height:1.7}
 </style>
 
 <body>
@@ -92,65 +94,66 @@
 <main>
   <div id="pvwrap">
     <h1 class="section-title">جدول الحصص</h1>
-    <div class="pvnote">نسخة معاينة — المواعيد اللي هنا تجريبية ومفيش أي حاجة بتتحفظ على المنصة. في النسخة النهائية الصفحة بتفتح بكوده، وكل صف ليه جدوله لوحده محفوظ في قاعدة البيانات.</div>
-    <div class="pvbar"><select id="gr"></select></div>
-    <div id="tt" class="tt"></div>
+    <div class="pvnote">معاينة — الأيام اللي بعتها بس هي اللي متسجلة (السبت والاثنين)، والأحد اجازة. باقي الأيام فاضية مستنياك. مفيش أي حاجة بتتحفظ على المنصة.</div>
+    <div class="pvbar">
+      <select id="flt"></select>
+    </div>
+    <div id="tt"></div>
     <div id="bar"></div>
-    <p class="small" style="margin-top:18px">الجدول ده أسبوعي وثابت لكل صف. تعديل أي يوم أو وقت بيتحفظ لما تدوس «حفظ الجدول».</p>
+    <div id="notes" class="small2" style="margin-top:16px"></div>
   </div>
 </main>
 <div class="toast" id="toast"></div>
 <footer><span class="foot-brand">Mr: MansourAtef Social Studies</span> — الدراسات الاجتماعية لجميع المراحل</footer>
 <script>
-var GRADES=[['p4','الصف الرابع الابتدائي'],['p5','الصف الخامس الابتدائي'],['p6','الصف السادس الابتدائي'],['m1','الصف الأول الإعدادي'],['m2b','الصف الثاني الإعدادي — طلاب'],['m2g','الصف الثاني الإعدادي — طالبات'],['m3b','الصف الثالث الإعدادي — طلاب'],['m3g','الصف الثالث الإعدادي — طالبات'],['s1','الصف الأول بكالوريا'],['s2','الصف الثاني بكالوريا'],['s3','الصف الثالث بكالوريا']];
+var CLASSES=[['m3g','تالتة إعدادي — بنات'],['m3b','تالتة إعدادي — شباب'],['m2','تانية إعدادي (الكل)'],['m1','أولى إعدادي'],['p6','سادسة ابتدائي'],['p4','رابعة ابتدائي']];
 var DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
-var GID='m3b',DB={},PEND=null;
+var OFF={'الأحد':true};
+var TT={
+  'السبت':[{t:'10:00',c:'m3g'},{t:'11:00',c:'m2'},{t:'15:00',c:'p6'},{t:'17:00',c:'m1'},{t:'18:00',c:'m3b'}],
+  'الاثنين':[{t:'09:00',c:'m3b'},{t:'15:00',c:'p4'},{t:'16:00',c:'p6'},{t:'17:00',c:'m1'},{t:'18:00',c:'m2'}],
+  'الثلاثاء':[],'الأربعاء':[],'الخميس':[],'الجمعة':[]
+};
+var PEND=null,FILTER='';
 function $(i){return document.getElementById(i);}
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML;}
 function toast(t){var el=$('toast');el.textContent=t;el.className='toast show';clearTimeout(el._t);el._t=setTimeout(function(){el.className='toast';},1600);}
-try{var raw=localStorage.getItem('mns-tt-demo');if(raw)DB=JSON.parse(raw)||{};}catch(e){DB={};}
-(function(){
-  if(DB.__init)return;
-  DB['m3b']={'السبت':['16:00','18:00'],'الاثنين':['17:00'],'الأربعاء':['16:00'],'الخميس':['18:30']};
-  DB['m3g']={'الأحد':['16:00'],'الثلاثاء':['17:30'],'الخميس':['16:00']};
-  DB['m1']={'السبت':['14:00'],'الثلاثاء':['15:00']};
-  DB['p6']={'الأحد':['13:00'],'الأربعاء':['13:00']};
-  DB.__init=1;
-  try{localStorage.setItem('mns-tt-demo',JSON.stringify(DB));}catch(e){}
-})();
-function data(){if(PEND)return PEND;var d=DB[GID]||{},o={};DAYS.forEach(function(x){o[x]=(d[x]||[]).slice();});return o;}
-function touch(){if(!PEND){var d=DB[GID]||{};PEND={};DAYS.forEach(function(x){PEND[x]=(d[x]||[]).slice();});}}
+function cname(k){for(var i=0;i<CLASSES.length;i++)if(CLASSES[i][0]===k)return CLASSES[i][1];return k;}
+function data(){if(PEND)return PEND;var o={};DAYS.forEach(function(d){o[d]=(TT[d]||[]).map(function(x){return {t:x.t,c:x.c};});});return o;}
+function touch(){if(!PEND)PEND=data();}
 function render(){
   var d=data(),box=$('tt');
   box.innerHTML='';
   DAYS.forEach(function(day){
-    var times=d[day]||[];
+    var slots=d[day]||[];
     var row=document.createElement('div');
-    row.className='tday '+(times.length?'':'empty');
-    var dn=document.createElement('div');dn.className='dn';dn.textContent=day;row.appendChild(dn);
+    row.className='tday '+(OFF[day]?'off':'');
+    var head=document.createElement('div');head.className='dh';
+    var dn=document.createElement('div');dn.className='dn';dn.textContent=day+(OFF[day]?' — اجازة':'');head.appendChild(dn);
+    var cnt=document.createElement('div');cnt.className='small2';cnt.textContent=slots.length?slots.length+' حصة':'';head.appendChild(cnt);
+    row.appendChild(head);
     var ts=document.createElement('div');ts.className='ts';
-    times.forEach(function(t,idx){
-      var wrap=document.createElement('span');wrap.className='ttime';
-      var inp=document.createElement('input');inp.type='time';inp.value=t;
-      inp.onchange=function(){touch();PEND[day][idx]=inp.value;render();};
+    slots.forEach(function(sl,idx){
+      var wrap=document.createElement('div');wrap.className='slot';
+      var inp=document.createElement('input');inp.type='time';inp.value=sl.t;
+      inp.onchange=function(){touch();PEND[day][idx].t=inp.value;render();};
+      var sel=document.createElement('select');
+      sel.innerHTML='<option value="">— اختر الصف —</option>'+CLASSES.map(function(c){return '<option value="'+c[0]+'"'+(c[0]===sl.c?' selected':'')+'>'+esc(c[1])+'</option>';}).join('');
+      sel.onchange=function(){touch();PEND[day][idx].c=sel.value;render();};
       var del=document.createElement('button');del.type='button';del.textContent='×';
       del.onclick=function(){touch();PEND[day].splice(idx,1);render();};
-      wrap.appendChild(inp);wrap.appendChild(del);ts.appendChild(wrap);
+      wrap.appendChild(inp);wrap.appendChild(sel);wrap.appendChild(del);ts.appendChild(wrap);
     });
-    var add=document.createElement('button');add.type='button';add.className='tadd';add.textContent='+ وقت';
-    add.onclick=function(){touch();PEND[day]=PEND[day]||[];PEND[day].push('16:00');render();};
+    var add=document.createElement('button');add.type='button';add.className='tadd';add.textContent='+ حصة';
+    add.onclick=function(){touch();PEND[day].push({t:'16:00',c:''});render();};
     ts.appendChild(add);row.appendChild(ts);box.appendChild(row);
   });
   $('bar').innerHTML='<div class="pvfoot" style="margin-top:14px"><button class="btn btn-gold" id="save" style="padding:11px 26px;font-size:.9rem">حفظ الجدول</button><span class="small" style="align-self:center">'+(PEND?'فيه تغييرات لسه ما اتحفظتش':'كل حاجة متحفظة')+'</span></div>';
-  $('save').onclick=function(){
-    DB[GID]=data();
-    try{localStorage.setItem('mns-tt-demo',JSON.stringify(DB));}catch(e){}
-    PEND=null;toast('اتحفظ الجدول');render();
-  };
+  $('save').onclick=function(){TT=data();PEND=null;toast('اتحفظ الجدول (معاينة)');render();};
 }
-$('gr').innerHTML=GRADES.map(function(g){return '<option value="'+g[0]+'">'+esc(g[1])+'</option>';}).join('');
-$('gr').value=GID;
-$('gr').onchange=function(){GID=this.value;PEND=null;render();};
+$('flt').innerHTML='<option value="">كل الصفوف</option>'+CLASSES.map(function(c){return '<option value="'+c[0]+'">'+esc(c[1])+'</option>';}).join('');
+$('flt').onchange=function(){FILTER=this.value;toast(FILTER?('بتعرض '+cname(FILTER)):'كل الصفوف');};
+$('notes').innerHTML='<b>ملاحظات للمراجعة:</b><br>• «تانية اعدادي» مكتوبة من غير طلاب/بنات، وعندنا في البيانات فصلين (١٢ ولد و١٧ بنت) — محتاج تحديد.<br>• الأيام الثلاثاء/الأربعاء/الخميس/الجمعة لسه فاضية مستنياك.<br>• في الصورة بخط إيدك فيه خانة «٢ ظهراً» مش متأكد منها، ومحطتهاش لحد ما تقول.';
 render();
 </script>
 <script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){location.href=t.getAttribute("data-href");return;}t=t.parentNode;}});</script>
