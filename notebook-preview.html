@@ -148,8 +148,7 @@ function initDemo(){
     // اشتراكات: حوالي ٧٠٪ دفعوا
     var sub={};st.forEach(function(n,i){if((i*3+di0(g[0]))%10<7)sub[n]={p:1,d:'2026-12-0'+((i%8)+1)};});
     DB[g[0]+'|sub|2026-12']=sub;
-    DB[g[0]+'|amt|2026-12']=150;
-  });
+      });
   DB.__init=1;
   try{localStorage.setItem('mns-att-demo',JSON.stringify(DB));}catch(e){}
 }
@@ -227,21 +226,19 @@ function fmtM(m){var p=m.split('-');var n=['يناير','فبراير','مارس
 /* ---------- الاشتراكات ---------- */
 function subData(){return get('sub|'+MONTH,{});}
 function renderSub(){
-  var st=students(),d=subData(),h='',paid=0,amt=get('amt|'+MONTH,150);
+  var st=students(),d=subData(),h='',paid=0;
   st.forEach(function(n){if(d[n]&&d[n].p)paid++;});
-  h+='<div class="pvbar" style="margin-bottom:12px"><input id="amt" type="number" min="0" value="'+amt+'" style="flex:1 1 120px"><span class="small" style="align-self:center">جنيه — اشتراك الشهر</span></div>';
-  h+='<p class="hint">دوس على الاسم عشان تعلم إنه <b>دفع</b> — ودوس تاني عشان تشيل العلامة.</p>';
-  h+='<div class="pvchips"><div class="chip ok"><b>'+ar(paid)+'</b><span>دفع</span></div><div class="chip no"><b>'+ar(st.length-paid)+'</b><span>لسه ما دفعش</span></div><div class="chip"><b>'+ar(paid*amt)+'</b><span>جنيه محصّل</span></div></div>';
+  h+='<p class="hint">دوس على الاسم عشان تحدد إنه <b>دفع</b> — ودوس تاني عشان ترجعها <b>لم يدفع</b>.</p>';
+  h+='<div class="pvchips"><div class="chip ok"><b>'+ar(paid)+'</b><span>دفع</span></div><div class="chip no"><b>'+ar(st.length-paid)+'</b><span>لم يدفع</span></div></div>';
   h+='<div class="pvfoot"><button class="btn btn-gold" id="allPaid" style="padding:9px 18px;font-size:.85rem">الكل دفع</button></div>';
   st.forEach(function(n){
     var r=d[n]||{};
     h+='<button type="button" class="prow '+(r.p?'ok':'')+'" onclick="pay(\''+n.replace(/'/g,"\\'")+'\')">'
       +'<span class="ic">'+(r.p?'✓':'—')+'</span>'
       +'<span class="nm">'+esc(n)+'</span>'
-      +'<span class="st">'+(r.p?'دفع '+esc(fmtD(r.d)):'لسه')+'</span></button>';
+      +'<span class="st">'+(r.p?'دفع':'لم يدفع')+(r.p&&r.d?' · '+esc(fmtD(r.d)):'')+'</span></button>';
   });
   $('sub').innerHTML=h;
-  $('amt').onchange=function(){set('amt|'+MONTH,Math.max(0,parseInt(this.value,10)||0));renderSub();};
   $('allPaid').onclick=function(){var d2=subData();students().forEach(function(n){if(!d2[n]||!d2[n].p)d2[n]={p:1,d:today()};});set('sub|'+MONTH,d2);renderSub();};
 }
 function pay(n){var d=subData();if(d[n]&&d[n].p)delete d[n];else d[n]={p:1,d:today()};set('sub|'+MONTH,d);renderSub();}
