@@ -5,7 +5,7 @@
 
 .pyr{
   --stone-bg:linear-gradient(174deg,#dfc8a0 0%,#cdb185 28%,#b29260 62%,#8a6f47 100%);
-  --stone-fg:#3d2a17;
+  --stone-fg:#33200c;
   --stone-edge:rgba(92,64,22,.6);
   --stone-in:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(56,34,8,.5),
     inset 2px 0 2px rgba(255,255,255,.16),inset -2px 0 3px rgba(56,34,8,.42),
@@ -33,7 +33,7 @@
 .pyr{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;align-items:end}
 
 .stone{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  min-height:92px;padding:14px 6px 12px;text-decoration:none;text-align:center;--ch:8px;cursor:pointer;
+  min-height:98px;padding:15px 9px 13px;text-decoration:none;text-align:center;--ch:8px;cursor:pointer;
   clip-path:polygon(var(--ch) 0,calc(100% - var(--ch)) 0,100% var(--ch),100% calc(100% - var(--ch)),
     calc(100% - var(--ch)) 100%,var(--ch) 100%,0 calc(100% - var(--ch)),0 var(--ch));
   background:var(--stone-tex),var(--stone-bg);background-blend-mode:var(--stone-blend);color:var(--stone-fg);box-shadow:var(--stone-in);filter:var(--stone-fx);isolation:isolate;
@@ -46,7 +46,7 @@
 .stone::after{content:"";position:absolute;inset:0;pointer-events:none}
 .stone .s-ico{display:grid;place-items:center;line-height:0;position:relative;z-index:1}
 .stone .s-ico .icA,.stone .s-ico .icB{width:34px;height:34px;font-size:34px;filter:var(--stone-ico-fx)}
-.stone .s-lbl{position:relative;z-index:1;font-size:.8rem;font-weight:800;line-height:1.2;max-width:100%;text-shadow:var(--stone-txt)}
+.stone .s-lbl{position:relative;z-index:1;font-size:1.14rem;font-weight:900;letter-spacing:.35px;line-height:1.3;max-width:100%;color:#2b1a06;text-shadow:0 1px 0 rgba(255,255,255,.72),0 -1px 0 rgba(30,16,2,.30),0 0 3px rgba(255,246,226,.55)}
 .stone:nth-of-type(2n){background-size:150% 150%,100% 100%;background-position:28% 62%,0 0}
 .stone:nth-of-type(3n){background-size:128% 128%,100% 100%;background-position:76% 22%,0 0}
 .stone:hover{transform:translateY(-3px);filter:var(--stone-fx-h)}
@@ -62,14 +62,14 @@
 .stone-gate .s-arch{position:absolute;left:6px;right:6px;top:6px;bottom:6px;border-radius:999px 999px 4px 4px;z-index:2;
   background:var(--gate-bg);box-shadow:inset 0 0 0 1.5px var(--stone-edge),inset 0 12px 26px rgba(0,0,0,.6);z-index:0}
 .stone-gate .s-ico,.stone-gate .s-lbl{z-index:3}
-.stone-gate .s-lbl{color:var(--gate-fg)}
+.stone-gate .s-lbl{color:var(--gate-fg);text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 8px rgba(217,180,91,.35)}
 
 @media(max-width:760px){
   .pyr-wrap{padding:18px 10px 22px;margin-top:16px}
   .pyr{grid-template-columns:repeat(36,minmax(0,1fr));gap:6px}
-  .stone{min-height:78px;padding:10px 3px 8px;gap:4px;--ch:6px}
+  .stone{min-height:88px;padding:11px 3px 10px;gap:5px;--ch:6px}
   .stone .s-ico .icA,.stone .s-ico .icB{width:24px;height:24px;font-size:24px}
-  .stone .s-lbl{font-size:.66rem;line-height:1.15}
+  .stone .s-lbl{font-size:.92rem;font-weight:900;line-height:1.24;letter-spacing:.1px}
   .stone-gate{min-height:96px}
 }
 
