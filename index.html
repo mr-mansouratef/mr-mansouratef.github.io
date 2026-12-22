@@ -317,5 +317,11 @@ addEventListener('load',function(){setTimeout(function(){for(var i=0;i<P.length;
  .grid12 .stone .s-arrow{width:28px!important;height:28px!important;flex:0 0 28px!important;font-size:13px!important}
 }
 </style>
+<script>
+(function(){function fit(){var ds=document.querySelectorAll('.grid12 .stone .s-desc');for(var i=0;i<ds.length;i++){var d=ds[i];d.style.display='';if(d.scrollWidth>d.clientWidth+1){d.style.display='none';}}}
+function run(){try{fit();}catch(e){}}
+if(document.readyState!=='loading'){run();}else{document.addEventListener('DOMContentLoaded',run);}
+window.addEventListener('load',run);var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(run,150);});})();
+</script>
 </body>
 </html>
