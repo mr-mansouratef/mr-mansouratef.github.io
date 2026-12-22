@@ -42,7 +42,7 @@
     try { t0 = sessionStorage.getItem('pv_t0'); } catch (x) {}
     var d = document.createElement('div');
     d.dir = 'rtl';
-    d.style.cssText = 'position:fixed;bottom:12px;left:12px;z-index:99999;font:600 13px/1.5 Cairo,system-ui,sans-serif;color:#141024;background:#f5c85a;padding:7px 12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.35);direction:rtl';
+    d.style.cssText = 'position:fixed!important;bottom:12px!important;left:12px!important;top:auto!important;right:auto!important;z-index:2147483000!important;display:block!important;font:600 13px/1.5 Cairo,system-ui,sans-serif;color:#141024;background:#f5c85a;padding:7px 12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.35);direction:rtl;pointer-events:none';
     var ms = t0 ? (Date.now() - Number(t0)) : null;
     var sw = navigator.serviceWorker && navigator.serviceWorker.controller ? 'كاش ✓' : 'تحميل أول';
     d.textContent = (ms === null ? 'أول فتح' : '⚡ التنقل: ' + ms + ' مللي') + ' — ' + sw + ' (معاينة)';
