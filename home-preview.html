@@ -134,17 +134,17 @@
   var HAS_LESSON={p5:1,m1:1,m3g:1,m3b:1};
   var ITEMS=[
     {t:'الرئيسية',k:'خانة',u:'index.html',s:'home بوابة المنصة'},
-    {t:'VIP',k:'خانة',u:'vip.html',s:'محتوى حصري مشتركين'},
-    {t:'الأوائل',k:'خانة',u:'top.html',s:'ترتيب طلاب متفوقين اوائل'},
     {t:'الامتحانات',k:'خانة',u:'exams.html',s:'امتحان امتحانات الكتروني'},
-    {t:'شرح الدروس',k:'خانة',u:'lessons.html',s:'شرح دروس فيديو فيديوهات'},
+    {t:'الأوائل',k:'خانة',u:'top.html',s:'ترتيب طلاب متفوقين اوائل'},
     {t:'المراجعات',k:'خانة',u:'reviews.html',s:'مراجعة ملخصات نهائية'},
-    {t:'Note Book',k:'خانة',u:'notebook.html',s:'نوتبوك ملاحظات واجبات'},
+    {t:'شرح الدروس',k:'خانة',u:'lessons.html',s:'شرح دروس فيديو فيديوهات'},
+    {t:'VIP',k:'خانة',u:'vip.html',s:'محتوى حصري مشتركين'},
     {t:'الجدول',k:'خانة',u:'timetable.html',s:'جدول الحصص اسبوعي'},
     {t:'جدول الحصص',k:'خانة',u:'timetable-student.html',s:'مواعيد حصصك'},
     {t:'تقييم الطالب',k:'خانة',u:'taqyeem.html',s:'درجات تقدم تقييم'},
     {t:'أرشيفي',k:'خانة',u:'student.html',s:'ارشيف درست'},
-    {t:'الدردشة',k:'خانة',u:'login.html',s:'دردشة تواصل رسائل'}
+    {t:'Note Book',k:'خانة',u:'notebook.html',s:'نوتبوك ملاحظات واجبات'},
+    {t:'تسجيل الدخول',k:'خانة',u:'login.html',s:'دردشة تواصل رسائل دخول login'}
   ];
   G.forEach(function(g){
     if(HAS_LESSON[g[0]]) ITEMS.push({t:g[1],k:'شرح',u:'lessons.html?g='+g[0],s:g[2]+' شرح فيديو'});
@@ -159,7 +159,7 @@
     var res=ITEMS.filter(function(it){return it._n.indexOf(q)>=0;}).slice(0,8);
     cur=res;idx=-1;box.innerHTML='';
     if(!res.length){box.innerHTML='<div class="srch-empty">مفيش نتيجة — جرب كلمة تانية</div>';box.classList.add('on');return;}
-    res.forEach(function(it,i){
+    res.forEach(function(it){
       var b=document.createElement('button');
       b.type='button';b.className='srch-item';b.setAttribute('role','option');
       b.innerHTML='<span class="si-t"></span><span class="si-k"></span>';
@@ -181,7 +181,7 @@
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){
       e.preventDefault();
       idx=(e.key==='ArrowDown')?Math.min(idx+1,cur.length-1):Math.max(idx-1,0);
-      [].forEach.call(box.children,function(c,i){c.classList.toggle('sel',i===idx);c.style.background=i===idx?'rgba(123,47,247,.28)':'';});
+      [].forEach.call(box.children,function(c,i){c.style.background=i===idx?'rgba(123,47,247,.28)':'';});
     } else if(e.key==='Enter'){
       var pick=cur[idx<0?0:idx]; if(pick){e.preventDefault();location.href=pick.u;}
     }
