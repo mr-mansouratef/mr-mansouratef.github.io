@@ -337,11 +337,12 @@ addEventListener('load',function(){setTimeout(function(){for(var i=0;i<P.length;
 @media(min-width:700px){.grid12 .stone .s-ico .icA{width:56px!important;height:56px!important}}
 @media(min-width:1100px){.grid12 .stone .s-ico .icA{width:64px!important;height:64px!important}}
 
-.grid12 .stone{background-color:rgba(42,17,73,.66)!important;border:0!important;box-shadow:none!important;outline:none!important}
+.grid12 .stone{background-color:rgba(42,17,73,.55)!important;background-image:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),linear-gradient(135deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.06) 50%,rgba(255,255,255,0) 100%)!important;-webkit-backdrop-filter:blur(10px) saturate(120%)!important;backdrop-filter:blur(10px) saturate(120%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.35)!important;border:0!important;outline:none!important}
 .grid12 .stone::before{border:0!important;box-shadow:none!important}
 .grid12 .stone::after{border:0!important}
-.grid12 .stone:active{background-color:rgba(58,27,94,.85)!important;box-shadow:none!important}
+.grid12 .stone:active{background-color:rgba(58,27,94,.7)!important}
 .grid12 .stone:active::before{box-shadow:none!important;border:0!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.grid12 .stone{background-color:rgba(42,17,73,.82)!important}}
 </style>
 </body>
 </html>
