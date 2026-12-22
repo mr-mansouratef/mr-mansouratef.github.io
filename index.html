@@ -66,12 +66,14 @@
 <style id="grid-preview">
 .grid12{--stone-bg:linear-gradient(174deg,#dfc8a0 0%,#cdb185 28%,#b29260 62%,#8a6f47 100%);--stone-fg:#33200c;--stone-edge:rgba(92,64,22,.6);--stone-in:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(56,34,8,.5),
     inset 2px 0 2px rgba(255,255,255,.16),inset -2px 0 3px rgba(56,34,8,.42),
-    inset 0 0 0 1px rgba(64,40,10,.34),inset 0 -12px 18px rgba(64,40,10,.20);--stone-fx:drop-shadow(0 7px 10px rgba(0,0,0,.45));--stone-fx-h:drop-shadow(0 11px 15px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(217,180,91,.45));--stone-tex: url("stone-tex.webp") 50% 50%/cover no-repeat;--stone-ico-fx:drop-shadow(0 1.4px 1.4px rgba(56,34,6,.9)) drop-shadow(0 -1px 0 rgba(255,255,255,.6));--stone-txt:0 1px 0 rgba(255,255,255,.45);--gate-bg:radial-gradient(120% 100% at 50% 0%,#3d1f70 0%,#241040 46%,#120720 100%);--gate-fg:#f6dfa2;--stone-blend:normal;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:1100px;margin:26px auto 8px;padding:0 14px}
-@media(min-width:520px){.grid12{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
-@media(min-width:900px){.grid12{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
-.grid12 .stone{grid-area:auto!important;margin:0!important;min-height:112px!important;transform:none!important;width:auto!important}
-.grid12 .stone .s-ico .icA{width:44px!important;height:44px!important}
-.grid12 .stone .s-lbl{font-size:1.02rem!important}
+    inset 0 0 0 1px rgba(64,40,10,.34),inset 0 -12px 18px rgba(64,40,10,.20);--stone-fx:drop-shadow(0 7px 10px rgba(0,0,0,.45));--stone-fx-h:drop-shadow(0 11px 15px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(217,180,91,.45));--stone-tex: url("stone-tex.webp") 50% 50%/cover no-repeat;--stone-ico-fx:drop-shadow(0 1.4px 1.4px rgba(56,34,6,.9)) drop-shadow(0 -1px 0 rgba(255,255,255,.6));--stone-txt:0 1px 0 rgba(255,255,255,.45);--gate-bg:radial-gradient(120% 100% at 50% 0%,#3d1f70 0%,#241040 46%,#120720 100%);--gate-fg:#f6dfa2;--stone-blend:normal;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:1100px;margin:22px auto 8px;padding:0 10px}
+@media(min-width:520px){.grid12{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:0 14px}}
+@media(min-width:900px){.grid12{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}}
+.grid12 .stone{grid-area:auto!important;margin:0!important;min-height:66px!important;padding:7px 4px 6px!important;gap:3px!important;transform:none!important;width:auto!important}
+.grid12 .stone .s-ico .icA{width:20px!important;height:20px!important}
+.grid12 .stone .s-lbl{font-size:11px!important;line-height:1.2!important;letter-spacing:0!important}
+@media(min-width:520px){.grid12 .stone{min-height:78px!important}.grid12 .stone .s-ico .icA{width:24px!important;height:24px!important}.grid12 .stone .s-lbl{font-size:12px!important}}
+@media(min-width:900px){.grid12 .stone{min-height:96px!important;padding:10px 6px 8px!important}.grid12 .stone .s-ico .icA{width:30px!important;height:30px!important}.grid12 .stone .s-lbl{font-size:13.5px!important}}
 .pyr-deco{display:none!important}
 /* رد فعل الضغط */
 .grid12 .stone{touch-action:manipulation;transition:transform 120ms ease-out,background-color 120ms ease-out,box-shadow 120ms ease-out,border-color 120ms ease-out!important}
