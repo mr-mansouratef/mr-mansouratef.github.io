@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<base href="/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>تسجيل الدخول للدردشة | Mr: MansourAtef Social Studies</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#150826">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="icon-180.png?v=2">
+<style>
+  .chat-wrap{max-width:760px;margin:0 auto;padding:18px 14px 26px}
+  .mcard{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid rgba(157,107,255,.18);border-radius:var(--radius);padding:16px;margin-bottom:14px;overflow:visible;position:static}
+  .mcard h2{font-size:1.05rem;font-weight:900;color:var(--gold-soft);margin-bottom:10px}
+  .who-line{font-size:.86rem;font-weight:800;color:var(--text);margin:0 0 10px;line-height:1.7}
+  .who-line b{color:var(--gold-soft)}
+  .feed{max-height:56vh;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:6px 4px}
+  .m{background:rgba(21,8,38,.6);border:1px solid rgba(157,107,255,.18);border-radius:14px;padding:9px 12px}
+  .m .who{font-size:.8rem;font-weight:900;color:var(--gold-soft);margin-bottom:3px}
+  .m .when{font-size:.68rem;color:var(--muted);font-weight:700;margin-inline-start:6px;unicode-bidi:isolate}
+  .m .body{font-size:.95rem;line-height:1.8;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere}
+  .composer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:12px}
+  .composer textarea{width:100%;min-width:0;min-height:48px;height:48px;resize:none;max-height:120px;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(157,107,255,.35);background:rgba(21,8,38,.6);color:var(--text);font-family:inherit;font-size:.95rem;line-height:1.5;overflow:hidden;box-sizing:border-box;appearance:none;-webkit-appearance:none;outline:none;display:block;scrollbar-width:none}
+  .composer textarea:focus{border-color:var(--purple-soft)}
+  .composer textarea::-webkit-scrollbar{width:0;height:0}
+  .composer textarea::placeholder{color:var(--muted);opacity:1}
+  .composer .btn{white-space:nowrap;padding:13px 24px}
+  .empty-feed{color:var(--muted);font-size:.9rem;text-align:center;padding:16px 8px}
+  .locked{padding:12px;text-align:center;color:var(--gold-soft);font-weight:800;background:rgba(217,180,91,.08);border:1px dashed rgba(217,180,91,.4);border-radius:12px;margin-top:10px}
+  .notice{margin:0 0 10px;padding:10px 14px;border-radius:12px;font-size:.88rem;font-weight:700;display:none}
+  .notice.err{display:block;background:rgba(255,90,90,.1);border:1px solid rgba(255,120,120,.4);color:#ffc0c0}
+  .muted-note{color:var(--muted);font-size:.85rem}
+  .mini{display:inline-block;margin-top:10px;font-size:.83rem;font-weight:800;color:var(--gold-soft);text-decoration:underline}
+  .hidden{display:none !important}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(157,107,255,.35);
+        background:rgba(21,8,38,.6);color:var(--text);font-family:inherit;font-size:.9rem;font-weight:800;cursor:pointer}
+  .chip.on{border-color:rgba(217,180,91,.75);background:rgba(217,180,91,.16);color:var(--gold-soft)}
+  .chip .cnt{font-size:.75rem;font-weight:900;color:var(--muted)}
+  .mod-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 6px}
+  .mod-head b{font-size:.98rem;font-weight:900;color:var(--gold-soft)}
+  .mod-head .btn{padding:9px 18px;font-size:.86rem}
+  .m.gone{opacity:.45}
+  .mini-btn{margin-top:8px;padding:5px 12px;border-radius:999px;border:1px solid rgba(157,107,255,.45);background:transparent;
+            color:var(--purple-soft);font-family:inherit;font-size:.76rem;font-weight:800;cursor:pointer;margin-inline-end:6px}
+  .mini-btn:hover{background:rgba(157,107,255,.18)}
+  .mini-note{display:inline-block;margin-top:6px;font-size:.75rem;font-weight:800;color:var(--muted)}
+  .mod-h{font-size:.95rem;font-weight:900;color:var(--gold-soft);margin:18px 0 8px}
+  .srow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed rgba(157,107,255,.18);font-size:.9rem}
+  .srow .nm{flex:1 1 auto;min-width:0;font-weight:700}
+  .srow .acts{display:flex;gap:4px;flex-wrap:wrap}
+  .srow .mini-btn{margin-top:0}
+  .pill{font-size:.72rem;font-weight:900;border-radius:999px;padding:3px 10px;border:1px solid rgba(217,180,91,.4);color:var(--gold-soft)}
+  .pill.closed{background:rgba(255,120,120,.1);border-color:rgba(255,120,120,.4);color:#ffc0c0}
+</style>
+<style>
+.verse-band{position:relative;direction:rtl;text-align:center;padding:20px 20px 18px;background:linear-gradient(180deg,rgba(217,180,91,.10),rgba(217,180,91,.035) 55%,rgba(21,8,38,0)),linear-gradient(180deg,rgba(36,16,64,.65),rgba(31,13,56,.25));border-bottom:1px solid rgba(217,180,91,.20);overflow:hidden}
+.verse-band::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(560px,80%);height:1px;background:linear-gradient(90deg,transparent,rgba(232,207,143,.75),transparent)}
+.verse-band::after{content:"";position:absolute;inset:auto 0 -40% 0;height:120%;background:radial-gradient(ellipse 50% 70% at 50% 0%,rgba(217,180,91,.10),transparent 70%);pointer-events:none}
+.verse-band .v-wrap{position:relative;z-index:1;max-width:920px;margin:0 auto}
+.verse-band .v{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;font-weight:800;font-size:clamp(1.05rem,2.1vw,1.5rem);line-height:2.05;letter-spacing:.2px;color:#f8efd6;margin:0 auto;text-shadow:0 1px 0 rgba(0,0,0,.35),0 0 26px rgba(217,180,91,.18)}
+.verse-band .ref{display:inline-flex;align-items:center;gap:9px;margin-top:6px;font-family:'Cairo',sans-serif;font-size:.82rem;font-weight:700;color:#e8cf8f;opacity:.92}
+.verse-band .ref::before,.verse-band .ref::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,rgba(217,180,91,.65))}
+.verse-band .ref::after{background:linear-gradient(90deg,rgba(217,180,91,.65),transparent)}
+@media(max-width:640px){.verse-band{padding:16px 14px 14px}.verse-band .v{font-size:1.0rem;line-height:2.05}.verse-band .ref{font-size:.76rem;gap:7px}.verse-band .ref::before,.verse-band .ref::after{width:22px}}
+/* v7: short warm fans from the lamps landing on the two ends of the verse + pool behind the words */
+.verse-band{overflow:hidden}
+.verse-band .spot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,76%);height:112px;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 50% 34% at 50% 50%,rgba(255,222,158,.46),rgba(255,204,116,.22) 44%,rgba(255,192,96,.08) 68%,transparent 86%)}
+.verse-band .lampbox{position:absolute;top:0;width:42px;height:62px;z-index:2;pointer-events:none}
+.verse-band .lampbox.r{right:26%}
+.verse-band .lampbox.l{left:26%}
+.verse-band .lampbox svg{display:block;width:100%;height:100%;position:relative;z-index:2;filter:drop-shadow(0 0 10px rgba(240,215,154,.6))}
+.verse-band .beam{position:absolute;top:24px;left:50%;width:180px;height:68px;margin-left:-90px;transform-origin:50% 0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,204,108,.50),rgba(255,196,92,.18) 48%,rgba(255,190,80,0) 96%);
+  clip-path:polygon(45% 0,55% 0,92% 100%,8% 100%);filter:blur(19px);opacity:.78}
+.verse-band .lampbox.r .beam{transform:rotate(31deg)}
+.verse-band .lampbox.l .beam{transform:rotate(-31deg)}
+.verse-band .v-wrap{position:relative;z-index:3}
+.verse-band .v{color:#fffdf7;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+@media(max-width:640px){
+ .verse-band .spot{top:52%;width:96%;height:98px}
+ .verse-band .lampbox{width:26px;height:40px;top:-2px}
+ .verse-band .lampbox.r{right:10%}
+ .verse-band .lampbox.l{left:10%}
+ .verse-band .beam{top:13px;width:100px;height:58px;margin-left:-50px;filter:blur(11px);opacity:.85}
+ .verse-band .lampbox.r .beam{transform:rotate(27deg)}
+ .verse-band .lampbox.l .beam{transform:rotate(-27deg)}
+ .verse-band .v{color:#fffdf7;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+}
+.verse-band{padding:26px 20px 18px}
+@media(max-width:640px){.verse-band{padding:24px 14px 14px}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>nav.links button{background:none;border:0;cursor:pointer;font-family:inherit;color:var(--muted);font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;transition:all .2s ease}nav.links button:hover{color:var(--text);background:rgba(123,47,247,.18)}nav.links button.active{color:#fff;background:linear-gradient(135deg,var(--purple),#5b21b6)}</style>
+<style id="mns-btnnav">button[data-href]{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;-webkit-appearance:none;appearance:none;display:inline}nav.links button[data-href]{display:inline-block;color:var(--muted);font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;transition:all .2s ease}nav.links button[data-href]:hover{color:var(--text);background:rgba(123,47,247,.18)}nav.links button[data-href].active{color:#fff;background:linear-gradient(135deg,var(--purple),#5b21b6);box-shadow:0 4px 14px rgba(123,47,247,.35)}.card button.card-link{display:inline-block;margin-top:16px;color:var(--gold-soft);font-weight:800;font-size:.95rem}.card button.card-link:hover{text-decoration:underline}.grade-links button[data-href]{color:var(--purple-soft);font-weight:700}.grade-links button[data-href]:hover{text-decoration:underline}button.gc-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px;border-radius:14px;color:#fff;border:1px solid transparent;min-height:96px;text-align:center}button.gc-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}button.gc-btn:active{transform:scale(.98)}.filter-note button[data-href]{color:var(--gold-soft);font-weight:800;margin-inline-start:6px}button.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}button.exam-link{display:block;width:100%;text-align:right}nav.links button.nav-ic{display:inline-flex!important;align-items:center;gap:6px;padding:7px 11px!important;border-radius:999px!important;font-size:.8rem!important;font-weight:800;line-height:1;color:var(--muted,#b9a9d8);background:rgba(255,255,255,.05);border:1px solid rgba(217,180,91,.34)!important;white-space:nowrap;letter-spacing:0}nav.links button.nav-ic svg{flex:0 0 auto;color:var(--gold-soft,#d9b45b)}nav.links button.nav-ic:hover{color:#fff;background:rgba(123,47,247,.22)}nav.links button.nav-ic.active{color:#fff;background:linear-gradient(135deg,var(--purple,#7b2ff7),#5b21b6);border-color:transparent!important}nav.links button.nav-ic.active svg{color:#fff}@media(max-width:700px){nav.links button.nav-ic{padding:6px 9px!important;gap:4px}nav.links button.nav-ic span{font-size:.7rem}}</style>
+</head>
+<body>
+<div class="geo-bg"></div>
+
+<header>
+  <div class="nav">
+    <button type="button" class="brand" data-href="index.html">
+      <span class="logo">🏛️</span>
+      <span>
+        <span class="name" dir="ltr">Mr: MansourAtef Social Studies</span><br>
+        <span class="sub">دراسات اجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا)</span>
+      </span>
+    </button>
+    <nav class="links">
+      
+      
+      <button type="button" dir="ltr" data-href="notebook.html">Note Book</button>
+      
+      <button type="button"  data-href="index.html">الرئيسية</button>
+      <button type="button" class="nav-ic" data-href="timetable-student.html" title="جدول الحصص" aria-label="جدول الحصص"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 14.2h3M13.5 14.2h3M7.5 17.4h3"/></svg><span>جدول الحصص</span></button>
+      <button type="button" class="nav-ic" data-href="timetable.html" title="الجدول (بكود المسؤول)" aria-label="الجدول"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9.4 17.8l4.3-4.3 1.9 1.9-4.3 4.3-2.4.5z"/></svg><span>الجدول</span></button>
+      <button type="button"  data-href="exams.html">الامتحانات</button> <button type="button"  data-href="taqyeem.html">تقييم الطالب</button>
+      <button type="button"  data-href="student.html">أرشيفي</button>
+      <button type="button" class="active" data-href="login.html">تسجيل الدخول للدردشة</button>
+      <button type="button" id="out" class="hidden">خروج</button>
+    </nav>
+  </div>
+</header>
+<section class="verse-band" aria-label="آية اليوم">
+  <div class="lampbox r">
+<div class="beam" aria-hidden="true"></div>
+<svg viewBox="0 0 44 64" aria-hidden="true">
+  <defs>
+    <linearGradient id="shR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6b4"/><stop offset=".55" stop-color="#d9b45b"/><stop offset="1" stop-color="#9a7429"/></linearGradient>
+    <radialGradient id="glR"><stop offset="0" stop-color="#fff7dd" stop-opacity=".95"/><stop offset=".45" stop-color="#f0d79a" stop-opacity=".55"/><stop offset="1" stop-color="#e8cf8f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path d="M22 0v9" stroke="#d9b45b" stroke-width="1.2" opacity=".8"/><g transform="rotate(14 22 9)">
+  <path d="M6 27 L14 10 H30 L38 27 Z" fill="url(#shR)" opacity=".92"/>
+  <path d="M6 27 H38" stroke="#8a6a25" stroke-width="1" opacity=".7"/>
+  <circle cx="22" cy="31" r="12" fill="url(#glR)"/>
+  <circle cx="22" cy="29.5" r="3.4" fill="#fff4d2"/>
+</g></svg>
+</div>
+  <div class="lampbox l">
+<div class="beam" aria-hidden="true"></div>
+<svg viewBox="0 0 44 64" aria-hidden="true">
+  <defs>
+    <linearGradient id="shL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6b4"/><stop offset=".55" stop-color="#d9b45b"/><stop offset="1" stop-color="#9a7429"/></linearGradient>
+    <radialGradient id="glL"><stop offset="0" stop-color="#fff7dd" stop-opacity=".95"/><stop offset=".45" stop-color="#f0d79a" stop-opacity=".55"/><stop offset="1" stop-color="#e8cf8f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path d="M22 0v9" stroke="#d9b45b" stroke-width="1.2" opacity=".8"/><g transform="rotate(-14 22 9)">
+  <path d="M6 27 L14 10 H30 L38 27 Z" fill="url(#shL)" opacity=".92"/>
+  <path d="M6 27 H38" stroke="#8a6a25" stroke-width="1" opacity=".7"/>
+  <circle cx="22" cy="31" r="12" fill="url(#glL)"/>
+  <circle cx="22" cy="29.5" r="3.4" fill="#fff4d2"/>
+</g></svg>
+</div>
+  <div class="spot" aria-hidden="true"></div>
+  <div class="v-wrap">
+    <p class="v" dir="rtl" lang="ar">«لأَنَّ الرَّبَّ يُعْطِي حِكْمَةً. مِنْ فَمِهِ الْمَعْرِفَةُ وَالْفَهْمُ»</p>
+    <span class="ref">أمثال 2:6</span>
+  </div>
+</section>
+
+<main class="chat-wrap">
+  <div class="notice" id="msg"></div>
+
+  <!-- ١) الدخول بالكود -->
+  <section class="mcard" id="loginCard">
+    <h1 style="font-size:1.35rem;font-weight:900;margin-bottom:8px">تسجيل الدخول للدردشة</h1>
+    <p class="hint" style="margin-bottom:14px">اكتب كودك الشخصي اللي خدته من أ. منصور. مفيش إيميل ولا كلمة سر.</p>
+    <form id="login-form">
+      <div class="field">
+        <label for="code">كودك</label>
+        <input type="text" id="code" name="code" placeholder="كودك" dir="ltr" autocomplete="off" autocapitalize="characters" required>
+      </div>
+      <button class="btn btn-primary" type="submit" id="go">دخول</button>
+    </form>
+    <p class="hint" style="margin-top:14px">نفس الكود بتاعك هتحتاجه كمان جوه الامتحان وجوه الأرشيف.</p>
+  </section>
+
+  <!-- ٢) شات القسم في نفس الصفحة -->
+  <section class="mcard hidden" id="chatCard">
+    <h2>شات قسمي</h2>
+    <p class="who-line" id="whoLine"></p>
+    <div class="feed" id="feed"></div>
+    <div class="empty-feed" id="feedEmpty">مفيش رسايل لسه. اكتب أول رسالة.</div>
+    <div class="locked" id="lockedBox" style="display:none">الشات مقفول حاليًا. استنى لما أ. منصور يفتحه.</div>
+    <form class="composer" id="sendForm">
+      <textarea id="inp" rows="1" maxlength="300" placeholder="اكتب رسالتك…"></textarea>
+      <button class="btn btn-primary" type="submit">إرسال</button>
+    </form>
+    <div class="muted-note" id="cnt" dir="ltr" style="margin-top:6px;text-align:left">0 / 300</div>
+    <button type="button" class="mini" data-href="me.html">درجاتي وامتحاناتي في صفحتي</button>
+  </section>
+
+  <!-- ٣) لوحة المشرف (كود المعلم) -->
+  <section class="mcard hidden" id="modCard">
+    <h2>لوحة المشرف</h2>
+    <p class="who-line">انت داخل كـ <b>أ. منصور</b> — مشرف على شاتات كل الأقسام.</p>
+    <div class="mod-head" style="margin-top:8px">
+      <b style="font-size:.9rem">إعدادات الكود</b>
+      <button class="btn btn-ghost" type="button" id="chgBtn">غيّر كود المعلم</button>
+    </div>
+    <div class="chips" id="secList"></div>
+    <div id="modBody" class="hidden">
+      <div class="mod-head">
+        <b id="secTitle"></b>
+        <button class="btn btn-ghost" type="button" id="lockBtn">قفل الشات</button>
+      </div>
+      <div class="feed" id="mFeed"></div>
+      <form class="composer" id="mSend">
+        <textarea id="mInp" rows="1" maxlength="300" placeholder="اكتب باسم أ. منصور…"></textarea>
+        <button class="btn btn-primary" type="submit">إرسال</button>
+      </form>
+      <h3 class="mod-h">الطلبة في القسم</h3>
+      <div id="mStudents"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="foot-brand">Mr: MansourAtef Social Studies</span> — الدراسات الاجتماعية لجميع المراحل
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var FN = "https://hsgwpcoybwtwktkxkvgq.supabase.co/functions/v1/ai-chat";
+  var KEY = "sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr";
+  var LS = "student-session";
+  var state = { token: "", lastId: 0, locked: false, timer: null, sending: false, name: "" };
+  var $ = function(id){ return document.getElementById(id); };
+
+  function api(action, body){
+    var p = { action: action };
+    for (var k in body) if (Object.prototype.hasOwnProperty.call(body, k)) p[k] = body[k];
+    return fetch(FN, {
+      method: "POST",
+      headers: { "apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(p)
+    }).then(function(r){ return r.json().catch(function(){ return {}; }); });
+  }
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function when(iso){
+    try { return new Date(iso).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }); } catch(e){ return ""; }
+  }
+  function notice(t){
+    var m = $("msg"); m.className = "notice err"; m.textContent = t; m.style.display = "block";
+    clearTimeout(notice.t);
+    notice.t = setTimeout(function(){ m.style.display = "none"; }, 4000);
+  }
+  function clearNotice(){ $("msg").style.display = "none"; $("msg").textContent = ""; }
+
+  function bubble(m){
+    var d = document.createElement("div");
+    d.className = "m";
+    d.innerHTML = '<div class="who">' + esc(m.author_name) + '<span class="when">' + esc(when(m.created_at)) + "</span></div>" +
+                  '<div class="body">' + esc(m.body) + "</div>";
+    return d;
+  }
+
+  function addMessages(list){
+    var feed = $("feed");
+    (list || []).forEach(function(m){
+      feed.appendChild(bubble(m));
+      if (Number(m.id) > state.lastId) state.lastId = Number(m.id);
+    });
+    feed.scrollTop = feed.scrollHeight;
+    var e = $("feedEmpty");
+    if (e) e.style.display = feed.children.length ? "none" : "block";
+  }
+
+  function setLocked(on){
+    state.locked = !!on;
+    $("lockedBox").style.display = on ? "block" : "none";
+    $("sendForm").style.display = on ? "none" : "flex";
+  }
+
+  function poll(){
+    if (!state.token) return;
+    api("chat_feed", { token: state.token, after: state.lastId }).then(function(d){
+      if (d && d.error === "session"){ showLogin(); return; }
+      if (d && d.ok){ addMessages(d.messages); setLocked(d.locked); }
+    }).catch(function(){});
+  }
+
+  function stopPoll(){
+    if (state.timer){ clearInterval(state.timer); state.timer = null; }
+  }
+
+  function showLogin(){
+    stopPoll();
+    state.token = ""; state.lastId = 0; state.locked = false;
+    try { localStorage.removeItem(LS); } catch(e){}
+    $("chatCard").classList.add("hidden");
+    $("modCard").classList.add("hidden");
+    $("loginCard").classList.remove("hidden");
+    mod.code = ""; mod.classKey = "";
+    if (mod.timer){ clearInterval(mod.timer); mod.timer = null; }
+    $("out").classList.add("hidden");
+    $("feed").innerHTML = "";
+    $("inp").value = ""; $("cnt").textContent = "0 / 300";
+    try { $("code").focus(); } catch(e){}
+  }
+
+  function showChat(d){
+    $("loginCard").classList.add("hidden");
+    $("chatCard").classList.remove("hidden");
+    $("out").classList.remove("hidden");
+    $("whoLine").innerHTML = "انت داخل كـ <b>" + esc(d.name) + "</b>" +
+      (d.section_label ? " — قسم " + esc(d.section_label) : "") +
+      (d.grade_label ? " · " + esc(d.grade_label) : "");
+    setLocked(d.chat_locked);
+    poll();
+    stopPoll();
+    state.timer = setInterval(poll, 5000);
+  }
+
+  function enterWith(d){
+    if (d && d.token) state.token = d.token;
+    state.name = (d && d.name) || state.name || "";
+    if (state.token){
+      try { localStorage.setItem(LS, JSON.stringify({ token: state.token, name: state.name })); } catch(e){}
+    }
+    showChat(d || {});
+  }
+
+  // ---- دخول بالكود ----
+  $("login-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var code = $("code").value.trim();
+    if (!code){ notice("اكتب كودك."); return; }
+    $("go").disabled = true;
+    clearNotice();
+    api("stu_login", { code: code }).then(function(d){
+      $("go").disabled = false;
+      if (d && d.ok){ enterWith(d); return; }
+      api("verify", { code: code }).then(function(v){
+        $("go").disabled = false;
+        if (v && v.ok){ mod.code = code; showMod(); return; }
+        if (v && v.error === "not_setup"){ notice("كود المعلم لسه متظبطش. أ. منصور هيظبطه."); return; }
+        if (v && v.error === "rate_limited"){ notice("محاولات كتير غلط. استنى ٥ دقايق وجرّب تاني."); return; }
+        notice((d && d.message) ? d.message : "الكود مش صح.");
+      }).catch(function(){
+        $("go").disabled = false;
+        notice("مش قادر أوصل للسيرفر. اتأكد من النت.");
+      });
+    }).catch(function(){
+      $("go").disabled = false;
+      notice("مش قادر أوصل للسيرفر. اتأكد من النت.");
+    });
+  });
+
+  $("sendForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (state.sending || state.locked) return;
+    var body = $("inp").value.trim();
+    if (!body) return;
+    state.sending = true;
+    api("chat_send", { token: state.token, body: body }).then(function(d){
+      state.sending = false;
+      if (d && d.ok){ $("inp").value = ""; $("cnt").textContent = "0 / 300"; $("inp").style.height = "46px"; poll(); }
+      else if (d && d.error === "session") showLogin();
+      else notice((d && d.message) ? d.message : "الرسالة مبعتتش.");
+    }).catch(function(){ state.sending = false; notice("مش قادر أوصل للسيرفر."); });
+  });
+
+  $("inp").addEventListener("input", function(){
+    $("cnt").textContent = $("inp").value.length + " / 300";
+    $("inp").style.height = "auto";
+    $("inp").style.height = Math.min(120, $("inp").scrollHeight) + "px";
+  });
+
+  $("out").addEventListener("click", function(e){
+    e.preventDefault();
+    if (confirm("تخرج من الدردشة؟")) showLogin();
+  });
+
+  // ---- وضع المشرف: كود المعلم ----
+  var mod = { code: "", classKey: "", timer: null, sections: [] };
+
+  function tApi(action, body){
+    var p = { action: action, code: mod.code };
+    for (var k in body) if (Object.prototype.hasOwnProperty.call(body, k)) p[k] = body[k];
+    return fetch(FN, {
+      method: "POST",
+      headers: { "apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(p)
+    }).then(function(r){ return r.json().catch(function(){ return {}; }); });
+  }
+
+  function showMod(){
+    stopPoll();
+    state.token = "";
+    try { localStorage.removeItem(LS); } catch(e){}
+    $("loginCard").classList.add("hidden");
+    $("chatCard").classList.add("hidden");
+    $("modCard").classList.remove("hidden");
+    $("out").classList.remove("hidden");
+    loadSections();
+  }
+
+  function loadSections(){
+    tApi("tchat_list", {}).then(function(d){
+      if (!d || !d.ok){ notice((d && d.message) ? d.message : "مش قادر أجيب الأقسام."); return; }
+      mod.sections = d.sections || [];
+      renderSections();
+      if (!mod.classKey && mod.sections.length) openSection(mod.sections[0].class_key);
+    }).catch(function(){ notice("مش قادر أوصل للسيرفر."); });
+  }
+
+  function renderSections(){
+    var box = $("secList");
+    box.innerHTML = "";
+    mod.sections.forEach(function(sec){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (sec.class_key === mod.classKey ? " on" : "");
+      b.innerHTML = esc(sec.section_label || sec.class_key) + (sec.is_locked ? " \ud83d\udd12" : "") +
+                    '<span class="cnt">' + (sec.live_messages || 0) + "</span>";
+      b.onclick = function(){ openSection(sec.class_key); };
+      box.appendChild(b);
+    });
+  }
+
+  function openSection(k){
+    mod.classKey = k;
+    renderSections();
+    $("modBody").classList.remove("hidden");
+    pullMod();
+    if (mod.timer) clearInterval(mod.timer);
+    mod.timer = setInterval(pullMod, 6000);
+  }
+
+  function pullMod(){
+    if (!mod.classKey || !mod.code) return;
+    tApi("tchat_list", { class_key: mod.classKey }).then(function(d){
+      if (!d || !d.ok) return;
+      renderMod(d);
+    }).catch(function(){});
+  }
+
+  function renderMod(d){
+    var sec = (d.sections || []).filter(function(x){ return x.class_key === mod.classKey; })[0] || {};
+    $("secTitle").textContent = (sec.section_label || mod.classKey) + (sec.grade_label ? " · " + sec.grade_label : "");
+    var lb = $("lockBtn");
+    lb.textContent = d.locked ? "فتح الشات" : "قفل الشات";
+    lb.onclick = function(){
+      tApi("tchat_lock", { class_key: mod.classKey, locked: !d.locked }).then(function(r){
+        if (r && r.ok) { pullMod(); loadSections(); } else notice("القفل متمش.");
+      });
+    };
+
+    var feed = $("mFeed");
+    feed.innerHTML = "";
+    var list = (d.messages || []).slice().reverse();
+    if (!list.length) feed.innerHTML = '<div class="empty-feed">مفيش رسايل في القسم ده.</div>';
+    list.forEach(function(m){
+      var el = document.createElement("div");
+      el.className = "m" + (m.deleted_at ? " gone" : "");
+      el.innerHTML = '<div class="who">' + esc(m.author_name) +
+                     '<span class="when">' + esc(when(m.created_at)) + "</span></div>" +
+                     '<div class="body">' + esc(m.body) + "</div>";
+      if (m.deleted_at){
+        var g = document.createElement("span");
+        g.className = "mini-note";
+        g.textContent = "اتمسحت";
+        el.appendChild(g);
+      } else {
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "mini-btn";
+        del.textContent = "امسح الرسالة";
+        del.onclick = function(){
+          if (!confirm("تمسح الرسالة دي؟")) return;
+          tApi("tchat_delete", { id: m.id }).then(function(r){
+            if (r && r.ok) { pullMod(); loadSections(); } else notice("الرسالة متمسحتش.");
+          });
+        };
+        el.appendChild(del);
+      }
+      feed.appendChild(el);
+    });
+    feed.scrollTop = feed.scrollHeight;
+
+    var st = {};
+    (d.states || []).forEach(function(x){ st[Number(x.student_id)] = x; });
+    var now = Date.now();
+    var box = $("mStudents");
+    box.innerHTML = "";
+    (d.students || []).forEach(function(stu){
+      var row = document.createElement("div");
+      row.className = "srow";
+      var state = st[Number(stu.id)] || {};
+      var badge = "";
+      if (state.banned_until && new Date(state.banned_until).getTime() > now) badge = '<span class="pill closed">ممنوع</span>';
+      else if (state.muted_until && new Date(state.muted_until).getTime() > now) badge = '<span class="pill">مكتوم</span>';
+      row.innerHTML = '<span class="nm">' + esc(stu.name) + "</span>" + badge;
+      var acts = document.createElement("span");
+      acts.className = "acts";
+      [["mute", "كتم ساعة"], ["ban", "منع يوم"], ["clear", "رفع"]].forEach(function(pair){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "mini-btn";
+        b.textContent = pair[1];
+        b.onclick = function(){
+          tApi("tchat_mod", { class_key: mod.classKey, student_id: stu.id, mode: pair[0] }).then(function(r){
+            if (r && r.ok) pullMod(); else notice("الإجراء متمش.");
+          });
+        };
+        acts.appendChild(b);
+      });
+      row.appendChild(acts);
+      box.appendChild(row);
+    });
+  }
+
+  $("chgBtn").addEventListener("click", function(){
+    var a = prompt("اكتب كود المعلم الجديد (٦ حروف أو أرقام على الأقل):");
+    if (a === null) return;
+    a = a.trim();
+    if (a.length < 6){ notice("الكود لازم ٦ حروف أو أرقام على الأقل."); return; }
+    var b = prompt("اكتب الكود الجديد تاني للتأكيد:");
+    if (b === null) return;
+    if (a !== String(b).trim()){ notice("الكودين مش زي بعض."); return; }
+    tApi("tchat_change_code", { new_code: a }).then(function(r){
+      if (r && r.ok){ mod.code = a; alert("تم. كود المعلم اتغيّر — استخدم الكود الجديد من دلوقتي."); }
+      else notice((r && r.message) ? r.message : "الكود متغيّرش.");
+    }).catch(function(){ notice("مش قادر أوصل للسيرفر."); });
+  });
+
+  $("mSend").addEventListener("submit", function(e){
+    e.preventDefault();
+    var body = $("mInp").value.trim();
+    if (!body || !mod.classKey) return;
+    tApi("tchat_send", { class_key: mod.classKey, body: body }).then(function(d){
+      if (d && d.ok){ $("mInp").value = ""; pullMod(); loadSections(); }
+      else notice((d && d.message) ? d.message : "الرسالة مبعتتش.");
+    }).catch(function(){ notice("مش قادر أوصل للسيرفر."); });
+  });
+
+  // ---- لو داخل قبل كده: افتح الشات على طول ----
+  (function boot(){
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(LS) || "null"); } catch(e){ saved = null; }
+    if (!saved || !saved.token){ showLogin(); return; }
+    state.token = saved.token;
+    api("stu_home", { token: saved.token }).then(function(d){
+      if (!d || !d.ok){ showLogin(); return; }
+      enterWith(Object.assign({}, d, { token: saved.token }));
+    }).catch(function(){ showLogin(); });
+  })();
+})();
+</script>
+<script>
+/* تحديث ذاتي: أول ما يفتح التطبيق المثبّت يسأل عن نسخة جديدة، ولو نزلت يعيد التحميل مرة واحدة */
+(function(){
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('/quiet/sw.js',{scope:'/quiet/'}).then(function(reg){ try { reg.update(); } catch(e){} }).catch(function(){});
+  });
+  var once = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function(){
+    if (once) return;
+    once = true;
+    location.reload();
+  });
+})();
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/quiet/sw.js',{scope:'/quiet/'}).catch(function(){});});}</script>
+<script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){var u=t.getAttribute("data-href");if(t.getAttribute("data-blank")==="1"){window.open(u,"_blank");}else{location.href=u;}return;}t=t.parentNode;}});</script>
+<script src="site-cfg.js?v=1" defer></script>
+<link rel="stylesheet" href="/quiet/quiet.css">
+<script src="/quiet/pv.js?v=1" defer></script>
+</body>
+</html>

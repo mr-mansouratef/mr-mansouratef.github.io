@@ -1,0 +1,9 @@
+/* معاينة «الدخول الهادي»: بنشيل الحركة بس — نفس الشكل والألوان والصور */
+body{animation:none!important}
+.teacher{animation:none!important}
+.scene .ring{animation:none!important}
+.gate-box{animation:none!important}
+.mns-in,.mns-in-card{animation:none!important}
+html.mns-leaving main{animation:none!important}
+.pyr-fx,.dive-veil,.dive-core{display:none!important}
+html.mns-dive body,html.mns-dive .geo-bg{animation:none!important;transform:none!important}
