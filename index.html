@@ -61,7 +61,6 @@
 </style>
 
 <style id="mns-btnnav">button[data-href]{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;-webkit-appearance:none;appearance:none;display:inline}nav.links button[data-href]{display:inline-block;color:var(--muted);font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;transition:all .2s ease}nav.links button[data-href]:hover{color:var(--text);background:rgba(123,47,247,.18)}nav.links button[data-href].active{color:#fff;background:linear-gradient(135deg,var(--purple),#5b21b6);box-shadow:0 4px 14px rgba(123,47,247,.35)}.card button.card-link{display:inline-block;margin-top:16px;color:var(--gold-soft);font-weight:800;font-size:.95rem}.card button.card-link:hover{text-decoration:underline}.grade-links button[data-href]{color:var(--purple-soft);font-weight:700}.grade-links button[data-href]:hover{text-decoration:underline}button.gc-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px;border-radius:14px;color:#fff;border:1px solid transparent;min-height:96px;text-align:center}button.gc-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}button.gc-btn:active{transform:scale(.98)}.filter-note button[data-href]{color:var(--gold-soft);font-weight:800;margin-inline-start:6px}button.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}button.exam-link{display:block;width:100%;text-align:right}nav.links button.nav-ic{display:inline-flex!important;align-items:center;gap:6px;padding:7px 11px!important;border-radius:999px!important;font-size:.8rem!important;font-weight:800;line-height:1;color:var(--muted,#b9a9d8);background:rgba(255,255,255,.05);border:1px solid rgba(217,180,91,.34)!important;white-space:nowrap;letter-spacing:0}nav.links button.nav-ic svg{flex:0 0 auto;color:var(--gold-soft,#d9b45b)}nav.links button.nav-ic:hover{color:#fff;background:rgba(123,47,247,.22)}nav.links button.nav-ic.active{color:#fff;background:linear-gradient(135deg,var(--purple,#7b2ff7),#5b21b6);border-color:transparent!important}nav.links button.nav-ic.active svg{color:#fff}@media(max-width:700px){nav.links button.nav-ic{padding:6px 9px!important;gap:4px}nav.links button.nav-ic span{font-size:.7rem}}</style>
-<link rel="stylesheet" href="motion.css?v=1">
 <link rel="stylesheet" href="pyr-icons.css">
 <body>
 <div class="geo-bg"></div>
@@ -234,82 +233,11 @@
 </footer>
 <script src="grades.js?v=103" defer></script>
 <script src="date-line.js?v=1" defer></script>
-<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
-<script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){var u=t.getAttribute("data-href");if(t.getAttribute("data-blank")==="1"){window.open(u,"_blank");}else{location.href=u;}return;}t=t.parentNode;}});</script>
-<a href="settings.html" id="mns-settings-btn" aria-label="إعدادات رئيسية" style="position:fixed;top:12px;right:12px;z-index:2147483000;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2b1945;color:#f0d37a;border:1px solid #7a6540;text-decoration:none;font-size:22px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.45)">&#9776;</a>
-<script src="site-cfg.js?v=1" defer></script>
-<script src="motion.js?v=1" defer></script>
-<script>
-/* كسر الحجر عند الضغط — التنقل مضمون */
-(function(){
-  var pyr=document.querySelector('.pyr'); if(!pyr||!document.addEventListener) return;
-  var reduce=false;
-  try{ reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
-  if(reduce) return;
-  var busy=null;
-  function fx(a){
-    var r=a.getBoundingClientRect();
-    var w=document.createElement('div'); w.className='pyr-fx';
-    w.style.left=r.left+'px'; w.style.top=r.top+'px';
-    w.style.width=r.width+'px'; w.style.height=r.height+'px';
-    var L=a.cloneNode(true), R=a.cloneNode(true);
-    L.removeAttribute('href'); R.removeAttribute('href');
-    L.className=a.className+' fx-half l'; R.className=a.className+' fx-half r';
-    var dust=document.createElement('i'); dust.className='fx-dust';
-    var crack=document.createElement('i'); crack.className='fx-crack';
-    w.appendChild(dust); w.appendChild(L); w.appendChild(R); w.appendChild(crack);
-    for(var i=0;i<2;i++){
-      var s=document.createElement('i'); s.className='fx-shard';
-      var ang=(i/2)*6.283+0.6, d=8+Math.random()*11;
-      s.style.left=(r.width/2-3)+'px'; s.style.top=(r.height/2-3)+'px';
-      s.style.setProperty('--dx',(Math.cos(ang)*d).toFixed(1)+'px');
-      s.style.setProperty('--dy',(Math.sin(ang)*d+16).toFixed(1)+'px');
-      s.style.setProperty('--rot',(Math.random()*220-110).toFixed(0)+'deg');
-      s.style.animationDelay=(Math.random()*70).toFixed(0)+'ms';
-      w.appendChild(s);
-    }
-    pyr.appendChild(w);
-    a.classList.add('is-cracking');
-    /* دخول سينمائي: الكاميرا تدخل من الشرخ */
-    var de=document.documentElement;
-    de.style.setProperty('--dive-x',(r.left+r.width/2)+'px');
-    de.style.setProperty('--dive-y',(r.top+r.height/2)+'px');
-    var veil=document.createElement('div'); veil.className='dive-veil';
-    var core=document.createElement('div'); core.className='dive-core';
-    de.appendChild(veil); de.appendChild(core);
-    setTimeout(function(){ de.classList.add('mns-dive'); }, 660);
-    setTimeout(function(){ if(veil.parentNode) veil.parentNode.removeChild(veil); if(core.parentNode) core.parentNode.removeChild(core); de.classList.remove('mns-dive'); }, 1350);
-    setTimeout(function(){ if(w.parentNode) w.parentNode.removeChild(w); a.classList.remove('is-cracking'); }, 1050);
-  }
-  /* window-capture: يسبق motion.js عشان الكسر يشتغل والانتقال يفضل مضمون */
-  window.addEventListener('click', function(e){
-    var a=(e.target&&e.target.closest)?e.target.closest('.stone'):null;
-    if(!a) return;
-    var href=a.getAttribute('href'); if(!href) return;
-    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
-    if(e.detail===0) return;
-    if(busy){ location.href=href; return; }
-    busy=a;
-    if(e.preventDefault) e.preventDefault();
-    if(e.stopPropagation) e.stopPropagation();
-    var done=false;
-    function go(){ if(done) return; done=true; try{ location.href=href; }catch(err){} }
-    try{ fx(a); }catch(err){ go(); return; }
-    setTimeout(go, 1030);
-    setTimeout(go, 1300);
-  }, true);
-  window.addEventListener('pageshow', function(){
-    if(busy){ busy.classList.remove('is-cracking'); busy=null; }
-    var de=document.documentElement;
-    de.classList.remove('mns-dive');
-    var vs=document.querySelectorAll('.dive-veil,.dive-core');
-    for(var i=0;i<vs.length;i++) if(vs[i].parentNode) vs[i].parentNode.removeChild(vs[i]);
-  });
-})();
-</script>
+
 <script>/* تحميل مسبق لصفحات الخانات — مفيش أي تغيير بصري */
 (function(){var P=['index.html','lessons.html','exams.html','golden.html','reviews.html','notebook.html','login.html'];
 addEventListener('load',function(){setTimeout(function(){for(var i=0;i<P.length;i++){var l=document.createElement('link');l.rel='prefetch';l.as='document';l.href='/'+P[i];document.head.appendChild(l);}},400);});})();
 </script>
+<link rel="stylesheet" href="quiet.css">
 </body>
 </html>
