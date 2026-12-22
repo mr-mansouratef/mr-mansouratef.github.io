@@ -1,0 +1,100 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="/">
+<title>معاينة تصميم — أ. منصور عاطف</title>
+<style>
+@font-face{font-family:'CairoX';src:url('/cairo-arabic.woff2') format('woff2');font-weight:400 900;font-display:swap}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--r:18px}
+body{font-family:'CairoX','Segoe UI',Tahoma,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{text-decoration:none;color:inherit}
+
+body{background:#f7f6f9;color:#171325}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{border-radius:12px;display:block}
+.brand b{display:block;font-size:16px;font-weight:800;letter-spacing:-.2px}
+.brand span{display:block;font-size:12px;color:#7a7490}
+.verse{font-size:13px;color:#6d6786;text-align:center;line-height:2;margin:6px 0 26px}
+.verse em{display:block;font-style:normal;font-size:11.5px;color:#a09aae;margin-top:2px}
+.hero{font-size:26px;font-weight:900;line-height:1.45;text-align:center;letter-spacing:-.3px}
+.sub{font-size:14px;color:#6d6786;text-align:center;margin:8px auto 30px;max-width:520px;line-height:1.9}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,1fr);gap:16px}.hero{font-size:34px}}
+a.c{background:#fff;border:1px solid #ece9f2;border-radius:16px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 1px 2px rgba(23,19,37,.04),0 8px 24px -12px rgba(23,19,37,.14);transition:transform .15s ease,box-shadow .15s ease}
+a.c:active{transform:scale(.985)}
+a.c .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#f3effc;color:#6d28d9}
+a.c .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+a.c .lb{font-size:13.5px;font-weight:700}
+a.c:first-child{background:#6d28d9;border-color:#6d28d9;color:#fff}
+a.c:first-child .ic{background:rgba(255,255,255,.16);color:#fff}
+a.c:nth-child(2) .ic,a.c:nth-child(3) .ic{background:#fdf6e6;color:#a97b1e}
+footer{text-align:center;font-size:11.5px;color:#9b95a8;margin-top:34px}
+
+</style></head><body>
+<svg class="mns-sprite" aria-hidden="true" focusable="false" width="0" height="0"><defs>
+<linearGradient id="aGrad" x1=".28" y1="0" x2=".72" y2="1">
+  <stop offset="0" stop-color="#fff1c6"/><stop offset=".34" stop-color="#edcd84"/>
+  <stop offset=".68" stop-color="#c6973f"/><stop offset="1" stop-color="#f6e0a8"/>
+</linearGradient>
+<linearGradient id="aGradW" x1=".28" y1="0" x2=".72" y2="1">
+  <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f7eed6"/>
+  <stop offset="1" stop-color="#e0cda2"/>
+</linearGradient>
+<symbol id="a-home" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.9 21 10.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8.6ZM9.7 21v-6.1a1.2 1.2 0 0 1 1.2-1.2h2.2a1.2 1.2 0 0 1 1.2 1.2V21Z"/></symbol>
+<symbol id="a-calendar" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.6 4.2h10.8A2.6 2.6 0 0 1 20 6.8v10.6a2.6 2.6 0 0 1-2.6 2.6H6.6A2.6 2.6 0 0 1 4 17.4V6.8a2.6 2.6 0 0 1 2.6-2.6ZM4 9.6h16v2.1H4Zm3.6 4.3h2.2v2.2H7.6Zm3.3 0h2.2v2.2h-2.2Zm3.3 0h2.2v2.2h-2.2Z"/><rect x="7.4" y="2.4" width="1.9" height="3.6" rx=".95" opacity=".7"/><rect x="14.7" y="2.4" width="1.9" height="3.6" rx=".95" opacity=".7"/></symbol>
+<symbol id="a-calendar-edit" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.6 4.4h10.8A2.6 2.6 0 0 1 20 7v9.6l-2.8 2.8H6.6A2.6 2.6 0 0 1 4 16.8V7a2.6 2.6 0 0 1 2.6-2.6ZM4 9.8h16v2.1H4Zm9.2 9.3.6-2.6 3.6-3.6 2 2-3.6 3.6Z"/><rect x="7.4" y="2.6" width="1.9" height="3.4" rx=".95" opacity=".7"/><rect x="14.7" y="2.6" width="1.9" height="3.4" rx=".95" opacity=".7"/></symbol>
+<symbol id="a-trophy" viewBox="0 0 24 24"><path d="M7.4 2.9h9.2v5.6a4.6 4.6 0 0 1-9.2 0Z"/><path d="M11 13.6h2v2.6h-2Z" opacity=".9"/><path d="M8.4 16.2h7.2a1.2 1.2 0 0 1 1.2 1.2v2.2H7.2v-2.2a1.2 1.2 0 0 1 1.2-1.2Z"/><path d="M7.4 4.6H5.6A1.4 1.4 0 0 0 4.2 6v.8a3.2 3.2 0 0 0 2.6 3.1M16.6 4.6h1.8A1.4 1.4 0 0 1 19.8 6v.8a3.2 3.2 0 0 1-2.6 3.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="a-exam" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 3.2h6.6l5.6 5.6v10.4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5.2a2 2 0 0 1 2-2Zm6.2.8v4.8h4.8Zm-4.6 10.6 2.2 2.2 3.9-4.4 1.3 1.2-5.2 5.7-3.5-3.5Z"/></symbol>
+<symbol id="a-assess" viewBox="0 0 24 24"><rect x="4" y="12.6" width="3.4" height="6.6" rx="1" opacity=".7"/><rect x="10.3" y="8.8" width="3.4" height="10.4" rx="1"/><rect x="16.6" y="4.4" width="3.4" height="14.8" rx="1"/><rect x="3.2" y="20.4" width="17.6" height="1.5" rx=".75" opacity=".5"/></symbol>
+<symbol id="a-book" viewBox="0 0 24 24"><path d="M11.2 6.3C9.6 5 7.6 4.4 5.3 4.4a1.2 1.2 0 0 0-1.2 1.2v10.9a1.2 1.2 0 0 0 1.2 1.2c2 0 3.7.5 5.2 1.6Z"/><path d="M12.8 6.3c1.6-1.3 3.6-1.9 5.9-1.9a1.2 1.2 0 0 1 1.2 1.2v10.9a1.2 1.2 0 0 1-1.2 1.2c-2 0-3.7.5-5.2 1.6Z"/><path d="M5.6 8.6c1.4 0 2.6.3 3.6.9M5.6 11.6c1.4 0 2.6.3 3.6.9" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.2" stroke-linecap="round"/></symbol>
+<symbol id="a-archive" viewBox="0 0 24 24"><path d="M5 8.2h14a1.8 1.8 0 0 1 1.8 1.8v1.6A1.8 1.8 0 0 1 19 13.4H5a1.8 1.8 0 0 1-1.8-1.8V10A1.8 1.8 0 0 1 5 8.2Z"/><path fill-rule="evenodd" d="M5.4 14.6h13.2v3.8a2.2 2.2 0 0 1-2.2 2.2H7.6a2.2 2.2 0 0 1-2.2-2.2ZM9.8 17h4.4v1.6H9.8Z"/><path d="M7.6 8.2V6.6a1.6 1.6 0 0 1 1.6-1.6h5.6a1.6 1.6 0 0 1 1.6 1.6v1.6" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="a-chat" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 3.8c4.8 0 8.6 3.1 8.6 6.9s-3.8 6.9-8.6 6.9c-.9 0-1.8-.1-2.6-.3l-4.9 1.7 1.4-3.4C4.4 14.4 3.4 12.7 3.4 10.7 3.4 6.9 7.2 3.8 12 3.8Zm-3.3 6.1a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm3.3 0a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm3.3 0a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/></symbol>
+<symbol id="a-notebook" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.8 3.2h9.6a2 2 0 0 1 2 2v13.6a2 2 0 0 1-2 2H7.8ZM10 8.2h6.6v1.7H10Zm0 3.8h6.6v1.7H10Zm0 3.8h4.2v1.7H10Z"/><rect x="4.6" y="4.4" width="2.6" height="15.2" rx="1.1" opacity=".65"/><rect x="3.2" y="7" width="2" height="1.6" rx=".8" opacity=".4"/><rect x="3.2" y="11.2" width="2" height="1.6" rx=".8" opacity=".4"/><rect x="3.2" y="15.4" width="2" height="1.6" rx=".8" opacity=".4"/></symbol>
+<symbol id="a-play" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.2 3.9h9.6A3.2 3.2 0 0 1 20 7.1v9.8a3.2 3.2 0 0 1-3.2 3.2H7.2A3.2 3.2 0 0 1 4 16.9V7.1a3.2 3.2 0 0 1 3.2-3.2Zm3.2 4.7L15.8 12l-5.4 3.4Z"/></symbol>
+<symbol id="a-doc" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 3.2h6.9l5.4 5.4v11.2a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5.2a2 2 0 0 1 2-2Zm6.6.9v4.6h4.6ZM8.6 12.6h7v1.7h-7Zm0 3.6h4.6v1.7H8.6Z"/></symbol>
+<symbol id="a-download" viewBox="0 0 24 24"><path d="M10.8 3.4h2.4v6.4l2.7-2.7 1.7 1.7-5.6 5.6-5.6-5.6 1.7-1.7 2.7 2.7Z"/><path d="M4.6 16.2h2.3v3.2h10.2v-3.2h2.3v3.6a2.2 2.2 0 0 1-2.2 2.2H6.8a2.2 2.2 0 0 1-2.2-2.2Z"/></symbol>
+<symbol id="a-lock" viewBox="0 0 24 24"><path d="M8.6 10.4V7.8a3.4 3.4 0 0 1 6.8 0v2.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path fill-rule="evenodd" d="M6.4 10.2h11.2a2.2 2.2 0 0 1 2.2 2.2v6.2a2.2 2.2 0 0 1-2.2 2.2H6.4a2.2 2.2 0 0 1-2.2-2.2v-6.2a2.2 2.2 0 0 1 2.2-2.2Zm5.6 3.6a1.5 1.5 0 0 0-.8 2.8v1.4a.8.8 0 0 0 1.6 0v-1.4a1.5 1.5 0 0 0-.8-2.8Z"/></symbol>
+<symbol id="a-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.9"/><path d="M12 13.4c3.8 0 6.8 2.2 7.4 5.4a1.3 1.3 0 0 1-1.3 1.5H5.9a1.3 1.3 0 0 1-1.3-1.5c.6-3.2 3.6-5.4 7.4-5.4Z" opacity=".9"/></symbol>
+<symbol id="a-settings" viewBox="0 0 24 24"><rect x="3.2" y="6.2" width="7" height="1.8" rx=".9" opacity=".55"/><rect x="14" y="6.2" width="6.8" height="1.8" rx=".9" opacity=".55"/><circle cx="12.1" cy="7.1" r="2.5"/><rect x="3.2" y="16" width="6.2" height="1.8" rx=".9" opacity=".55"/><rect x="13.2" y="16" width="7.6" height="1.8" rx=".9" opacity=".55"/><circle cx="11.3" cy="16.9" r="2.5"/></symbol>
+<symbol id="a-arrow" viewBox="0 0 24 24"><path d="M19.8 10.5h-8.6V6.2L3.2 12l8 5.8v-4.3h8.6Z"/></symbol>
+<symbol id="a-pencil" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4.2 19.8l1-4.3 9.6-9.6 3.3 3.3-9.6 9.6Zm10.4-12.7 1.4-1.4a1.6 1.6 0 0 1 2.3 0l1.2 1.2a1.6 1.6 0 0 1 0 2.3l-1.4 1.4Z"/></symbol>
+<symbol id="a-cap" viewBox="0 0 24 24"><path d="M12 4 21.2 8.7 12 13.4 2.8 8.7Z"/><path d="M6.6 11.1v4.2c0 1.7 2.4 3 5.4 3s5.4-1.3 5.4-3v-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M21.2 8.9v4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></symbol>
+<symbol id="a-crown" viewBox="0 0 24 24"><path d="M4.4 17.6 5.8 7.8l4.3 3.4L12 5.6l1.9 5.6 4.3-3.4 1.4 9.8Z"/><path d="M6.2 20.6h11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</defs></svg>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><img src="/logo-mans.jpg" alt="" width="44" height="44"><div><b>أ. منصور عاطف</b><span>الدراسات الاجتماعية</span></div></div>
+  </header>
+  <p class="verse">«لأَنَّ الرَّبَّ يُعْطِي حِكْمَةً. مِنْ فَمِهِ الْمَعْرِفَةُ وَالْفَهْمُ» <em>أمثال ٢:٦</em></p>
+  <h1 class="hero">منصة تعليمية بسيطة وواضحة</h1>
+  <p class="sub">امتحانات ومراجعات وشرح — كل حاجة في مكان واحد، من غير تعقيد.</p>
+  <nav class="grid"><a class="c" href="index.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#a-home"/></svg></span><span class="lb">الرئيسية</span></a>
+<a class="c" href="vip.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#a-crown"/></svg></span><span class="lb">VIP</span></a>
+<a class="c" href="top.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#a-trophy"/></svg></span><span class="lb">الأوائل</span></a>
+<a class="c" href="exams.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#a-exam"/></svg></span><span class="lb">الامتحانات</span></a>
+<a class="c" href="lessons.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#a-play"/></svg></span><span class="lb">شرح الدروس</span></a>
+<a class="c" href="reviews.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#a-book"/></svg></span><span class="lb">المراجعات</span></a>
+<a class="c" href="notebook.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#a-notebook"/></svg></span><span class="lb">Note Book</span></a>
+<a class="c" href="timetable.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#a-calendar-edit"/></svg></span><span class="lb">الجدول</span></a>
+<a class="c" href="timetable-student.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#a-calendar"/></svg></span><span class="lb">جدول الحصص</span></a>
+<a class="c" href="taqyeem.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#a-assess"/></svg></span><span class="lb">تقييم الطالب</span></a>
+<a class="c" href="student.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#a-archive"/></svg></span><span class="lb">أرشيفي</span></a>
+<a class="c" href="login.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#a-chat"/></svg></span><span class="lb">الدردشة</span></a></nav>
+  <footer>Mr: MansourAtef Social Studies — نتعلم.. نفكر.. نحقق المستقبل</footer>
+</div>
+
+<nav class="bnav">
+  <a href="exams.html"><span>الامتحانات</span></a>
+  <a href="lessons.html"><span>الدروس</span></a>
+  <a href="reviews.html"><span>المراجعات</span></a>
+  <a href="index.html" class="on"><span>الرئيسية</span></a>
+</nav>
+<style>
+.bnav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:8px 6px 10px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(0,0,0,.06);z-index:50}
+.bnav a{font-size:11.5px;font-weight:800;color:#8b8598;padding:6px 10px;border-radius:10px}
+.bnav a.on{color:#6d28d9;background:#f3effc}
+@media(min-width:720px){.bnav{display:none}}
+</style>
+</body></html>
