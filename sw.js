@@ -1,6 +1,6 @@
 // Mans PWA service worker — تنقل فوري ناعم: الصفحات من الكاش فورًا والتحديث في الخلفية
 // صفحات حساسة (امتحان/نتيجة/VIP/إعدادات/طالب): نت أولًا وترجع للكاش لو النت وقع — عشان مفيش سؤال أو مفتاح قديم
-var CACHE = 'mansour-v17';
+var CACHE = 'mansour-v18';
 var VERSION = 'v17';
 var NETFIRST = /^\/(exam\.html|exam-[a-z0-9-]*\.html|results?\.html|vip\.html|settings\.html|student\.html)$/i;
 var MEDIA = /\.(mp4|webm|m4a|mp3|pdf|docx?|xlsx?)$/i;
