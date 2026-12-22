@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<base href="/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#150826">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr: MansourAtef Social Studies | الدراسات الاجتماعية</title>
+<meta name="description" content="أ. منصور عاطف، مدرس الدراسات الاجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا). امتحانات ومراجعات الدراسات الاجتماعية أونلاين لطلاب الصفوف من الرابع الابتدائي حتى الثالث بكالوريا.">
+<meta name="keywords" content="أ. منصور عاطف, مدرس دراسات اجتماعية, الدراسات الاجتماعية, امتحانات دراسات, مراجعات دراسات, Mr: MansourAtef Social Studies">
+<meta name="author" content="أ. منصور عاطف">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mr-mansouratef.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Mr: MansourAtef Social Studies | الدراسات الاجتماعية">
+<meta property="og:description" content="أ. منصور عاطف، مدرس الدراسات الاجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا). امتحانات ومراجعات الدراسات الاجتماعية أونلاين لطلاب الصفوف من الرابع الابتدائي حتى الثالث بكالوريا.">
+<meta property="og:url" content="https://mr-mansouratef.github.io/">
+<link rel="preload" href="cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="stone-tex.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="aref-ruqaa-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+.verse-band{position:relative;direction:rtl;text-align:center;padding:20px 20px 18px;background:linear-gradient(180deg,rgba(217,180,91,.10),rgba(217,180,91,.035) 55%,rgba(21,8,38,0)),linear-gradient(180deg,rgba(36,16,64,.65),rgba(31,13,56,.25));border-bottom:1px solid rgba(217,180,91,.20);overflow:hidden}
+.verse-band::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(560px,80%);height:1px;background:linear-gradient(90deg,transparent,rgba(232,207,143,.75),transparent)}
+.verse-band::after{content:"";position:absolute;inset:auto 0 -40% 0;height:120%;background:radial-gradient(ellipse 50% 70% at 50% 0%,rgba(217,180,91,.10),transparent 70%);pointer-events:none}
+.verse-band .v-wrap{position:relative;z-index:1;max-width:920px;margin:0 auto}
+.verse-band .v{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;font-weight:800;font-size:clamp(1.05rem,2.1vw,1.5rem);line-height:2.05;letter-spacing:.2px;color:#f8efd6;margin:0 auto;text-shadow:0 1px 0 rgba(0,0,0,.35),0 0 26px rgba(217,180,91,.18)}
+.verse-band .ref{display:inline-flex;align-items:center;gap:9px;margin-top:6px;font-family:'Cairo',sans-serif;font-size:.82rem;font-weight:700;color:var(--gold-soft);opacity:.92}
+.verse-band .ref::before,.verse-band .ref::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,rgba(217,180,91,.65))}
+.verse-band .ref::after{background:linear-gradient(90deg,rgba(217,180,91,.65),transparent)}
+@media(max-width:640px){.verse-band{padding:16px 14px 14px}.verse-band .v{font-size:1.0rem;line-height:2.05}.verse-band .ref{font-size:.76rem;gap:7px}.verse-band .ref::before,.verse-band .ref::after{width:22px}}
+/* v7: short warm fans from the lamps landing on the two ends of the verse + pool behind the words */
+.verse-band{overflow:hidden}
+.verse-band .spot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,76%);height:112px;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 50% 34% at 50% 50%,rgba(255,222,158,.46),rgba(255,204,116,.22) 44%,rgba(255,192,96,.08) 68%,transparent 86%)}
+.verse-band .lampbox{position:absolute;top:0;width:42px;height:62px;z-index:2;pointer-events:none}
+.verse-band .lampbox.r{right:26%}
+.verse-band .lampbox.l{left:26%}
+.verse-band .lampbox svg{display:block;width:100%;height:100%;position:relative;z-index:2;filter:drop-shadow(0 0 10px rgba(240,215,154,.6))}
+.verse-band .beam{position:absolute;top:24px;left:50%;width:180px;height:68px;margin-left:-90px;transform-origin:50% 0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,204,108,.50),rgba(255,196,92,.18) 48%,rgba(255,190,80,0) 96%);
+  clip-path:polygon(45% 0,55% 0,92% 100%,8% 100%);filter:blur(19px);opacity:.78}
+.verse-band .lampbox.r .beam{transform:rotate(31deg)}
+.verse-band .lampbox.l .beam{transform:rotate(-31deg)}
+.verse-band .v-wrap{position:relative;z-index:3}
+.verse-band .v{color:#fffdf7;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+@media(max-width:640px){
+ .verse-band .spot{top:52%;width:96%;height:98px}
+ .verse-band .lampbox{width:26px;height:40px;top:-2px}
+ .verse-band .lampbox.r{right:10%}
+ .verse-band .lampbox.l{left:10%}
+ .verse-band .beam{top:13px;width:100px;height:58px;margin-left:-50px;filter:blur(11px);opacity:.85}
+ .verse-band .lampbox.r .beam{transform:rotate(27deg)}
+ .verse-band .lampbox.l .beam{transform:rotate(-27deg)}
+ .verse-band .v{color:#fffdf7;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+}
+.verse-band{padding:26px 20px 18px}
+@media(max-width:640px){.verse-band{padding:24px 14px 14px}}
+</style>
+
+<style id="mns-btnnav">button[data-href]{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;-webkit-appearance:none;appearance:none;display:inline}nav.links button[data-href]{display:inline-block;color:var(--muted);font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;transition:all .2s ease}nav.links button[data-href]:hover{color:var(--text);background:rgba(123,47,247,.18)}nav.links button[data-href].active{color:#fff;background:linear-gradient(135deg,var(--purple),#5b21b6);box-shadow:0 4px 14px rgba(123,47,247,.35)}.card button.card-link{display:inline-block;margin-top:16px;color:var(--gold-soft);font-weight:800;font-size:.95rem}.card button.card-link:hover{text-decoration:underline}.grade-links button[data-href]{color:var(--purple-soft);font-weight:700}.grade-links button[data-href]:hover{text-decoration:underline}button.gc-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px;border-radius:14px;color:#fff;border:1px solid transparent;min-height:96px;text-align:center}button.gc-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}button.gc-btn:active{transform:scale(.98)}.filter-note button[data-href]{color:var(--gold-soft);font-weight:800;margin-inline-start:6px}button.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}button.exam-link{display:block;width:100%;text-align:right}nav.links button.nav-ic{display:inline-flex!important;align-items:center;gap:6px;padding:7px 11px!important;border-radius:999px!important;font-size:.8rem!important;font-weight:800;line-height:1;color:var(--muted,#b9a9d8);background:rgba(255,255,255,.05);border:1px solid rgba(217,180,91,.34)!important;white-space:nowrap;letter-spacing:0}nav.links button.nav-ic svg{flex:0 0 auto;color:var(--gold-soft,#d9b45b)}nav.links button.nav-ic:hover{color:#fff;background:rgba(123,47,247,.22)}nav.links button.nav-ic.active{color:#fff;background:linear-gradient(135deg,var(--purple,#7b2ff7),#5b21b6);border-color:transparent!important}nav.links button.nav-ic.active svg{color:#fff}@media(max-width:700px){nav.links button.nav-ic{padding:6px 9px!important;gap:4px}nav.links button.nav-ic span{font-size:.7rem}}</style>
+<link rel="stylesheet" href="pyr-icons.css">
+<style id="grid-preview">
+.grid12{--stone-bg:linear-gradient(174deg,#dfc8a0 0%,#cdb185 28%,#b29260 62%,#8a6f47 100%);--stone-fg:#33200c;--stone-edge:rgba(92,64,22,.6);--stone-in:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(56,34,8,.5),
+    inset 2px 0 2px rgba(255,255,255,.16),inset -2px 0 3px rgba(56,34,8,.42),
+    inset 0 0 0 1px rgba(64,40,10,.34),inset 0 -12px 18px rgba(64,40,10,.20);--stone-fx:drop-shadow(0 7px 10px rgba(0,0,0,.45));--stone-fx-h:drop-shadow(0 11px 15px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(217,180,91,.45));--stone-tex: url("stone-tex.webp") 50% 50%/cover no-repeat;--stone-ico-fx:drop-shadow(0 1.4px 1.4px rgba(56,34,6,.9)) drop-shadow(0 -1px 0 rgba(255,255,255,.6));--stone-txt:0 1px 0 rgba(255,255,255,.45);--gate-bg:radial-gradient(120% 100% at 50% 0%,#3d1f70 0%,#241040 46%,#120720 100%);--gate-fg:#f6dfa2;--stone-blend:normal;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:1100px;margin:22px auto 8px;padding:0 10px}
+@media(min-width:520px){.grid12{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:0 14px}}
+@media(min-width:900px){.grid12{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}}
+.grid12 .stone{grid-area:auto!important;margin:0!important;min-height:66px!important;padding:7px 4px 6px!important;gap:3px!important;transform:none!important;width:auto!important}
+.grid12 .stone .s-ico .icA{width:20px!important;height:20px!important}
+.grid12 .stone .s-lbl{font-size:11px!important;line-height:1.2!important;letter-spacing:0!important}
+@media(min-width:520px){.grid12 .stone{min-height:78px!important}.grid12 .stone .s-ico .icA{width:24px!important;height:24px!important}.grid12 .stone .s-lbl{font-size:12px!important}}
+@media(min-width:900px){.grid12 .stone{min-height:96px!important;padding:10px 6px 8px!important}.grid12 .stone .s-ico .icA{width:30px!important;height:30px!important}.grid12 .stone .s-lbl{font-size:13.5px!important}}
+.pyr-deco{display:none!important}
+.grid12 .stone .s-ico .icA{width:19px!important;height:19px!important}
+@media(min-width:520px){.grid12 .stone .s-ico .icA{width:22px!important;height:22px!important}}
+@media(min-width:900px){.grid12 .stone .s-ico .icA{width:28px!important;height:28px!important}}
+
+/* رد فعل الضغط */
+.grid12 .stone{touch-action:manipulation;transition:transform 120ms ease-out,background-color 120ms ease-out,box-shadow 120ms ease-out,border-color 120ms ease-out!important}
+@media(hover:hover){.grid12 .stone:hover{background-color:#31154f!important}}
+.grid12 .stone:active{transform:scale(.98)!important;background-color:#22103c!important;box-shadow:0 1px 2px rgba(0,0,0,.5)!important}
+.grid12 .stone:active::before{box-shadow:inset 0 0 0 1px rgba(217,180,91,1)!important}
+@media(prefers-reduced-motion:reduce){.grid12 .stone:active{transform:none!important}}
+
+
+.grid12{--stone-edge:rgba(217,180,91,.85);--stone-fx:0 2px 6px rgba(0,0,0,.35);--stone-fx-h:0 4px 10px rgba(0,0,0,.45)}
+.grid12 .stone{background:none!important;background-color:#2a1149!important;box-shadow:none!important;filter:var(--stone-fx)!important}
+.grid12 .stone .s-lbl{color:#f6ead0!important;text-shadow:0 1px 2px rgba(0,0,0,.5)!important}
+.grid12 .stone .s-ico .icA{width:23px!important;height:23px!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))!important}
+</style>
+<link rel="stylesheet" href="/smooth.css"><script src="/prefetch.js" defer></script><body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><linearGradient id="gA" x1=".25" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#fff4d2"/><stop offset=".45" stop-color="#e8cd8b"/><stop offset="1" stop-color="#b98f38"/></linearGradient></defs><symbol id="ic-vip" viewBox="0 0 24 24"><path d="M3.6 17.6h16.8v2.6H3.6z" fill="url(#gA)"/><path d="M4.2 16 5.6 7.4l4.3 4L12 5.2l2.1 6.2 4.3-4L19.8 16z" fill="url(#gA)"/><path d="M8.8 15.2h6.4v1.5H8.8z" fill="#2a1149"/></symbol><symbol id="ic-lessons" viewBox="0 0 24 24"><path d="M8.6 5.4 19.2 12 8.6 18.6z" fill="url(#gA)"/></symbol><symbol id="ic-exams" viewBox="0 0 24 24"><path d="M6.4 3.2h11.2a2.2 2.2 0 0 1 2.2 2.2v15.4a2.2 2.2 0 0 1-2.2 2.2H6.4a2.2 2.2 0 0 1-2.2-2.2V5.4a2.2 2.2 0 0 1 2.2-2.2z" fill="url(#gA)"/><path d="M9 1.6h6v3.2H9z" fill="url(#gA)"/><path d="M8.2 12.8l2.7 2.7 4.9-5.2" fill="none" stroke="#f7efdb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-tcode" viewBox="0 0 24 24"><path d="M4.6 5.2h14.8a2.2 2.2 0 0 1 2.2 2.2v12.2a2.2 2.2 0 0 1-2.2 2.2H4.6a2.2 2.2 0 0 1-2.2-2.2V7.4a2.2 2.2 0 0 1 2.2-2.2z" fill="url(#gA)"/><path d="M2.4 9.4h19.2v2.2H2.4z" fill="#2a1149"/><path d="M7 2.8h2v4H7z" fill="url(#gA)"/><path d="M15 2.8h2v4h-2z" fill="url(#gA)"/><path d="M6.4 13.4h3.2v3H6.4z" fill="#2a1149"/><path d="M10.9 13.4h3.2v3h-3.2z" fill="#2a1149"/><path d="M6.4 17.2h3.2v3H6.4z" fill="#2a1149"/><path d="M10.9 17.2h3.2v3h-3.2z" fill="#2a1149"/></symbol><symbol id="ic-timetable" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 1 1 0 17.6 8.8 8.8 0 0 1 0-17.6z" fill="url(#gA)"/><path d="M12 6.2a5.8 5.8 0 1 1 0 11.6 5.8 5.8 0 0 1 0-11.6z" fill="#2a1149"/><path d="M12 8.6v4.1h3.2" fill="none" stroke="url(#gA)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ic-reviews" viewBox="0 0 24 24"><path d="M3.4 4.8h6.2a2.4 2.4 0 0 1 2.4 2.4v12.6H5.8a2.4 2.4 0 0 1-2.4-2.4z" fill="url(#gA)"/><path d="M20.6 4.8h-6.2a2.4 2.4 0 0 0-2.4 2.4v12.6h6.2a2.4 2.4 0 0 0 2.4-2.4z" fill="url(#gA)"/><path d="M12 7.4v12.4" fill="#2a1149"/></symbol><symbol id="ic-taqyeem" viewBox="0 0 24 24"><path d="M4.4 13.6h3.6v6.8H4.4z" fill="url(#gA)"/><path d="M10.2 8.4h3.6v12h-3.6z" fill="url(#gA)"/><path d="M16 4.4h3.6v16H16z" fill="url(#gA)"/></symbol><symbol id="ic-notebook" viewBox="0 0 24 24"><path d="M6.6 2.8h11a2.2 2.2 0 0 1 2.2 2.2v14a2.2 2.2 0 0 1-2.2 2.2h-11z" fill="url(#gA)"/><path d="M3.2 6.6h2.8v1.9H3.2z" fill="url(#gA)"/><path d="M3.2 11.1h2.8v1.9H3.2z" fill="url(#gA)"/><path d="M3.2 15.6h2.8v1.9H3.2z" fill="url(#gA)"/><path d="M9 8.6h6.6v1.7H9z" fill="#2a1149"/><path d="M9 12.7h6.6v1.7H9z" fill="#2a1149"/></symbol><symbol id="ic-top" viewBox="0 0 24 24"><path d="M6.8 3.2h10.4v4.6a5.2 5.2 0 0 1-10.4 0z" fill="url(#gA)"/><path d="M9.6 13.2h4.8v3.2H9.6z" fill="url(#gA)"/><path d="M6.6 16.6h10.8v3.4H6.6z" fill="url(#gA)"/></symbol><symbol id="ic-archive" viewBox="0 0 24 24"><path d="M3.4 3.6h17.2v4.4H3.4z" fill="url(#gA)"/><path d="M5 8.4h14v12H5z" fill="url(#gA)"/><path d="M9.6 11.4h4.8v2.2H9.6z" fill="#2a1149"/></symbol><symbol id="ic-home" viewBox="0 0 24 24"><path d="M12 2.8 21 9.8v11.4h-5.8v-5.8a3.2 3.2 0 0 0-6.4 0v5.8H3V9.8z" fill="url(#gA)"/></symbol><symbol id="ic-chat" viewBox="0 0 24 24"><path d="M4.8 3.6h14.4a2.6 2.6 0 0 1 2.6 2.6v8.6a2.6 2.6 0 0 1-2.6 2.6H9.8L4.8 21.4V6.2a2.6 2.6 0 0 1 2.6-2.6z" fill="url(#gA)"/><path d="M7.8 8.6h1.9v1.9H7.8z" fill="#2a1149"/><path d="M11.2 8.6h1.9v1.9h-1.9z" fill="#2a1149"/><path d="M14.6 8.6h1.9v1.9h-1.9z" fill="#2a1149"/></symbol></svg>
+<div class="geo-bg"></div>
+
+<header>
+  <div class="nav">
+    <button type="button" class="brand" data-href="index.html">
+      <span class="logo">🏛️</span>
+      <span>
+        <span class="name" dir="ltr">Mr: MansourAtef Social Studies</span><br>
+        <span class="sub">دراسات اجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا)</span>
+      </span>
+    </button>
+    
+  </div>
+</header>
+
+<style id="srch-style">
+.srch-wrap{max-width:1100px;margin:10px auto 2px;padding:0 14px;position:relative;z-index:60}
+.srch-box{display:flex;align-items:center;gap:10px;height:46px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid rgba(217,180,91,.32);-webkit-backdrop-filter:blur(12px) saturate(120%);backdrop-filter:blur(12px) saturate(120%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 18px rgba(0,0,0,.28);transition:border-color .15s ease,box-shadow .15s ease}
+.srch-box:focus-within{border-color:rgba(217,180,91,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 22px rgba(0,0,0,.34),0 0 0 3px rgba(217,180,91,.10)}
+.srch-in{flex:1 1 auto;min-width:0;background:none;border:0;outline:none;color:#f3ecdd;font:600 14px/1.4 'Cairo',sans-serif;text-align:right;direction:rtl;-webkit-appearance:none;appearance:none}
+.srch-in::-webkit-search-cancel-button{display:none}
+.srch-in::placeholder{color:rgba(214,201,232,.72);font-weight:600;opacity:1}
+.srch-ico{flex:0 0 auto;width:18px;height:18px;color:#d9b45b;opacity:.95}
+.srch-res{position:absolute;left:14px;right:14px;top:calc(100% + 6px);background:rgba(26,13,45,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(217,180,91,.30);border-radius:16px;padding:6px;box-shadow:0 16px 36px rgba(0,0,0,.5);display:none;max-height:302px;overflow:auto}
+.srch-res.on{display:block}
+.srch-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:11px;background:none;border:0;color:#efe6d6;font:700 13.5px/1.5 'Cairo',sans-serif;text-align:right;cursor:pointer}
+.srch-item:hover,.srch-item:focus{background:rgba(123,47,247,.22);outline:none}
+.srch-item .si-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srch-item .si-k{flex:0 0 auto;font-size:11px;font-weight:700;color:#c9a86a;opacity:.9}
+.srch-empty{padding:10px 12px;color:#b9a9d8;font:600 13px 'Cairo',sans-serif;text-align:right}
+@media(max-width:430px){.srch-wrap{padding:0 10px;margin:8px auto 2px}.srch-box{height:44px;padding:0 13px;gap:9px}.srch-in{font-size:13.5px}}
+</style>
+<div class="srch-wrap" role="search"><div class="srch-box"><input id="mnsSearch" class="srch-in" type="search" placeholder="ابحث في المنصة..." autocomplete="off" aria-label="ابحث في المنصة"><svg class="srch-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></div><div class="srch-res" id="mnsRes" role="listbox" aria-label="نتائج البحث"></div></div>
+<script id="srch-js">
+(function(){
+  var inp=document.getElementById('mnsSearch'), box=document.getElementById('mnsRes');
+  if(!inp||!box) return;
+  var G=[['p4','الصف الرابع الابتدائي','رابعه رابعة ابتدائي'],['p5','الصف الخامس الابتدائي','خامسه خامسة ابتدائي'],['p6','الصف السادس الابتدائي','سادسه سادسة ابتدائي'],['m1','الصف الأول الإعدادي','اولي اولى اعدادي اعدادى'],['m2','الصف الثاني الإعدادي','تانيه تانية اعدادي اعدادى'],['m3g','الصف الثالث الإعدادي — طالبات','تالته تالتة ثالثه ثالثة اعدادي اعدادى بنات'],['m3b','الصف الثالث الإعدادي — طلاب','تالته تالتة ثالثه ثالثة اعدادي اعدادى اولاد'],['s1','الصف الأول بكالوريا','اولي اولى بكالوريا'],['s2','الصف الثاني بكالوريا','تانيه تانية بكالوريا'],['s3','الصف الثالث بكالوريا','تالته تالتة ثالثه بكالوريا']];
+  var HAS_LESSON={p5:1,m1:1,m3g:1,m3b:1};
+  var ITEMS=[
+    {t:'الرئيسية',k:'خانة',u:'index.html',s:'home بوابة المنصة'},
+    {t:'VIP',k:'خانة',u:'vip.html',s:'محتوى حصري مشتركين'},
+    {t:'الأوائل',k:'خانة',u:'top.html',s:'ترتيب طلاب متفوقين اوائل'},
+    {t:'الامتحانات',k:'خانة',u:'exams.html',s:'امتحان امتحانات الكتروني'},
+    {t:'شرح الدروس',k:'خانة',u:'lessons.html',s:'شرح دروس فيديو فيديوهات'},
+    {t:'المراجعات',k:'خانة',u:'reviews.html',s:'مراجعة ملخصات نهائية'},
+    {t:'Note Book',k:'خانة',u:'notebook.html',s:'نوتبوك ملاحظات واجبات'},
+    {t:'الجدول',k:'خانة',u:'timetable.html',s:'جدول الحصص اسبوعي'},
+    {t:'جدول الحصص',k:'خانة',u:'timetable-student.html',s:'مواعيد حصصك'},
+    {t:'تقييم الطالب',k:'خانة',u:'taqyeem.html',s:'درجات تقدم تقييم'},
+    {t:'أرشيفي',k:'خانة',u:'student.html',s:'ارشيف درست'},
+    {t:'الدردشة',k:'خانة',u:'login.html',s:'دردشة تواصل رسائل'}
+  ];
+  G.forEach(function(g){
+    if(HAS_LESSON[g[0]]) ITEMS.push({t:g[1],k:'شرح',u:'lessons.html?g='+g[0],s:g[2]+' شرح فيديو'});
+    ITEMS.push({t:g[1],k:'امتحانات',u:'exams.html?g='+g[0],s:g[2]+' امتحان'});
+    ITEMS.push({t:g[1],k:'مراجعات',u:'reviews.html?g='+g[0],s:g[2]+' مراجعة'});
+  });
+  function norm(x){return String(x||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();}
+  ITEMS.forEach(function(it){it._n=norm(it.t+' '+it.s+' '+it.k);});
+  var cur=[],idx=-1;
+  function hide(){box.classList.remove('on');box.innerHTML='';cur=[];idx=-1;}
+  function render(q){
+    var res=ITEMS.filter(function(it){return it._n.indexOf(q)>=0;}).slice(0,8);
+    cur=res;idx=-1;box.innerHTML='';
+    if(!res.length){box.innerHTML='<div class="srch-empty">مفيش نتيجة — جرب كلمة تانية</div>';box.classList.add('on');return;}
+    res.forEach(function(it,i){
+      var b=document.createElement('button');
+      b.type='button';b.className='srch-item';b.setAttribute('role','option');
+      b.innerHTML='<span class="si-t"></span><span class="si-k"></span>';
+      b.querySelector('.si-t').textContent=it.t;
+      b.querySelector('.si-k').textContent=it.k;
+      b.addEventListener('click',function(){location.href=it.u;});
+      box.appendChild(b);
+    });
+    box.classList.add('on');
+  }
+  inp.addEventListener('input',function(){
+    var q=norm(inp.value);
+    if(q.length<2){hide();return;}
+    render(q);
+  });
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){inp.value='';hide();return;}
+    if(!cur.length) return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      idx=(e.key==='ArrowDown')?Math.min(idx+1,cur.length-1):Math.max(idx-1,0);
+      [].forEach.call(box.children,function(c,i){c.classList.toggle('sel',i===idx);c.style.background=i===idx?'rgba(123,47,247,.28)':'';});
+    } else if(e.key==='Enter'){
+      var pick=cur[idx<0?0:idx]; if(pick){e.preventDefault();location.href=pick.u;}
+    }
+  });
+  document.addEventListener('click',function(e){ if(!box.contains(e.target)&&e.target!==inp) hide(); });
+})();
+</script>
+<section class="verse-band" aria-label="آية اليوم">
+  <div class="lampbox r">
+<div class="beam" aria-hidden="true"></div>
+<svg viewBox="0 0 44 64" aria-hidden="true">
+  <defs>
+    <linearGradient id="shR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6b4"/><stop offset=".55" stop-color="#d9b45b"/><stop offset="1" stop-color="#9a7429"/></linearGradient>
+    <radialGradient id="glR"><stop offset="0" stop-color="#fff7dd" stop-opacity=".95"/><stop offset=".45" stop-color="#f0d79a" stop-opacity=".55"/><stop offset="1" stop-color="#e8cf8f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path d="M22 0v9" stroke="#d9b45b" stroke-width="1.2" opacity=".8"/><g transform="rotate(14 22 9)">
+  <path d="M6 27 L14 10 H30 L38 27 Z" fill="url(#shR)" opacity=".92"/>
+  <path d="M6 27 H38" stroke="#8a6a25" stroke-width="1" opacity=".7"/>
+  <circle cx="22" cy="31" r="12" fill="url(#glR)"/>
+  <circle cx="22" cy="29.5" r="3.4" fill="#fff4d2"/>
+</g></svg>
+</div>
+  <div class="lampbox l">
+<div class="beam" aria-hidden="true"></div>
+<svg viewBox="0 0 44 64" aria-hidden="true">
+  <defs>
+    <linearGradient id="shL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6b4"/><stop offset=".55" stop-color="#d9b45b"/><stop offset="1" stop-color="#9a7429"/></linearGradient>
+    <radialGradient id="glL"><stop offset="0" stop-color="#fff7dd" stop-opacity=".95"/><stop offset=".45" stop-color="#f0d79a" stop-opacity=".55"/><stop offset="1" stop-color="#e8cf8f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path d="M22 0v9" stroke="#d9b45b" stroke-width="1.2" opacity=".8"/><g transform="rotate(-14 22 9)">
+  <path d="M6 27 L14 10 H30 L38 27 Z" fill="url(#shL)" opacity=".92"/>
+  <path d="M6 27 H38" stroke="#8a6a25" stroke-width="1" opacity=".7"/>
+  <circle cx="22" cy="31" r="12" fill="url(#glL)"/>
+  <circle cx="22" cy="29.5" r="3.4" fill="#fff4d2"/>
+</g></svg>
+</div>
+  <div class="spot" aria-hidden="true"></div>
+  <div class="v-wrap">
+    <p class="v" dir="rtl" lang="ar">«لأَنَّ الرَّبَّ يُعْطِي حِكْمَةً. مِنْ فَمِهِ الْمَعْرِفَةُ وَالْفَهْمُ»</p>
+    <span class="ref">أمثال 2:6</span>
+  </div>
+</section>
+<main><svg class="mns-sprite" aria-hidden="true" focusable="false" width="0" height="0"><defs>
+<linearGradient id="aGrad" x1=".28" y1="0" x2=".72" y2="1">
+  <stop offset="0" stop-color="#fff1c6"/><stop offset=".34" stop-color="#edcd84"/>
+  <stop offset=".68" stop-color="#c6973f"/><stop offset="1" stop-color="#f6e0a8"/>
+</linearGradient>
+<linearGradient id="aGradW" x1=".28" y1="0" x2=".72" y2="1">
+  <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f7eed6"/>
+  <stop offset="1" stop-color="#e0cda2"/>
+</linearGradient>
+<symbol id="a-home" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.9 21 10.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8.6ZM9.7 21v-6.1a1.2 1.2 0 0 1 1.2-1.2h2.2a1.2 1.2 0 0 1 1.2 1.2V21Z"/></symbol>
+<symbol id="a-calendar" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.6 4.2h10.8A2.6 2.6 0 0 1 20 6.8v10.6a2.6 2.6 0 0 1-2.6 2.6H6.6A2.6 2.6 0 0 1 4 17.4V6.8a2.6 2.6 0 0 1 2.6-2.6ZM4 9.6h16v2.1H4Zm3.6 4.3h2.2v2.2H7.6Zm3.3 0h2.2v2.2h-2.2Zm3.3 0h2.2v2.2h-2.2Z"/><rect x="7.4" y="2.4" width="1.9" height="3.6" rx=".95" opacity=".7"/><rect x="14.7" y="2.4" width="1.9" height="3.6" rx=".95" opacity=".7"/></symbol>
+<symbol id="a-calendar-edit" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.6 4.4h10.8A2.6 2.6 0 0 1 20 7v9.6l-2.8 2.8H6.6A2.6 2.6 0 0 1 4 16.8V7a2.6 2.6 0 0 1 2.6-2.6ZM4 9.8h16v2.1H4Zm9.2 9.3.6-2.6 3.6-3.6 2 2-3.6 3.6Z"/><rect x="7.4" y="2.6" width="1.9" height="3.4" rx=".95" opacity=".7"/><rect x="14.7" y="2.6" width="1.9" height="3.4" rx=".95" opacity=".7"/></symbol>
+<symbol id="a-trophy" viewBox="0 0 24 24"><path d="M7.4 2.9h9.2v5.6a4.6 4.6 0 0 1-9.2 0Z"/><path d="M11 13.6h2v2.6h-2Z" opacity=".9"/><path d="M8.4 16.2h7.2a1.2 1.2 0 0 1 1.2 1.2v2.2H7.2v-2.2a1.2 1.2 0 0 1 1.2-1.2Z"/><path d="M7.4 4.6H5.6A1.4 1.4 0 0 0 4.2 6v.8a3.2 3.2 0 0 0 2.6 3.1M16.6 4.6h1.8A1.4 1.4 0 0 1 19.8 6v.8a3.2 3.2 0 0 1-2.6 3.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="a-exam" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 3.2h6.6l5.6 5.6v10.4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5.2a2 2 0 0 1 2-2Zm6.2.8v4.8h4.8Zm-4.6 10.6 2.2 2.2 3.9-4.4 1.3 1.2-5.2 5.7-3.5-3.5Z"/></symbol>
+<symbol id="a-assess" viewBox="0 0 24 24"><rect x="4" y="12.6" width="3.4" height="6.6" rx="1" opacity=".7"/><rect x="10.3" y="8.8" width="3.4" height="10.4" rx="1"/><rect x="16.6" y="4.4" width="3.4" height="14.8" rx="1"/><rect x="3.2" y="20.4" width="17.6" height="1.5" rx=".75" opacity=".5"/></symbol>
+<symbol id="a-book" viewBox="0 0 24 24"><path d="M11.2 6.3C9.6 5 7.6 4.4 5.3 4.4a1.2 1.2 0 0 0-1.2 1.2v10.9a1.2 1.2 0 0 0 1.2 1.2c2 0 3.7.5 5.2 1.6Z"/><path d="M12.8 6.3c1.6-1.3 3.6-1.9 5.9-1.9a1.2 1.2 0 0 1 1.2 1.2v10.9a1.2 1.2 0 0 1-1.2 1.2c-2 0-3.7.5-5.2 1.6Z"/><path d="M5.6 8.6c1.4 0 2.6.3 3.6.9M5.6 11.6c1.4 0 2.6.3 3.6.9" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.2" stroke-linecap="round"/></symbol>
+<symbol id="a-archive" viewBox="0 0 24 24"><path d="M5 8.2h14a1.8 1.8 0 0 1 1.8 1.8v1.6A1.8 1.8 0 0 1 19 13.4H5a1.8 1.8 0 0 1-1.8-1.8V10A1.8 1.8 0 0 1 5 8.2Z"/><path fill-rule="evenodd" d="M5.4 14.6h13.2v3.8a2.2 2.2 0 0 1-2.2 2.2H7.6a2.2 2.2 0 0 1-2.2-2.2ZM9.8 17h4.4v1.6H9.8Z"/><path d="M7.6 8.2V6.6a1.6 1.6 0 0 1 1.6-1.6h5.6a1.6 1.6 0 0 1 1.6 1.6v1.6" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="a-chat" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 3.8c4.8 0 8.6 3.1 8.6 6.9s-3.8 6.9-8.6 6.9c-.9 0-1.8-.1-2.6-.3l-4.9 1.7 1.4-3.4C4.4 14.4 3.4 12.7 3.4 10.7 3.4 6.9 7.2 3.8 12 3.8Zm-3.3 6.1a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm3.3 0a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm3.3 0a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/></symbol>
+<symbol id="a-notebook" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.8 3.2h9.6a2 2 0 0 1 2 2v13.6a2 2 0 0 1-2 2H7.8ZM10 8.2h6.6v1.7H10Zm0 3.8h6.6v1.7H10Zm0 3.8h4.2v1.7H10Z"/><rect x="4.6" y="4.4" width="2.6" height="15.2" rx="1.1" opacity=".65"/><rect x="3.2" y="7" width="2" height="1.6" rx=".8" opacity=".4"/><rect x="3.2" y="11.2" width="2" height="1.6" rx=".8" opacity=".4"/><rect x="3.2" y="15.4" width="2" height="1.6" rx=".8" opacity=".4"/></symbol>
+<symbol id="a-play" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.2 3.9h9.6A3.2 3.2 0 0 1 20 7.1v9.8a3.2 3.2 0 0 1-3.2 3.2H7.2A3.2 3.2 0 0 1 4 16.9V7.1a3.2 3.2 0 0 1 3.2-3.2Zm3.2 4.7L15.8 12l-5.4 3.4Z"/></symbol>
+<symbol id="a-doc" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 3.2h6.9l5.4 5.4v11.2a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5.2a2 2 0 0 1 2-2Zm6.6.9v4.6h4.6ZM8.6 12.6h7v1.7h-7Zm0 3.6h4.6v1.7H8.6Z"/></symbol>
+<symbol id="a-download" viewBox="0 0 24 24"><path d="M10.8 3.4h2.4v6.4l2.7-2.7 1.7 1.7-5.6 5.6-5.6-5.6 1.7-1.7 2.7 2.7Z"/><path d="M4.6 16.2h2.3v3.2h10.2v-3.2h2.3v3.6a2.2 2.2 0 0 1-2.2 2.2H6.8a2.2 2.2 0 0 1-2.2-2.2Z"/></symbol>
+<symbol id="a-lock" viewBox="0 0 24 24"><path d="M8.6 10.4V7.8a3.4 3.4 0 0 1 6.8 0v2.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path fill-rule="evenodd" d="M6.4 10.2h11.2a2.2 2.2 0 0 1 2.2 2.2v6.2a2.2 2.2 0 0 1-2.2 2.2H6.4a2.2 2.2 0 0 1-2.2-2.2v-6.2a2.2 2.2 0 0 1 2.2-2.2Zm5.6 3.6a1.5 1.5 0 0 0-.8 2.8v1.4a.8.8 0 0 0 1.6 0v-1.4a1.5 1.5 0 0 0-.8-2.8Z"/></symbol>
+<symbol id="a-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.9"/><path d="M12 13.4c3.8 0 6.8 2.2 7.4 5.4a1.3 1.3 0 0 1-1.3 1.5H5.9a1.3 1.3 0 0 1-1.3-1.5c.6-3.2 3.6-5.4 7.4-5.4Z" opacity=".9"/></symbol>
+<symbol id="a-settings" viewBox="0 0 24 24"><rect x="3.2" y="6.2" width="7" height="1.8" rx=".9" opacity=".55"/><rect x="14" y="6.2" width="6.8" height="1.8" rx=".9" opacity=".55"/><circle cx="12.1" cy="7.1" r="2.5"/><rect x="3.2" y="16" width="6.2" height="1.8" rx=".9" opacity=".55"/><rect x="13.2" y="16" width="7.6" height="1.8" rx=".9" opacity=".55"/><circle cx="11.3" cy="16.9" r="2.5"/></symbol>
+<symbol id="a-arrow" viewBox="0 0 24 24"><path d="M19.8 10.5h-8.6V6.2L3.2 12l8 5.8v-4.3h8.6Z"/></symbol>
+<symbol id="a-pencil" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4.2 19.8l1-4.3 9.6-9.6 3.3 3.3-9.6 9.6Zm10.4-12.7 1.4-1.4a1.6 1.6 0 0 1 2.3 0l1.2 1.2a1.6 1.6 0 0 1 0 2.3l-1.4 1.4Z"/></symbol>
+<symbol id="a-cap" viewBox="0 0 24 24"><path d="M12 4 21.2 8.7 12 13.4 2.8 8.7Z"/><path d="M6.6 11.1v4.2c0 1.7 2.4 3 5.4 3s5.4-1.3 5.4-3v-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M21.2 8.9v4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></symbol>
+<symbol id="a-crown" viewBox="0 0 24 24"><path d="M4.4 17.6 5.8 7.8l4.3 3.4L12 5.6l1.9 5.6 4.3-3.4 1.4 9.8Z"/><path d="M6.2 20.6h11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</defs></svg><style id="wl-style">
+.wl-band{max-width:1100px;margin:16px auto 0;padding:0 16px 0 0;display:flex;align-items:center;justify-content:flex-start;gap:12px}
+.wl-band .wl-rule{flex:0 0 auto;height:1px;background:linear-gradient(270deg,rgba(217,180,91,.55),rgba(217,180,91,0))}
+.wl-band .wl-rule:first-child{max-width:18px;background:linear-gradient(90deg,rgba(217,180,91,0),rgba(217,180,91,.55))}
+.wl-band .wl-rule:last-child{flex:1 1 auto;max-width:none}
+.wl-band .wl-txt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right}
+.wl-band .wl-1{font-family:'Aref Ruqaa','Cairo',serif;font-weight:700;font-size:16px;line-height:1.7;white-space:nowrap;background-image:linear-gradient(100deg,#c9a24a 0%,#f6e2a6 28%,#fff4cf 40%,#f6e2a6 52%,#c9a24a 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#e9c877;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));animation:wlShine 7s linear infinite}
+.wl-band .wl-2{font-family:'Cairo',sans-serif;font-weight:600;font-size:12.5px;line-height:1.6;white-space:nowrap;color:#c9a86a;opacity:.88;letter-spacing:.1px}
+@keyframes wlShine{0%{background-position:0% 50%}55%{background-position:100% 50%}100%{background-position:200% 50%}}
+@media(max-width:430px){.wl-band{margin-top:12px;gap:9px;padding:0 12px 0 0}.wl-band .wl-rule:first-child{max-width:14px}.wl-band .wl-1{font-size:15px}.wl-band .wl-2{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.wl-band .wl-1{animation:none}}
+</style>
+<div class="wl-band" role="note" aria-label="ترحيب"><span class="wl-rule"></span><span class="wl-txt"><span class="wl-1">مرحباً بك في منصتك التعليمية</span><span class="wl-2">أنت الآن مسافر إلى المستقبل</span></span><span class="wl-rule"></span></div>
+<section class="grid12" aria-label="بوابة المنصة"><a class="stone" data-k="home" href="index.html"><span class="s-ico" style="--ic:url('ic-house.webp')"><img class="icA" src="ic-house.webp" srcset="ic-house-64.webp 64w, ic-house.webp 96w" sizes="(min-width:1100px) 64px,(min-width:700px) 56px,40px" width="96" height="96" alt="" decoding="async"></span><span class="s-txt"><span class="s-lbl">الرئيسية</span><span class="s-desc">بوابة المنصة</span></span><span class="s-arrow">&#8249;</span></a><a class="stone" data-k="vip" href="vip.html"><span class="s-ico" style="--ic:url('ic-vip.webp')"><img class="icA" src="ic-vip.webp" srcset="ic-vip-64.webp 64w, ic-vip.webp 96w" sizes="(min-width:1100px) 64px,(min-width:700px) 56px,40px" width="96" height="96" alt="" decoding="async"></span><span class="s-txt"><span class="s-lbl">VIP</span><span class="s-desc">محتوى حصري للمشتركين</span></span><span class="s-arrow">&#8249;</span></a><a class="stone" data-k="top" href="top.html"><span class="s-ico" style="--ic:url('ic-top.webp')"><img class="icA" src="ic-top.webp" srcset="ic-top-64.webp 64w, ic-top.webp 96w" sizes="(min-width:1100px) 64px,(min-width:700px) 56px,40px" width="96" height="96" alt="" decoding="async"></span><span class="s-txt"><span class="s-lbl">الأوائل</span><span class="s-desc">ترتيب الطلاب المتفوقين</span></span><span class="s-arrow">&#8249;</span></a><a class="stone" data-k="exams" href="exams.html"><span class="s-ico" style="--ic:url('ic-exams.webp')"><img class="icA" src="ic-exams.webp" srcset="ic-exams-64.webp 64w, ic-exams.webp 96w" sizes="(min-width:1100px) 64px,(min-width:700px) 56px,40px" width="96" height="96" alt="" decoding="async"></span><span class="s-txt"><span class="s-lbl">الامتحانات</span><span class="s-desc">امتحانات إلكترونية بتصحيح فوري</span></span><span class="s-arrow">&#8249;</span></a><a class="stone" data-k="lessons" href="lessons.html"><span class="s-ico" style="--ic:url('ic-lessons.webp')"><img class="icA" src="ic-lessons.webp" srcset="ic-lessons-64.webp 64w, ic-lessons.webp 96w" sizes="(min-width:1100px) 64px,(min-width:700px) 56px,40px" width="96" height="96" alt="" decoding="async"></span><span class="s-txt"><span class="s-lbl">شرح الدروس</span><span class="s-desc">فيديوهات شرح مرتبة بالوحدات</span></span><span class="s-arrow">&#8249;</span></a><a class="stone" data-k="reviews" href="reviews.html"><span class="s-ico" style="--ic:url('ic-reviews.webp')"><img class="icA" src="ic-reviews.webp" srcset="ic-reviews-64.webp 64w, ic-reviews.webp 96w" sizes="(min-width:1100px) 64px,(min-width:700px) 56px,40px" width="96" height="96" alt="" decoding="async"></span><span class="s-txt"><span class="s-lbl">المراجعات</span><span class="s-desc">ملخصات ومراجعات نهائية</span></span><span class="s-arrow">&#8249;</span></a><a class="stone" data-k="notebook" href="notebook.html"><span class="s-ico" style="--ic:url('ic-notebook.webp')"><img class="icA" src="ic-notebook.webp" srcset="ic-notebook-64.webp 64w, ic-notebook.webp 96w" sizes="(min-width:1100px) 64px,(min-width:700px) 56px,40px" width="96" height="96" alt="" decoding="async"></span><span class="s-txt"><span class="s-lbl">Note Book</span><span class="s-desc">ملاحظاتك وواجباتك</span></span><span class="s-arrow">&#8249;</span></a><a class="stone" data-k="tcode" href="timetable.html"><span class="s-ico" style="--ic:url('ic-tcode.webp')"><img class="icA" src="ic-tcode.webp" srcset="ic-tcode-64.webp 64w, ic-tcode.webp 96w" sizes="(min-width:1100px) 64px,(min-width:700px) 56px,40px" width="96" height="96" alt="" decoding="async"></span><span class="s-txt"><span class="s-lbl">الجدول</span><span class="s-desc">جدول الحصص الأسبوعي</span></span><span class="s-arrow">&#8249;</span></a><a class="stone" data-k="timetable" href="timetable-student.html"><span class="s-ico" style="--ic:url('ic-timetable.webp')"><img class="icA" src="ic-timetable.webp" srcset="ic-timetable-64.webp 64w, ic-timetable.webp 96w" sizes="(min-width:1100px) 64px,(min-width:700px) 56px,40px" width="96" height="96" alt="" decoding="async"></span><span class="s-txt"><span class="s-lbl">جدول الحصص</span><span class="s-desc">مواعيد حصصك القادمة</span></span><span class="s-arrow">&#8249;</span></a><a class="stone" data-k="taqyeem" href="taqyeem.html"><span class="s-ico" style="--ic:url('ic-taqyeem.webp')"><img class="icA" src="ic-taqyeem.webp" srcset="ic-taqyeem-64.webp 64w, ic-taqyeem.webp 96w" sizes="(min-width:1100px) 64px,(min-width:700px) 56px,40px" width="96" height="96" alt="" decoding="async"></span><span class="s-txt"><span class="s-lbl">تقييم الطالب</span><span class="s-desc">درجاتك وتقدمك</span></span><span class="s-arrow">&#8249;</span></a><a class="stone" data-k="archive" href="student.html"><span class="s-ico" style="--ic:url('ic-archive.webp')"><img class="icA" src="ic-archive.webp" srcset="ic-archive-64.webp 64w, ic-archive.webp 96w" sizes="(min-width:1100px) 64px,(min-width:700px) 56px,40px" width="96" height="96" alt="" decoding="async"></span><span class="s-txt"><span class="s-lbl">أرشيفي</span><span class="s-desc">كل ما درسته من قبل</span></span><span class="s-arrow">&#8249;</span></a><a class="stone" data-k="chat" href="login.html"><span class="s-ico" style="--ic:url('ic-chat.webp')"><img class="icA" src="ic-chat.webp" srcset="ic-chat-64.webp 64w, ic-chat.webp 96w" sizes="(min-width:1100px) 64px,(min-width:700px) 56px,40px" width="96" height="96" alt="" decoding="async"></span><span class="s-txt"><span class="s-lbl">الدردشة</span><span class="s-desc">تواصل مع المستر</span></span><span class="s-arrow">&#8249;</span></a></section>
+
+
+
+<section id="notebook-card" style="margin:34px 0 26px">
+  <button type="button" class="gc-btn gc-exams" data-href="notebook.html" style="height:auto!important;min-height:140px;display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:center;border-radius:20px;width:100%">
+    <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M14 8h34a4 4 0 0 1 4 4v40a4 4 0 0 1-4 4H14z"/><path d="M22 8v48"/><path d="M30 22h14M30 32h14M30 42h10"/></g></svg>
+    <span dir="ltr" style="font-size:1.5rem;font-weight:900;letter-spacing:.4px">Note Book</span>
+  </button>
+</section>
+
+
+  <section class="hero hero-split">
+    <div class="hero-text">
+      <span class="badge">منصة تعليمية متكاملة</span>
+      <h1 dir="ltr">Mr: MansourAtef Social Studies</h1>
+      <p>امتحانات إلكترونية ومراجعات شاملة في الدراسات الاجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا) — تاريخ وجغرافيا بأسلوب عصري مبسط.</p>
+      <div class="cta-row">
+        <button type="button" class="btn btn-primary" data-href="exams.html">الامتحانات</button>
+        <button type="button" class="btn btn-gold" data-href="reviews.html">المراجعات</button>
+        <button type="button" class="btn btn-ghost" data-href="login.html">الدردشة 💬</button>
+      </div>
+    </div>
+    <figure class="teacher">
+      <div class="scene" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 400 400"><g fill="none" stroke="#d9b45b" stroke-width="1.2">
+          <circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="172" stroke-dasharray="2 8"/><circle cx="200" cy="200" r="150" opacity=".5"/>
+          <g id="ticks"></g></g></svg>
+        <svg class="col col-l" viewBox="0 0 60 400"><g fill="none" stroke="#d9b45b" stroke-width="1.6"><path d="M6 24h48M12 24v12h36V24M16 36v320M26 36v320M36 36v320M46 36v320M12 356h36v12H6v-12z" opacity=".9"/><path d="M10 12h40l-4 12H14z"/></g></svg>
+        <svg class="col col-r" viewBox="0 0 60 400"><g fill="none" stroke="#d9b45b" stroke-width="1.6"><path d="M30 8l12 360H18z"/><path d="M30 8l-3-6h6z"/><path d="M10 368h40v12H10z"/><path d="M30 60v200" opacity=".4"/></g></svg>
+        <svg class="pyr" viewBox="0 0 400 90"><g fill="none" stroke="#d9b45b" stroke-width="1.4"><path d="M10 88L120 12l110 76M150 88L270 28l120 60M0 88h400" opacity=".8"/><path d="M120 12v76M270 28v60" opacity=".35"/></g></svg>
+      </div>
+      <div class="teacher-frame"><picture><source srcset="2-teacher-mans.webp" type="image/webp"><img src="teacher-mans.jpg" alt="أ. منصور عاطف" width="520" height="650" decoding="async" loading="lazy"></picture></div>
+      <figcaption><strong dir="ltr">Mr: MansourAtef</strong><span>دراسات اجتماعية — نتعلم.. نفكر.. نحقق المستقبل</span><i class="key" aria-hidden="true"></i></figcaption>
+    </figure>
+    <script>(function(){var g=document.getElementById('ticks');if(!g)return;var h='';for(var i=0;i<60;i++){var a=i*6*Math.PI/180,r1=i%5?181:176,r2=190;h+='<line x1="'+(200+r1*Math.sin(a)).toFixed(1)+'" y1="'+(200-r1*Math.cos(a)).toFixed(1)+'" x2="'+(200+r2*Math.sin(a)).toFixed(1)+'" y2="'+(200-r2*Math.cos(a)).toFixed(1)+'"/>';}g.innerHTML=h;})();</script>
+  </section>
+
+  <div class="civ-strip" aria-hidden="true">
+    <div class="civ">
+      <svg viewBox="0 0 64 64"><path d="M32 8 L56 52 L8 52 Z"/><path d="M32 20 L46 52 L18 52 Z"/></svg>
+      <span>الحضارة المصرية</span>
+    </div>
+    <div class="civ">
+      <svg viewBox="0 0 64 64"><path d="M12 52 L12 20 M24 52 L24 20 M40 52 L40 20 M52 52 L52 20"/><path d="M8 20 L32 8 L56 20"/><path d="M8 52 L56 52"/></svg>
+      <span>الحضارة اليونانية</span>
+    </div>
+    <div class="civ">
+      <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><path d="M32 10 L38 26 L54 26 L41 36 L46 52 L32 43 L18 52 L23 36 L10 26 L26 26 Z"/></svg>
+      <span>الحضارة الإسلامية</span>
+    </div>
+    <div class="civ">
+      <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><path d="M10 32 L54 32 M32 10 C40 18 40 46 32 54 C24 46 24 18 32 10"/></svg>
+      <span>الجغرافيا الحديثة</span>
+    </div>
+  </div>
+
+  <h2 class="section-title">اختر صفك الدراسي</h2>
+  <div id="grades" data-kind="home"></div>
+
+  <h2 class="section-title">ماذا ستجد هنا؟</h2>
+  <p class="section-desc">كل ما يحتاجه طالب المرحلة الابتدائية أو الإعدادية أو مرحلة البكالوريا في مادة الدراسات الاجتماعية في مكان واحد.</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="icon">📝</div>
+      <h3>امتحانات إلكترونية</h3>
+      <p>امتحانات على كل وحدة بأسئلة متنوعة وتصحيح فوري، لتتدرب على نظام الامتحان الحقيقي.</p>
+      <button type="button" class="card-link" data-href="exams.html">ادخل صفحة الامتحانات ←</button>
+    </div>
+    <div class="card">
+      <div class="icon">📚</div>
+      <h3>مراجعات شاملة</h3>
+      <p>ملخصات ومراجعات منظمة لدروس التاريخ والجغرافيا، تساعدك على المذاكرة بتركيز.</p>
+      <button type="button" class="card-link" data-href="reviews.html">ادخل صفحة المراجعات ←</button>
+    </div>
+    <div class="card">
+      <div class="icon">👤</div>
+      <h3>حسابك الخاص</h3>
+      <p>سجل دخولك بحسابك لتتابع امتحاناتك ومراجعاتك بسهولة من أي مكان.</p>
+      <button type="button" class="card-link" data-href="login.html">ادخل الدردشة ←</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span class="foot-brand">Mr: MansourAtef Social Studies</span> — الدراسات الاجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا)
+</footer>
+<script src="grades.js?v=103" defer></script>
+<script src="date-line.js?v=1" defer></script>
+
+<script>/* تحميل مسبق لصفحات الخانات — مفيش أي تغيير بصري */
+(function(){var P=['index.html','lessons.html','exams.html','golden.html','reviews.html','notebook.html','login.html'];
+addEventListener('load',function(){setTimeout(function(){for(var i=0;i<P.length;i++){var l=document.createElement('link');l.rel='prefetch';l.as='document';l.href='/'+P[i];document.head.appendChild(l);}},400);});})();
+</script>
+<link rel="stylesheet" href="quiet.css">
+<a href="settings.html" id="mns-settings-btn" aria-label="إعدادات رئيسية" style="position:fixed;top:12px;right:12px;z-index:2147483000;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2b1945;color:#f0d37a;border:1px solid #7a6540;text-decoration:none;font-size:22px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.45)">&#9776;</a>
+<style id="cards-live">
+.grid12{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;max-width:1200px!important;margin:18px auto 8px!important;padding:0 8px!important}
+@media(min-width:700px){.grid12{gap:10px!important;padding:0 14px!important;margin:20px auto 8px!important}}
+@media(min-width:1100px){.grid12{gap:12px!important}}
+.grid12 .stone{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-height:0!important;padding:8px 4px!important;text-align:center!important;background-color:#2a1149!important;touch-action:manipulation;transition:transform 120ms ease-out,background-color 120ms ease-out,box-shadow 120ms ease-out!important}
+.grid12 .s-txt{display:flex!important;flex-direction:column!important;gap:1px!important;min-width:0!important;width:100%!important;text-align:center!important}
+.grid12 .s-lbl{font-size:11px!important;font-weight:900!important;color:#f6ead0!important;line-height:1.15!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;text-shadow:none!important;word-break:keep-all!important}
+.grid12 .s-desc{display:none!important}
+.grid12 .s-arrow{display:none!important}
+@media(min-width:700px){
+ .grid12 .stone{display:grid!important;grid-template-columns:auto 1fr auto!important;align-items:center!important;gap:9px!important;padding:9px 10px!important;text-align:right!important}
+ .grid12 .s-txt{text-align:right!important}
+ .grid12 .s-lbl{font-size:13px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;line-height:1.2!important}
+ .grid12 .s-desc{display:block!important;font-size:10.5px!important;color:#b7a6d6!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-weight:600!important;text-shadow:none!important}
+ .grid12 .s-arrow{display:flex!important;width:22px!important;height:22px!important;flex:0 0 22px!important;border-radius:50%!important;border:1px solid rgba(217,180,91,.6)!important;align-items:center!important;justify-content:center!important;color:#f0d37a!important;font-size:11px!important;line-height:1!important}
+}
+@media(min-width:1100px){.grid12 .s-lbl{font-size:13.5px!important}.grid12 .s-arrow{width:24px!important;height:24px!important;flex:0 0 24px!important}}
+.grid12 .stone:active{transform:scale(.98)!important;background-color:#22103c!important;box-shadow:0 1px 2px rgba(0,0,0,.5)!important}
+.grid12 .stone:active::before{box-shadow:inset 0 0 0 1px rgba(240,211,122,1)!important}
+@media(prefers-reduced-motion:reduce){.grid12 .stone:active{transform:none!important}}
+</style>
+<style id="glass-icons">
+.grid12 .stone .s-ico{position:relative!important;width:28px!important;height:28px!important;flex:0 0 28px!important;border-radius:9px!important;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04))!important;border:1px solid rgba(217,180,91,.45)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -3px 6px rgba(0,0,0,.42),0 2px 5px rgba(0,0,0,.38)!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+.grid12 .stone .s-ico::before{content:"";position:absolute;left:2px;right:2px;top:2px;height:46%;border-radius:8px 8px 60% 60%/8px 8px 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0))!important;pointer-events:none}
+.grid12 .stone .s-ico .icA{position:relative;z-index:1;width:17px!important;height:17px!important;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.65)) drop-shadow(0 0 4px rgba(217,180,91,.25))!important}
+@media(min-width:700px){.grid12 .stone .s-ico{width:32px!important;height:32px!important;flex:0 0 32px!important;border-radius:10px!important}.grid12 .stone .s-ico .icA{width:20px!important;height:20px!important}}
+@media(min-width:1100px){.grid12 .stone .s-ico{width:38px!important;height:38px!important;flex:0 0 38px!important;border-radius:12px!important}.grid12 .stone .s-ico .icA{width:24px!important;height:24px!important}}
+@media(min-width:1100px){
+ .grid12{gap:18px!important;max-width:1349px!important;padding:0 40px!important}
+ .grid12 .stone{padding:16px 18px!important;gap:14px!important;min-height:130px!important}
+ .grid12 .stone .s-ico{width:64px!important;height:64px!important;flex:0 0 64px!important;border-radius:16px!important}
+ .grid12 .stone .s-ico .icA{width:38px!important;height:38px!important}
+ .grid12 .s-lbl{font-size:16px!important}
+ .grid12 .s-desc{font-size:12px!important;margin-top:2px!important}
+ .grid12 .s-arrow{width:28px!important;height:28px!important;flex:0 0 28px!important;font-size:13px!important}
+}
+@media(min-width:1100px){
+ main{max-width:1349px!important}
+ .grid12{gap:18px!important;max-width:none!important;padding:0 40px!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .grid12 .stone{padding:14px 18px!important;gap:14px!important;min-height:126px!important}
+ .grid12 .stone .s-ico{width:64px!important;height:64px!important;flex:0 0 64px!important;border-radius:16px!important}
+ .grid12 .stone .s-ico .icA{width:38px!important;height:38px!important}
+ .grid12 .stone .s-lbl{font-size:16px!important;white-space:nowrap!important}
+ .grid12 .stone .s-desc{font-size:12px!important;margin-top:2px!important}
+ .grid12 .stone .s-arrow{width:28px!important;height:28px!important;flex:0 0 28px!important;font-size:13px!important}
+}
+</style>
+<script>
+(function(){
+ function fit(){var ds=document.querySelectorAll('.grid12 .stone .s-desc');for(var i=0;i<ds.length;i++){var d=ds[i];if(d.getAttribute('data-fit')==='0'){d.style.setProperty('display','none','important');continue;}d.style.removeProperty('display');if(d.scrollWidth>d.clientWidth+1){d.style.setProperty('display','none','important');d.setAttribute('data-fit','0');}}}
+ function run(){try{fit();}catch(e){}}
+ var n=0,iv=setInterval(function(){run();if(++n>12){clearInterval(iv);}},350);
+ if(document.readyState!=='loading'){run();}else{document.addEventListener('DOMContentLoaded',run);}
+ window.addEventListener('load',function(){run();setTimeout(run,400);setTimeout(run,1200);});
+ var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(run,150);});
+ document.addEventListener('click',function(){setTimeout(run,60);},true);
+})();
+</script>
+<style>
+.grid12 .stone .s-ico{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important;padding:0!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;flex:0 0 auto!important;display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important}
+.grid12 .stone .s-ico::before,.grid12 .stone .s-ico::after{content:''!important;display:block!important;position:absolute!important;inset:0!important;pointer-events:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;mix-blend-mode:screen!important;-webkit-mask-image:var(--ic)!important;mask-image:var(--ic)!important;-webkit-mask-size:contain!important;mask-size:contain!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;-webkit-mask-position:center!important;mask-position:center!important}
+.grid12 .stone .s-ico::after{background-image:linear-gradient(180deg,rgba(255,255,255,.60) 0%,rgba(255,255,255,.22) 34%,rgba(255,255,255,0) 66%)!important;opacity:.5!important}
+.grid12 .stone .s-ico::before{background-image:radial-gradient(circle at 74% 20%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.5) 14%,rgba(255,255,255,0) 42%),linear-gradient(0deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,0) 30%)!important;opacity:.75!important}
+.grid12 .stone .s-ico .icA{object-fit:contain;display:block;width:40px!important;height:40px!important;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))}
+@media(min-width:700px){.grid12 .stone .s-ico .icA{width:56px!important;height:56px!important}}
+@media(min-width:1100px){.grid12 .stone .s-ico .icA{width:64px!important;height:64px!important}}
+
+.grid12 .stone{background-color:rgba(42,17,73,.55)!important;background-image:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),linear-gradient(135deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.06) 50%,rgba(255,255,255,0) 100%)!important;-webkit-backdrop-filter:blur(10px) saturate(120%)!important;backdrop-filter:blur(10px) saturate(120%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.35)!important;border:0!important;outline:none!important}
+.grid12 .stone::before{border:0!important;box-shadow:none!important}
+.grid12 .stone::after{border:0!important}
+.grid12 .stone:active{background-color:rgba(58,27,94,.7)!important}
+.grid12 .stone:active::before{box-shadow:none!important;border:0!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.grid12 .stone{background-color:rgba(42,17,73,.82)!important}}
+</style>
+<style id="mns-press">
+.grid12 .stone{touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;transition:transform 150ms ease-out,filter 150ms ease-out!important}
+.grid12 .stone.pressed,.grid12 .stone:active{transform:scale(.96)!important;filter:brightness(.86)!important;background-color:rgba(42,17,73,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.35)!important}
+.grid12 .stone.pressed::before,.grid12 .stone:active::before,.grid12 .stone.pressed::after,.grid12 .stone:active::after{box-shadow:none!important;border:0!important}
+@media(prefers-reduced-motion:reduce){.grid12 .stone.pressed,.grid12 .stone:active{transform:none!important}}
+</style>
+<script>
+(function(){
+ var sel='.grid12 .stone',t=null;
+ function add(el){if(!el)return;el.classList.add('pressed');clearTimeout(t);t=setTimeout(function(){el.classList.remove('pressed');},180);}
+ function down(e){var el=e.target&&e.target.closest?e.target.closest(sel):null;add(el);}
+ function clear(){clearTimeout(t);var p=document.querySelectorAll(sel+'.pressed');for(var i=0;i<p.length;i++)p[i].classList.remove('pressed');}
+ document.addEventListener('pointerdown',down,{passive:true});
+ document.addEventListener('touchstart',down,{passive:true});
+ document.addEventListener('pointerup',clear,{passive:true});
+ document.addEventListener('pointercancel',clear,{passive:true});
+ document.addEventListener('touchend',clear,{passive:true});
+ document.addEventListener('click',clear,true);
+})();
+</script>
+<script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){var u=t.getAttribute("data-href");if(t.getAttribute("data-blank")==="1"){window.open(u,"_blank");}else{location.href=u;}return;}t=t.parentNode;}});</script>
+<style id="hdr-style">
+@media(max-width:700px){
+  header{padding-bottom:58px!important}
+  header .mns-date{text-align:left!important;padding:6px 0 0 12px!important}
+  header .nav{align-items:flex-start!important;padding:0 14px 0 0!important}
+  #mns-settings-btn{top:72px!important;right:9px!important;background:rgba(255,255,255,.10)!important;border:1px solid rgba(217,180,91,.55)!important;-webkit-backdrop-filter:blur(10px) saturate(120%)!important;backdrop-filter:blur(10px) saturate(120%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.28),0 6px 18px rgba(0,0,0,.35)!important;color:transparent!important;font-size:0!important;line-height:0!important;overflow:hidden!important}
+  #mns-settings-btn::before{content:"";position:absolute;left:50%;top:50%;width:20px;height:3px;margin:-1.5px 0 0 -10px;border-radius:2px;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.58));box-shadow:0 -6px 0 0 rgba(255,255,255,.92),0 6px 0 0 rgba(255,255,255,.92),0 0 9px rgba(255,255,255,.30)}
+  #mns-settings-btn::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.02) 60%);pointer-events:none}
+}
+</style>
+</body>
+</html>
