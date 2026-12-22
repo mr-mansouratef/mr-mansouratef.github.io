@@ -319,7 +319,7 @@ addEventListener('load',function(){setTimeout(function(){for(var i=0;i<P.length;
 </style>
 <script>
 (function(){
- function fit(){var ds=document.querySelectorAll('.grid12 .stone .s-desc');for(var i=0;i<ds.length;i++){var d=ds[i];if(d.getAttribute('data-fit')==='0'){d.style.display='none';continue;}d.style.display='';if(d.scrollWidth>d.clientWidth+1){d.style.display='none';d.setAttribute('data-fit','0');}}}
+ function fit(){var ds=document.querySelectorAll('.grid12 .stone .s-desc');for(var i=0;i<ds.length;i++){var d=ds[i];if(d.getAttribute('data-fit')==='0'){d.style.setProperty('display','none','important');continue;}d.style.removeProperty('display');if(d.scrollWidth>d.clientWidth+1){d.style.setProperty('display','none','important');d.setAttribute('data-fit','0');}}}
  function run(){try{fit();}catch(e){}}
  var n=0,iv=setInterval(function(){run();if(++n>12){clearInterval(iv);}},350);
  if(document.readyState!=='loading'){run();}else{document.addEventListener('DOMContentLoaded',run);}
