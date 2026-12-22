@@ -108,6 +108,87 @@
   </div>
 </header>
 
+<style id="srch-style">
+.srch-wrap{max-width:1100px;margin:10px auto 2px;padding:0 14px;position:relative;z-index:60}
+.srch-box{display:flex;align-items:center;gap:10px;height:46px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid rgba(217,180,91,.32);-webkit-backdrop-filter:blur(12px) saturate(120%);backdrop-filter:blur(12px) saturate(120%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 18px rgba(0,0,0,.28);transition:border-color .15s ease,box-shadow .15s ease}
+.srch-box:focus-within{border-color:rgba(217,180,91,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 22px rgba(0,0,0,.34),0 0 0 3px rgba(217,180,91,.10)}
+.srch-in{flex:1 1 auto;min-width:0;background:none;border:0;outline:none;color:#f3ecdd;font:600 14px/1.4 'Cairo',sans-serif;text-align:right;direction:rtl;-webkit-appearance:none;appearance:none}
+.srch-in::-webkit-search-cancel-button{display:none}
+.srch-in::placeholder{color:rgba(214,201,232,.72);font-weight:600;opacity:1}
+.srch-ico{flex:0 0 auto;width:18px;height:18px;color:#d9b45b;opacity:.95}
+.srch-res{position:absolute;left:14px;right:14px;top:calc(100% + 6px);background:rgba(26,13,45,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(217,180,91,.30);border-radius:16px;padding:6px;box-shadow:0 16px 36px rgba(0,0,0,.5);display:none;max-height:302px;overflow:auto}
+.srch-res.on{display:block}
+.srch-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:11px;background:none;border:0;color:#efe6d6;font:700 13.5px/1.5 'Cairo',sans-serif;text-align:right;cursor:pointer}
+.srch-item:hover,.srch-item:focus{background:rgba(123,47,247,.22);outline:none}
+.srch-item .si-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srch-item .si-k{flex:0 0 auto;font-size:11px;font-weight:700;color:#c9a86a;opacity:.9}
+.srch-empty{padding:10px 12px;color:#b9a9d8;font:600 13px 'Cairo',sans-serif;text-align:right}
+@media(max-width:430px){.srch-wrap{padding:0 10px;margin:8px auto 2px}.srch-box{height:44px;padding:0 13px;gap:9px}.srch-in{font-size:13.5px}}
+</style>
+<div class="srch-wrap" role="search"><div class="srch-box"><input id="mnsSearch" class="srch-in" type="search" placeholder="ابحث في المنصة..." autocomplete="off" aria-label="ابحث في المنصة"><svg class="srch-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></div><div class="srch-res" id="mnsRes" role="listbox" aria-label="نتائج البحث"></div></div>
+<script id="srch-js">
+(function(){
+  var inp=document.getElementById('mnsSearch'), box=document.getElementById('mnsRes');
+  if(!inp||!box) return;
+  var G=[['p4','الصف الرابع الابتدائي','رابعه رابعة ابتدائي'],['p5','الصف الخامس الابتدائي','خامسه خامسة ابتدائي'],['p6','الصف السادس الابتدائي','سادسه سادسة ابتدائي'],['m1','الصف الأول الإعدادي','اولي اولى اعدادي اعدادى'],['m2','الصف الثاني الإعدادي','تانيه تانية اعدادي اعدادى'],['m3g','الصف الثالث الإعدادي — طالبات','تالته تالتة ثالثه ثالثة اعدادي اعدادى بنات'],['m3b','الصف الثالث الإعدادي — طلاب','تالته تالتة ثالثه ثالثة اعدادي اعدادى اولاد'],['s1','الصف الأول بكالوريا','اولي اولى بكالوريا'],['s2','الصف الثاني بكالوريا','تانيه تانية بكالوريا'],['s3','الصف الثالث بكالوريا','تالته تالتة ثالثه بكالوريا']];
+  var HAS_LESSON={p5:1,m1:1,m3g:1,m3b:1};
+  var ITEMS=[
+    {t:'الرئيسية',k:'خانة',u:'index.html',s:'home بوابة المنصة'},
+    {t:'الامتحانات',k:'خانة',u:'exams.html',s:'امتحان امتحانات الكتروني'},
+    {t:'الأوائل',k:'خانة',u:'top.html',s:'ترتيب طلاب متفوقين اوائل'},
+    {t:'المراجعات',k:'خانة',u:'reviews.html',s:'مراجعة ملخصات نهائية'},
+    {t:'شرح الدروس',k:'خانة',u:'lessons.html',s:'شرح دروس فيديو فيديوهات'},
+    {t:'VIP',k:'خانة',u:'vip.html',s:'محتوى حصري مشتركين'},
+    {t:'الجدول',k:'خانة',u:'timetable.html',s:'جدول الحصص اسبوعي'},
+    {t:'جدول الحصص',k:'خانة',u:'timetable-student.html',s:'مواعيد حصصك'},
+    {t:'تقييم الطالب',k:'خانة',u:'taqyeem.html',s:'درجات تقدم تقييم'},
+    {t:'أرشيفي',k:'خانة',u:'student.html',s:'ارشيف درست'},
+    {t:'Note Book',k:'خانة',u:'notebook.html',s:'نوتبوك ملاحظات واجبات'},
+    {t:'تسجيل الدخول',k:'خانة',u:'login.html',s:'دردشة تواصل رسائل دخول login'}
+  ];
+  G.forEach(function(g){
+    if(HAS_LESSON[g[0]]) ITEMS.push({t:g[1],k:'شرح',u:'lessons.html?g='+g[0],s:g[2]+' شرح فيديو'});
+    ITEMS.push({t:g[1],k:'امتحانات',u:'exams.html?g='+g[0],s:g[2]+' امتحان'});
+    ITEMS.push({t:g[1],k:'مراجعات',u:'reviews.html?g='+g[0],s:g[2]+' مراجعة'});
+  });
+  function norm(x){return String(x||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();}
+  ITEMS.forEach(function(it){it._n=norm(it.t+' '+it.s+' '+it.k);});
+  var cur=[],idx=-1;
+  function hide(){box.classList.remove('on');box.innerHTML='';cur=[];idx=-1;}
+  function render(q){
+    var res=ITEMS.filter(function(it){return it._n.indexOf(q)>=0;}).slice(0,8);
+    cur=res;idx=-1;box.innerHTML='';
+    if(!res.length){box.innerHTML='<div class="srch-empty">مفيش نتيجة — جرب كلمة تانية</div>';box.classList.add('on');return;}
+    res.forEach(function(it){
+      var b=document.createElement('button');
+      b.type='button';b.className='srch-item';b.setAttribute('role','option');
+      b.innerHTML='<span class="si-t"></span><span class="si-k"></span>';
+      b.querySelector('.si-t').textContent=it.t;
+      b.querySelector('.si-k').textContent=it.k;
+      b.addEventListener('click',function(){location.href=it.u;});
+      box.appendChild(b);
+    });
+    box.classList.add('on');
+  }
+  inp.addEventListener('input',function(){
+    var q=norm(inp.value);
+    if(q.length<2){hide();return;}
+    render(q);
+  });
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){inp.value='';hide();return;}
+    if(!cur.length) return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      idx=(e.key==='ArrowDown')?Math.min(idx+1,cur.length-1):Math.max(idx-1,0);
+      [].forEach.call(box.children,function(c,i){c.style.background=i===idx?'rgba(123,47,247,.28)':'';});
+    } else if(e.key==='Enter'){
+      var pick=cur[idx<0?0:idx]; if(pick){e.preventDefault();location.href=pick.u;}
+    }
+  });
+  document.addEventListener('click',function(e){ if(!box.contains(e.target)&&e.target!==inp) hide(); });
+})();
+</script>
 <section class="verse-band" aria-label="آية اليوم">
   <div class="lampbox r">
 <div class="beam" aria-hidden="true"></div>
@@ -173,13 +254,15 @@
 <symbol id="a-cap" viewBox="0 0 24 24"><path d="M12 4 21.2 8.7 12 13.4 2.8 8.7Z"/><path d="M6.6 11.1v4.2c0 1.7 2.4 3 5.4 3s5.4-1.3 5.4-3v-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M21.2 8.9v4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></symbol>
 <symbol id="a-crown" viewBox="0 0 24 24"><path d="M4.4 17.6 5.8 7.8l4.3 3.4L12 5.6l1.9 5.6 4.3-3.4 1.4 9.8Z"/><path d="M6.2 20.6h11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </defs></svg><style id="wl-style">
-.wl-band{max-width:1100px;margin:16px auto 0;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:14px}
-.wl-band .wl-rule{flex:1 1 auto;max-width:110px;height:1px;background:linear-gradient(90deg,rgba(217,180,91,0),rgba(217,180,91,.55),rgba(217,180,91,0))}
-.wl-band .wl-txt{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.wl-band{max-width:1100px;margin:16px auto 0;padding:0 16px 0 0;display:flex;align-items:center;justify-content:flex-start;gap:12px}
+.wl-band .wl-rule{flex:0 0 auto;height:1px;background:linear-gradient(270deg,rgba(217,180,91,.55),rgba(217,180,91,0))}
+.wl-band .wl-rule:first-child{max-width:18px;background:linear-gradient(90deg,rgba(217,180,91,0),rgba(217,180,91,.55))}
+.wl-band .wl-rule:last-child{flex:1 1 auto;max-width:none}
+.wl-band .wl-txt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right}
 .wl-band .wl-1{font-family:'Aref Ruqaa','Cairo',serif;font-weight:700;font-size:16px;line-height:1.7;white-space:nowrap;background-image:linear-gradient(100deg,#c9a24a 0%,#f6e2a6 28%,#fff4cf 40%,#f6e2a6 52%,#c9a24a 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#e9c877;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));animation:wlShine 7s linear infinite}
 .wl-band .wl-2{font-family:'Cairo',sans-serif;font-weight:600;font-size:12.5px;line-height:1.6;white-space:nowrap;color:#c9a86a;opacity:.88;letter-spacing:.1px}
 @keyframes wlShine{0%{background-position:0% 50%}55%{background-position:100% 50%}100%{background-position:200% 50%}}
-@media(max-width:430px){.wl-band{margin-top:12px;gap:9px;padding:0 10px}.wl-band .wl-rule{max-width:26px}.wl-band .wl-1{font-size:15px}.wl-band .wl-2{font-size:12px}}
+@media(max-width:430px){.wl-band{margin-top:12px;gap:9px;padding:0 12px 0 0}.wl-band .wl-rule:first-child{max-width:14px}.wl-band .wl-1{font-size:15px}.wl-band .wl-2{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.wl-band .wl-1{animation:none}}
 </style>
 <div class="wl-band" role="note" aria-label="ترحيب"><span class="wl-rule"></span><span class="wl-txt"><span class="wl-1">مرحباً بك في منصتك التعليمية</span><span class="wl-2">أنت الآن مسافر إلى المستقبل</span></span><span class="wl-rule"></span></div>
@@ -376,5 +459,15 @@ addEventListener('load',function(){setTimeout(function(){for(var i=0;i<P.length;
 })();
 </script>
 <script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){var u=t.getAttribute("data-href");if(t.getAttribute("data-blank")==="1"){window.open(u,"_blank");}else{location.href=u;}return;}t=t.parentNode;}});</script>
+<style id="hdr-style">
+@media(max-width:700px){
+  header{padding-bottom:58px!important}
+  header .mns-date{text-align:left!important;padding:6px 0 0 12px!important}
+  header .nav{align-items:flex-start!important;padding:0 14px 0 0!important}
+  #mns-settings-btn{top:72px!important;right:9px!important;background:rgba(255,255,255,.10)!important;border:1px solid rgba(217,180,91,.55)!important;-webkit-backdrop-filter:blur(10px) saturate(120%)!important;backdrop-filter:blur(10px) saturate(120%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.28),0 6px 18px rgba(0,0,0,.35)!important;color:transparent!important;font-size:0!important;line-height:0!important;overflow:hidden!important}
+  #mns-settings-btn::before{content:"";position:absolute;left:50%;top:50%;width:20px;height:3px;margin:-1.5px 0 0 -10px;border-radius:2px;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.58));box-shadow:0 -6px 0 0 rgba(255,255,255,.92),0 6px 0 0 rgba(255,255,255,.92),0 0 9px rgba(255,255,255,.30)}
+  #mns-settings-btn::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.02) 60%);pointer-events:none}
+}
+</style>
 </body>
 </html>
