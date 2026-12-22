@@ -239,4 +239,49 @@ $('notes').innerHTML='';
 render();
 </script>
 <script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){location.href=t.getAttribute("data-href");return;}t=t.parentNode;}});</script>
+<style id="hdr-style">
+@media(max-width:700px){
+  header{padding-bottom:58px!important}
+  header .mns-date{text-align:left!important;padding:6px 0 0 12px!important}
+  html.slim-nav header .nav{align-items:center!important;padding:0 14px 0 0!important}
+  #mns-settings-btn{top:72px!important;right:9px!important;background:rgba(255,255,255,.10)!important;border:1px solid rgba(217,180,91,.55)!important;-webkit-backdrop-filter:blur(10px) saturate(120%)!important;backdrop-filter:blur(10px) saturate(120%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.28),0 6px 18px rgba(0,0,0,.35)!important;color:transparent!important;font-size:0!important;line-height:0!important;overflow:hidden!important}
+  #mns-settings-btn::before{content:"";position:absolute;left:50%;top:50%;width:20px;height:3px;margin:-1.5px 0 0 -10px;border-radius:2px;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.58));box-shadow:0 -6px 0 0 rgba(255,255,255,.92),0 6px 0 0 rgba(255,255,255,.92),0 0 9px rgba(255,255,255,.30)}
+  #mns-settings-btn::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.02) 60%);pointer-events:none}
+}
+</style>
+<style id="slim-nav">
+nav.links{display:none!important}
+.slim-home{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,rgba(123,47,247,.62),rgba(91,33,182,.62));border:1px solid rgba(217,180,91,.45);color:#f6efdf;font:800 14px/1 'Cairo',sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 6px 16px rgba(0,0,0,.32)}
+.slim-home:hover{filter:brightness(1.1)}
+.slim-home:active{transform:scale(.97)}
+.slim-home svg{width:17px;height:17px;color:#e6c978;flex:0 0 auto}
+@media(max-width:700px){
+  html.slim-nav header .nav{flex-direction:row!important;justify-content:flex-start!important;gap:10px!important}
+  .slim-home{padding:9px 14px;font-size:13px;gap:7px}
+}
+</style>
+<script id="slim-nav-js">
+(function(){
+  document.documentElement.classList.add('slim-nav');
+  var nav=document.querySelector('nav.links');
+  if(nav) nav.style.display='none';
+  if(!document.querySelector('.slim-home')){
+    var host=document.querySelector('header .nav')||document.querySelector('header');
+    if(host){
+      var b=document.createElement('button');
+      b.type='button';b.className='slim-home';b.setAttribute('data-href','index.html');b.setAttribute('aria-label','الرئيسية');
+      b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg><span>الرئيسية</span>';
+      b.addEventListener('click',function(){location.href='index.html';});
+      if(nav&&nav.parentNode===host) host.insertBefore(b,nav); else host.appendChild(b);
+    }
+  }
+  if(!document.getElementById('mns-settings-btn')){
+    var a=document.createElement('a');
+    a.href='settings.html';a.id='mns-settings-btn';a.setAttribute('aria-label','إعدادات رئيسية');
+    a.setAttribute('style','position:fixed;top:12px;right:12px;z-index:2147483000;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2b1945;color:#f0d37a;border:1px solid #7a6540;text-decoration:none;font-size:22px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.45)');
+    a.innerHTML='&#9776;';
+    document.body.appendChild(a);
+  }
+})();
+</script>
 </body></html>
