@@ -1,5 +1,5 @@
 /* معاينة: service worker مستقل بنطاق /preview/ بس */
-var CACHE = 'mans-preview-v1';
+var CACHE = 'mans-preview-v2';
 var PRECACHE = ['/preview/index.html','/preview/lessons.html','/preview/exams.html','/preview/golden.html','/preview/reviews.html','/preview/notebook.html','/preview/vip.html','/preview/login.html','/preview/pv.js'];
 
 self.addEventListener('install', function (e) {
