@@ -344,5 +344,25 @@ addEventListener('load',function(){setTimeout(function(){for(var i=0;i<P.length;
 .grid12 .stone:active::before{box-shadow:none!important;border:0!important}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.grid12 .stone{background-color:rgba(42,17,73,.82)!important}}
 </style>
+<style id="mns-press">
+.grid12 .stone{touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;transition:transform 150ms ease-out,filter 150ms ease-out!important}
+.grid12 .stone.pressed,.grid12 .stone:active{transform:scale(.96)!important;filter:brightness(.86)!important;background-color:rgba(42,17,73,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.35)!important}
+.grid12 .stone.pressed::before,.grid12 .stone:active::before,.grid12 .stone.pressed::after,.grid12 .stone:active::after{box-shadow:none!important;border:0!important}
+@media(prefers-reduced-motion:reduce){.grid12 .stone.pressed,.grid12 .stone:active{transform:none!important}}
+</style>
+<script>
+(function(){
+ var sel='.grid12 .stone',t=null;
+ function add(el){if(!el)return;el.classList.add('pressed');clearTimeout(t);t=setTimeout(function(){el.classList.remove('pressed');},180);}
+ function down(e){var el=e.target&&e.target.closest?e.target.closest(sel):null;add(el);}
+ function clear(){clearTimeout(t);var p=document.querySelectorAll(sel+'.pressed');for(var i=0;i<p.length;i++)p[i].classList.remove('pressed');}
+ document.addEventListener('pointerdown',down,{passive:true});
+ document.addEventListener('touchstart',down,{passive:true});
+ document.addEventListener('pointerup',clear,{passive:true});
+ document.addEventListener('pointercancel',clear,{passive:true});
+ document.addEventListener('touchend',clear,{passive:true});
+ document.addEventListener('click',clear,true);
+})();
+</script>
 </body>
 </html>
