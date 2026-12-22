@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang='ar' dir='rtl'>
+<head>
+<base href="/">
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>الطلاب الأوائل — Golden Student | Mr: MansourAtef Social Studies</title>
+<link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap' rel='stylesheet'>
+<link rel='stylesheet' href='style.css'>
+<link rel='icon' href='icon-180.png' sizes='180x180' type='image/png'>
+<link rel='apple-touch-icon' href='icon-180.png' sizes='180x180'>
+<link rel='manifest' href='manifest.webmanifest'>
+
+<style>
+.gs-wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+.gs-head{text-align:center;margin:6px 0 26px}
+.gs-head img{width:230px;max-width:72vw;border-radius:20px;box-shadow:0 10px 34px rgba(0,0,0,.45);display:block;margin:0 auto 14px}
+.gs-head h1{font-size:1.5rem;color:var(--gold);margin:0 0 6px}
+.gs-head p{color:var(--muted);line-height:1.9;margin:0}
+.gs-list{list-style:none;padding:0;margin:0}
+.gs-item{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid rgba(217,180,91,.28);border-radius:16px;padding:14px 16px;margin:10px 0}
+.gs-item.top{border-color:rgba(217,180,91,.65);background:linear-gradient(180deg,rgba(217,180,91,.12),rgba(36,16,64,.9))}
+.gs-rank{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;color:#150826;background:linear-gradient(160deg,#e8cf8f,#d9b45b);box-shadow:0 4px 14px rgba(217,180,91,.35)}
+.gs-rank.plain{background:rgba(255,255,255,.08);color:var(--gold);box-shadow:none;border:1px solid rgba(217,180,91,.35)}
+.gs-name{flex:1;font-weight:800;font-size:1.08rem;line-height:1.6}
+.gs-grade{display:inline-block;margin-top:3px;font-size:.86rem;font-weight:600;color:var(--gold-soft);background:rgba(217,180,91,.12);border:1px solid rgba(217,180,91,.3);border-radius:999px;padding:2px 10px}
+.gs-empty{text-align:center;color:var(--muted);background:var(--panel);border:1px dashed rgba(255,255,255,.18);border-radius:16px;padding:34px 18px;line-height:1.9}
+.gs-note{text-align:center;color:var(--muted);font-size:.88rem;margin-top:22px;line-height:1.9}
+</style>
+<style>
+.gs-sec{list-style:none;margin:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,212,121,.25);border-radius:16px;padding:14px;min-width:0}
+.gs-sec-h{font-weight:800;font-size:17px;color:#fff;border-bottom:1px dashed rgba(255,212,121,.3);padding-bottom:8px;margin-bottom:10px}
+.gs-sub{list-style:none;margin:0;padding:0}
+.gs-r{display:flex;gap:12px;align-items:flex-start;padding:9px;border-radius:12px;margin-bottom:7px;background:rgba(255,255,255,.03)}
+.gs-b{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#2a1a00}
+.gs-r.r1 .gs-b{background:linear-gradient(135deg,#ffd479,#f0b429)}
+.gs-r.r2 .gs-b{background:linear-gradient(135deg,#e6e6e6,#b9b9c9)}
+.gs-r.r3 .gs-b{background:linear-gradient(135deg,#e0a878,#c07f4a)}
+.gs-sc{font-size:12.5px;color:#ffd479;margin-bottom:3px}
+.gs-nm{font-size:15.5px;line-height:1.75}
+
+.gs-cr{width:.95em;height:.95em;margin:0 4px;vertical-align:-.12em;flex:none}
+.gs-grp{margin-top:6px}
+.gs-grp:first-child{margin-top:0}
+.gs-gl{font-size:11.5px;font-weight:700;color:rgba(255,212,121,.85);margin-bottom:2px}
+.gs-nl{font-size:15.5px;line-height:1.75}
+
+.gs-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.gs-empty{grid-column:1/-1}
+@media (max-width:1000px){.gs-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.gs-list{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.verse-band{position:relative;direction:rtl;text-align:center;padding:20px 20px 18px;background:linear-gradient(180deg,rgba(217,180,91,.10),rgba(217,180,91,.035) 55%,rgba(21,8,38,0)),linear-gradient(180deg,rgba(36,16,64,.65),rgba(31,13,56,.25));border-bottom:1px solid rgba(217,180,91,.20);overflow:hidden}
+.verse-band::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(560px,80%);height:1px;background:linear-gradient(90deg,transparent,rgba(232,207,143,.75),transparent)}
+.verse-band::after{content:"";position:absolute;inset:auto 0 -40% 0;height:120%;background:radial-gradient(ellipse 50% 70% at 50% 0%,rgba(217,180,91,.10),transparent 70%);pointer-events:none}
+.verse-band .v-wrap{position:relative;z-index:1;max-width:920px;margin:0 auto}
+.verse-band .v{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;font-weight:800;font-size:clamp(1.05rem,2.1vw,1.5rem);line-height:2.05;letter-spacing:.2px;color:#f8efd6;margin:0 auto;text-shadow:0 1px 0 rgba(0,0,0,.35),0 0 26px rgba(217,180,91,.18)}
+.verse-band .ref{display:inline-flex;align-items:center;gap:9px;margin-top:6px;font-family:'Cairo',sans-serif;font-size:.82rem;font-weight:700;color:#e8cf8f;opacity:.92}
+.verse-band .ref::before,.verse-band .ref::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,rgba(217,180,91,.65))}
+.verse-band .ref::after{background:linear-gradient(90deg,rgba(217,180,91,.65),transparent)}
+@media(max-width:640px){.verse-band{padding:16px 14px 14px}.verse-band .v{font-size:1.0rem;line-height:2.05}.verse-band .ref{font-size:.76rem;gap:7px}.verse-band .ref::before,.verse-band .ref::after{width:22px}}
+/* v7: short warm fans from the lamps landing on the two ends of the verse + pool behind the words */
+.verse-band{overflow:hidden}
+.verse-band .spot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,76%);height:112px;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 50% 34% at 50% 50%,rgba(255,222,158,.46),rgba(255,204,116,.22) 44%,rgba(255,192,96,.08) 68%,transparent 86%)}
+.verse-band .lampbox{position:absolute;top:0;width:42px;height:62px;z-index:2;pointer-events:none}
+.verse-band .lampbox.r{right:26%}
+.verse-band .lampbox.l{left:26%}
+.verse-band .lampbox svg{display:block;width:100%;height:100%;position:relative;z-index:2;filter:drop-shadow(0 0 10px rgba(240,215,154,.6))}
+.verse-band .beam{position:absolute;top:24px;left:50%;width:180px;height:68px;margin-left:-90px;transform-origin:50% 0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,204,108,.50),rgba(255,196,92,.18) 48%,rgba(255,190,80,0) 96%);
+  clip-path:polygon(45% 0,55% 0,92% 100%,8% 100%);filter:blur(19px);opacity:.78}
+.verse-band .lampbox.r .beam{transform:rotate(31deg)}
+.verse-band .lampbox.l .beam{transform:rotate(-31deg)}
+.verse-band .v-wrap{position:relative;z-index:3}
+.verse-band .v{color:#fffdf7;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+@media(max-width:640px){
+ .verse-band .spot{top:52%;width:96%;height:98px}
+ .verse-band .lampbox{width:26px;height:40px;top:-2px}
+ .verse-band .lampbox.r{right:10%}
+ .verse-band .lampbox.l{left:10%}
+ .verse-band .beam{top:13px;width:100px;height:58px;margin-left:-50px;filter:blur(11px);opacity:.85}
+ .verse-band .lampbox.r .beam{transform:rotate(27deg)}
+ .verse-band .lampbox.l .beam{transform:rotate(-27deg)}
+ .verse-band .v{color:#fffdf7;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+}
+.verse-band{padding:26px 20px 18px}
+@media(max-width:640px){.verse-band{padding:24px 14px 14px}}
+</style>
+<meta name="theme-color" content="#150826">
+<style id="mns-btnnav">button[data-href]{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:none;-webkit-appearance:none;appearance:none;display:inline}nav.links button[data-href]{display:inline-block;color:var(--muted);font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;transition:all .2s ease}nav.links button[data-href]:hover{color:var(--text);background:rgba(123,47,247,.18)}nav.links button[data-href].active{color:#fff;background:linear-gradient(135deg,var(--purple),#5b21b6);box-shadow:0 4px 14px rgba(123,47,247,.35)}.card button.card-link{display:inline-block;margin-top:16px;color:var(--gold-soft);font-weight:800;font-size:.95rem}.card button.card-link:hover{text-decoration:underline}.grade-links button[data-href]{color:var(--purple-soft);font-weight:700}.grade-links button[data-href]:hover{text-decoration:underline}button.gc-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px;border-radius:14px;color:#fff;border:1px solid transparent;min-height:96px;text-align:center}button.gc-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}button.gc-btn:active{transform:scale(.98)}.filter-note button[data-href]{color:var(--gold-soft);font-weight:800;margin-inline-start:6px}button.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}button.exam-link{display:block;width:100%;text-align:right}</style>
+<link rel="stylesheet" href="motion.css?v=1">
+</head>
+<body>
+<div class='geo-bg'></div>
+<header>
+  <div class='nav'>
+    <button type="button" class="brand" data-href="index.html"><img class='brand-img' src='logo-mans.jpg' alt='Mr: MansourAtef Social Studies' style='display:block;height:clamp(42px,6.5vw,58px);width:clamp(42px,6.5vw,58px);border-radius:14px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,.35)'></button>
+    <nav class='links'>
+      <button type="button" data-href="index.html">الرئيسية</button>
+      <button type="button" data-href="exams.html">الامتحانات</button>
+      <button type="button" data-href="lessons.html">شرح الدروس</button>
+      <button type="button" data-href="reviews.html">المراجعات</button>
+      
+      <button type="button" data-href="student.html">أرشيفي</button>
+      <button type="button" aria-label="VIP" style="display:inline-flex;align-items:center;padding:8px 10px" data-href="vip.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 26" width="86" height="34" role="img" aria-hidden="true" style="display:block"><defs><linearGradient id="vipg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfa2"/><stop offset=".55" stop-color="#d9b45b"/><stop offset="1" stop-color="#b8903a"/></linearGradient></defs><rect x="1" y="1" width="64" height="24" rx="12" fill="rgba(217,180,91,.14)" stroke="url(#vipg)" stroke-width="1.5"/><path d="M11 18.5 12.4 9.5 17 13.2 20.5 7.8 24 13.2 28.6 9.5 30 18.5Z" fill="url(#vipg)"/><rect x="11" y="19.6" width="19" height="1.8" rx=".9" fill="url(#vipg)"/><text x="48" y="18.4" text-anchor="middle" font-family="Cairo,Segoe UI,Tahoma,sans-serif" font-weight="900" font-size="13" letter-spacing=".5" fill="url(#vipg)">VIP</text></svg></button>
+      <button type="button" data-href="login.html">تسجيل الدخول</button>
+    </nav>
+  </div>
+</header>
+<section class="verse-band" aria-label="آية اليوم">
+  <div class="lampbox r">
+<div class="beam" aria-hidden="true"></div>
+<svg viewBox="0 0 44 64" aria-hidden="true">
+  <defs>
+    <linearGradient id="shR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6b4"/><stop offset=".55" stop-color="#d9b45b"/><stop offset="1" stop-color="#9a7429"/></linearGradient>
+    <radialGradient id="glR"><stop offset="0" stop-color="#fff7dd" stop-opacity=".95"/><stop offset=".45" stop-color="#f0d79a" stop-opacity=".55"/><stop offset="1" stop-color="#e8cf8f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path d="M22 0v9" stroke="#d9b45b" stroke-width="1.2" opacity=".8"/><g transform="rotate(14 22 9)">
+  <path d="M6 27 L14 10 H30 L38 27 Z" fill="url(#shR)" opacity=".92"/>
+  <path d="M6 27 H38" stroke="#8a6a25" stroke-width="1" opacity=".7"/>
+  <circle cx="22" cy="31" r="12" fill="url(#glR)"/>
+  <circle cx="22" cy="29.5" r="3.4" fill="#fff4d2"/>
+</g></svg>
+</div>
+  <div class="lampbox l">
+<div class="beam" aria-hidden="true"></div>
+<svg viewBox="0 0 44 64" aria-hidden="true">
+  <defs>
+    <linearGradient id="shL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6b4"/><stop offset=".55" stop-color="#d9b45b"/><stop offset="1" stop-color="#9a7429"/></linearGradient>
+    <radialGradient id="glL"><stop offset="0" stop-color="#fff7dd" stop-opacity=".95"/><stop offset=".45" stop-color="#f0d79a" stop-opacity=".55"/><stop offset="1" stop-color="#e8cf8f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path d="M22 0v9" stroke="#d9b45b" stroke-width="1.2" opacity=".8"/><g transform="rotate(-14 22 9)">
+  <path d="M6 27 L14 10 H30 L38 27 Z" fill="url(#shL)" opacity=".92"/>
+  <path d="M6 27 H38" stroke="#8a6a25" stroke-width="1" opacity=".7"/>
+  <circle cx="22" cy="31" r="12" fill="url(#glL)"/>
+  <circle cx="22" cy="29.5" r="3.4" fill="#fff4d2"/>
+</g></svg>
+</div>
+  <div class="spot" aria-hidden="true"></div>
+  <div class="v-wrap">
+    <p class="v" dir="rtl" lang="ar">«لأَنَّ الرَّبَّ يُعْطِي حِكْمَةً. مِنْ فَمِهِ الْمَعْرِفَةُ وَالْفَهْمُ»</p>
+    <span class="ref">أمثال 2:6</span>
+  </div>
+</section>
+<main>
+  <div class='gs-wrap'>
+    <div class='gs-head'>
+      <img src='1-6-d2_dark-510f6ee6.webp' alt='Golden Student'>
+      <h1>الطلاب الأوائل</h1>
+      <p>أسماء الطلاب المتفوقين في امتحانات المنصة، بالترتيب. كل واحد فينا يقدر يشوف مين الأوائل، والمنافسة تفضل شغالة.</p>
+    </div>
+    <ul class='gs-list' id='list'><li class='gs-empty'>بيتحمّل…</li></ul>
+    <p class='gs-note'>الترتيب بيحدث على حسب نتائج الامتحانات. بالتوفيق للجميع 🤍</p>
+  </div>
+</main>
+<footer>
+  <span class='foot-brand'>Mr: MansourAtef Social Studies</span> — الدراسات الاجتماعية لجميع المراحل (ابتدائي - إعدادي - بكالوريا)
+</footer>
+<script>
+var SB='https://hsgwpcoybwtwktkxkvgq.supabase.co';
+var AK='sb_publishable_C3vwQ0ejHqExLtF-Fxd3Rg_pDWaO6Rr';
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var ORDER=['رابعة ابتدائي','خامسة ابتدائي','سادسة ابتدائي','أولى إعدادي','تانية إعدادي','تالتة إعدادي'];
+var TOT={'خامسة ابتدائي':30,'سادسة ابتدائي':30};
+function scoreTxt(g,m,t){ if(m==null) return ''; var tot=t||TOT[g]||50; return Number(m)+'/'+tot; }
+
+var CROWN="<svg class='gs-cr' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M2.6 7.2l4.6 3.1L12 3.6l4.8 6.7 4.6-3.1-1.9 11.2H4.5L2.6 7.2z' fill='#ffd479'/></svg>";
+
+function rname(r){ return r===1?'الأول':(r===2?'التاني':(r===3?'التالت':String(r))); }
+fetch(SB+'/rest/v1/rpc/golden_auto',{method:'POST',headers:{'apikey':AK,'Authorization':'Bearer '+AK,'Content-Type':'application/json'},body:'{}'})
+ .then(function(r){return r.json();})
+ .then(function(grades){
+   var el=document.getElementById('list');
+   if(!Array.isArray(grades)||!grades.length){el.innerHTML="<li class='gs-empty'><strong>تمهيد للأوائل الجدد</strong><br>القسم ده جاهز لأوائل امتحانات بكرة — الأسماء هتتنشر هنا أول ما تخلص الامتحانات وتتصحح.</li>";return;}
+   function secRank(x){ return x==='M3G'?0:(x==='M3B'?1:2); }
+   var ord=grades.slice().sort(function(a,b){
+     var ia=ORDER.indexOf(a.grade), ib=ORDER.indexOf(b.grade);
+     if(ia<0) ia=98; if(ib<0) ib=98;
+     if(ia!==ib) return ia-ib;
+     var ga=String(a.grade), gb=String(b.grade);
+     if(ga!==gb) return ga.localeCompare(gb,'ar');
+     return secRank(a.section)-secRank(b.section);
+   });
+   var h='';
+   ord.forEach(function(G){
+     var rows=(G.rows||[]).slice();
+     var lbl=esc(G.grade)+(G.section_label?(' — '+esc(G.section_label)):'');
+     h+="<li class='gs-sec'><div class='gs-sec-h'>"+lbl+"</div>";
+     h+="<div class='gs-ex' style='font-size:.85rem;opacity:.8;margin:-6px 0 10px'>آخر امتحان: "+esc(G.title||G.exam||'')+"</div>";
+     h+="<ul class='gs-sub'>";
+     var cur=null, names=[], mark=null, prev=null, no=0;
+     function flush(){
+       if(cur===null) return;
+       function line(arr){ return arr.map(function(n){ return esc(n)+CROWN; }).join('، '); }
+       var inner = names.length ? ("<div class='gs-grp'><div class='gs-nl'>"+line(names)+"</div></div>") : '';
+       h+="<li class='gs-r r"+cur+"'><div class='gs-b'>"+cur+"</div><div><div class='gs-sc'>المركز "+rname(cur)+(mark?' — '+mark:'')+"</div><div class='gs-nm'>"+inner+"</div></div></li>";
+     }
+     rows.forEach(function(r){
+       var sc=(r.score==null?null:Number(r.score));
+       if(cur===null || sc!==prev){ no++; if(no>3) return; flush(); cur=no; names=[]; mark=(sc==null?'':scoreTxt(G.grade,sc,G.total)); prev=sc; }
+       names.push(r.name);
+     });
+     flush();
+     h+="</ul></li>";
+   });
+   el.innerHTML=h;
+ }).catch(function(){document.getElementById('list').innerHTML="<li class='gs-empty'>مش قادرين نحمّل القائمة دلوقتي، جرب تحدّث الصفحة.</li>";});
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/preview/sw.js',{scope:'/preview/'}).catch(function(){});});}</script>
+<script id="mns-btnnav-js">document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.tagName==="BUTTON"&&t.getAttribute("data-href")){var u=t.getAttribute("data-href");if(t.getAttribute("data-blank")==="1"){window.open(u,"_blank");}else{location.href=u;}return;}t=t.parentNode;}});</script>
+<script src="site-cfg.js?v=1" defer></script>
+<script src="motion.js?v=1" defer></script>
+<script src="/preview/pv.js" defer></script>
+</body>
+</html>
+
+
+
