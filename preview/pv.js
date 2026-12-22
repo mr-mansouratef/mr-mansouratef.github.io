@@ -43,7 +43,7 @@
     var d = document.createElement('div');
     d.dir = 'rtl';
     d.style.cssText = 'position:absolute;z-index:2147483000;font:600 13px/1.5 Cairo,system-ui,sans-serif;color:#141024;background:#f5c85a;padding:7px 12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.35);direction:rtl;pointer-events:none';
-    function place() { d.style.top = (window.scrollY + window.innerHeight - d.offsetHeight - 12) + 'px'; d.style.left = '12px'; }
+    function place() { d.style.top = (window.scrollY + 12) + 'px'; d.style.left = '12px'; }
     place();
     addEventListener('scroll', place, { passive: true });
     addEventListener('resize', place);
