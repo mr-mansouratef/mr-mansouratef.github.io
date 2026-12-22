@@ -307,5 +307,9 @@
   });
 })();
 </script>
+<script>/* تحميل مسبق لصفحات الخانات — مفيش أي تغيير بصري */
+(function(){var P=['index.html','lessons.html','exams.html','golden.html','reviews.html','notebook.html','login.html'];
+addEventListener('load',function(){setTimeout(function(){for(var i=0;i<P.length;i++){var l=document.createElement('link');l.rel='prefetch';l.as='document';l.href='/'+P[i];document.head.appendChild(l);}},400);});})();
+</script>
 </body>
 </html>
