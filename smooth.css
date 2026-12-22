@@ -1,0 +1,16 @@
+/* تنقل ناعم: fade سريع ١٤٠ مللي + إزاحة ٥px — من غير أي تأخير قبل فتح الصفحة */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:mnsVtOld 140ms ease both}
+::view-transition-new(root){animation:mnsVtNew 140ms ease both}
+@keyframes mnsVtOld{to{opacity:0}}
+@keyframes mnsVtNew{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+main{animation:mnsPageIn 140ms ease-out both}
+@keyframes mnsPageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  ::view-transition-old(root){animation:mnsVtOldF 140ms ease both}
+  ::view-transition-new(root){animation:mnsVtNewF 140ms ease both}
+  main{animation:mnsPageInF 140ms ease-out both}
+}
+@keyframes mnsVtOldF{to{opacity:0}}
+@keyframes mnsVtNewF{from{opacity:0}to{opacity:1}}
+@keyframes mnsPageInF{from{opacity:0}to{opacity:1}}
