@@ -641,7 +641,7 @@ document.addEventListener('click', function (ev) {
         var _tag = _ext ? 'a' : 'button';
         var _attr = _ext ? 'href="' + v.url + '"' : 'type="button" data-href="' + v.url + '"';
         gradesHtml += '<article class="lesson-card">' +
-          '<' + _tag + ' class="lesson-thumb" ' + _attr + '><img src="' + v.img + '" alt="' + v.title + '" loading="lazy"></' + _tag + '>' +
+          '<' + _tag + ' class="lesson-thumb" ' + _attr + '><picture><source type="image/webp" srcset="' + String(v.img).replace(/\.jpe?g$/i,'.webp') + '"><img src="' + v.img + '" alt="' + v.title + '" loading="lazy" decoding="async"></picture></' + _tag + '>' +
           '<div class="lesson-body">' +
           '<span class="lesson-unit">' + v.unit + '</span>' +
           '<h5>' + v.title + '</h5>' +

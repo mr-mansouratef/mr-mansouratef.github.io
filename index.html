@@ -73,6 +73,13 @@
 .grid12 .stone .s-ico .icA{width:44px!important;height:44px!important}
 .grid12 .stone .s-lbl{font-size:1.02rem!important}
 .pyr-deco{display:none!important}
+/* رد فعل الضغط */
+.grid12 .stone{touch-action:manipulation;transition:transform 120ms ease-out,background-color 120ms ease-out,box-shadow 120ms ease-out,border-color 120ms ease-out!important}
+@media(hover:hover){.grid12 .stone:hover{background-color:#31154f!important}}
+.grid12 .stone:active{transform:scale(.98)!important;background-color:#22103c!important;box-shadow:0 1px 2px rgba(0,0,0,.5)!important}
+.grid12 .stone:active::before{box-shadow:inset 0 0 0 1px rgba(217,180,91,1)!important}
+@media(prefers-reduced-motion:reduce){.grid12 .stone:active{transform:none!important}}
+
 
 .grid12{--stone-edge:rgba(217,180,91,.85);--stone-fx:0 2px 6px rgba(0,0,0,.35);--stone-fx-h:0 4px 10px rgba(0,0,0,.45)}
 .grid12 .stone{background:none!important;background-color:#2a1149!important;box-shadow:none!important;filter:var(--stone-fx)!important}

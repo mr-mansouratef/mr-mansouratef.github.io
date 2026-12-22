@@ -14,3 +14,13 @@ main{animation:mnsPageIn 140ms ease-out both}
 @keyframes mnsVtOldF{to{opacity:0}}
 @keyframes mnsVtNewF{from{opacity:0}to{opacity:1}}
 @keyframes mnsPageInF{from{opacity:0}to{opacity:1}}
+
+/* رد فعل عند الضغط — شيك ومش مبهرج */
+.lesson-btn,.pdf-link,.exam-link,.gc-btn,button[data-href],nav.links a,button.exam-link,.card button.card-link{touch-action:manipulation;transition:transform 120ms ease-out,background-color 120ms ease-out,box-shadow 120ms ease-out,border-color 120ms ease-out,filter 120ms ease-out}
+@media (hover:hover){
+  .lesson-btn:hover,.pdf-link:hover,.exam-link:hover,.gc-btn:hover,button.exam-link:hover{filter:none!important;background-color:#331650!important}
+}
+.lesson-btn:active,.pdf-link:active,.exam-link:active,.gc-btn:active,button[data-href]:active,button.exam-link:active,.card button.card-link:active{transform:scale(.98)!important;filter:brightness(.93)!important;box-shadow:0 1px 2px rgba(0,0,0,.45)!important}
+@media (prefers-reduced-motion: reduce){
+  .lesson-btn:active,.pdf-link:active,.exam-link:active,.gc-btn:active,button[data-href]:active,button.exam-link:active,.card button.card-link:active{transform:none!important}
+}
