@@ -316,7 +316,7 @@ function lesFlush(){
 function renderLes(){
   var h='',n=DATA.lessons.length;
   h+='<div class="bigcount"><b>'+ar(n)+'</b><span>من ٨ حصص — '+esc(fmtM(MONTH))+'</span></div>';
-  h+='<p class="hint">غيّر أي تاريخ — حتى حصة قديمة — والحصص اللي بعدها مبتتغيرش. التغيير بيتحفظ لما تدوس <b>حفظ الحصص</b>.</p>';
+  h+='<p class="hint">غيّر أي تاريخ — حتى حصة قديمة — والحصص اللي بعدها مبتتغيرش. التاريخ بيتحفظ فورًا في القاعدة.</p>';
   h+='<div class="lessons">';
   for(var i=1;i<=8;i++){
     var cur='';DATA.lessons.forEach(function(l){if(l.slot===i)cur=l.date;});
