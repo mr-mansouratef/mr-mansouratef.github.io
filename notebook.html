@@ -168,7 +168,7 @@ function nbFlush(){
    })
    .catch(function(){NB_SYNCING=false;NB_FAILS++;nbBar();return false;});
 }
-window.addEventListener('online',function(){NB_OFFLINE=false;nbBar();nbFlush();});
+window.addEventListener('online',function(){NB_OFFLINE=false;nbBar();nbFlush();lesFlush();});
 window.addEventListener('offline',function(){NB_OFFLINE=true;nbBar();});
 setInterval(function(){if(navigator.onLine!==false&&nbQueue().length)nbFlush();},20000);
 
@@ -230,7 +230,7 @@ $('cd').onkeydown=function(e){if(e.key==='Enter')login();};
 function load(){
   if(!GID)return;
   post('nb_rows',{p_code:ACODE,p_grade:GID,p_month:MONTH}).then(function(d){
-    if(d&&d.ok){DATA={lessons:d.lessons||[],students:d.students||[]};NB_OFFLINE=false;nbSaveCache(d);nbBar();render();}
+    if(d&&d.ok){DATA={lessons:d.lessons||[],students:d.students||[]};NB_OFFLINE=false;nbSaveCache(d);nbBar();render();if(lesQ().length)lesFlush();}
     else if(d&&d.error==='bad_code'){$('pvwrap').style.display='none';$('gate').style.display='';$('gm').textContent='الكود مش صح';}
     else{nbFallback();}
   }).catch(function(){nbFallback();});
@@ -301,6 +301,18 @@ function cycle(id){
 }
 
 /* ===== الحصص ===== */
+var NB_LESQ='nb-lesq-v1';
+function lesQ(){try{return JSON.parse(localStorage.getItem(NB_LESQ)||'[]');}catch(e){return [];}}
+function lesSetQ(q){try{localStorage.setItem(NB_LESQ,JSON.stringify(q));}catch(e){}}
+function lesEnqueue(g,m,slot,d){var q=lesQ().filter(function(x){return !(x.g===g&&x.m===m&&x.slot===slot);});q.push({g:g,m:m,slot:slot,d:d});lesSetQ(q);lesFlush();}
+function lesFlush(){
+  var q=lesQ(); if(!q.length)return Promise.resolve(true);
+  var one=q[0];
+  return post('nb_lessons_bulk',{p_code:ACODE,p_grade:one.g,p_month:one.m,p_items:[{slot:one.slot,date:one.d||''}]}).then(function(r){
+    if(r&&r.ok){lesSetQ(lesQ().filter(function(x){return !(x.g===one.g&&x.m===one.m&&x.slot===one.slot);}));return lesFlush();}
+    toast('تاريخ الحصة محفوظ على الجهاز — هيتزامن لما النت يرجع');return false;
+  }).catch(function(){toast('تاريخ الحصة محفوظ على الجهاز — هيتزامن لما النت يرجع');return false;});
+}
 function renderLes(){
   var h='',n=DATA.lessons.length;
   h+='<div class="bigcount"><b>'+ar(n)+'</b><span>من ٨ حصص — '+esc(fmtM(MONTH))+'</span></div>';
@@ -317,16 +329,16 @@ function renderLes(){
   h+=pendBar('les','حفظ الحصص');
   $('les').innerHTML=h;
   $('savebtn').onclick=function(){
-    var items=Object.keys(PEND.les).map(function(k){return {slot:+k,date:PEND.les[k]||''};});
-    if(!items.length){toast('مفيش تغيير');return;}
-    post('nb_lessons_bulk',{p_code:ACODE,p_grade:GID,p_month:MONTH,p_items:items}).then(function(r){
-      if(r&&r.ok){PEND.les={};toast('اتحفظت الحصص');load();}else fail();
-    }).catch(fail);
+    if(!lesQ().length){toast('كل التواريخ محفوظة');load();return;}
+    lesFlush().then(function(ok){if(ok){toast('اتحفظت الحصص');load();}});
   };
 }
 function setLes(i,v){
-  var cur='';DATA.lessons.forEach(function(l){if(l.slot===i)cur=l.date;});
-  if(v===cur)delete PEND.les[i];else PEND.les[i]=v;
+  var had=false;
+  DATA.lessons.forEach(function(l){if(l.slot===i){had=!!l.date;l.date=v;}});
+  if(v&&!DATA.lessons.some(function(l){return l.slot===i;}))DATA.lessons.push({slot:i,date:v});
+  if(!v)DATA.lessons=DATA.lessons.filter(function(l){return !!l.date;});
+  lesEnqueue(GID,MONTH,i,v);
   renderLes();
 }
 
