@@ -222,7 +222,6 @@
             <button class="btn btn-gold" id="qbtn" style="display:none;">معاينة الامتحانات</button>
             <button class="btn btn-gold" id="sbtn" style="display:none;">تعديل درجة</button>
             <button class="btn btn-gold" id="qebtn" style="display:none;">تعديل الأسئلة</button>
-            <button class="btn btn-gold" id="mtbtn" style="display:none;">متابعة</button>
           </div>
         </div>
         <div class="vb-grp">
@@ -233,15 +232,27 @@
             <button class="btn btn-gold" id="gbtn" style="display:none;">غائب</button>
             <button class="btn btn-gold" id="rpbtn" style="display:none;">تقرير</button>
             <button class="btn btn-gold" id="fbtn" style="display:none;">رفع ملف</button>
+            <button class="btn btn-gold" id="mtbtn" style="display:none;">متابعة</button>
           </div>
         </div>
         <div class="vb-grp">
           <div class="vb-h">أدوات</div>
-          <div class="vb-row">
+          <div class="vb-row" id="vb-tools">
             <button class="btn btn-gold" id="bbtn" style="display:none;">السبورة</button>
             <button class="btn btn-gold" id="mbtn" style="display:none;">طريقة الدخول</button>
-            <button class="btn btn-gold" id="secbtn" style="display:none;">أمان</button>
+            <a class="btn tk-card" id="tkcard" href="https://github.com/settings/tokens" target="_blank" rel="noopener" title="توكن النشر على GitHub — اضغط لتجديده">
+              <span class="tk-t">جدّد التوكن</span>
+              <span class="tk-d" id="tkdays">—</span>
+              <span class="tk-x" id="tkdate"></span>
+            </a>
             <button class="btn" id="out_">خروج</button>
+          </div>
+        </div>
+        <div class="vb-grp" id="mns-vip-settings-grp">
+          <div class="vb-h">الإعدادات</div>
+          <div class="vb-row">
+            <a class="btn btn-gold" href="settings.html" style="text-decoration:none;color:#291d12">إعدادات رئيسية</a>
+            <button class="btn btn-gold" id="secbtn" style="display:none;">أمان</button>
           </div>
         </div>
       </div>
@@ -1378,7 +1389,7 @@ if($('arbtn'))$('arbtn').onclick=function(){ if($('ar').style.display==='none'){
   }
   function boot(){
     var rows=document.querySelectorAll('#vbtns .vb-row');
-    var row=rows[rows.length-1];
+    var row=document.getElementById('vb-tools')||rows[rows.length-1];
     if(row && !E('gdbtn')){
       var b=document.createElement('button');
       b.className='btn btn-gold'; b.id='gdbtn'; b.style.display='none'; b.textContent='الأوائل';
@@ -1416,11 +1427,20 @@ if($('arbtn'))$('arbtn').onclick=function(){ if($('ar').style.display==='none'){
 </script>
 
 <style id="mns-vip-groups-css">
-#vbtns .vb-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#vbtns .vb-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #vbtns .vb-row .btn{width:100%;min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px}
 #vbtns .vb-grp{margin-bottom:14px}
 #vbtns .vb-h{font-weight:800;color:var(--gold);margin-bottom:8px}
+/* كارت توكن النشر: التاريخ + تنبيه لوني (عادي / برتقالي ٣٠ يوم / أحمر ٧ أيام) */
+#vbtns .vb-row .tk-card{flex-direction:column;gap:0;line-height:1.15;height:56px;min-height:56px;padding:4px 10px;border-radius:999px;text-decoration:none;color:#2a1a05;background:linear-gradient(135deg,var(--gold-soft),var(--gold));border:1px solid rgba(217,180,91,.6);box-shadow:0 8px 24px rgba(217,180,91,.25);overflow:hidden}
+#vbtns .tk-card .tk-t{font-weight:900;font-size:.82rem;line-height:1.15}
+#vbtns .tk-card .tk-d{font-weight:800;font-size:.78rem;line-height:1.15}
+#vbtns .tk-card .tk-x{font-weight:700;font-size:.6rem;line-height:1.15;opacity:.85;white-space:nowrap}
+#vbtns .tk-card.tk-30{background:linear-gradient(135deg,#ffc76f,#ef8f26);border-color:rgba(239,143,38,.8);box-shadow:0 8px 24px rgba(239,143,38,.3)}
+#vbtns .tk-card.tk-7{background:linear-gradient(135deg,#ff8f8f,#d92f2f);border-color:rgba(217,47,47,.85);color:#fff;box-shadow:0 8px 24px rgba(217,47,47,.35)}
+#vbtns .tk-card.tk-err{background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.22);color:var(--muted);box-shadow:none}
 </style>
+<script src="token-expiry.js"></script>
 <script id="mns-vip-groups-js">
 document.addEventListener('DOMContentLoaded',function(){
   var box=document.getElementById('vbtns'); if(!box) return;
@@ -1438,6 +1458,35 @@ document.addEventListener('DOMContentLoaded',function(){
     a.style.cssText='text-decoration:none;color:#291d12';
     row.appendChild(a); g.appendChild(hh); g.appendChild(row); box.appendChild(g);
   }
+});
+
+/* ===== كارت توكن النشر: تاريخ الانتهاء + تنبيه لوني + زرار تجديد ===== */
+document.addEventListener('DOMContentLoaded',function(){
+  var card=document.getElementById('tkcard'); if(!card) return;
+  var daysEl=document.getElementById('tkdays'), dateEl=document.getElementById('tkdate');
+  function arNum(n){ try{ return Number(n).toLocaleString('ar-EG'); }catch(e){ return String(n); } }
+  function fail(){
+    card.className='btn tk-card tk-err';
+    daysEl.textContent='مفيش تاريخ';
+    dateEl.textContent='افتح صفحة التوكنات';
+    card.title='توكن النشر على GitHub — التاريخ مش متسجل في token-expiry.js';
+  }
+  var raw=(typeof window.MNS_TOKEN_EXPIRY==='string')?window.MNS_TOKEN_EXPIRY.trim():'';
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+  if(!m){ fail(); return; }
+  var dt=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));
+  if(isNaN(dt.getTime())){ fail(); return; }
+  var now=new Date();
+  var days=Math.round((Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+  if(days<0) days=0;
+  var dateTxt=raw;
+  try{ dateTxt=dt.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}); }catch(e){}
+  daysEl.textContent=(days===0?'ينتهي النهارده':'باقي '+arNum(days)+' يوم');
+  dateEl.textContent='ينتهي '+dateTxt;
+  card.classList.remove('tk-30','tk-7','tk-err');
+  if(days<=7) card.classList.add('tk-7');
+  else if(days<=30) card.classList.add('tk-30');
+  card.title='توكن النشر على GitHub — باقي '+arNum(days)+' يوم (ينتهي '+dateTxt+') — اضغط لتجديده';
 });
 
 /* ===== تقرير الشهر (حضور + اشتراك + نتايج) — كل قراءة لحظية من قاعدة البيانات ===== */
