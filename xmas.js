@@ -1,17 +1,19 @@
 /* زينة الكريسمس — نسخة خفيفة: الرسم الثابت مرة واحدة + حركة CSS (transform/opacity) بس */
 (function(){
   if(!document.body) return;
-  if(document.getElementById('xmasStars')) return;
+  if(document.getElementById('xmasAnim')) return;
   var reduce=false;
   try{ reduce=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
 
   function mk(id,z){var d=document.createElement('div');d.id=id;d.style.cssText='position:fixed;inset:0;z-index:'+z+';pointer-events:none;overflow:hidden';return d;}
-  var backD=mk('xmasBack',0), animD=mk('xmasAnim',0), frontD=mk('xmasFront',9999);
-  var cb=document.createElement('canvas'); cb.id='xmasBackCv'; cb.style.cssText='width:100%;height:100%;display:block';
-  var cf=document.createElement('canvas'); cf.id='xmasStars'; cf.style.cssText='width:100%;height:100%;display:block';
-  backD.appendChild(cb); frontD.appendChild(cf);
-  var frag=document.createDocumentFragment(); frag.appendChild(backD); frag.appendChild(animD); frag.appendChild(frontD);
-  document.body.insertBefore(frag, document.body.firstChild);
+  var backD=document.getElementById('xmasBack'), frontD=document.getElementById('xmasFront');
+  var cb=document.getElementById('xmasBackCv'), cf=document.getElementById('xmasStars');
+  if(!cb){cb=document.createElement('canvas'); cb.id='xmasBackCv'; cb.style.cssText='width:100%;height:100%;display:block';}
+  if(!cf){cf=document.createElement('canvas'); cf.id='xmasStars'; cf.style.cssText='width:100%;height:100%;display:block';}
+  if(!backD){backD=mk('xmasBack',0); backD.appendChild(cb);}
+  if(!frontD){frontD=mk('xmasFront',9999); frontD.appendChild(cf);}
+  var animD=mk('xmasAnim',0);
+  document.body.insertBefore(animD, document.body.firstChild);
 
   var st=document.createElement('style'); st.id='mns-xmas-css';
   st.textContent='@keyframes mnsFall{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,var(--fall,100vh),0)}}'+
