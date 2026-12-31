@@ -132,3 +132,19 @@
     });
   } catch (e) {}
 })();
+
+
+/* ---- زينة الكريسمس: بتحمّل طبقة الزينة لوحدها، مش بتعطّل أي حاجة ---- */
+(function(){try{
+  if(window.__mnsXmas) return; window.__mnsXmas=1;
+  function start(){
+    try{
+      if(!document.body) return;
+      if(document.getElementById('xmasStars')) return;
+      function mk(id,cid,z){var d=document.createElement('div');d.id=id;d.style.cssText='position:fixed;inset:0;z-index:'+z+';pointer-events:none;overflow:hidden';var c=document.createElement('canvas');c.id=cid;c.style.cssText='width:100%;height:100%;display:block';d.appendChild(c);document.body.insertBefore(d,document.body.firstChild);}
+      mk('xmasBack','xmasBackCv',0); mk('xmasFront','xmasStars',9999);
+      var s=document.createElement('script'); s.src='/xmas.js?v=1'; s.async=true; document.body.appendChild(s);
+    }catch(e){}
+  }
+  if(document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+}catch(e){}})();
